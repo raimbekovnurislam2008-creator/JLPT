@@ -99,3 +99,15 @@
 - Signed-in accounts on the same browser are isolated using `n5quest-active-user` and per-user snapshots (`n5quest-user-<user-id>`); the active profile stays at the original `n5quest` key for backwards compatibility.
 - The first account to sign in adopts existing anonymous local progress. For real email confirmation and recovery links, add your site origin to Supabase Auth URL Configuration.
 - Verification completed: JavaScript syntax compilation and Supabase security advisor; full browser/auth email flow has not been exercised.
+
+
+## Stage 5 — Anime RPG web + mobile redesign (branch `stage-5-anime-rpg-redesign`)
+
+- Introduced `rpg-theme.css` as a separate design-system layer. The original `styles.css` remains intact, so existing lesson, quiz, review, writing, and stats styles remain available.
+- New restrained **indigo / turquoise / coral** palette, scenic Japanese hero, updated sidebar, cards, practice and progress layouts.
+- Added a five-item touch-friendly bottom navigation for phones (home, learn, practice, review, progress). Other tools such as handwriting are still accessible inside Practice.
+- Reused all existing element IDs and JavaScript page names: no learning logic was rewritten, LocalStorage `n5quest` persists, and email/Supabase cloud sync integration remains untouched.
+- Service worker cache was bumped to `n5quest-v8` and includes `rpg-theme.css` for offline support.
+- Web preview: run `python -m http.server 8000` and browse `http://localhost:8000/`. If older PWA design persists, unregister the service worker and refresh; do not clear local storage.
+- QA checklist: desktop and mobile widths (360, 390, 768, 1280), navigation across pages, quiz answer flow, lesson completion, canvas handwriting, email auth dialog and cloud sync, reduced-motion preference.
+- Automated source consistency checks are possible, but runtime tests in a browser with real accounts are still required before merging or deployment.
