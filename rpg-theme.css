@@ -172,6 +172,7 @@ footer{color:#7a8e9a}
  .writing-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rpg-mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:9px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right));background:#fffefaed;border-top:1px solid #d7e9ed;box-shadow:0 -10px 30px #123b541a;backdrop-filter:blur(14px)}
  .rpg-mobile-nav .nav-btn{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;min-height:55px;padding:7px 3px;border-radius:11px;color:#607888;font-weight:800}
+ .rpg-mobile-nav .nav-btn span{margin-left:0}
  .rpg-mobile-nav .nav-btn .rpg-nav-icon{font-size:22px;line-height:1}
  .rpg-mobile-nav .nav-btn.active{background:#def5f1;color:#087e8c}
  footer{padding-bottom:8px}
