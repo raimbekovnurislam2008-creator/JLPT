@@ -259,9 +259,39 @@
     };
   }
 
+  // Keep separate local profiles when different accounts use one browser.
+  // The original n5quest key remains the active profile for legacy app code.
+  function switchLocalProfile(userId) {
+    const ownerKey = "n5quest-active-user";
+    const previousOwner = localStorage.getItem(ownerKey);
+    if (previousOwner && previousOwner !== userId) {
+      const previous = localStorage.getItem("n5quest");
+      if (previous) localStorage.setItem("n5quest-user-" + previousOwner, previous);
+      const saved = localStorage.getItem("n5quest-user-" + userId);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (!parsed || !Array.isArray(parsed.done)) throw new Error("Invalid local profile");
+          state = parsed;
+        } catch { defaults(); }
+      } else {
+        defaults();
+      }
+      localStorage.setItem("n5quest", JSON.stringify(state));
+      refreshApp();
+    }
+    // The first authenticated account claims any existing anonymous local progress.
+    localStorage.setItem(ownerKey, userId);
+  }
+
   async function loadCloudProgress(user) {
-    currentUser = user;
     if (loadedFor === user.id) return;
+    try { switchLocalProfile(user.id); } catch (error) {
+      console.error("N5 Quest local profile switch failed:", error);
+      setStatus("Не удалось открыть локальный профиль. Прогресс не изменён.");
+      return;
+    }
+    currentUser = user;
     loadedFor = user.id;
     if (loginBtn) loginBtn.hidden = true;
     if (accountEl) { accountEl.textContent = user.email || ""; accountEl.hidden = false; }
