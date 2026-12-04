@@ -7,7 +7,7 @@
 
   const SUPABASE_URL = "https://jmnfmgdlmabqzmsukqgm.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_F3f00Q3h0WTX7RsHgpyEUw_mNSQUe1j";
-  const GOOGLE_OAUTH_ENABLED = false; // Set true only after enabling Google in Supabase.
+  // Google OAuth is intentionally not enabled. This release only supports email + password.
   const TABLE = "n5_user_data";
 
   const style = document.createElement("style");
@@ -15,6 +15,17 @@
     .cloud-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;padding:15px 18px;background:#fff;border:1px solid #e9e7f0;border-radius:15px}
     .cloud-copy{min-width:0}.cloud-title{font-size:13px;font-weight:800;margin:0 0 4px;color:#24243a}.cloud-status{font-size:11px;color:#85849a;line-height:1.5}
     .cloud-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cloud-btn{border:0;border-radius:9px;padding:10px 13px;background:#7161c5;color:#fff;font:700 11px Manrope,sans-serif;cursor:pointer}
+    .cloud-account{font-size:11px;font-weight:700;color:#554a7e;overflow-wrap:anywhere}
+    .auth-dialog{border:1px solid #e4daf8;border-radius:18px;box-shadow:0 20px 75px #24134440;padding:24px;width:min(440px,calc(100vw - 32px));max-height:90vh;overflow:auto;background:#fff;color:#302844}
+    .auth-dialog::backdrop{background:#160e31aa;backdrop-filter:blur(5px)}
+    .auth-dialog h2{margin:0 0 7px;font-size:22px}.auth-dialog p{font-size:12px;color:#655e75;line-height:1.6}
+    .auth-dialog label{display:block;font-size:12px;font-weight:700;margin-top:14px}.auth-dialog input{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #d7cfee;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#302844}
+    .auth-dialog .auth-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+    .auth-dialog .auth-message{min-height:20px;font-size:12px;margin-top:10px;color:#4c4379;overflow-wrap:anywhere}
+    .auth-dialog .auth-close{float:right;border:0;background:#f4effc;border-radius:8px;padding:6px 10px;cursor:pointer}
+    .auth-dialog .auth-link{border:0;background:none;color:#7050b2;font-size:12px;text-decoration:underline;cursor:pointer}
+    .auth-dialog .auth-submit{flex:1;min-width:120px}
+    .auth-dialog button:disabled{opacity:.55;cursor:wait}
     .cloud-btn:disabled{opacity:.55;cursor:not-allowed}.cloud-btn.secondary{background:#efedf4;color:#514b69}
     @media(max-width:680px){.cloud-panel{align-items:flex-start;flex-direction:column}.cloud-actions{width:100%}.cloud-btn{flex:1}}
   `;
@@ -28,14 +39,16 @@
       <div class="cloud-status" id="cloudStatus" aria-live="polite">Проверяем подключение…</div>
     </div>
     <div class="cloud-actions">
-      <button class="cloud-btn" id="cloudGoogleBtn" type="button" disabled>Войти через Google — позже</button>
+      <span class="cloud-account" id="cloudAccount" hidden></span>
+      <button class="cloud-btn" id="cloudLoginBtn" type="button">Войти / Регистрация</button>
       <button class="cloud-btn secondary" id="cloudLogoutBtn" type="button" hidden>Выйти</button>
     </div>`;
   const topbar = document.querySelector(".topbar");
   if (topbar) topbar.insertAdjacentElement("afterend", panel);
 
   const statusEl = document.getElementById("cloudStatus");
-  const googleBtn = document.getElementById("cloudGoogleBtn");
+  const loginBtn = document.getElementById("cloudLoginBtn");
+  const accountEl = document.getElementById("cloudAccount");
   const logoutBtn = document.getElementById("cloudLogoutBtn");
   const setStatus = (message) => { if (statusEl) statusEl.textContent = message; };
 
@@ -45,7 +58,107 @@
   }
 
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  // Email + password authentication. Google OAuth intentionally remains disabled.
+  const authDialog = document.createElement("dialog");
+  authDialog.className = "auth-dialog";
+  authDialog.setAttribute("aria-label", "N5 Quest account");
+  authDialog.innerHTML = `
+    <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
+    <h2 id="authTitle">Вход в N5 Quest</h2>
+    <p id="authDescription">Сохраняй прогресс на разных устройствах.</p>
+    <form id="authForm">
+      <label for="authEmail" id="authEmailLabel">Email</label>
+      <input id="authEmail" type="email" autocomplete="email" maxlength="254" required>
+      <label for="authPassword" id="authPasswordLabel">Пароль (минимум 6 символов)</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+      <div class="auth-row">
+        <button type="submit" class="cloud-btn auth-submit" id="authSubmit">Войти</button>
+        <button type="button" class="auth-link" id="authMode">Создать аккаунт</button>
+      </div>
+      <button type="button" class="auth-link" id="authReset">Забыли пароль?</button>
+      <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+    </form>`;
+  document.body.appendChild(authDialog);
+  const authForm = authDialog.querySelector("#authForm");
+  const authEmail = authDialog.querySelector("#authEmail");
+  const authPassword = authDialog.querySelector("#authPassword");
+  const authSubmit = authDialog.querySelector("#authSubmit");
+  const authMessage = authDialog.querySelector("#authMessage");
+  let authMode = "signin";
+  const authText = {
+    ru: {login:"Войти / Регистрация",title:"Вход в N5 Quest",desc:"Сохраняй прогресс на разных устройствах.",email:"Email",password:"Пароль (минимум 6 символов)",signin:"Войти",signup:"Регистрация",toSignup:"Создать аккаунт",toSignin:"Уже есть аккаунт? Войти",reset:"Забыли пароль?",sendReset:"Отправить ссылку",resetMode:"Восстановление пароля",resetDesc:"Мы отправим ссылку на почту.",confirm:"Проверь почту и подтверди аккаунт, затем войди.",resetSent:"Если аккаунт существует, письмо с инструкцией отправлено.",busy:"Отправляем…",signedOut:"Локальный режим. Войди, чтобы включить синхронизацию.",passwordHint:"Используй не менее 6 символов.",signedIn:"Выполнен вход: ",error:"Не удалось выполнить запрос. Попробуй ещё раз."},
+    en: {login:"Sign in / Sign up",title:"Sign in to N5 Quest",desc:"Sync your learning progress across devices.",email:"Email",password:"Password (at least 6 characters)",signin:"Sign in",signup:"Sign up",toSignup:"Create an account",toSignin:"Have an account? Sign in",reset:"Forgot password?",sendReset:"Send reset link",resetMode:"Reset password",resetDesc:"We'll email you a recovery link.",confirm:"Check your email to confirm your account, then sign in.",resetSent:"If the account exists, recovery instructions have been sent.",busy:"Sending…",signedOut:"Local mode. Sign in to enable cloud sync.",passwordHint:"Use at least 6 characters.",signedIn:"Signed in: ",error:"Request failed. Please try again."},
+    ja: {login:"ログイン / 新規登録",title:"N5 Quest にログイン",desc:"学習進捗を端末間で同期します。",email:"メールアドレス",password:"パスワード（6文字以上）",signin:"ログイン",signup:"新規登録",toSignup:"アカウントを作成",toSignin:"ログインはこちら",reset:"パスワードを忘れた場合",sendReset:"再設定メールを送信",resetMode:"パスワード再設定",resetDesc:"再設定リンクをメールで送ります。",confirm:"確認メールをご確認後、ログインしてください。",resetSent:"アカウントが存在する場合、メールを送信しました。",busy:"送信中…",signedOut:"ローカルモード。同期にはログインしてください。",passwordHint:"6文字以上入力してください。",signedIn:"ログイン中: ",error:"リクエストに失敗しました。"}
+  };
+  const authLanguage = () => {
+    const value = document.getElementById("language")?.value || "ru";
+    return authText[value] ? value : "ru";
+  };
+  const t = () => authText[authLanguage()];
+  const safeRedirectUrl = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname : undefined;
+  function renderAuthForm() {
+    const x = t();
+    loginBtn.textContent = x.login;
+    authDialog.querySelector("#authTitle").textContent = authMode === "reset" ? x.resetMode : x.title;
+    authDialog.querySelector("#authDescription").textContent = authMode === "reset" ? x.resetDesc : x.desc;
+    authDialog.querySelector("#authEmailLabel").textContent = x.email;
+    authDialog.querySelector("#authPasswordLabel").textContent = x.password;
+    authPassword.hidden = authMode === "reset";
+    authDialog.querySelector("#authPasswordLabel").hidden = authMode === "reset";
+    authPassword.required = authMode !== "reset";
+    authPassword.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+    authSubmit.textContent = authMode === "reset" ? x.sendReset : authMode === "signup" ? x.signup : x.signin;
+    authDialog.querySelector("#authMode").textContent = authMode === "signin" ? x.toSignup : x.toSignin;
+    authDialog.querySelector("#authReset").hidden = authMode === "reset";
+    authDialog.querySelector("#authReset").textContent = x.reset;
+  }
+  document.getElementById("language")?.addEventListener("change", renderAuthForm);
+  loginBtn.addEventListener("click", () => { authMode = "signin"; authMessage.textContent = ""; authPassword.value = ""; renderAuthForm(); authDialog.showModal(); });
+  authDialog.querySelector("#authClose").addEventListener("click", () => authDialog.close());
+  authDialog.querySelector("#authMode").addEventListener("click", () => {
+    authMode = authMode === "signin" ? "signup" : "signin";
+    authMessage.textContent = "";
+    renderAuthForm();
+  });
+  authDialog.querySelector("#authReset").addEventListener("click", () => {
+    authMode = "reset"; authMessage.textContent = ""; renderAuthForm();
+  });
+  authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const x = t(), email = authEmail.value.trim(), password = authPassword.value;
+    if (authMode !== "reset" && password.length < 6) { authMessage.textContent = x.passwordHint; return; }
+    authSubmit.disabled = true; authMessage.textContent = x.busy;
+    try {
+      let result;
+      if (authMode === "reset") {
+        const redirectTo = safeRedirectUrl();
+        result = await client.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : {});
+        if (!result.error) authMessage.textContent = x.resetSent;
+      } else if (authMode === "signup") {
+        const emailRedirectTo = safeRedirectUrl();
+        result = await client.auth.signUp({ email, password, options: emailRedirectTo ? { emailRedirectTo } : {} });
+        if (!result.error) {
+          authPassword.value = "";
+          if (result.data?.session) authDialog.close();
+          else authMessage.textContent = x.confirm;
+        }
+      } else {
+        result = await client.auth.signInWithPassword({ email, password });
+        if (!result.error) { authPassword.value = ""; authDialog.close(); }
+      }
+      if (result?.error) authMessage.textContent = result.error.message || x.error;
+    } catch (error) {
+      console.error("N5 Quest email authentication failed", error);
+      authMessage.textContent = x.error;
+    } finally {
+      authSubmit.disabled = false;
+    }
+  });
+  renderAuthForm();
+
   let currentUser = null;
+  let loadedFor = null;
   let syncTimer = null;
   let syncing = false;
   let queued = false;
@@ -141,7 +254,10 @@
 
   async function loadCloudProgress(user) {
     currentUser = user;
-    if (googleBtn) googleBtn.hidden = true;
+    if (loadedFor === user.id) return;
+    loadedFor = user.id;
+    if (loginBtn) loginBtn.hidden = true;
+    if (accountEl) { accountEl.textContent = user.email || ""; accountEl.hidden = false; }
     if (logoutBtn) logoutBtn.hidden = false;
     setStatus("Загружаем твой прогресс из облака…");
     try {
@@ -160,32 +276,20 @@
         setStatus("Первое облачное сохранение создано.");
       }
     } catch (error) {
+      loadedFor = null;
       console.error("N5 Quest cloud load failed:", error);
       setStatus("Ошибка облачной загрузки. Локальный прогресс не удалён.");
     }
   }
 
-  async function signInWithGoogle() {
-    setStatus("Открой настройки Supabase и включи Google Provider, затем повтори вход.");
-    if (!GOOGLE_OAUTH_ENABLED) return;
-    const { error } = await client.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin }
-    });
-    if (error) setStatus("Не удалось начать вход через Google: " + error.message);
-  }
-
-  if (googleBtn) {
-    googleBtn.disabled = !GOOGLE_OAUTH_ENABLED;
-    googleBtn.hidden = GOOGLE_OAUTH_ENABLED;
-    googleBtn.addEventListener("click", signInWithGoogle);
-  }
   if (logoutBtn) logoutBtn.addEventListener("click", async () => {
     const { error } = await client.auth.signOut();
     if (error) { setStatus("Не удалось выйти: " + error.message); return; }
     currentUser = null;
     logoutBtn.hidden = true;
-    if (googleBtn) googleBtn.hidden = !GOOGLE_OAUTH_ENABLED;
+    loadedFor = null;
+    loginBtn.hidden = false;
+    accountEl.hidden = true;
     setStatus("Вы вышли. Прогресс остаётся на этом устройстве.");
   });
 
@@ -194,13 +298,17 @@
       setTimeout(() => loadCloudProgress(session.user), 0);
     } else if (event === "SIGNED_OUT") {
       currentUser = null;
-      setStatus("Локальный режим. Для облачной синхронизации потребуется вход.");
+      loadedFor = null;
+      loginBtn.hidden = false;
+      accountEl.hidden = true;
+      logoutBtn.hidden = true;
+      setStatus(t().signedOut);
     }
   });
   client.auth.getSession().then(({ data, error }) => {
     if (error) setStatus("Не удалось проверить сессию Supabase.");
     else if (data.session?.user) loadCloudProgress(data.session.user);
-    else setStatus("База подключена. Google-вход пока отложен; прогресс хранится локально.");
+    else setStatus(t().signedOut);
   });
 
   window.n5QuestCloud = {
