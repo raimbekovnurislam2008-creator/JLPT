@@ -31,6 +31,21 @@
   `;
   document.head.appendChild(style);
 
+  const authText = {
+    ru: {login:"Войти / Регистрация",title:"Вход в N5 Quest",desc:"Сохраняй прогресс на разных устройствах.",email:"Email",password:"Пароль (минимум 6 символов)",signin:"Войти",signup:"Регистрация",toSignup:"Создать аккаунт",toSignin:"Уже есть аккаунт? Войти",reset:"Забыли пароль?",sendReset:"Отправить ссылку",resetMode:"Восстановление пароля",updateMode:"Новый пароль",updateDesc:"Укажи новый пароль для аккаунта.",updateSubmit:"Сохранить пароль",updateDone:"Пароль обновлён. Теперь ты можешь войти.",resetDesc:"Мы отправим ссылку на почту.",confirm:"Проверь почту и подтверди аккаунт, затем войди.",resetSent:"Если аккаунт существует, письмо с инструкцией отправлено.",busy:"Отправляем…",signedOut:"Локальный режим. Войди, чтобы включить синхронизацию.",passwordHint:"Используй не менее 6 символов.",signedIn:"Выполнен вход: ",error:"Не удалось выполнить запрос. Попробуй ещё раз."},
+    en: {login:"Sign in / Sign up",title:"Sign in to N5 Quest",desc:"Sync your learning progress across devices.",email:"Email",password:"Password (at least 6 characters)",signin:"Sign in",signup:"Sign up",toSignup:"Create an account",toSignin:"Have an account? Sign in",reset:"Forgot password?",sendReset:"Send reset link",resetMode:"Reset password",updateMode:"New password",updateDesc:"Set a new account password.",updateSubmit:"Save password",updateDone:"Password updated. You can sign in now.",resetDesc:"We'll email you a recovery link.",confirm:"Check your email to confirm your account, then sign in.",resetSent:"If the account exists, recovery instructions have been sent.",busy:"Sending…",signedOut:"Local mode. Sign in to enable cloud sync.",passwordHint:"Use at least 6 characters.",signedIn:"Signed in: ",error:"Request failed. Please try again."},
+    ja: {login:"ログイン / 新規登録",title:"N5 Quest にログイン",desc:"学習進捗を端末間で同期します。",email:"メールアドレス",password:"パスワード（6文字以上）",signin:"ログイン",signup:"新規登録",toSignup:"アカウントを作成",toSignin:"ログインはこちら",reset:"パスワードを忘れた場合",sendReset:"再設定メールを送信",resetMode:"パスワード再設定",updateMode:"新しいパスワード",updateDesc:"新しいパスワードを入力してください。",updateSubmit:"パスワードを保存",updateDone:"パスワードを更新しました。ログインできます。",resetDesc:"再設定リンクをメールで送ります。",confirm:"確認メールをご確認後、ログインしてください。",resetSent:"アカウントが存在する場合、メールを送信しました。",busy:"送信中…",signedOut:"ローカルモード。同期にはログインしてください。",passwordHint:"6文字以上入力してください。",signedIn:"ログイン中: ",error:"リクエストに失敗しました。"}
+  };
+  const authLanguage = () => {
+    const value = document.getElementById("language")?.value || "ru";
+    return authText[value] ? value : "ru";
+  };
+  const t = () => authText[authLanguage()];
+  const cloudText = {
+    ru: {title:"Облачное сохранение", logout:"Выйти", close:"Закрыть", checking:"Проверяем подключение…", offline:"Облако недоступно. Прогресс хранится на этом устройстве.", synced:"Синхронизировано с облаком", syncError:"Синхронизация не удалась. Прогресс сохранён на устройстве.", pending:"Сохраняем изменения…", profileError:"Не удалось открыть локальный профиль.", loading:"Загружаем прогресс из облака…", loaded:"Прогресс загружен из облака.", loadError:"Не удалось загрузить облачный прогресс. Локальный прогресс сохранён.", logoutError:"Не удалось выйти. Попробуй ещё раз.", signedOut:"Ты вышел из аккаунта. Прогресс хранится на устройстве.", sessionError:"Не удалось проверить сеанс. Прогресс хранится на устройстве.", unconfirmed:"Подтверди почту по ссылке из письма."},
+    en: {title:"Cloud save", logout:"Sign out", close:"Close", checking:"Checking connection…", offline:"Cloud is unavailable. Progress is stored on this device.", synced:"Synced to cloud", syncError:"Sync failed. Progress is saved on this device.", pending:"Saving changes…", profileError:"Could not open the local profile.", loading:"Loading progress from the cloud…", loaded:"Progress loaded from the cloud.", loadError:"Could not load cloud progress. Local progress is saved.", logoutError:"Could not sign out. Please try again.", signedOut:"Signed out. Progress is stored on this device.", sessionError:"Could not check the session. Progress is stored on this device.", unconfirmed:"Confirm your email using the link in your inbox."},
+    ja: {title:"クラウド保存", logout:"ログアウト", close:"閉じる", checking:"接続を確認中…", offline:"クラウドに接続できません。進捗は端末に保存されます。", synced:"クラウドと同期済み", syncError:"同期できませんでした。進捗は端末に保存されています。", pending:"変更を保存中…", profileError:"端末の学習データを開けませんでした。", loading:"クラウドから進捗を読み込み中…", loaded:"クラウドから進捗を読み込みました。", loadError:"クラウドから読み込めませんでした。端末の進捗は保存されています。", logoutError:"ログアウトできませんでした。もう一度お試しください。", signedOut:"ログアウトしました。進捗は端末に保存されています。", sessionError:"ログイン状態を確認できませんでした。進捗は端末に保存されています。", unconfirmed:"メールのリンクからアドレスを確認してください。"}
+  };
   const panel = document.createElement("section");
   panel.className = "cloud-panel";
   panel.innerHTML = `
@@ -50,10 +65,32 @@
   const loginBtn = document.getElementById("cloudLoginBtn");
   const accountEl = document.getElementById("cloudAccount");
   const logoutBtn = document.getElementById("cloudLogoutBtn");
-  const setStatus = (message) => { if (statusEl) statusEl.textContent = message; };
+  let statusKey = "checking";
+  let syncedAt = null;
+  function renderCloudStatus() {
+    const lang = authLanguage();
+    const copy = cloudText[lang];
+    panel.querySelector(".cloud-title").textContent = copy.title;
+    loginBtn.textContent = t().login;
+    logoutBtn.textContent = copy.logout;
+    statusEl.textContent = statusKey === "local" ? t().signedOut : copy[statusKey];
+    const sidebarStatus = document.getElementById("sideCloudStatus");
+    sidebarStatus.textContent = statusEl.textContent;
+    if (statusKey === "synced" && syncedAt) {
+      statusEl.textContent += " · " + syncedAt.toLocaleTimeString(lang, {hour:"2-digit", minute:"2-digit"});
+    }
+  }
+  function setStatus(key) {
+    statusKey = key;
+    if (key === "synced") syncedAt = new Date();
+    renderCloudStatus();
+  }
+  document.getElementById("language")?.addEventListener("change", renderCloudStatus);
+  renderCloudStatus();
 
   if (!window.supabase || !window.supabase.createClient) {
-    setStatus("Не удалось загрузить библиотеку Supabase. Пока прогресс хранится на этом устройстве.");
+    loginBtn.disabled = true;
+    setStatus("offline");
     return;
   }
 
@@ -62,7 +99,8 @@
   // Email + password authentication. Google OAuth intentionally remains disabled.
   const authDialog = document.createElement("dialog");
   authDialog.className = "auth-dialog";
-  authDialog.setAttribute("aria-label", "N5 Quest account");
+  authDialog.setAttribute("aria-labelledby", "authTitle");
+  authDialog.setAttribute("aria-describedby", "authDescription");
   authDialog.innerHTML = `
     <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
     <h2 id="authTitle">Вход в N5 Quest</h2>
@@ -86,21 +124,11 @@
   const authSubmit = authDialog.querySelector("#authSubmit");
   const authMessage = authDialog.querySelector("#authMessage");
   let authMode = "signin";
-  const authText = {
-    ru: {login:"Войти / Регистрация",title:"Вход в N5 Quest",desc:"Сохраняй прогресс на разных устройствах.",email:"Email",password:"Пароль (минимум 6 символов)",signin:"Войти",signup:"Регистрация",toSignup:"Создать аккаунт",toSignin:"Уже есть аккаунт? Войти",reset:"Забыли пароль?",sendReset:"Отправить ссылку",resetMode:"Восстановление пароля",updateMode:"Новый пароль",updateDesc:"Укажи новый пароль для аккаунта.",updateSubmit:"Сохранить пароль",updateDone:"Пароль обновлён. Теперь ты можешь войти.",resetDesc:"Мы отправим ссылку на почту.",confirm:"Проверь почту и подтверди аккаунт, затем войди.",resetSent:"Если аккаунт существует, письмо с инструкцией отправлено.",busy:"Отправляем…",signedOut:"Локальный режим. Войди, чтобы включить синхронизацию.",passwordHint:"Используй не менее 6 символов.",signedIn:"Выполнен вход: ",error:"Не удалось выполнить запрос. Попробуй ещё раз."},
-    en: {login:"Sign in / Sign up",title:"Sign in to N5 Quest",desc:"Sync your learning progress across devices.",email:"Email",password:"Password (at least 6 characters)",signin:"Sign in",signup:"Sign up",toSignup:"Create an account",toSignin:"Have an account? Sign in",reset:"Forgot password?",sendReset:"Send reset link",resetMode:"Reset password",updateMode:"New password",updateDesc:"Set a new account password.",updateSubmit:"Save password",updateDone:"Password updated. You can sign in now.",resetDesc:"We'll email you a recovery link.",confirm:"Check your email to confirm your account, then sign in.",resetSent:"If the account exists, recovery instructions have been sent.",busy:"Sending…",signedOut:"Local mode. Sign in to enable cloud sync.",passwordHint:"Use at least 6 characters.",signedIn:"Signed in: ",error:"Request failed. Please try again."},
-    ja: {login:"ログイン / 新規登録",title:"N5 Quest にログイン",desc:"学習進捗を端末間で同期します。",email:"メールアドレス",password:"パスワード（6文字以上）",signin:"ログイン",signup:"新規登録",toSignup:"アカウントを作成",toSignin:"ログインはこちら",reset:"パスワードを忘れた場合",sendReset:"再設定メールを送信",resetMode:"パスワード再設定",updateMode:"新しいパスワード",updateDesc:"新しいパスワードを入力してください。",updateSubmit:"パスワードを保存",updateDone:"パスワードを更新しました。ログインできます。",resetDesc:"再設定リンクをメールで送ります。",confirm:"確認メールをご確認後、ログインしてください。",resetSent:"アカウントが存在する場合、メールを送信しました。",busy:"送信中…",signedOut:"ローカルモード。同期にはログインしてください。",passwordHint:"6文字以上入力してください。",signedIn:"ログイン中: ",error:"リクエストに失敗しました。"}
-  };
-  const authLanguage = () => {
-    const value = document.getElementById("language")?.value || "ru";
-    return authText[value] ? value : "ru";
-  };
-  const t = () => authText[authLanguage()];
   const safeRedirectUrl = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname : undefined;
   function renderAuthForm() {
     const x = t();
-    loginBtn.textContent = x.login;
-    authDialog.querySelector("#authTitle").textContent = authMode === "reset" ? x.resetMode : authMode === "update" ? x.updateMode : x.title;
+    authDialog.querySelector("#authClose").setAttribute("aria-label", cloudText[authLanguage()].close);
+    authDialog.querySelector("#authTitle").textContent = authMode === "reset" ? x.resetMode : authMode === "update" ? x.updateMode : authMode === "signup" ? x.signup : x.title;
     authDialog.querySelector("#authDescription").textContent = authMode === "reset" ? x.resetDesc : authMode === "update" ? x.updateDesc : x.desc;
     authDialog.querySelector("#authEmailLabel").textContent = x.email;
     authDialog.querySelector("#authPasswordLabel").textContent = x.password;
@@ -110,7 +138,7 @@
     authEmail.hidden = authMode === "update";
     authDialog.querySelector("#authEmailLabel").hidden = authMode === "update";
     authEmail.required = authMode !== "update";
-    authPassword.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+    authPassword.autocomplete = ["signup", "update"].includes(authMode) ? "new-password" : "current-password";
     authSubmit.textContent = authMode === "reset" ? x.sendReset : authMode === "update" ? x.updateSubmit : authMode === "signup" ? x.signup : x.signin;
     authDialog.querySelector("#authMode").textContent = authMode === "signin" ? x.toSignup : x.toSignin;
     authDialog.querySelector("#authMode").hidden = authMode === "update";
@@ -154,7 +182,7 @@
         result = await client.auth.signInWithPassword({ email, password });
         if (!result.error) { authPassword.value = ""; authDialog.close(); }
       }
-      if (result?.error) authMessage.textContent = result.error.message || x.error;
+      if (result?.error) authMessage.textContent = result.error.code === "email_not_confirmed" ? cloudText[authLanguage()].unconfirmed : x.error;
     } catch (error) {
       console.error("N5 Quest email authentication failed", error);
       authMessage.textContent = x.error;
@@ -226,18 +254,19 @@
     if (!currentUser) return;
     if (syncing) { queued = true; return; }
     syncing = true;
+    const userId = currentUser.id;
     try {
       const payload = {
-        user_id: currentUser.id,
+        user_id: userId,
         data: JSON.parse(JSON.stringify(state)),
         updated_at: new Date().toISOString()
       };
       const { error } = await client.from(TABLE).upsert(payload, { onConflict: "user_id" });
       if (error) throw error;
-      setStatus("Синхронизировано с облаком · " + new Date().toLocaleTimeString());
+      if (currentUser?.id === userId) setStatus("synced");
     } catch (error) {
       console.error("N5 Quest cloud save failed:", error);
-      setStatus("Не удалось синхронизировать. Локальный прогресс сохранён; попробуем ещё раз позже.");
+      if (currentUser?.id === userId) setStatus("syncError");
     } finally {
       syncing = false;
       if (queued) { queued = false; saveCloudProgress(); }
@@ -247,7 +276,7 @@
   function scheduleCloudSave() {
     if (!currentUser) return;
     clearTimeout(syncTimer);
-    setStatus("Есть несохранённые изменения…");
+    setStatus("pending");
     syncTimer = setTimeout(saveCloudProgress, 700);
   }
 
@@ -288,7 +317,7 @@
     if (loadedFor === user.id) return;
     try { switchLocalProfile(user.id); } catch (error) {
       console.error("N5 Quest local profile switch failed:", error);
-      setStatus("Не удалось открыть локальный профиль. Прогресс не изменён.");
+      setStatus("profileError");
       return;
     }
     currentUser = user;
@@ -296,9 +325,10 @@
     if (loginBtn) loginBtn.hidden = true;
     if (accountEl) { accountEl.textContent = user.email || ""; accountEl.hidden = false; }
     if (logoutBtn) logoutBtn.hidden = false;
-    setStatus("Загружаем твой прогресс из облака…");
+    setStatus("loading");
     try {
       const { data, error } = await client.from(TABLE).select("data").eq("user_id", user.id).maybeSingle();
+      if (currentUser?.id !== user.id) return;
       if (error) throw error;
       const localState = JSON.parse(localStorage.getItem("n5quest") || "{}");
       if (data && data.data) {
@@ -306,28 +336,28 @@
         localStorage.setItem("n5quest", JSON.stringify(merged));
         state = merged;
         refreshApp();
-        setStatus("Прогресс загружен и объединён с данными этого устройства.");
+        setStatus("loaded");
         await saveCloudProgress();
       } else {
         await saveCloudProgress();
-        setStatus("Первое облачное сохранение создано.");
       }
     } catch (error) {
+      if (currentUser?.id !== user.id) return;
       loadedFor = null;
       console.error("N5 Quest cloud load failed:", error);
-      setStatus("Ошибка облачной загрузки. Локальный прогресс не удалён.");
+      setStatus("loadError");
     }
   }
 
   if (logoutBtn) logoutBtn.addEventListener("click", async () => {
     const { error } = await client.auth.signOut();
-    if (error) { setStatus("Не удалось выйти: " + error.message); return; }
+    if (error) { setStatus("logoutError"); return; }
     currentUser = null;
     logoutBtn.hidden = true;
     loadedFor = null;
     loginBtn.hidden = false;
     accountEl.hidden = true;
-    setStatus("Вы вышли. Прогресс остаётся на этом устройстве.");
+    setStatus("signedOut");
   });
 
   client.auth.onAuthStateChange((event, session) => {
@@ -345,13 +375,13 @@
       loginBtn.hidden = false;
       accountEl.hidden = true;
       logoutBtn.hidden = true;
-      setStatus(t().signedOut);
+      setStatus("local");
     }
   });
   client.auth.getSession().then(({ data, error }) => {
-    if (error) setStatus("Не удалось проверить сессию Supabase.");
+    if (error) setStatus("sessionError");
     else if (data.session?.user) loadCloudProgress(data.session.user);
-    else setStatus(t().signedOut);
+    else setStatus("local");
   });
 
   window.n5QuestCloud = {

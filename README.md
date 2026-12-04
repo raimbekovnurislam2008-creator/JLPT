@@ -107,7 +107,9 @@
 - New restrained **indigo / turquoise / coral** palette, scenic Japanese hero, updated sidebar, cards, practice and progress layouts.
 - Added a five-item touch-friendly bottom navigation for phones (home, learn, practice, review, progress). Other tools such as handwriting are still accessible inside Practice.
 - Reused all existing element IDs and JavaScript page names: no learning logic was rewritten, LocalStorage `n5quest` persists, and email/Supabase cloud sync integration remains untouched.
-- Service worker cache was bumped to `n5quest-v8` and includes `rpg-theme.css` for offline support.
-- Web preview: run `python -m http.server 8000` and browse `http://localhost:8000/`. If older PWA design persists, unregister the service worker and refresh; do not clear local storage.
-- QA checklist: desktop and mobile widths (360, 390, 768, 1280), navigation across pages, quiz answer flow, lesson completion, canvas handwriting, email auth dialog and cloud sync, reduced-motion preference.
+- Service worker cache was bumped to `n5quest-v10` and includes the theme, local WebP mentor artwork, and SVG fallback for offline use.
+- Web preview: run `python -m http.server 8000` and browse `http://localhost:8000/`. An existing PWA tab may need to close and reopen before the new service worker activates.
+- QA checklist: desktop and mobile widths (320, 360, 390, 768, 1024, 1440), navigation across pages, quiz answer flow, lesson completion, canvas handwriting, email auth dialog and cloud sync, reduced-motion preference.
 - Automated source consistency checks are possible, but runtime tests in a browser with real accounts are still required before merging or deployment.
+
+- [D01–D16 design specification](DESIGN-SPEC.md). Settings and the study plan (D16) are design-only. JLPT and NAT-TEST remain training simulations (25 questions / 20 minutes and 30 questions / 30 minutes).
