@@ -93,3 +93,9 @@
 - Run the app with `python -m http.server 8000`, then test registration using an email you control. Do not use `file://` for email redirects or PWA.
 - Full end-to-end sign-up and confirmation flow requires a real confirmation email and an authorized test account; code-only checks do not establish this.
 - Security note: a single browser origin currently has a single local `n5quest` profile. Avoid switching different people’s accounts on a shared browser until local progress is namespaced per account.
+
+### Stage 5 email authentication notes
+- Password recovery includes a form for setting a new password after the recovery link returns to the app.
+- Signed-in accounts on the same browser are isolated using `n5quest-active-user` and per-user snapshots (`n5quest-user-<user-id>`); the active profile stays at the original `n5quest` key for backwards compatibility.
+- The first account to sign in adopts existing anonymous local progress. For real email confirmation and recovery links, add your site origin to Supabase Auth URL Configuration.
+- Verification completed: JavaScript syntax compilation and Supabase security advisor; full browser/auth email flow has not been exercised.
