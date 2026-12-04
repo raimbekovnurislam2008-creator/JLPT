@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+<title id="title">N5 Quest — Fuji and anime mentor</title><desc id="desc">Mount Fuji at sunset, cherry blossoms, a torii gate and an anime guide in a Japanese kimono.</desc>
+<defs>
+<linearGradient id="sky" x2=".95" y2="1"><stop stop-color="#08294d"/><stop offset=".4" stop-color="#136789"/><stop offset=".75" stop-color="#ff9f99"/><stop offset="1" stop-color="#ffc5a3"/></linearGradient>
+<linearGradient id="sea" x2=".2" y2="1"><stop stop-color="#1b7391"/><stop offset="1" stop-color="#0b335f"/></linearGradient>
+<linearGradient id="kimono" x2="1" y2="1"><stop stop-color="#fbfff4"/><stop offset=".7" stop-color="#c4e9e9"/><stop offset="1" stop-color="#178ca2"/></linearGradient>
+<linearGradient id="hair" x2=".7" y2="1"><stop stop-color="#101d43"/><stop offset="1" stop-color="#40466f"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff5d7" stop-opacity=".95"/><stop offset="1" stop-color="#ffb899" stop-opacity="0"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1400" height="780" fill="url(#sky)"/>
+<circle cx="850" cy="335" r="230" fill="url(#light)"/>
+<g fill="#fce5df" opacity=".5"><circle cx="600" cy="145" r="2"/><circle cx="960" cy="104" r="4"/><circle cx="1080" cy="220" r="3"/><circle cx="755" cy="226" r="3"/></g>
+<path d="M220 593 725 128 1104 590Z" fill="#406a90"/>
+<path d="M552 288 725 128 869 301 810 284 773 316 735 277 680 320 645 278 607 303Z" fill="#f4f6ff"/>
+<path d="M315 592 726 248 1020 592Z" fill="#385878" opacity=".65"/>
+<path d="M0 568Q185 508 380 580T792 560T1400 564V780H0Z" fill="#204a6b"/>
+<path d="M0 607Q400 596 700 609T1400 602V780H0Z" fill="url(#sea)"/>
+<g opacity=".38" stroke="#ffc1a7" stroke-width="5"><path d="M200 651h730M80 675h845M280 704h575M420 746h430"/></g>
+<g transform="translate(605 402)" fill="#712f50" stroke="#f6bcad" stroke-width="5">
+<path d="M112 105V316M280 105V316" stroke="#9f364d" stroke-width="29"/>
+<path d="M47 96h296l-30 33H76Z"/><path d="M80 54h242l31 23H47Z"/>
+<path d="M125 125h149" stroke-width="11"/>
+</g>
+<g transform="translate(890 90)">
+<!-- silhouette and long hair -->
+<path d="M159 124Q215 15 343 51Q441 79 434 224Q477 355 447 650L327 765L127 765Q73 554 100 336Q70 203 159 124Z" fill="url(#hair)"/>
+<path d="M172 268Q145 358 117 570L178 706 217 540Z" fill="#161f4a" opacity=".9"/>
+<!-- shoulders kimono -->
+<path d="M165 434Q114 450 87 520L2 773H492L437 500Q389 429 325 414Z" fill="url(#kimono)" stroke="#294764" stroke-width="7"/>
+<path d="M165 449 275 628 328 448" fill="#e4f0ef" stroke="#0b7595" stroke-width="10"/>
+<path d="M234 530 299 775H166Z" fill="#f6c5bf" opacity=".75"/>
+<path d="M75 560Q38 600 17 691L121 730 190 606" fill="#fbf7ee" stroke="#087e9a" stroke-width="9"/>
+<path d="M349 557Q403 562 481 674L448 750 334 641" fill="#f7f6ef" stroke="#087e9a" stroke-width="9"/>
+<path d="M136 627Q268 654 390 627L403 712Q262 750 111 703Z" fill="#173e67" stroke="#ff988a" stroke-width="9"/>
+<circle cx="266" cy="675" r="30" fill="#f8ad79"/><circle cx="266" cy="675" r="15" fill="#ce6a67"/>
+<!-- neck face -->
+<path d="M225 383V453Q260 474 296 447V378Z" fill="#f1b2ab"/>
+<path d="M182 211Q175 285 207 358Q251 420 326 368Q376 317 362 220Q317 156 262 157Q207 162 182 211Z" fill="#ffddcd" stroke="#915f69" stroke-width="5"/>
+<ellipse cx="213" cy="283" rx="21" ry="13" fill="#0b7083"/><ellipse cx="315" cy="277" rx="21" ry="13" fill="#0b7083"/>
+<circle cx="220" cy="277" r="6" fill="#fff"/><circle cx="323" cy="273" r="6" fill="#fff"/>
+<path d="M187 249q29-17 51-1M288 247q32-17 51 0" fill="none" stroke="#283657" stroke-width="8" stroke-linecap="round"/>
+<path d="M245 342Q267 363 291 341" fill="none" stroke="#bd7073" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="199" cy="328" rx="18" ry="9" fill="#f7a49e" opacity=".65"/><ellipse cx="336" cy="320" rx="18" ry="9" fill="#f7a49e" opacity=".65"/>
+<!-- bangs -->
+<path d="M171 243Q161 133 232 101Q333 62 388 173L371 265Q352 201 316 190Q294 215 274 229Q269 192 259 176Q228 231 171 243Z" fill="url(#hair)"/>
+<path d="M180 201Q215 153 230 126M296 129Q350 171 365 220" fill="none" stroke="#7b79a2" stroke-width="7" opacity=".6"/>
+<!-- side locks -->
+<path d="M179 209Q119 329 142 518Q169 468 193 353Z" fill="#1a244b"/>
+<path d="M371 204Q428 313 398 513Q370 454 345 355Z" fill="#1b254b"/>
+<!-- sakura hair pin -->
+<g transform="translate(359 156)"><g fill="#f9bed8" stroke="#f589ae" stroke-width="3"><ellipse rx="15" ry="30" transform="rotate(0) translate(0 -18)"/><ellipse rx="15" ry="30" transform="rotate(72) translate(0 -18)"/><ellipse rx="15" ry="30" transform="rotate(144) translate(0 -18)"/><ellipse rx="15" ry="30" transform="rotate(216) translate(0 -18)"/><ellipse rx="15" ry="30" transform="rotate(288) translate(0 -18)"/></g><circle r="12" fill="#ffd684"/></g>
+</g>
+<!-- cherry blossom canopy -->
+<path d="M1090 0Q1190 80 1400 75M1210 0Q1235 104 1345 208" fill="none" stroke="#5f345d" stroke-width="24"/>
+<g fill="#ffbad6" stroke="#ffe4eb" stroke-width="3">
+<circle cx="1145" cy="53" r="19"/><circle cx="1200" cy="85" r="26"/><circle cx="1280" cy="50" r="30"/><circle cx="1329" cy="130" r="28"/><circle cx="1360" cy="25" r="30"/><circle cx="1243" cy="166" r="18"/><circle cx="1171" cy="126" r="17"/><circle cx="1390" cy="173" r="25"/>
+</g>
+<g fill="#ffcedf" opacity=".9"><path d="m980 190 18-8-9 20Z"/><path d="m1040 317 23-10-12 26Z"/><path d="m700 77 19-8-7 20Z"/><path d="m840 401 21-9-10 23Z"/><path d="m520 267 15-7-7 18Z"/></g>
+<rect x="0" width="850" height="780" fill="url(#fade)" opacity="0"/>
+</svg>
