@@ -1,0 +1,9 @@
+{
+  "appId": "com.n5quest.app",
+  "appName": "N5 Quest",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

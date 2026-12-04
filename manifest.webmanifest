@@ -1,0 +1,25 @@
+{
+  "name": "N5 Quest — Japanese Learning",
+  "short_name": "N5 Quest",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f8",
+  "theme_color": "#1d1c32",
+  "description": "JLPT N5 and NAT-TEST 5Q Japanese learning and practice",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
