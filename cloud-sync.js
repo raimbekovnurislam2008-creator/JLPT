@@ -87,9 +87,9 @@
   const authMessage = authDialog.querySelector("#authMessage");
   let authMode = "signin";
   const authText = {
-    ru: {login:"Войти / Регистрация",title:"Вход в N5 Quest",desc:"Сохраняй прогресс на разных устройствах.",email:"Email",password:"Пароль (минимум 6 символов)",signin:"Войти",signup:"Регистрация",toSignup:"Создать аккаунт",toSignin:"Уже есть аккаунт? Войти",reset:"Забыли пароль?",sendReset:"Отправить ссылку",resetMode:"Восстановление пароля",resetDesc:"Мы отправим ссылку на почту.",confirm:"Проверь почту и подтверди аккаунт, затем войди.",resetSent:"Если аккаунт существует, письмо с инструкцией отправлено.",busy:"Отправляем…",signedOut:"Локальный режим. Войди, чтобы включить синхронизацию.",passwordHint:"Используй не менее 6 символов.",signedIn:"Выполнен вход: ",error:"Не удалось выполнить запрос. Попробуй ещё раз."},
-    en: {login:"Sign in / Sign up",title:"Sign in to N5 Quest",desc:"Sync your learning progress across devices.",email:"Email",password:"Password (at least 6 characters)",signin:"Sign in",signup:"Sign up",toSignup:"Create an account",toSignin:"Have an account? Sign in",reset:"Forgot password?",sendReset:"Send reset link",resetMode:"Reset password",resetDesc:"We'll email you a recovery link.",confirm:"Check your email to confirm your account, then sign in.",resetSent:"If the account exists, recovery instructions have been sent.",busy:"Sending…",signedOut:"Local mode. Sign in to enable cloud sync.",passwordHint:"Use at least 6 characters.",signedIn:"Signed in: ",error:"Request failed. Please try again."},
-    ja: {login:"ログイン / 新規登録",title:"N5 Quest にログイン",desc:"学習進捗を端末間で同期します。",email:"メールアドレス",password:"パスワード（6文字以上）",signin:"ログイン",signup:"新規登録",toSignup:"アカウントを作成",toSignin:"ログインはこちら",reset:"パスワードを忘れた場合",sendReset:"再設定メールを送信",resetMode:"パスワード再設定",resetDesc:"再設定リンクをメールで送ります。",confirm:"確認メールをご確認後、ログインしてください。",resetSent:"アカウントが存在する場合、メールを送信しました。",busy:"送信中…",signedOut:"ローカルモード。同期にはログインしてください。",passwordHint:"6文字以上入力してください。",signedIn:"ログイン中: ",error:"リクエストに失敗しました。"}
+    ru: {login:"Войти / Регистрация",title:"Вход в N5 Quest",desc:"Сохраняй прогресс на разных устройствах.",email:"Email",password:"Пароль (минимум 6 символов)",signin:"Войти",signup:"Регистрация",toSignup:"Создать аккаунт",toSignin:"Уже есть аккаунт? Войти",reset:"Забыли пароль?",sendReset:"Отправить ссылку",resetMode:"Восстановление пароля",updateMode:"Новый пароль",updateDesc:"Укажи новый пароль для аккаунта.",updateSubmit:"Сохранить пароль",updateDone:"Пароль обновлён. Теперь ты можешь войти.",resetDesc:"Мы отправим ссылку на почту.",confirm:"Проверь почту и подтверди аккаунт, затем войди.",resetSent:"Если аккаунт существует, письмо с инструкцией отправлено.",busy:"Отправляем…",signedOut:"Локальный режим. Войди, чтобы включить синхронизацию.",passwordHint:"Используй не менее 6 символов.",signedIn:"Выполнен вход: ",error:"Не удалось выполнить запрос. Попробуй ещё раз."},
+    en: {login:"Sign in / Sign up",title:"Sign in to N5 Quest",desc:"Sync your learning progress across devices.",email:"Email",password:"Password (at least 6 characters)",signin:"Sign in",signup:"Sign up",toSignup:"Create an account",toSignin:"Have an account? Sign in",reset:"Forgot password?",sendReset:"Send reset link",resetMode:"Reset password",updateMode:"New password",updateDesc:"Set a new account password.",updateSubmit:"Save password",updateDone:"Password updated. You can sign in now.",resetDesc:"We'll email you a recovery link.",confirm:"Check your email to confirm your account, then sign in.",resetSent:"If the account exists, recovery instructions have been sent.",busy:"Sending…",signedOut:"Local mode. Sign in to enable cloud sync.",passwordHint:"Use at least 6 characters.",signedIn:"Signed in: ",error:"Request failed. Please try again."},
+    ja: {login:"ログイン / 新規登録",title:"N5 Quest にログイン",desc:"学習進捗を端末間で同期します。",email:"メールアドレス",password:"パスワード（6文字以上）",signin:"ログイン",signup:"新規登録",toSignup:"アカウントを作成",toSignin:"ログインはこちら",reset:"パスワードを忘れた場合",sendReset:"再設定メールを送信",resetMode:"パスワード再設定",updateMode:"新しいパスワード",updateDesc:"新しいパスワードを入力してください。",updateSubmit:"パスワードを保存",updateDone:"パスワードを更新しました。ログインできます。",resetDesc:"再設定リンクをメールで送ります。",confirm:"確認メールをご確認後、ログインしてください。",resetSent:"アカウントが存在する場合、メールを送信しました。",busy:"送信中…",signedOut:"ローカルモード。同期にはログインしてください。",passwordHint:"6文字以上入力してください。",signedIn:"ログイン中: ",error:"リクエストに失敗しました。"}
   };
   const authLanguage = () => {
     const value = document.getElementById("language")?.value || "ru";
@@ -100,17 +100,21 @@
   function renderAuthForm() {
     const x = t();
     loginBtn.textContent = x.login;
-    authDialog.querySelector("#authTitle").textContent = authMode === "reset" ? x.resetMode : x.title;
-    authDialog.querySelector("#authDescription").textContent = authMode === "reset" ? x.resetDesc : x.desc;
+    authDialog.querySelector("#authTitle").textContent = authMode === "reset" ? x.resetMode : authMode === "update" ? x.updateMode : x.title;
+    authDialog.querySelector("#authDescription").textContent = authMode === "reset" ? x.resetDesc : authMode === "update" ? x.updateDesc : x.desc;
     authDialog.querySelector("#authEmailLabel").textContent = x.email;
     authDialog.querySelector("#authPasswordLabel").textContent = x.password;
     authPassword.hidden = authMode === "reset";
     authDialog.querySelector("#authPasswordLabel").hidden = authMode === "reset";
     authPassword.required = authMode !== "reset";
+    authEmail.hidden = authMode === "update";
+    authDialog.querySelector("#authEmailLabel").hidden = authMode === "update";
+    authEmail.required = authMode !== "update";
     authPassword.autocomplete = authMode === "signup" ? "new-password" : "current-password";
-    authSubmit.textContent = authMode === "reset" ? x.sendReset : authMode === "signup" ? x.signup : x.signin;
+    authSubmit.textContent = authMode === "reset" ? x.sendReset : authMode === "update" ? x.updateSubmit : authMode === "signup" ? x.signup : x.signin;
     authDialog.querySelector("#authMode").textContent = authMode === "signin" ? x.toSignup : x.toSignin;
-    authDialog.querySelector("#authReset").hidden = authMode === "reset";
+    authDialog.querySelector("#authMode").hidden = authMode === "update";
+    authDialog.querySelector("#authReset").hidden = authMode === "reset" || authMode === "update";
     authDialog.querySelector("#authReset").textContent = x.reset;
   }
   document.getElementById("language")?.addEventListener("change", renderAuthForm);
@@ -131,7 +135,10 @@
     authSubmit.disabled = true; authMessage.textContent = x.busy;
     try {
       let result;
-      if (authMode === "reset") {
+      if (authMode === "update") {
+        result = await client.auth.updateUser({ password });
+        if (!result.error) { authPassword.value = ""; authMessage.textContent = x.updateDone; authMode = "signin"; renderAuthForm(); }
+      } else if (authMode === "reset") {
         const redirectTo = safeRedirectUrl();
         result = await client.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : {});
         if (!result.error) authMessage.textContent = x.resetSent;
@@ -294,6 +301,12 @@
   });
 
   client.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      authMode = "update";
+      authMessage.textContent = "";
+      renderAuthForm();
+      if (!authDialog.open) authDialog.showModal();
+    }
     if (session && session.user) {
       setTimeout(() => loadCloudProgress(session.user), 0);
     } else if (event === "SIGNED_OUT") {
