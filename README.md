@@ -81,3 +81,15 @@
 - Weak-topic dashboard based on the user's answer history, plus quick links to practise low-accuracy areas.
 - Capacitor configuration and Android setup guide. This prepares a wrapper; it does not include a built APK or generated native Android project.
 - Existing LocalStorage key `n5quest` is retained so Stage 1–3 progress remains available on the same browser origin. Service worker cache updated to `n5quest-v5`.
+
+
+## Stage 5 — Email + password account (development branch)
+
+- Account dialog in `cloud-sync.js` supports email sign-up, sign-in, password-reset email, sign-out, and RU/EN/JA labels.
+- If email confirmation is enabled in Supabase, the user must confirm their address before sign-in. Configure Auth URL redirects for the deployed origin and local testing origin.
+- No Google OAuth was enabled; no `service_role` key is used in frontend code.
+- LocalStorage key `n5quest` remains unchanged. Offline progress is kept locally and cloud sync is attempted only for authenticated users.
+- Supabase `public.n5_user_data` has RLS owner policies and SELECT/INSERT/UPDATE grants for authenticated users; anonymous access is revoked.
+- Run the app with `python -m http.server 8000`, then test registration using an email you control. Do not use `file://` for email redirects or PWA.
+- Full end-to-end sign-up and confirmation flow requires a real confirmation email and an authorized test account; code-only checks do not establish this.
+- Security note: a single browser origin currently has a single local `n5quest` profile. Avoid switching different people’s accounts on a shared browser until local progress is namespaced per account.
