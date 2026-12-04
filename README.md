@@ -111,3 +111,7 @@
 - Web preview: run `python -m http.server 8000` and browse `http://localhost:8000/`. If older PWA design persists, unregister the service worker and refresh; do not clear local storage.
 - QA checklist: desktop and mobile widths (360, 390, 768, 1280), navigation across pages, quiz answer flow, lesson completion, canvas handwriting, email auth dialog and cloud sync, reduced-motion preference.
 - Automated source consistency checks are possible, but runtime tests in a browser with real accounts are still required before merging or deployment.
+
+
+### Hero artwork: anime mentor + real Mount Fuji
+The updated hero CSS now references `assets/n5-quest-hero.webp` and hides the original CSS-only triangular mountains. The artwork is delivered separately as `n5-quest-fuji-anime-art.zip`; extract the archive's `assets` folder next to `index.html` to display the full-quality image locally. An image file has **not** yet been committed to GitHub; the branch will show a background fallback until the asset is uploaded there. Do not clear LocalStorage during visual updates.
