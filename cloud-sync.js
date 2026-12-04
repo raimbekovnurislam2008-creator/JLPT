@@ -103,7 +103,7 @@
   }
 
   async function saveCloudProgress() {
-    if (!currentUser || !window.state) return;
+    if (!currentUser) return;
     if (syncing) { queued = true; return; }
     syncing = true;
     try {
