@@ -50,7 +50,7 @@
   panel.className = "cloud-panel";
   panel.innerHTML = `
     <div class="cloud-copy">
-      <div class="cloud-title">☁️ Облачное сохранение N5 Quest</div>
+      <div class="cloud-title">Облачное сохранение N5 Quest</div>
       <div class="cloud-status" id="cloudStatus" aria-live="polite">Проверяем подключение…</div>
     </div>
     <div class="cloud-actions">
@@ -70,6 +70,7 @@
   function renderCloudStatus() {
     const lang = authLanguage();
     const copy = cloudText[lang];
+    panel.dataset.cloudState = statusKey;
     panel.querySelector(".cloud-title").textContent = copy.title;
     loginBtn.textContent = t().login;
     logoutBtn.textContent = copy.logout;
@@ -126,6 +127,7 @@
   let authMode = "signin";
   const safeRedirectUrl = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname : undefined;
   function renderAuthForm() {
+    authDialog.dataset.authMode = authMode;
     const x = t();
     authDialog.querySelector("#authClose").setAttribute("aria-label", cloudText[authLanguage()].close);
     authDialog.querySelector("#authTitle").textContent = authMode === "reset" ? x.resetMode : authMode === "update" ? x.updateMode : authMode === "signup" ? x.signup : x.title;

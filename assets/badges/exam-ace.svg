@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="140" viewBox="0 0 120 140">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#244D3D"/><stop offset="1" stop-color="#142E29"/></linearGradient></defs>
+<path d="M60 7 105 28V87L60 111 15 87V28Z" fill="url(#a)" stroke="#E2B665" stroke-width="5"/>
+<path d="M60 18 95 36V81L60 101 25 81V36Z" fill="none" stroke="#FFFDF7" stroke-opacity=".2" stroke-width="2"/>
+<g transform="translate(36 42) scale(2)" fill="none" stroke="#E2B665" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v9a4 4 0 0 1-8 0V4ZM8 7H3v3a4 4 0 0 0 5 4m8-7h5v3a4 4 0 0 1-5 4M12 17v4M8 21h8"/></g>
+<text x="60" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#20342E">Экзамен</text><path d="M30 37q5-9 12-1q-2 10-12 1ZM76 31q3-10 12-5q0 9-12 5Z" fill="#F7BC97" opacity=".95"/><circle cx="60" cy="18" r="4" fill="#E2B665"/></svg>

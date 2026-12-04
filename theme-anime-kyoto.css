@@ -1,0 +1,358 @@
+/* Kyoto artwork and component styling. Load after the base and garden styles. */
+:root {
+  --kyoto-forest: #132d27;
+  --kyoto-ink-light: #fff9eb;
+  --kyoto-gold: #e2b665;
+  --kyoto-paper: #fffdf7;
+  --kyoto-shadow: 0 12px 32px #173e2b16;
+  --kyoto-village: url("assets/anime/chapter-village.webp");
+  --kyoto-fuji: url("assets/anime/chapter-fuji.webp");
+  --kyoto-sakura: url("assets/anime/chapter-sakura.webp");
+  --kyoto-torii: url("assets/anime/chapter-torii.webp");
+  --kyoto-emblem: url("assets/anime/sakura-emblem.png");
+}
+
+body {
+  background: radial-gradient(ellipse at 90% 0%, #f3ddca, transparent 30rem),
+    linear-gradient(180deg, #fbf6ec, #eef2e6);
+}
+
+.sidebar {
+  background: linear-gradient(160deg, #0d2625, #173f33 55%, #285849);
+  border-inline-end: 1px solid #e2b66560;
+}
+.brand-mark { background: linear-gradient(145deg, #f4d89d, #d87769); }
+.sidebar .nav-btn.active {
+  background: linear-gradient(115deg, #397c5b, #1b6a59);
+  border-color: #e2b6657a;
+}
+.kyoto-icon, .rpg-nav-icon, .quick-icon, .practice-tile .tile-symbol {
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+.sidebar .rpg-nav-icon { width: 28px; height: 28px; }
+.top-stats .kyoto-icon { width: 21px; height: 21px; }
+.top-stats .stat b, .big-stat b, .writing-kanji, .flashcard .flash-jp { color: #245943; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+  outline-color: #bc713d;
+}
+.primary, body .cloud-btn {
+  background: linear-gradient(105deg, #226c54, #145348);
+  color: var(--kyoto-ink-light);
+}
+.secondary { background: #eff3e7; color: #254d3d; border-color: #d6dfc9; }
+body .cloud-btn.secondary { background: #eff3e7; color: #254d3d; }
+.text-btn, .back-btn { color: #22664f; }
+.card, .lesson-card, .quick-card, .lesson-panel, .quiz-panel, .writing-panel {
+  border-color: #d4dece;
+  box-shadow: var(--kyoto-shadow);
+}
+
+.hero {
+  --kyoto-hero: url("assets/anime/hero-anime-mentor-fuji.webp");
+  min-height: 350px;
+  align-items: center;
+  background: linear-gradient(90deg, #102c29ed, #102c29a8 38%, transparent 72%),
+    var(--kyoto-hero) right center / cover no-repeat #102c29;
+  border-color: #e2b66572;
+  box-shadow: var(--kyoto-shadow), 0 3px 0 #e2b66540;
+}
+.hero-copy { max-width: min(55%, 520px); }
+.hero h2 { color: var(--kyoto-ink-light); font-size: clamp(27px, 3vw, 39px); }
+.hero p { color: #f5f3e5; }
+.hero .tag, .hero .hero-progress { color: #ffe6a7; }
+.hero .primary, .path-banner .primary, .exam-tile .primary {
+  background: linear-gradient(105deg, #f4d08b, #edac78);
+  color: #18332d;
+  border: 1px solid #fff1c1;
+}
+#page-home .journey {
+  background: linear-gradient(90deg, var(--kyoto-paper) 65%, #fffdf780),
+    var(--kyoto-sakura) right center / auto 100% no-repeat var(--kyoto-paper);
+  border-top-color: var(--kyoto-gold);
+}
+.quick-card .quick-icon, .practice-tile .tile-symbol { width: 42px; height: 42px; }
+.quick-card:nth-child(2n) { background: linear-gradient(140deg, #fffdf7 60%, #e8efdb) !important; }
+.quick-card:nth-child(2n+1) { background: linear-gradient(140deg, #fffdf7 60%, #f7e7ce) !important; }
+.progress-fill { background: linear-gradient(90deg, #25806b, #73a978) !important; }
+.progress-fill.gold { background: linear-gradient(90deg, #e2b665, #ec9872) !important; }
+
+.path-banner, .practice-banner, #page-progress > .section-head {
+  color: var(--kyoto-ink-light);
+  background: linear-gradient(90deg, #142e26f2 8%, #142e26b8 44%, transparent 86%),
+    var(--banner-art) right center / cover no-repeat var(--kyoto-forest);
+  border: 1px solid #c69a5770;
+  box-shadow: var(--kyoto-shadow);
+}
+.path-banner { --banner-art: url("assets/anime/journey-fuji-sakura.webp"); }
+.practice-banner {
+  --banner-art: url("assets/anime/mentor-full-scene.webp");
+  min-height: 210px;
+  background-position: right 26%;
+}
+.path-chapter { border-inline-start-color: #d5b274; }
+.path-chapter h3 {
+  color: #224e3c;
+  background: linear-gradient(90deg, #fbf6ec 48%, #fbf6ec30),
+    var(--chapter-art) right 46% / cover no-repeat;
+  border-radius: 12px;
+  padding: 15px 12px;
+}
+.path-chapter:nth-child(1) { --chapter-art: var(--kyoto-fuji); }
+.path-chapter:nth-child(2) { --chapter-art: var(--kyoto-sakura); }
+.path-chapter:nth-child(3) { --chapter-art: var(--kyoto-village); }
+.lesson-icon { background: linear-gradient(145deg, #f6e5c1, #e3eddb); }
+.lesson-card.locked { background: #f1f3e9; }
+.lesson-card.available { border-color: #80a692; }
+.lesson-card.done .lesson-state::before { content: none; }
+
+.practice-tile {
+  --tile-art: var(--kyoto-sakura);
+  background: linear-gradient(110deg, #fffdf7 42%, #fffdf7ed 67%, #fffdf74d),
+    var(--tile-art) right center / cover no-repeat var(--kyoto-paper);
+}
+.practice-tile:nth-child(2n) { --tile-art: var(--kyoto-fuji); }
+.practice-tile:nth-child(3n), .practice-tile.exam-tile { --tile-art: var(--kyoto-torii); }
+.practice-tile.exam-tile {
+  background: linear-gradient(105deg, #fff3df 35%, #fff3dfe6 64%, #fff3df38),
+    var(--tile-art) right center / cover no-repeat #fff3df;
+  border-color: #d4b076;
+}
+.practice-tile h3 { color: #1e3f34; }
+.grammar-card, .lesson-panel, .quiz-panel, .writing-panel { background-color: var(--kyoto-paper); }
+.lesson-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #fff5e7 46%, #fff5e7be 76%, #fff5e75e),
+    var(--kyoto-village) right center / cover no-repeat;
+}
+.lesson-heading h2, .lesson-heading p { margin: 4px 0; color: #20342e; }
+.mentor-avatar {
+  width: clamp(54px, 10vw, 72px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 24%;
+  border: 2px solid var(--kyoto-gold);
+  border-radius: 18px;
+  flex: none;
+}
+.quiz-panel:not(.quiz-exam):not(.result) .quiz-header {
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f8f1dd 55%, #f8f1dd91),
+    var(--kyoto-village) right 46% / cover no-repeat;
+}
+.quiz-panel:not(.quiz-exam) .reading-passage {
+  border: 1px solid #dfcb9d;
+  border-top: 54px solid transparent;
+  background: linear-gradient(#faf2df, #faf2df) padding-box,
+    var(--kyoto-village) center top / 100% auto no-repeat border-box;
+}
+.quiz-panel:not(.quiz-exam) .listening-box {
+  background: linear-gradient(90deg, #edf2e5 43%, #edf2e5cb 76%, #edf2e575),
+    var(--kyoto-fuji) right 38% / cover no-repeat;
+  border-color: #cbd8c1;
+}
+.quiz-panel .listen-btn { background: #22664f; }
+.writing-panel {
+  background: var(--kyoto-emblem) right 16px top 14px / 68px no-repeat var(--kyoto-paper);
+}
+.writing-panel > h2 { max-width: calc(100% - 60px); }
+#reviewIntro, #page-review .flashcard {
+  background: url("assets/anime/mentor-portrait.webp") right 16px top 16px / 76px auto no-repeat,
+    linear-gradient(140deg, #fffdf7, #faf0d7);
+  border-color: #d4b076;
+}
+#reviewIntro { padding-inline-end: 108px; }
+#page-progress > .section-head {
+  --banner-art: var(--kyoto-fuji);
+  min-height: 145px;
+  padding: 22px;
+  border-radius: 23px;
+}
+#page-progress > .section-head h2 { color: inherit; margin: 0; }
+#page-progress .big-stat { background: linear-gradient(160deg, #fffdf7, #edf1e3); }
+#page-progress .big-stat:nth-child(2n) { background: linear-gradient(160deg, #fffdf7, #f8eadf); }
+.big-stat .kyoto-badge { width: 42px; height: 42px; overflow: hidden; }
+.kyoto-badge img { display: block; width: 42px; height: 49px; }
+.result-mark {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 10px;
+  background: url("assets/icons/achievement.svg") center / contain no-repeat;
+}
+.result-mark.exam-ace {
+  background-image: url("assets/badges/exam-ace.svg");
+  background-size: 58px 68px;
+  background-position: center top;
+}
+body .cloud-panel { background: linear-gradient(100deg, #fffdf7, #f6efdc); border-color: #d9d9c6; }
+body .auth-dialog {
+  color: var(--ink);
+  padding-top: 126px;
+  border: 2px solid var(--kyoto-gold);
+  background: var(--kyoto-village) center top / 100% 108px no-repeat, var(--kyoto-paper);
+}
+body .auth-dialog::backdrop { background-color: #102b22bb; }
+body .auth-dialog .auth-link { color: #215f4b; }
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: 0;
+    padding: 23px 20px 163px;
+    background: linear-gradient(180deg, #102c29, transparent 54%) bottom / 100% 180px no-repeat,
+      var(--kyoto-hero) right bottom / auto 180px no-repeat #102c29;
+  }
+  .hero-copy { max-width: 100%; }
+  .hero h2 { font-size: clamp(25px, 7vw, 33px); }
+  .hero .primary { margin-top: 12px; }
+  .practice-banner { background-position: right 24%; }
+  #page-review .flashcard { background-size: 52px auto, auto; }
+  #reviewIntro { background-size: 54px auto, auto; padding-inline-end: 82px; }
+  .rpg-mobile-nav { background: #fffdf7f5; border-top: 1px solid #dfbd7c; }
+  .rpg-mobile-nav .nav-btn.active { background: #e7eddb; color: #245943; }
+}
+@media (max-height: 480px) {
+  body .auth-dialog { background-size: 100% 65px, auto; padding-top: 82px; }
+}
+
+/* Keep icons attached to real controls so text, focus, and handlers stay available. */
+:is(.back-btn,.speak,.listen-btn,.exam-tile .primary,#nextLesson,#nextQ,.script-toggle,#startReviewBtn,.reset-btn,.cloud-btn,.auth-link,
+  [onclick="revealReviewAnswer()"],[onclick="toggleKanjiModel()"],[onclick="undoStroke()"],[onclick="clearWriting()"]):not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.exam-tile .primary { text-align: start; }
+@media (max-width: 400px) {
+  body .cloud-panel #cloudLoginBtn::before { display: none; }
+}
+#todayLabel::before { --control-icon: url("assets/icons/calendar.svg"); }
+.journey-actions .secondary::before { --control-icon: url("assets/icons/bell.svg"); }
+#sideLevel::before { --control-icon: url("assets/icons/crown.svg"); }
+.path-banner h2::before { --control-icon: url("assets/icons/fuji.svg"); }
+.home-metric:first-child > span::before { --control-icon: url("assets/icons/gem.svg"); }
+.review-help::before { --control-icon: url("assets/icons/heart.svg"); }
+#page-home > .section-head h2::before { --control-icon: url("assets/icons/petal.svg"); }
+#page-practice > .screen-heading:last-of-type::before { --control-icon: url("assets/icons/bookmarked.svg"); }
+.weak-card h3::before { --control-icon: url("assets/icons/search.svg"); }
+.listening-box label::before { --control-icon: url("assets/icons/settings.svg"); }
+#page-progress h3[data-stat-label="4"]::before { --control-icon: url("assets/icons/trophy.svg"); }
+.auth-dialog[data-auth-mode="update"] #authSubmit::before { --control-icon: url("assets/icons/save.svg"); }
+.back-btn::before, [onclick="previousKanji()"]::before { --control-icon: url("assets/icons/back.svg"); }
+[onclick="nextKanji()"]::before, #nextQ::before { --control-icon: url("assets/icons/next.svg"); }
+.speak::before, .listen-btn::before { --control-icon: url("assets/icons/volume.svg"); }
+.lesson-words::before { --control-icon: url("assets/icons/vocabulary.svg"); }
+.lesson-grammar::before { --control-icon: url("assets/icons/grammar.svg"); }
+.lesson-check::before { --control-icon: url("assets/icons/exam.svg"); }
+.exam-clock::before { --control-icon: url("assets/icons/clock.svg"); }
+.exam-tile .primary::before, #nextLesson::before { --control-icon: url("assets/icons/play.svg"); }
+.lesson-card.locked .lesson-state::before { --control-icon: url("assets/icons/lock.svg"); }
+.lesson-card.available .lesson-state::before { --control-icon: url("assets/icons/unlock.svg"); }
+.lesson-card.done .lesson-state::before, .feedback.success::before { --control-icon: url("assets/icons/check.svg"); }
+.feedback.error::before { --control-icon: url("assets/icons/wrong.svg"); }
+.script-toggle::before, [onclick="revealReviewAnswer()"]::before, [onclick="toggleKanjiModel()"]::before { --control-icon: url("assets/icons/eye.svg"); }
+#startReviewBtn::before, [onclick="undoStroke()"]::before { --control-icon: url("assets/icons/review.svg"); }
+[onclick="clearWriting()"]::before { --control-icon: url("assets/icons/close.svg"); }
+.exam-disclaimer::before { --control-icon: url("assets/icons/info.svg"); }
+.reset-btn::before { --control-icon: url("assets/icons/warning.svg"); }
+.cloud-title::before { --control-icon: url("assets/icons/cloud.svg"); }
+.cloud-panel[data-cloud-state="offline"] .cloud-title::before { --control-icon: url("assets/icons/wifi-off.svg"); }
+.cloud-panel:is([data-cloud-state="loading"], [data-cloud-state="pending"]) .cloud-title::before { --control-icon: url("assets/icons/sync.svg"); }
+#cloudLoginBtn::before { --control-icon: url("assets/icons/login.svg"); }
+#cloudLogoutBtn::before { --control-icon: url("assets/icons/logout.svg"); }
+#authMode::before { --control-icon: url("assets/icons/profile.svg"); }
+#authReset::before { --control-icon: url("assets/icons/shield.svg"); }
+#todayLabel::before,
+.journey-actions .secondary::before,
+#sideLevel::before,
+.path-banner h2::before,
+.home-metric:first-child > span::before,
+.review-help::before,
+#page-home > .section-head h2::before,
+#page-practice > .screen-heading:last-of-type::before,
+.weak-card h3::before,
+.listening-box label::before,
+#page-progress h3[data-stat-label="4"]::before,
+.auth-dialog[data-auth-mode="update"] #authSubmit::before,
+.back-btn::before,
+[onclick="previousKanji()"]::before,
+[onclick="nextKanji()"]::before,
+#nextQ::before,
+.speak::before,
+.listen-btn::before,
+.lesson-words::before,
+.lesson-grammar::before,
+.lesson-check::before,
+.exam-clock::before,
+.exam-tile .primary::before,
+#nextLesson::before,
+.lesson-card.locked .lesson-state::before,
+.lesson-card.available .lesson-state::before,
+.lesson-card.done .lesson-state::before,
+.feedback.success::before,
+.feedback.error::before,
+.script-toggle::before,
+[onclick="revealReviewAnswer()"]::before,
+[onclick="toggleKanjiModel()"]::before,
+#startReviewBtn::before,
+[onclick="undoStroke()"]::before,
+[onclick="clearWriting()"]::before,
+.exam-disclaimer::before,
+.reset-btn::before,
+.cloud-title::before,
+.cloud-panel[data-cloud-state="offline"] .cloud-title::before,
+.cloud-panel:is([data-cloud-state="loading"], [data-cloud-state="pending"]) .cloud-title::before,
+#cloudLoginBtn::before,
+#cloudLogoutBtn::before,
+#authMode::before,
+#authReset::before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  flex: none;
+  background: var(--control-icon) center / contain no-repeat;
+}
+.cloud-title::before, .lesson-state::before, .exam-disclaimer::before,
+.lesson-words::before, .lesson-grammar::before, .lesson-check::before,
+.feedback::before { margin-inline-end: 5px; }
+.lesson-card.done .lesson-state::before { content: ""; }
+[onclick="previousKanji()"], [onclick="nextKanji()"] { font-size: 0; }
+.cloud-panel[data-cloud-state="synced"] .cloud-title::before,
+#writingFeedback:not(:empty)::before, .quiz-panel:not(.quiz-exam) .reading-passage::before,
+.quiz-panel:not(.quiz-exam) .listening-box::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 26px;
+  height: 25px;
+  background: var(--badge-art) center top / 26px 30px no-repeat;
+}
+.cloud-panel[data-cloud-state="synced"] .cloud-title::before { --badge-art: url("assets/badges/cloud-synced.svg"); }
+#writingFeedback:not(:empty)::before { --badge-art: url("assets/badges/kanji-master.svg"); }
+.quiz-panel:not(.quiz-exam) .reading-passage::before {
+  --badge-art: url("assets/badges/reader.svg");
+  margin-inline-end: 6px;
+}
+.quiz-panel:not(.quiz-exam) .listening-box::before { --badge-art: url("assets/badges/listener.svg"); }
+
+#todayLabel::before,
+.journey-actions .secondary::before,
+#sideLevel::before,
+.path-banner h2::before,
+.home-metric:first-child > span::before,
+.review-help::before,
+#page-home > .section-head h2::before,
+#page-practice > .screen-heading:last-of-type::before,
+.weak-card h3::before,
+.listening-box label::before,
+#page-progress h3[data-stat-label="4"]::before,
+.auth-dialog[data-auth-mode="update"] #authSubmit::before { margin-inline-end: 5px; }

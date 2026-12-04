@@ -1,0 +1,187 @@
+{
+  "icons": {
+    "navigation": {
+      "Главная": "home",
+      "Обучение": "learn",
+      "Практика": "practice",
+      "Повторение": "review",
+      "Прогресс": "progress",
+      "Письмо кандзи": "writing"
+    },
+    "practice": {
+      "Слова": "vocabulary",
+      "Кандзи": "kanji",
+      "Грамматика": "grammar",
+      "Чтение": "reading",
+      "Аудирование": "listening",
+      "Экзамен": "exam"
+    },
+    "status": {
+      "XP": "star",
+      "Серия": "fire",
+      "Облако": "cloud",
+      "Успех": "check",
+      "Ошибка": "wrong",
+      "Заблокировано": "lock"
+    }
+  },
+  "buttons": [
+    {
+      "filename": "start-lesson.svg",
+      "label": "Начать урок",
+      "icon": "play",
+      "style": "primary"
+    },
+    {
+      "filename": "continue.svg",
+      "label": "Продолжить",
+      "icon": "next",
+      "style": "primary"
+    },
+    {
+      "filename": "take-test.svg",
+      "label": "Пройти тест",
+      "icon": "exam",
+      "style": "primary"
+    },
+    {
+      "filename": "start-exam.svg",
+      "label": "Начать экзамен",
+      "icon": "clock",
+      "style": "gold"
+    },
+    {
+      "filename": "review.svg",
+      "label": "Повторение",
+      "icon": "review",
+      "style": "primary"
+    },
+    {
+      "filename": "complete.svg",
+      "label": "Завершить",
+      "icon": "check",
+      "style": "success"
+    },
+    {
+      "filename": "next.svg",
+      "label": "Далее",
+      "icon": "next",
+      "style": "primary"
+    },
+    {
+      "filename": "back.svg",
+      "label": "Назад",
+      "icon": "back",
+      "style": "secondary"
+    },
+    {
+      "filename": "cancel.svg",
+      "label": "Отмена",
+      "icon": "close",
+      "style": "secondary"
+    },
+    {
+      "filename": "save.svg",
+      "label": "Сохранить",
+      "icon": "save",
+      "style": "primary"
+    },
+    {
+      "filename": "listen.svg",
+      "label": "Слушать",
+      "icon": "volume",
+      "style": "ocean"
+    },
+    {
+      "filename": "record.svg",
+      "label": "Записать",
+      "icon": "writing",
+      "style": "ocean"
+    },
+    {
+      "filename": "show-answer.svg",
+      "label": "Показать ответ",
+      "icon": "eye",
+      "style": "ocean"
+    },
+    {
+      "filename": "retry.svg",
+      "label": "Ещё раз",
+      "icon": "review",
+      "style": "coral"
+    },
+    {
+      "filename": "favorite.svg",
+      "label": "В избранное",
+      "icon": "star",
+      "style": "gold"
+    },
+    {
+      "filename": "login.svg",
+      "label": "Войти",
+      "icon": "login",
+      "style": "primary"
+    },
+    {
+      "filename": "register.svg",
+      "label": "Регистрация",
+      "icon": "profile",
+      "style": "secondary"
+    },
+    {
+      "filename": "logout.svg",
+      "label": "Выйти",
+      "icon": "logout",
+      "style": "secondary"
+    },
+    {
+      "filename": "start-review.svg",
+      "label": "Начать повторение",
+      "icon": "review",
+      "style": "primary"
+    },
+    {
+      "filename": "finish-exam.svg",
+      "label": "Завершить экзамен",
+      "icon": "check",
+      "style": "gold"
+    },
+    {
+      "filename": "reset.svg",
+      "label": "Сбросить прогресс",
+      "icon": "warning",
+      "style": "danger"
+    },
+    {
+      "filename": "kanji.svg",
+      "label": "Письмо кандзи",
+      "icon": "writing",
+      "style": "ocean"
+    },
+    {
+      "filename": "reading.svg",
+      "label": "Чтение",
+      "icon": "reading",
+      "style": "ocean"
+    },
+    {
+      "filename": "listening.svg",
+      "label": "Аудирование",
+      "icon": "listening",
+      "style": "ocean"
+    }
+  ],
+  "palette": {
+    "navy": "#18332D",
+    "jade": "#25806B",
+    "jade_deep": "#145C4E",
+    "vermilion": "#CF654E",
+    "gold": "#E2B665",
+    "cream": "#FBF6EC",
+    "white": "#FFFDF7",
+    "mist": "#EDF4E9",
+    "ink": "#20342E",
+    "muted": "#647469"
+  },
+  "theme": "Jade & Vermilion / Kyoto Garden"
+}
