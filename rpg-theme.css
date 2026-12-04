@@ -186,3 +186,25 @@ footer{color:#7a8e9a}
  .rpg-mobile-nav .nav-btn{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Anime mentor + Mount Fuji artwork (assets/n5-quest-hero.webp).
+   Hero artwork intentionally lives in its own image file for PWA and Android. */
+.hero{
+  background-color:#0c2a49;
+  background-image:linear-gradient(90deg,rgba(5,22,46,.8) 0%,rgba(5,30,53,.6) 28%,rgba(6,40,61,.12) 52%,transparent 74%),url("./assets/n5-quest-hero.webp");
+  background-size:cover;background-position:center center;background-repeat:no-repeat;
+}
+.hero .hero-art,.hero .sun,.hero .mountain,.hero .m1,.hero .m2,.hero .torii,.hero .sakura{display:none!important}
+.hero:before{background:linear-gradient(90deg,rgba(7,22,48,.14),transparent 65%);z-index:1}
+.hero:after{display:none}
+.hero-copy{max-width:48%;text-shadow:0 2px 15px #021c3c33}
+.hero h2{font-size:clamp(29px,3vw,43px)}
+.hero p{color:#e9f9f9}
+@media(max-width:900px){.hero-copy{max-width:57%}}
+@media(max-width:680px){
+ .hero{min-height:420px;background-position:65% center;padding:26px 22px;
+ background-image:linear-gradient(90deg,rgba(4,22,46,.83) 0%,rgba(5,29,50,.4) 48%,rgba(5,29,50,.08) 100%),url("./assets/n5-quest-hero.webp")}
+ .hero-copy{max-width:87%;min-height:unset}
+ .hero h2{font-size:clamp(26px,7vw,33px);max-width:290px}
+ .hero p{max-width:260px}
+}
