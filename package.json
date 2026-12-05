@@ -2,15 +2,19 @@
   "name": "n5-quest",
   "version": "1.4.0",
   "private": true,
-  "description": "N5 Quest Japanese learning PWA",
+  "description": "N5 Quest Japanese-learning PWA and Android app",
   "scripts": {
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android",
-    "android:open": "npx cap open android"
+    "android:open": "npx cap open android",
+    "android:prepare": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-prepare.ps1",
+    "android:apk": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-build-debug.ps1",
+    "android:run": "npx cap run android"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
-    "@capacitor/core": "^7.0.0"
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/app": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0"
