@@ -117,3 +117,15 @@
 ### Anime Kyoto
 
 The app loads `www/css/theme-kyoto-garden.css` and then `www/css/theme-anime-kyoto.css`. Screen artwork, icons, and badges are local and included in the PWA cache. The [art map](docs/ANIME-ASSET-MAP.md) covers placement. [Asset preview](www/preview.html) shows the full icon set and button artwork.
+
+
+## Stage 6 — Android MVP (feature branch)
+
+Android development is tracked in `stage-6-android-mvp`. See [ANDROID-README.md](ANDROID-README.md) for beginner-friendly Windows setup, APK builds and known limitations.
+
+- `npm run android:prepare`: install dependencies, generate native `android/` and sync existing `www/` web assets.
+- `npm run android:open`: open the native project in Android Studio (must be installed).
+- `npm run android:apk`: build `app-debug.apk` with a configured Android SDK + JDK 21.
+- [GitHub Actions Android debug APK](.github/workflows/android-debug.yml): automated debug build from this branch; artifacts available only if the workflow succeeds.
+- Hardware back button, Android-only safe-area CSS, PWA service worker suppression in native WebView, and Supabase redirect safety are included.
+- Android `https://localhost` storage is separate from browser localhost; use the same signed-in Supabase account to transfer progress. Existing `main` is unchanged.
