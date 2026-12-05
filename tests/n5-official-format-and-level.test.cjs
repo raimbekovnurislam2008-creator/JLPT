@@ -49,7 +49,7 @@ test("20 lessons each have original four-choice grammar and short reading tasks"
   assert.ok(pair[1][5].passage.length>15);
   assert.ok(pair[1][5].translation.length>15);
  }
- assert.deepEqual(get(999),[]);
+ assert.equal(get(999).length,0);
 });
 test("lesson generator combines original exam-style tasks with word practice",()=>{
  assert.match(appSrc,/window\.n5QuestExamPatterns\?\.get\(lesson\.id\)/);
