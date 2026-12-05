@@ -445,6 +445,14 @@ function startCustomQuiz(qs,title,lessonId=null,skill="mixed"){
  renderQuestion();
  go("quiz");
 }
+function quizOptionKanjiHelp(option){
+ const chars=[...new Set([...String(option)].filter(char=>/\\p{Script=Han}/u.test(char)))];
+ if(!chars.length)return "";
+ const label=currentLang()==="ru"?"Подсказка кандзи":currentLang()==="en"?"Kanji hint":"漢字ヒント";
+ return `<div class="quiz-option-kanji-help" aria-label="${label}">
+  ${chars.map(char=>`<button type="button" class="quiz-kanji-help-btn" onclick='showKanjiInfo(${JSON.stringify(char)},${JSON.stringify(String(option))})' aria-label="${label}: ${char}">${char} ?</button>`).join("")}
+ </div>`;
+}
 function renderQuestion(){
  const question=quiz.qs[quiz.index], extra=question[5]||{};
  const mode=extra.passage?"reading":extra.audio?"listening":quiz.exam?"exam":quiz.skill;
@@ -466,7 +474,7 @@ function renderQuestion(){
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
    <div class="quiz-layout">${passage}<div class="quiz-task">${player}
      <div class="quiz-q"><span class="quiz-prompt">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
-     <div class="quiz-options">${question[2].map((option,index)=>`<button class="option" type="button" onclick="answer(${index})">${option}</button>`).join("")}</div>
+     <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
      <div id="feedback" role="status" aria-live="polite"></div>
      <div class="quiz-footer"><span class="muted">+5 XP</span><button id="nextQ" class="primary" hidden onclick="nextQuestion()">${position===total?stage4Text("quizFinish"):stage4Text("quizNext")}</button></div>
    </div></div>
