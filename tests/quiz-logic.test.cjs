@@ -43,7 +43,7 @@ test("lesson quiz no longer has the correct answer fixed in position zero",()=>{
    const h=harness(seed);
    vm.runInContext("startLessonQuiz(1)",h.context);
    const questions=h.context.quiz.qs;
-   assert.equal(questions.length,5);
+   assert.equal(questions.length,24);
    assert.equal(h.rendered,1);
    assert.equal(h.navigated,"quiz");
    questionOrders.add(questions.map(q=>q[0]).join("|"));
@@ -93,6 +93,20 @@ test("question generation works for lessons containing fewer than five unique vo
  const h=harness(3);
  h.lessons[0].words=h.lessons[0].words.slice(0,3);
  vm.runInContext("startLessonQuiz(1)",h.context);
- assert.equal(h.context.quiz.qs.length,3);
+ assert.equal(h.context.quiz.qs.length,9);
  for(const q of h.context.quiz.qs)assert.equal(q[2][q[3]],q[1]);
+});
+
+test("each lesson word is exercised in meaning, reverse-translation and reading",()=>{
+ const h=harness(42);
+ vm.runInContext("startLessonQuiz(1)",h.context);
+ const qs=h.context.quiz.qs;
+ assert.equal(qs.length,h.lessons[0].words.length*3);
+ assert.equal(qs.filter(q=>q[0].startsWith("Что означает")).length,8);
+ assert.equal(qs.filter(q=>q[0].startsWith("Как по-японски")).length,8);
+ assert.equal(qs.filter(q=>q[0].startsWith("Как читается")).length,8);
+ for(const q of qs){
+  assert.equal(q[2][q[3]],q[1]);
+  assert.ok(q[4].length>5,"each answer has an explanation");
+ }
 });
