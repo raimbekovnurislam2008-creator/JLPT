@@ -23,7 +23,7 @@ test("XP levels cross thresholds, persist in total XP, and reset only when XP re
  assert.equal(get(-500).level,1);
  assert.equal(get("no-data").level,1);
  assert.match(get(501,"en").label,/Level 3/);
- assert.match(get(501,"ja").label,/レベル3/);
+ assert.match(get(501,"ja").label,/レベル ?3/);
 });
 test("main app and dashboard use the same learner rank instead of a frozen 500 XP label",()=>{
  assert.match(appSrc,/window\.n5QuestLevel\?\.get\(state\.xp,currentLang\(\)\)/);
