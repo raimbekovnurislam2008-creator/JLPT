@@ -297,3 +297,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   .quest-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.quest-progress-ring,.quest-rank-track>div{transition:none}}
+
+
+/* The Profile update settings must remain visible on web, Beta and older Android. */
+#profileUpdateHost{min-height:60px}
+#profileUpdateHost .profile-update-fallback{padding:14px 16px;border-radius:14px;
+  background:#f9efff;border:1px solid #e5cff3;color:#4d287c}
+#profileUpdateHost .profile-update-fallback strong{display:block;font-weight:850;margin-bottom:5px}
+#profileUpdateHost .profile-update-fallback p{margin:0;line-height:1.5}
+#profileUpdateHost .android-update-panel[hidden]{display:none!important}
+#profileUpdateHost .android-update-check{min-width:156px}
