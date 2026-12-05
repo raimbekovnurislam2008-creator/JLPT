@@ -151,7 +151,7 @@
       const action=btn.dataset.st7Action;
       if(action==="close"){dialog.close();return}
       if(action==="start"){kanaSession.phase="quiz";renderKana();return}
-      if(action==="choose"){answerKana(Number(btn.dataset.st7-choice));return}
+      if(action==="choose"){answerKana(Number(btn.dataset.st7Choice));return}
       if(action==="next"){nextKana();return}
       if(action==="repeat"){openKana(starterGroups.indexOf(kanaSession.group));return}
       if(action==="sound"){if(typeof speak==="function")speak(btn.dataset.st7-sound);return}
