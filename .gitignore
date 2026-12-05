@@ -1,1 +1,10 @@
 /node_modules/
+# Generated Android project: keep native sources, ignore local builds/settings.
+/android/.gradle/
+/android/.idea/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/captures/
+*.keystore
+*.jks
