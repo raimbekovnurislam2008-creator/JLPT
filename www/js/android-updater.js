@@ -108,7 +108,8 @@
     check.textContent = m.check;
     later.textContent = m.later;
     install.textContent = m.install;
-    const key = latest ? "available" : statusKey;
+    const key = ["downloading", "installed", "permission", "downloadError"].includes(statusKey)
+      ? statusKey : latest ? "available" : statusKey;
     status.textContent = key === "available"
       ? m.available + " (" + latest.versionCode + "). " + m.instructions
       : key === "downloading" ? m.downloading + (downloadPercent === null ? "" : " " + downloadPercent + "%")
