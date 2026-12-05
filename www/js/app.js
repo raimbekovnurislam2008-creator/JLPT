@@ -446,7 +446,7 @@ function startCustomQuiz(qs,title,lessonId=null,skill="mixed"){
  go("quiz");
 }
 function quizOptionKanjiHelp(option){
- const chars=[...new Set([...String(option)].filter(char=>/\\p{Script=Han}/u.test(char)))];
+ const chars=[...new Set([...String(option)].filter(char=>/\p{Script=Han}/u.test(char)))];
  if(!chars.length)return "";
  const label=currentLang()==="ru"?"Подсказка кандзи":currentLang()==="en"?"Kanji hint":"漢字ヒント";
  return `<div class="quiz-option-kanji-help" aria-label="${label}">
