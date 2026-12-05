@@ -306,3 +306,46 @@ body .sidebar .nav-btn.active,body .sidebar .nav-btn:hover{
  body .rpg-mobile-nav{background:#FFF9F2F2!important;border-top-color:#E9D0C1}
  body .rpg-mobile-nav .nav-btn.active{background:#FCE2CF!important;color:#953C41!important}
 }
+
+
+/* Lesson kanji lookup: accessible finger-sized hit targets; no changes to layout. */
+.lesson-panel .kanji-inline{
+  display:inline;appearance:none;border:0;background:transparent;
+  color:inherit;font:inherit;line-height:inherit;padding:0 1px;margin:0;
+  border-bottom:1px dotted #C98463;border-radius:3px;cursor:pointer;
+  min-width:0;min-height:0;box-shadow:none;vertical-align:baseline;
+}
+.lesson-panel .kanji-inline:hover,.lesson-panel .kanji-inline:focus-visible{
+ background:#FFE4CE;color:#813044;outline:2px solid #C98463;outline-offset:2px;
+}
+.kanji-info-dialog{
+ position:fixed;inset:0;margin:auto;
+ width:min(340px,calc(100vw - 36px));max-height:calc(100dvh - 60px);
+ padding:24px 22px;border-radius:22px;border:1px solid #E8BD9E;
+ background:#FFFCF8;color:#4E2637;
+ box-shadow:0 22px 72px #3B172868;
+ text-align:center;overflow:auto;
+}
+.kanji-info-dialog::backdrop{background:#321727A6;backdrop-filter:blur(3px)}
+.kanji-info-dialog .kanji-info-close{
+ position:absolute;top:9px;right:12px;
+ width:40px;height:40px;min-height:40px;border-radius:50%;
+ color:#813B4B;background:#FFF0E1;border:1px solid #ECCEB8;
+ font-size:23px;cursor:pointer;
+}
+.kanji-info-dialog .kanji-info-char{
+ font-family:"Noto Sans JP",system-ui,sans-serif;
+ font-size:80px;line-height:1.4;font-weight:700;color:#7E3048;
+}
+.kanji-info-dialog .kanji-info-label{
+ color:#965B60;font-size:11px;letter-spacing:.6px;text-transform:uppercase;
+ font-weight:800;margin:15px 0 3px;
+}
+.kanji-info-dialog #kanjiInfoReading{
+ font-family:"Noto Sans JP",system-ui,sans-serif;font-size:19px;font-weight:750;
+}
+.kanji-info-dialog #kanjiInfoMeaning{font-size:17px;font-weight:800}
+.kanji-info-dialog .kanji-info-context{
+ background:#FFF0E5;border-radius:12px;margin:17px 0 0;padding:12px;
+ font-size:12px;line-height:1.65;overflow-wrap:anywhere;
+}
