@@ -268,6 +268,8 @@ function renderLessons(){
 function kanjiEntry(char){
  const found=[...extraKanji,...stage3Kanji].find(item=>item[0]===char);
  if(found)return {reading:found[1],meaning:localizedMeaning(char,found[2])};
+ const supplemental=window.n5QuestKanjiDictionary?.get(char,currentLang());
+ if(supplemental)return supplemental;
  const hint=stage4KanjiHints[char];
  if(hint)return {reading:hint[0],meaning:localizedMeaning(char,hint[1])};
  return null;
@@ -294,9 +296,12 @@ function showKanjiInfo(char,contextWord=""){
    <div id="kanjiInfoTitle" class="kanji-info-char" lang="ja"></div>
    <p class="kanji-info-label" id="kanjiInfoReadingLabel"></p><p id="kanjiInfoReading" lang="ja"></p>
    <p class="kanji-info-label" id="kanjiInfoMeaningLabel"></p><p id="kanjiInfoMeaning"></p>
-   <p class="kanji-info-context" id="kanjiInfoContext"></p>`;
+   <p class="kanji-info-context" id="kanjiInfoContext"></p>
+   <p class="kanji-info-note" id="kanjiInfoNote"></p>
+   <button type="button" class="kanji-info-speak" id="kanjiInfoSpeak">▶</button>`;
   document.body.appendChild(dialog);
   dialog.querySelector(".kanji-info-close").addEventListener("click",()=>dialog.close());
+  dialog.querySelector("#kanjiInfoSpeak").addEventListener("click",()=>speak(dialog.dataset.speakText||dialog.querySelector("#kanjiInfoTitle").textContent));
   dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
  }
  const labels=currentLang()==="ru"?["Чтения","Значение","В слове","Пока нет в словаре"]:
@@ -308,10 +313,37 @@ function showKanjiInfo(char,contextWord=""){
  dialog.querySelector("#kanjiInfoReading").textContent=entry?.reading||labels[3];
  dialog.querySelector("#kanjiInfoMeaningLabel").textContent=labels[1];
  dialog.querySelector("#kanjiInfoMeaning").textContent=entry?.meaning||labels[3];
- const example=lessons.flatMap(lesson=>lesson.words).find(word=>word[0]===contextWord);
- dialog.querySelector("#kanjiInfoContext").textContent=example?
-  labels[2]+": "+example[0]+" ("+example[1]+") — "+localizedMeaning(example[0],example[2]):"";
+ const example=lessons.flatMap(lesson=>lesson.words).find(word=>
+  word[0].includes(char)&&(contextWord===word[0]||String(contextWord).includes(word[0])));
+ const fallbackExample=example||[...extraVocab,...stage3Vocab].find(word=>
+  word[0].includes(char)&&(contextWord===word[0]||String(contextWord).includes(word[0])));
+ const wordInContext=fallbackExample || [...lessons.flatMap(lesson=>lesson.words),...extraVocab,...stage3Vocab].find(word=>word[0].includes(char));
+ dialog.querySelector("#kanjiInfoContext").textContent=wordInContext?
+  labels[2]+": "+wordInContext[0]+" ("+wordInContext[1].split(" · ")[0]+") — "+localizedMeaning(wordInContext[0],wordInContext[2]):"";
+ const note=currentLang()==="ru"?"У одного кандзи бывает несколько чтений; в слове они могут отличаться.":
+   currentLang()==="en"?"One kanji may have several readings. The reading depends on the word.":
+   "漢字の読み方は単語によって変わります。";
+ dialog.querySelector("#kanjiInfoNote").textContent=note;
+ dialog.querySelector("#kanjiInfoSpeak").textContent=currentLang()==="ru"?"▶ Произнести":
+   currentLang()==="en"?"▶ Listen":"▶ 読み上げ";
+ dialog.dataset.speakText=wordInContext?.[0]||char;
  if(!dialog.open)dialog.showModal();
+}
+function lessonGuideHtml(id){
+ const guide=window.n5QuestLessonGuides?.get(id);
+ if(!guide)return "";
+ const isRu=currentLang()==="ru",isEn=currentLang()==="en";
+ const title=isRu?"Подробное объяснение":isEn?"Step-by-step explanation":"くわしい説明";
+ const intro=isRu?"Разбираем правило, применение и типичные ошибки перед тестом.":
+  isEn?"Study the rule, usage, and common mistakes before the quiz.":
+  "テストの前にルールと例を確認しましょう。";
+ return `<section class="lesson-section lesson-guide" aria-label="${title}">
+  <h3>📖 ${title}</h3><p class="muted">${intro}</p>
+  ${guide.steps.map((step,index)=>`<div class="lesson-guide-step">
+   <h4>${index+1}. ${step[0]}</h4>
+   <p>${interactiveKanjiHtml(step[1])}</p>
+  </div>`).join("")}
+ </section>`;
 }
 function lessonExamStudyHtml(id){
  const samples=window.n5QuestExamPatterns?.get(id)||[];
@@ -335,7 +367,7 @@ function lessonExamStudyHtml(id){
   <details><summary>${texts[3]}</summary><p>${reading[5]?.translation||""}</p><p>${reading[4]}</p></details>
  </section>`;
 }
-let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson")}
+let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonGuideHtml(id)}${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson")}
 let quiz=null;
 // One reusable shuffle for lesson tests, mini-tests and mock exams.
 // Each question is copied before its option order changes; shared question banks stay unchanged.
@@ -419,7 +451,7 @@ function renderQuestion(){
  const total=quiz.qs.length;
  const position=quiz.index+1;
  const progress=quiz.index/total*100;
- const passage=extra.passage?`<article class="reading-passage" lang="ja">${extra.passage}</article>`:"";
+ const passage=extra.passage?`<article class="reading-passage" lang="ja">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95">0.95×</option><option value="1.08">1.08×</option></select></label>
@@ -427,7 +459,8 @@ function renderQuestion(){
    <p id="listeningScript" class="listening-script" lang="ja" hidden>${extra.audio}</p>
  </div>`:"";
  const prompt=extra.passage?question[0].split("\n\n").at(-1):question[0];
- const displayPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
+ const formattedPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
+ const displayPrompt=quiz.lessonId?interactiveKanjiHtml(formattedPrompt):formattedPrompt;
  $("#quizContent").innerHTML=`<div class="quiz-panel quiz-${mode}${quiz.exam?" quiz-exam":""}">
    <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p></div>${quiz.exam?`<div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div>`:""}</header>
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
