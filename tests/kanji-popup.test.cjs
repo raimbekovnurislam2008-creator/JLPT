@@ -66,5 +66,5 @@ test("Japanese inline links and modal have responsive keyboard and finger stylin
  assert.match(css,/\.kanji-info-dialog::backdrop/);
  assert.match(css,/:focus-visible/);
  assert.match(css,/width:min\(340px,calc\(100vw - 36px\)\)/);
- assert.match(app,/\$\{"\$\{"interactiveKanjiText\(w\[0\]\)"\}"\}/);
+ assert.ok(app.includes('${interactiveKanjiText(w[0])}'));
 });
