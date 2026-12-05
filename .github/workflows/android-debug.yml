@@ -39,6 +39,8 @@ jobs:
 
       - name: Validate JavaScript and web assets
         run: |
+          npm test
+          node --check www/js/android-updater.js
           node --check www/js/app.js
           node --check www/js/cloud-sync.js
           node --check www/js/android-bridge.js

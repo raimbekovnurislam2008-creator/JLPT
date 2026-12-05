@@ -1,0 +1,85 @@
+# N5 Quest — automatic Android Beta updates
+
+This is a real **release-check + user-confirmed update flow**, not silent APK installation or Google Play In-App Updates. The app automatically checks public GitHub Releases on launch and on resume. When it finds a higher verified `android-beta-<versionCode>` release with `n5-quest-android.apk`, it displays an **Update** banner and opens the official release page in Android's browser after the user taps **Update**. Android asks the user to confirm APK installation. The app never runs a remote script or silently replaces itself.
+
+## Why a separate N5 Quest Beta app?
+Previously generated debug APKs were signed with ephemeral local/CI debug keys. The old build pipeline tried caching `~/.android/debug.keystore`, but the workflow logs showed *no signing-key file was cached*. A new APK signed with another certificate cannot replace those installations in place. To prevent loss of local progress:
+
+- **Keep your existing N5 Quest installed** (package `com.n5quest.app`) until all its progress is safely synced.
+- Signed beta releases use separate package **`com.n5quest.app.beta`**, labeled **N5 Quest Beta**, and can coexist with the old app.
+- Log in with the same Supabase email to sync progress from the old/web app.
+- Future N5 Quest Beta APKs keep this new package ID and **same stable private signing key**, so updating *Beta* in place preserves its local storage.
+
+## One-time step 1: keep the private signing kit safe
+
+Download the private signing kit provided in the current ChatGPT conversation, **`N5-Quest-Android-Signing-Kit.zip`**. Keep this archive in a safe private backup **outside the public GitHub repository**. It includes:
+- `n5quest-beta-upload.jks`: the PKCS12 Android signing keystore, alias `n5quest`
+- `N5_ANDROID_KEYSTORE_BASE64.txt`: base64-encoded keystore for a GitHub secret
+- `N5_ANDROID_STORE_PASSWORD.txt`: strong private password
+- `README-SECRET.txt`: reminder and instructions
+
+**Never commit or upload these files to the public repository, paste the secrets into issues, or share them with other people.** If you lose this key, previously installed Beta APKs may no longer accept your future updates.
+
+## One-time step 2: set exactly two GitHub Actions secrets
+
+Open https://github.com/raimbekovnurislam2008-creator/JLPT/settings/secrets/actions
+
+Under **Repository secrets**, click **New repository secret** and create:
+
+| Name | Value to copy from your extracted private signing kit |
+|---|---|
+| `N5_ANDROID_KEYSTORE_BASE64` | Entire single-line text in `N5_ANDROID_KEYSTORE_BASE64.txt` |
+| `N5_ANDROID_STORE_PASSWORD` | Entire line in `N5_ANDROID_STORE_PASSWORD.txt` |
+
+The `n5quest` key alias is fixed in the CI workflow. You do not need to upload the JKS file separately to GitHub; it is reconstructed from the protected secret during the build.
+
+GitHub Actions access to repository secrets remains under your account/org settings. This plugin does **not** configure those secrets for you.
+
+## One-time step 3: publish the first signed Beta build
+
+In **VS Code** open the Git repository and make sure you do not have unsaved work (`git status`). In PowerShell:
+
+```powershell
+git fetch origin
+git switch stage-6-android-mvp
+git pull origin stage-6-android-mvp
+
+# First beta release, tag points to this branch:
+git tag android-beta-10001
+git push origin android-beta-10001
+```
+
+If `git switch` says branch doesn't exist locally, run `git switch --track origin/stage-6-android-mvp` instead. If tag 10001 already exists, use the next **unused higher** number.
+
+Pushing the tag triggers [the signed Android Beta workflow](.github/workflows/android-beta-release.yml). It runs tests, generates a fresh native Android project, sets versionCode = tag number, changes the **beta** app ID, signs the release APK with the secret JKS, and publishes a GitHub **pre-release** with asset name `n5-quest-android.apk`.
+
+Open https://github.com/raimbekovnurislam2008-creator/JLPT/actions and verify the **N5 Quest Android Beta release (signed APK)** workflow is green. Then open https://github.com/raimbekovnurislam2008-creator/JLPT/releases and download the beta APK. If a workflow fails, do **not** pretend the APK exists; read the error (typically missing secrets).
+
+## Future releases — only when you intentionally ship an update
+
+After testing and committing changes into the same Android feature branch:
+
+```powershell
+git switch stage-6-android-mvp
+git pull origin stage-6-android-mvp
+git tag android-beta-10002
+git push origin android-beta-10002
+```
+
+Then use 10003, 10004, etc. The release process is automated once you push the version tag. The app checks for this new published version automatically when opened and when returning from the background. Tapping **Update** opens the matching GitHub Release. On that page tap `n5-quest-android.apk`, allow the trusted file download, and confirm system installation. Installed Beta progress stays in the app, **provided the app ID and keystore match**.
+
+## Technical safeguards
+- [`www/js/android-updater.js`](www/js/android-updater.js) checks only native Android package `com.n5quest.app.beta`. Other builds and web browsers do not show the beta update prompt.
+- Accepts only official `android-beta-N` GitHub releases with an uploaded file named `n5-quest-android.apk`, checks the official GitHub release URL and compares the release's versionCode with `Capacitor.Plugins.App.getInfo().build`.
+- Fetch timeout 10 seconds; checks throttled to roughly one hour when the app stays open; manual **Check** overrides the throttle.
+- Supports RU/EN/JA; **Later** suppresses the current update until manually checked (a newer release can appear).
+- Never modifies or clears `localStorage.n5quest`; Supabase remains unchanged; no background silent installation.
+- Key in private GitHub Actions secrets, not client JS; artifacts are not automatically released on every code push.
+
+## Current stage
+
+App updater code and release automation are committed to branch `stage-6-android-mvp`. **Signed Beta release has not been published** until the two repository secrets are added and the first tag is pushed. The previous debug app APK cannot update in-place using this new signing key. This separate-package approach preserves the old installation while testing.
+
+## Later: Google Play
+
+For a Play Store release, use Android's official Google Play in-app updates after publishing through the Play Console; production signing and store policies must be reviewed separately.

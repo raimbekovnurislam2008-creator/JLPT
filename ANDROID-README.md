@@ -92,3 +92,7 @@ Then open http://localhost:8000 (this is the web preview, not an Android emulato
 8. Test offline lesson browsing + online sync, keyboard/dialog overlays, long Japanese text, portrait screen.
 
 No commits are allowed to `main` and no PR can be merged without user permission.
+
+## Signed Android Beta automatic update checks
+
+See **[ANDROID-UPDATES.md](ANDROID-UPDATES.md)** for a simple, complete Russian-friendly process to register a private signing key and publish signed versions via `android-beta-10001`, `android-beta-10002`, etc. A separate app `com.n5quest.app.beta` avoids deleting previously installed debug builds, which have incompatible ephemeral signing certificates. Once installed, Beta checks GitHub Releases automatically and shows an Update button. No silent installs; Android system confirmation is required. **A release is not available until repository secrets are configured and a release tag has built successfully.** Never commit or share the signing kit.

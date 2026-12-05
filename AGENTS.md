@@ -26,3 +26,9 @@ This is the EXISTING N5 Quest HTML/CSS/JavaScript/PWA project for JLPT N5 and NA
 - Android web assets live under `www/`; native `android/` is generated with `npm run android:prepare` when absent. Never replace the web app or clear `n5quest` saved progress.
 - The debug APK workflow is in `.github/workflows/android-debug.yml`. Never claim an APK exists unless a successful build artifact is verified.
 - Google OAuth remains off, and Supabase email confirmation/password recovery deep links are not yet configured for Android.
+
+## Signed Android Beta update handling
+- Read [ANDROID-UPDATES.md](ANDROID-UPDATES.md) before touching the updater or release workflows. Never reveal, print, store in GitHub source, or accidentally track a signing private key.
+- Beta uses package `com.n5quest.app.beta` intentionally separate from old debug `com.n5quest.app`, as old APKs have ephemeral signing keys. Preserve `n5quest` data and require user to verify Supabase sync before removing old app.
+- New Beta releases must use stable key secrets `N5_ANDROID_KEYSTORE_BASE64` and `N5_ANDROID_STORE_PASSWORD` and strictly increasing numeric tags `android-beta-N`. The release workflow is triggered by pushing the tag, not by every development push.
+- The automatic client release check is not a silent installer. Android requires confirmation.

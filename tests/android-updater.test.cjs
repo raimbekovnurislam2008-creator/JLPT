@@ -1,0 +1,126 @@
+"use strict";
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const script = fs.readFileSync(path.join(__dirname, "../www/js/android-updater.js"), "utf8");
+const base = "https://github.com/raimbekovnurislam2008-creator/JLPT/releases/tag/";
+function release(code, extras = {}) {
+  return {
+    tag_name: "android-beta-" + code,
+    draft: false,
+    html_url: base + "android-beta-" + code,
+    assets: [{ name: "n5-quest-android.apk", state: "uploaded" }],
+    ...extras
+  };
+}
+function harness({ native = true, build = "10001", data = [], language = "ru" } = {}) {
+  const controls = {};
+  for (const id of ["#androidUpdateTitle", "#androidUpdateStatus", "#androidUpdateCheck", "#androidUpdateLater", "#androidUpdateInstall"]) {
+    controls[id] = {
+      textContent: "", hidden: false, disabled: false, listeners: {},
+      addEventListener(type, handler) { this.listeners[type] = handler; }
+    };
+  }
+  let parentTouched = false;
+  const panel = {
+    innerHTML: "", className: "", setAttribute() {},
+    querySelector(sel) { return controls[sel]; }
+  };
+  const lang = { value: language, addEventListener() {} };
+  const memory = new Map();
+  let opened = null;
+  let fetches = 0;
+  const window = {
+    Capacitor: {
+      isNativePlatform: () => native,
+      Plugins: {
+        App: { getInfo: async () => ({ build, id: 'com.n5quest.app.beta' }), addListener: async () => ({ remove() {} }) },
+        Browser: { open: async ({ url }) => { opened = url; } }
+      }
+    }
+  };
+  const document = {
+    querySelector(selector) {
+      if (selector === ".main .topbar") return { insertAdjacentElement: () => { parentTouched = true; } };
+      if (selector === "#language") return lang;
+      return null;
+    },
+    createElement: () => panel
+  };
+  const context = {
+    window, document, console,
+    fetch: async () => { fetches++; return { ok: true, json: async () => data }; },
+    localStorage: {
+      getItem: key => memory.get(key) || null,
+      setItem: (key, value) => memory.set(key, value)
+    },
+    AbortController,
+    Date,
+    setTimeout: () => 1,
+    clearTimeout: () => {}
+  };
+  vm.runInNewContext(script, context, { filename: "android-updater.js" });
+  return { window, controls, get opened() { return opened; }, get fetches() { return fetches; }, get parentTouched() { return parentTouched; } };
+}
+
+test("browser build never injects update UI", () => {
+  const h = harness({ native: false });
+  assert.equal(h.window.n5QuestUpdater, undefined);
+  assert.equal(h.parentTouched, false);
+});
+
+test("newer APK is offered, not automatically installed or opened", async () => {
+  const h = harness({ data: [release(10002)] });
+  assert.equal(h.parentTouched, true);
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /Доступна новая версия/);
+  assert.equal(h.opened, null, "No download/opening without user tap");
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.equal(h.opened, base + "android-beta-10002");
+});
+
+test("older or same version not offered", async () => {
+  const h = harness({ data: [release(10000), release(10001)] });
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /актуальная/);
+});
+
+test("select highest acceptable version irrespective of response order", () => {
+  const h = harness();
+  const result = h.window.n5QuestUpdater.latestCompatibleRelease(
+    [release(10003), release(10005), release(10004)], 10001
+  );
+  assert.equal(result.versionCode, 10005);
+});
+
+test("reject drafts, wrong release URLs and releases without uploaded APK", () => {
+  const h = harness();
+  const result = h.window.n5QuestUpdater.latestCompatibleRelease([
+    release(90000, { draft: true }),
+    release(89999, { html_url: "https://attacker.example/app.apk" }),
+    release(80000, { assets: [] }),
+    release(10100, { assets: [{ name: "another.apk", state: "uploaded" }] }),
+    release(10002)
+  ], 10001);
+  assert.equal(result.versionCode, 10002);
+});
+
+test("localized update label uses selected language", async () => {
+  const h = harness({ language: "ja", data: [release(10002)] });
+  await h.window.n5QuestUpdater.checkNow();
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /新しいバージョン/);
+});
+
+test("later action hides prompt but manual check can show it again", async () => {
+  const h = harness({ data: [release(10002)] });
+  await h.window.n5QuestUpdater.checkNow();
+  h.controls["#androidUpdateLater"].listeners.click();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, false);
+});
