@@ -200,3 +200,16 @@ The learning structure was reviewed against the user's JLPT **N5 Official Practi
 - `tests/n5-official-format-and-level.test.cjs` validates level thresholds, localization, 20 question packs, answer keys and lesson integration. The PWA cache key was refreshed so new scripts are available offline after deployment.
 
 Shipping requires a tested signed Android Beta tag; development commits alone do not update the installed Android app.
+
+## Customizable learner profile and appearance
+
+The Profile page now includes **Edit profile** with a real name, a public-facing nickname, four bundled avatar options, four bundled cover backgrounds, and optional personal avatar/cover image uploads. The nickname appears on the home welcome ("С возвращением, <nickname>!") and in the home dashboard account card. A **Light / Dark** switch sits in Profile → Settings. The selected cover is reflected in both the profile header and home account preview.
+
+- The profile is stored in `state.personalization` in the existing `n5quest` localStorage entry. `window.save()` preserves the existing offline and Supabase sync pathways; no new database table or authorization role is created.
+- The cloud merge selects the more recently edited personalization by `updatedAt`. XP, lesson completion, streak and other learning counters are merged as before.
+- Uploaded photos are processed locally on-device via canvas, cropped to small thumbnail/cover dimensions, compressed to JPEG, and capped to reduce network/storage use. Only JPEG, PNG and WebP uploads below 5MB are accepted. Data URLs are strictly validated before rendering, and names/nicknames are displayed using `textContent` to avoid HTML injection.
+- Avatars, covers and theme are per-user preferences (independent from JLPT rank) and can be changed without resetting progress.
+- Built-in light and dark palettes respect responsive views. The PWA offline cache includes the new JS/CSS files.
+- Tests are in `tests/profile-personalize.test.cjs`. This work is committed to the development branch and will be available on Android after its next signed beta release, not simply by opening the old installed APK.
+
+Privacy note: custom images are saved as compact data URLs with the learner's progress and sync with that authenticated user's Supabase row. Never upload sensitive/private images if cloud storage is unwanted.
