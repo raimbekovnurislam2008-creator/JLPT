@@ -61,3 +61,83 @@ html.n5-native-android .android-update-install{
   html.n5-native-android .android-update-actions{justify-content:stretch}
   html.n5-native-android .android-update-actions button{flex:1}
 }
+
+
+/* N5 Quest: shared Anime Kyoto profile / settings page for web and Android. */
+.profile-hero{
+  display:flex;align-items:center;gap:23px;min-height:210px;
+  padding:30px clamp(20px,4vw,42px);
+  background:linear-gradient(105deg,rgba(11,49,42,.96),rgba(23,98,77,.87)),
+    url("../assets/anime/chapter-sakura.webp") center/cover;
+  color:#fffdf7;border-radius:26px;box-shadow:0 16px 44px #153e351c;
+}
+.profile-avatar{flex:none;border-radius:27px;object-fit:cover;width:110px;height:110px;
+  border:3px solid #efd4a3;background:#214d3f;box-shadow:0 8px 28px #081f194f}
+.profile-hero h2{color:#fffdf7;font-size:clamp(25px,3.1vw,37px);margin:7px 0}
+.profile-hero p{color:#e4eee5;margin:6px 0 14px;max-width:580px;line-height:1.55}
+.profile-quick-stats{display:flex;gap:10px;flex-wrap:wrap}
+.profile-quick-stats>span{display:inline-flex;align-items:center;gap:5px;
+  border:1px solid #f5e7bc6d;padding:8px 12px;border-radius:999px;
+  background:#103e3480;color:#fff6df;font-size:13px}
+.profile-quick-stats b{font-weight:850;font-size:17px}
+.profile-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;align-items:start;margin-top:20px}
+.profile-settings-card{min-width:0;border:1px solid #dcded1;background:#fffdf7;
+  border-radius:21px;padding:22px;box-shadow:0 7px 28px #214c3510}
+.profile-card-header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.profile-card-header img{object-fit:contain}
+.profile-card-header h3{margin:0;font-size:18px;color:#1c5142}
+.profile-settings-card>.muted{margin:0 0 15px;color:#647b72;line-height:1.6;font-size:13px}
+.profile-setting-row,.profile-setting-action{display:flex;align-items:center;gap:14px;
+  width:100%;padding:15px 4px;min-height:64px;border:0;border-bottom:1px solid #e7e7dc;
+  background:transparent;color:#234b3c;text-align:left}
+.profile-setting-copy,.profile-setting-action>span:nth-child(2){display:flex;flex:1;
+  flex-direction:column;gap:5px;min-width:0}
+.profile-setting-copy strong,.profile-setting-action strong{font-size:14px;font-weight:750}
+.profile-setting-copy small,.profile-setting-action small{font-size:12px;color:#6b7b70;line-height:1.35}
+.profile-setting-row #language{flex:none;min-width:108px;max-width:145px;
+  border:1px solid #b8d4bd;border-radius:11px;background:#f4f8ed;
+  color:#1d4f42;font-size:14px;padding:10px 11px;min-height:44px;cursor:pointer}
+.profile-setting-action{cursor:pointer;font:inherit;border-radius:10px}
+.profile-setting-action:hover{background:#f2f8ef}
+.profile-setting-action:focus-visible,#page-profile button:focus-visible,
+#page-profile select:focus-visible{outline:3px solid #c38e54;outline-offset:3px}
+.profile-setting-action img{flex:none;object-fit:contain}
+.profile-setting-action>span:last-child{font-weight:800;font-size:21px;color:#41846f}
+#profileCloudHost .cloud-panel{width:100%;box-shadow:none;margin:0;
+  border:1px solid #d4e7d8;background:#f6faf1;flex-wrap:wrap;gap:12px;
+  border-radius:15px}
+#profileCloudHost .cloud-copy{flex:1;min-width:155px}
+#profileCloudHost .cloud-actions{flex-wrap:wrap;gap:8px}
+#profileCloudHost .cloud-account{overflow-wrap:anywhere}
+#profileUpdateHost .android-update-panel{display:flex;align-items:center;gap:12px;
+  padding:14px;border-radius:15px;border:1px solid #d4e7d8;
+  background:#f5f9f2;flex-wrap:wrap;margin:0}
+#profileUpdateHost .android-update-text{flex:1;min-width:150px;
+  display:flex;flex-direction:column;gap:4px}
+#profileUpdateHost .android-update-text strong{color:#194c3d;font-size:14px}
+#profileUpdateHost .android-update-text small{color:#56776a;font-size:12px;line-height:1.55}
+#profileUpdateHost .android-update-actions{display:flex;gap:8px;flex-wrap:wrap}
+#profileUpdateHost .android-update-actions button{border-radius:11px;min-height:44px;
+  cursor:pointer;font-weight:750;padding:9px 12px}
+#profileUpdateHost .android-update-install{background:#168e77;color:#fff;border:0}
+#profileUpdateHost .android-update-check,
+#profileUpdateHost .android-update-later{background:#e5f1e8;color:#205d4e;border:1px solid #c9ddcf}
+.profile-web-update-note{color:#667d70;font-size:13px;line-height:1.6;margin:0}
+.profile-danger-card{border-color:#eddacf}
+.profile-reset{border:1px solid #dfa8a1!important;min-height:44px;
+  padding:10px 16px!important;color:#983f3b!important;border-radius:12px;
+  background:#fff4ef!important;cursor:pointer}
+@media(max-width:950px){.profile-settings-grid{grid-template-columns:1fr}}
+@media(max-width:680px){
+  .profile-hero{flex-direction:column;align-items:flex-start;padding:24px 19px;gap:14px}
+  .profile-avatar{height:82px;width:82px;border-radius:20px}
+  .profile-hero h2{font-size:27px}
+  .profile-settings-grid{gap:14px;margin-top:16px}
+  .profile-settings-card{padding:18px 16px}
+  #profileCloudHost .cloud-panel{flex-direction:column;align-items:stretch}
+  #profileCloudHost .cloud-actions{width:100%}
+  #profileUpdateHost .android-update-panel{flex-direction:column;align-items:stretch}
+  #profileUpdateHost .android-update-actions{width:100%}
+  #profileUpdateHost .android-update-actions button{flex:1}
+}
