@@ -52,3 +52,25 @@ test("existing learning, profile, cloud and updater remain wired",()=>{
   assert.match(css,/#profileUpdateHost \.android-update-check/);
   assert.doesNotMatch(css,/display:\s*none[^}]*#profileUpdateHost/);
 });
+
+test("legacy green action overrides are neutralized by final Sunset rules",()=>{
+  for(const selector of [
+    "body .cloud-btn:not(.secondary)",
+    "body .cloud-btn.secondary",
+    "body #profileCloudHost .cloud-btn:not(.secondary)",
+    "body .practice-tile .primary",
+    "body .weak-topic button",
+    "body .flash-actions button.good",
+    "body #profileUpdateHost .android-update-check"
+  ]) assert.ok(css.includes(selector),"Missing final override "+selector);
+  assert.match(css,/--rpg-accent:#C95240/);
+  assert.match(css,/--purple:#C95240/);
+  assert.match(css,/--green:#BD7057/);
+});
+test("decorative course and example stripes are removed without removing quiz feedback",()=>{
+  assert.match(css,/body \.lesson-card:not\(\.locked\)::before\{content:none!important;display:none!important\}/);
+  assert.match(css,/body \.path-chapter\{border-inline-start:0;border-left:0\}/);
+  assert.match(css,/body \.lesson-panel \.example\{border-inline-start:0;border-left:0/);
+  assert.match(css,/body \.feedback\.success/);
+  assert.match(css,/body \.feedback\.error/);
+});
