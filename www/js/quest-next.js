@@ -117,6 +117,8 @@
           badgeItems[index].setAttribute("aria-label",unlocked?copy.unlocked:copy.study);
         }
       });
+      // Restore the learner nickname after translations are refreshed.
+      window.n5QuestPersonalization?.render();
     } finally {
       rendering = false;
     }
