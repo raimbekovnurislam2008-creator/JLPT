@@ -18,6 +18,7 @@ function harness(){
    tag,id:"",className:"",dataset:{},innerHTML:"",open:false,handlers:{},
    addEventListener(name,fn){this.handlers[name]=fn;},
    querySelectorAll(){return [];},
+   insertAdjacentHTML(position,markup){this.innerHTML+=markup;},
    querySelector(sel){
     if(this===dom.dialog && sel===".st7-dialog-body")return dom.dialogBody;
     if(sel.startsWith("[data-st7-slot=")||sel.startsWith("[data-st7-word="))return {};
@@ -157,4 +158,24 @@ test("website, Android cache and cloud merging include new exercises",()=>{
  assert.match(css,/prefers-reduced-motion/);
  assert.match(src,/clone\.animate\(/);
  assert.match(src,/data-st7-slot/);
+});
+
+test("readiness checks kana, 20 lessons and repeated practice exams without promising a pass",()=>{
+ const h=harness();
+ let m=h.api.milestones(h.data);
+ assert.equal(m.next,"kana");
+ assert.equal(m.ready,false);
+ h.data.stage7.kanaDone=h.api.starterGroups.map(g=>g.id);
+ m=h.api.milestones(h.data);
+ assert.equal(m.next,"lesson");
+ h.data.done=Array.from({length:20},(_,i)=>i+1);
+ m=h.api.milestones(h.data);
+ assert.equal(m.next,"mock");
+ h.data.examHistory=[{examType:"jlpt",total:25,pct:81},{examType:"jlpt",total:25,pct:88}];
+ m=h.api.milestones(h.data);
+ assert.equal(m.goodMocks,2);
+ assert.equal(m.next,"review");
+ assert.equal(m.ready,true);
+ assert.match(h.dom.course.innerHTML,/JLPT N5/);
+ assert.match(src,/не официальный прогноз балла/);
 });
