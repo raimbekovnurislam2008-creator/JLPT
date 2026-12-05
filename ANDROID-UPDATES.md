@@ -116,3 +116,11 @@ git push origin android-beta-10003
 ```
 
 Confirm signed release is green and `n5-quest-android.apk` exists under GitHub Releases. Install Beta 10003 manually **over** signed Beta 10002; keep the same package and don't uninstall the app. For Beta 10004 and onward, users can update directly inside Profile without going to the GitHub site.
+
+## Troubleshooting: “Update” / “Check” seems not to work (Beta 10004)
+
+- `android-beta-10004` has been published successfully. If the installed version is **10004** and there is no released **10005**, a manual check should say **“Установлена актуальная версия · Версия 10004”**, not open an installer.
+- If a **newer** release exists, the Update button downloads the signed APK inside the app. Android may require the one-time **Allow from this source** permission for N5 Quest Beta, then a second tap to install. The Android system always asks to confirm the update.
+- A debug build is a separate package `com.n5quest.app`; only the signed `com.n5quest.app.beta` supports in-place Beta updates. Never uninstall an app that still holds unsynced learning progress.
+- From the next signed Beta release, the app shows installed build numbers and a concrete network/checksum/install error after failed checks. These UI changes were committed to `stage-6-android-mvp`; installed applications **do not receive code changes until that next Beta APK is published**.
+- If the APK appears to download but won't install, check signed app package, Android install permissions, battery/storage restrictions, and the exact status/error message before changing code.
