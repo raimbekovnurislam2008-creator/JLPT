@@ -555,24 +555,22 @@ function notifyPlayer(message){
  noticeTimer=setTimeout(()=>{target.textContent=""},2600);
 }
 function speak(text){
- if(!("speechSynthesis" in window)){
-   notifyPlayer(questText("noVoice"));
-   return;
- }
- const voices=speechSynthesis.getVoices();
- const japaneseVoice=voices.find(voice=>/^ja(?:-|$)/i.test(voice.lang));
- if(voices.length&&!japaneseVoice)notifyPlayer(questText("noVoice"));
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="ja-JP";
- utterance.rate=currentVoiceRate;
- if(japaneseVoice)utterance.voice=japaneseVoice;
- utterance.onerror=event=>{
-   if(!["canceled","interrupted"].includes(event.error))notifyPlayer(questText("noVoice"));
- };
- speechSynthesis.speak(utterance);
+  if(window.n5QuestVoice?.speak){
+    // Native Android TTS first; browser voice used only as fallback.
+    void window.n5QuestVoice.speak(text,currentVoiceRate);
+    return;
+  }
+  // Fallback for users whose previously cached app has not loaded the voice module.
+  if(!("speechSynthesis" in window)){
+    notifyPlayer(questText("noVoice"));
+    return;
+  }
+  const utterance=new SpeechSynthesisUtterance(String(text));
+  utterance.lang="ja-JP";
+  utterance.rate=currentVoiceRate;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
 }
-
 
 // Stage 2: persistent spaced-repetition vocabulary trainer
 function reviewLang(){return $("#language").value||"ru"}
