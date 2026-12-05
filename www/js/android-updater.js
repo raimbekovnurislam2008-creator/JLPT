@@ -62,7 +62,7 @@
     return options[0] || null;
   }
 
-  const parent = document.querySelector(".main .topbar");
+  const parent = document.querySelector("#profileUpdateHost") || document.querySelector(".main .topbar");
   if (!parent) return;
   const panel = document.createElement("section");
   panel.className = "android-update-panel";
@@ -78,7 +78,10 @@
       <button id="androidUpdateInstall" class="android-update-install" type="button" hidden></button>
     </div>
   `;
-  parent.insertAdjacentElement("afterend", panel);
+  if (parent.id === "profileUpdateHost") {
+    parent.querySelector(".profile-web-update-note")?.remove();
+    parent.appendChild(panel);
+  } else parent.insertAdjacentElement("afterend", panel);
   const title = panel.querySelector("#androidUpdateTitle");
   const status = panel.querySelector("#androidUpdateStatus");
   const check = panel.querySelector("#androidUpdateCheck");
