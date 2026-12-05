@@ -1,0 +1,57 @@
+name: N5 Quest security and malware scan
+on:
+  push:
+    branches: [main, stage-6-android-mvp]
+    tags: ['android-beta-*']
+  pull_request:
+    branches: [main, stage-6-android-mvp]
+  workflow_dispatch:
+  # IMPORTANT: GitHub runs schedule only when this workflow exists on default branch.
+  schedule:
+    - cron: '37 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-dependencies:
+    name: Static safety and dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check project sources and critical security integration
+        run: node scripts/security-check.cjs
+      - name: Install dependencies reproducibly
+        run: npm ci --ignore-scripts
+      - name: Test core application behavior
+        run: npm test
+      - name: Audit production dependency vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit developer tooling as informational
+        continue-on-error: true
+        run: npm audit --audit-level=high
+  malware:
+    name: ClamAV malware signature scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install ClamAV scanner and signature updates
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clamav clamav-freshclam
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+      - name: Scan code and shipped web assets for malware
+        run: |
+          clamscan --recursive --infected --no-summary www scripts native
+          echo "No ClamAV malware signatures detected in shipped source and web assets"
