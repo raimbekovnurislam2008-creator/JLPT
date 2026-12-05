@@ -179,3 +179,12 @@ The first functional improvement after design work fixes the previously fixed an
 `tests/quiz-logic.test.cjs` includes dynamic tests using the **actual application functions**, checking repeated attempts, correct-answer positions, option uniqueness, exam metadata, and locked lessons. `npm test` executes these alongside the existing regression suite.
 
 A signed Android Beta or a deployed website update is still required before users receive these changes.
+
+## Beta 10009 candidate — more lesson practice and kanji help
+
+- Lesson quizzes now offer **three types of tasks per vocabulary word**: Japanese → meaning, meaning → Japanese, and Japanese → reading. Lessons currently include five to six words, so each attempt has **15–18 questions** instead of five. Choice order is randomized; correct answers and explanations stay correct after shuffling.
+- In lessons, **tap a kanji** inside vocabulary, grammar, or example sentences to open a compact dialog showing the character, readings and meaning. Existing `extraKanji`, `stage3Kanji` and `stage4KanjiHints` data are used; missing entries explicitly say so instead of fabricating readings. For a vocabulary word, the dialog also displays the whole word and its reading in context. Close with the X button, Escape or by touching the backdrop.
+- The existing lesson unlock rule (60%), XP, Supabase sync, lesson history, Android update plumbing and Sunset Torii theme remain unchanged. No new storage keys or database migrations.
+- Regression tests: `tests/quiz-logic.test.cjs` and `tests/kanji-popup.test.cjs`. The PWA asset cache advances to `n5quest-v20`.
+
+**Release note:** this is committed to `stage-6-android-mvp`, not yet a published Android Beta. A signed release requires tagging the tested branch commit `android-beta-10009` as described in `ANDROID-UPDATES.md`. Never install an unsigned Debug APK over the signed Beta package.
