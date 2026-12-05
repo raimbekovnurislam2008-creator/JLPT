@@ -368,3 +368,45 @@ body .sidebar .nav-btn.active,body .sidebar .nav-btn:hover{
 .lesson-jlpt-format details{margin-top:12px;background:#FFECD9;border-radius:10px;padding:10px 12px}
 .lesson-jlpt-format summary{cursor:pointer;color:#8B3B40;font-weight:800}
 .lesson-jlpt-format details p{font-size:13px;line-height:1.7}
+
+
+/* Expanded lesson explanations with tap-to-read kanji (responsive and readable). */
+.lesson-guide{
+ margin-block:20px;padding:18px;
+ background:linear-gradient(145deg,#FFFCF8,#FFF3E7);
+ border:1px solid #E7CCB8;border-radius:17px;
+}
+.lesson-guide>h3{color:#793F4E;margin:0 0 5px}
+.lesson-guide>.muted{font-size:13px;line-height:1.6}
+.lesson-guide-step{border-top:1px solid #E8D3C5;padding:14px 0 9px}
+.lesson-guide-step h4{margin:0 0 8px;font-size:15px;color:#7F3846}
+.lesson-guide-step p{margin:0;line-height:1.85;color:#4A2936;font-size:14px;overflow-wrap:anywhere}
+.lesson-guide-step .kanji-inline,.reading-passage .kanji-inline,
+.quiz-prompt .kanji-inline,.quiz-q .kanji-inline{
+ display:inline;background:transparent;color:inherit;
+ border:0;border-bottom:1px dotted #C98463;
+ padding:0 1px;line-height:inherit;font:inherit;
+ cursor:pointer;box-shadow:none;min-width:0;min-height:0;
+ vertical-align:baseline;
+}
+.lesson-guide-step .kanji-inline:hover,
+.reading-passage .kanji-inline:hover,.quiz-q .kanji-inline:hover{
+ background:#FFE4CE;border-radius:4px;color:#88374B
+}
+.lesson-guide-step .kanji-inline:focus-visible,
+.reading-passage .kanji-inline:focus-visible,.quiz-q .kanji-inline:focus-visible{
+ outline:2px solid #AF5844;outline-offset:2px
+}
+.kanji-info-dialog .kanji-info-note{
+ margin:14px 0 5px;font-size:12px;line-height:1.6;color:#8A6271
+}
+.kanji-info-dialog .kanji-info-speak{
+ margin:10px auto 0;padding:12px 20px;display:block;
+ background:linear-gradient(120deg,#C95240,#8C3048);
+ color:white;border:0;border-radius:13px;
+ font:inherit;font-weight:700;cursor:pointer;min-height:44px
+}
+@media(max-width:700px){
+ .lesson-guide{padding:15px;margin-block:14px}
+ .lesson-guide-step p{font-size:14px;line-height:1.9}
+}
