@@ -20,3 +20,9 @@ This is the EXISTING N5 Quest HTML/CSS/JavaScript/PWA project for JLPT N5 and NA
 2. Implement one screen/group at a time; commit to the feature branch after checks.
 3. Test desktop and mobile layouts, lesson/quiz flow, cloud-auth panel, and progress preservation.
 4. Update README and Service Worker asset cache for any new resources.
+
+## Android / Stage 6
+- In `stage-6-android-mvp` read [ANDROID-README.md](./ANDROID-README.md) before changing Capacitor, SDK, native back navigation or cloud-auth callbacks.
+- Android web assets live under `www/`; native `android/` is generated with `npm run android:prepare` when absent. Never replace the web app or clear `n5quest` saved progress.
+- The debug APK workflow is in `.github/workflows/android-debug.yml`. Never claim an APK exists unless a successful build artifact is verified.
+- Google OAuth remains off, and Supabase email confirmation/password recovery deep links are not yet configured for Android.
