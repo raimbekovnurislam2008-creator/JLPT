@@ -14,7 +14,7 @@ const code=app.slice(begin,end);
 function harness(){
  const nodes={};
  const dialog={
-  open:false,attrs:{},
+  open:false,attrs:{},dataset:{},
   setAttribute(name,value){this.attrs[name]=value;},
   showModal(){this.open=true;},
   close(){this.open=false;},
@@ -27,7 +27,10 @@ function harness(){
   extraKanji:[["日","にち / ひ","день / солнце"],["本","ほん","книга"]],
   stage3Kanji:[["魚","ぎょ / さかな","рыба"]],
   stage4KanjiHints:{"学":["がく・まなぶ","study","study"]},
+  extraVocab:[],stage3Vocab:[],
+  window:{n5QuestKanjiDictionary:{get:char=>char==="漢"?{reading:"かん",meaning:"китайский иероглиф"}:null}},
   lessons:[{words:[["日本","にほん · nihon","Япония"]]}],
+  speak:()=>{},
   localizedMeaning:(jp,ru)=>ru,
   currentLang:()=>"ru",
   document:{
@@ -56,9 +59,12 @@ test("clickable kanji dialog displays existing Japanese readings, meaning and wo
  assert.match(h.nodes["#kanjiInfoContext"].textContent,/日本/);
  assert.equal(h.dialog.attrs["aria-labelledby"],"kanjiInfoTitle");
 });
-test("missing kanji uses a transparent dictionary fallback instead of invented readings",()=>{
+test("supplementary kanji have hiragana readings and unknown characters stay honest",()=>{
  const h=harness();
  vm.runInContext('showKanjiInfo("漢")',h.context);
+ assert.equal(h.nodes["#kanjiInfoReading"].textContent,"かん");
+ assert.equal(h.nodes["#kanjiInfoMeaning"].textContent,"китайский иероглиф");
+ vm.runInContext('showKanjiInfo("龍")',h.context);
  assert.equal(h.nodes["#kanjiInfoReading"].textContent,"Пока нет в словаре");
 });
 test("Japanese inline links and modal have responsive keyboard and finger styling",()=>{
@@ -77,4 +83,12 @@ test("grammar examples preserve line breaks and expose tappable kanji",()=>{
  assert.equal((rendered.match(/class="kanji-inline"/g)||[]).length,4);
  assert.ok(app.includes('${interactiveKanjiHtml(t.grammar)}'));
  assert.ok(app.includes('${interactiveKanjiHtml(t.example)}'));
+});
+
+test("lesson study and quiz prompts wire kanji lookup for every visible kanji",()=>{
+ assert.match(app,/function lessonGuideHtml\(id\)/);
+ assert.ok(app.includes("${lessonGuideHtml(id)}"));
+ assert.ok(app.includes("interactiveKanjiHtml(formattedPrompt)"));
+ assert.ok(app.includes("interactiveKanjiHtml(extra.passage)"));
+ assert.ok(app.includes('dialog.querySelector("#kanjiInfoSpeak")'));
 });
