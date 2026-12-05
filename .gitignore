@@ -8,3 +8,10 @@
 /android/captures/
 *.keystore
 *.jks
+
+# NEVER commit private Android release signing material
+**/N5-Quest-Android-Signing-Kit.zip
+**/N5-Quest-Android-Signing-Kit/
+**/N5_ANDROID_KEYSTORE_BASE64.txt
+**/N5_ANDROID_STORE_PASSWORD.txt
+**/README-SECRET.txt
