@@ -26,7 +26,7 @@
       instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
       downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
       openError: "Не получилось открыть страницу обновления.",
-      rateLimited: "GitHub ограничил запросы к API (403). Можно открыть официальный список обновлений.", releases: "Открыть релизы"
+      rateLimited: "GitHub API отклонил запрос (403). Возможно, действует ограничение запросов. Открой официальный список обновлений.", releases: "Открыть релизы"
     },
     en: {
       title: "N5 Quest updates", check: "Check updates", legacy: "This N5 Quest package cannot install Beta updates over itself. Install signed N5 Quest Beta separately; keep your old app until progress is synced.", checking: "Checking for updates…",
@@ -35,7 +35,7 @@
       instructions: "Download the update inside the app and confirm Android installation.",
       downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
       openError: "Couldn't open the update page.",
-      rateLimited: "GitHub refused API requests (403). You can open the official update releases.", releases: "Open releases"
+      rateLimited: "GitHub API returned 403 (possibly rate limited). You can open the official releases.", releases: "Open releases"
     },
     ja: {
       title: "N5 Quest 更新", check: "更新を確認", legacy: "この N5 Quest では Beta を上書き更新できません。進捗を同期してから別アプリの N5 Quest Beta をインストールしてください。", checking: "更新を確認中…",
@@ -44,7 +44,7 @@
       instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
       downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
       openError: "更新ページを開けませんでした。",
-      rateLimited: "GitHub API の制限 (403) が発生しました。公式リリースページを開けます。", releases: "リリースを開く"
+      rateLimited: "GitHub API が 403 を返しました。公式リリースページを開けます。", releases: "リリースを開く"
     }
   };
 
