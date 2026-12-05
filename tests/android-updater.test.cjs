@@ -20,7 +20,7 @@ function release(code, extras = {}) {
     ...extras
   };
 }
-function harness({ native = true, build = "10001", data = [], language = "ru" } = {}) {
+function harness({ native = true, build = "10001", data = [], language = "ru", appId = "com.n5quest.app.beta" } = {}) {
   const controls = {};
   for (const id of ["#androidUpdateTitle", "#androidUpdateStatus", "#androidUpdateCheck", "#androidUpdateLater", "#androidUpdateInstall"]) {
     controls[id] = {
@@ -43,7 +43,7 @@ function harness({ native = true, build = "10001", data = [], language = "ru" } 
     Capacitor: {
       isNativePlatform: () => native,
       Plugins: {
-        App: { getInfo: async () => ({ build, id: 'com.n5quest.app.beta' }), addListener: async () => ({ remove() {} }) },
+        App: { getInfo: async () => ({ build, id: appId }), addListener: async () => ({ remove() {} }) },
         Browser: { open: async ({ url }) => { opened = url; } },
         N5QuestInstaller: { installUpdate: async options => { installs.push(options); if(fakeError)throw fakeError; return {installerOpened:true}; },
           addListener: async () => ({remove(){}}) }
@@ -179,4 +179,23 @@ test("native installer errors are visible instead of an inert Update button", as
   assert.match(h.controls["#androidUpdateStatus"].textContent,/checksum mismatch/);
   assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
   assert.equal(h.installs.length,1);
+});
+
+test("legacy Android package keeps the update panel visible with clear guidance", async () => {
+  const h = harness({ appId:"com.n5quest.app", data:[release(10005)] });
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().legacyPackage, true);
+  assert.equal(h.controls["#androidUpdateCheck"].disabled, true);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /не поддерживает обновления Beta/);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
+});
+
+test("current signed Beta always has a visible manual check control", async () => {
+  const h = harness({ build:"10004", data:[release(10004)] });
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateCheck"].hidden, false);
+  assert.equal(h.controls["#androidUpdateCheck"].disabled, false);
+  assert.match(h.controls["#androidUpdateCheck"].textContent,/Проверить обновления/);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/10004/);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden,true);
 });
