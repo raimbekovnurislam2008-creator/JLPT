@@ -5,11 +5,11 @@
   --kyoto-gold: #e2b665;
   --kyoto-paper: #fffdf7;
   --kyoto-shadow: 0 12px 32px #173e2b16;
-  --kyoto-village: url("assets/anime/chapter-village.webp");
-  --kyoto-fuji: url("assets/anime/chapter-fuji.webp");
-  --kyoto-sakura: url("assets/anime/chapter-sakura.webp");
-  --kyoto-torii: url("assets/anime/chapter-torii.webp");
-  --kyoto-emblem: url("assets/anime/sakura-emblem.png");
+  --kyoto-village: url("../assets/anime/chapter-village.webp");
+  --kyoto-fuji: url("../assets/anime/chapter-fuji.webp");
+  --kyoto-sakura: url("../assets/anime/chapter-sakura.webp");
+  --kyoto-torii: url("../assets/anime/chapter-torii.webp");
+  --kyoto-emblem: url("../assets/anime/sakura-emblem.png");
 }
 
 body {
@@ -50,7 +50,7 @@ body .cloud-btn.secondary { background: #eff3e7; color: #254d3d; }
 }
 
 .hero {
-  --kyoto-hero: url("assets/anime/hero-anime-mentor-fuji.webp");
+  --kyoto-hero: url("../assets/anime/hero-anime-mentor-fuji.webp");
   min-height: 350px;
   align-items: center;
   background: linear-gradient(90deg, #102c29ed, #102c29a8 38%, transparent 72%),
@@ -85,9 +85,9 @@ body .cloud-btn.secondary { background: #eff3e7; color: #254d3d; }
   border: 1px solid #c69a5770;
   box-shadow: var(--kyoto-shadow);
 }
-.path-banner { --banner-art: url("assets/anime/journey-fuji-sakura.webp"); }
+.path-banner { --banner-art: url("../assets/anime/journey-fuji-sakura.webp"); }
 .practice-banner {
-  --banner-art: url("assets/anime/mentor-full-scene.webp");
+  --banner-art: url("../assets/anime/mentor-full-scene.webp");
   min-height: 210px;
   background-position: right 26%;
 }
@@ -164,7 +164,7 @@ body .cloud-btn.secondary { background: #eff3e7; color: #254d3d; }
 }
 .writing-panel > h2 { max-width: calc(100% - 60px); }
 #reviewIntro, #page-review .flashcard {
-  background: url("assets/anime/mentor-portrait.webp") right 16px top 16px / 76px auto no-repeat,
+  background: url("../assets/anime/mentor-portrait.webp") right 16px top 16px / 76px auto no-repeat,
     linear-gradient(140deg, #fffdf7, #faf0d7);
   border-color: #d4b076;
 }
@@ -184,10 +184,10 @@ body .cloud-btn.secondary { background: #eff3e7; color: #254d3d; }
   width: 58px;
   height: 58px;
   margin: 0 auto 10px;
-  background: url("assets/icons/achievement.svg") center / contain no-repeat;
+  background: url("../assets/icons/achievement.svg") center / contain no-repeat;
 }
 .result-mark.exam-ace {
-  background-image: url("assets/badges/exam-ace.svg");
+  background-image: url("../assets/badges/exam-ace.svg");
   background-size: 58px 68px;
   background-position: center top;
 }
@@ -233,42 +233,42 @@ body .auth-dialog .auth-link { color: #215f4b; }
 @media (max-width: 400px) {
   body .cloud-panel #cloudLoginBtn::before { display: none; }
 }
-#todayLabel::before { --control-icon: url("assets/icons/calendar.svg"); }
-.journey-actions .secondary::before { --control-icon: url("assets/icons/bell.svg"); }
-#sideLevel::before { --control-icon: url("assets/icons/crown.svg"); }
-.path-banner h2::before { --control-icon: url("assets/icons/fuji.svg"); }
-.home-metric:first-child > span::before { --control-icon: url("assets/icons/gem.svg"); }
-.review-help::before { --control-icon: url("assets/icons/heart.svg"); }
-#page-home > .section-head h2::before { --control-icon: url("assets/icons/petal.svg"); }
-#page-practice > .screen-heading:last-of-type::before { --control-icon: url("assets/icons/bookmarked.svg"); }
-.weak-card h3::before { --control-icon: url("assets/icons/search.svg"); }
-.listening-box label::before { --control-icon: url("assets/icons/settings.svg"); }
-#page-progress h3[data-stat-label="4"]::before { --control-icon: url("assets/icons/trophy.svg"); }
-.auth-dialog[data-auth-mode="update"] #authSubmit::before { --control-icon: url("assets/icons/save.svg"); }
-.back-btn::before, [onclick="previousKanji()"]::before { --control-icon: url("assets/icons/back.svg"); }
-[onclick="nextKanji()"]::before, #nextQ::before { --control-icon: url("assets/icons/next.svg"); }
-.speak::before, .listen-btn::before { --control-icon: url("assets/icons/volume.svg"); }
-.lesson-words::before { --control-icon: url("assets/icons/vocabulary.svg"); }
-.lesson-grammar::before { --control-icon: url("assets/icons/grammar.svg"); }
-.lesson-check::before { --control-icon: url("assets/icons/exam.svg"); }
-.exam-clock::before { --control-icon: url("assets/icons/clock.svg"); }
-.exam-tile .primary::before, #nextLesson::before { --control-icon: url("assets/icons/play.svg"); }
-.lesson-card.locked .lesson-state::before { --control-icon: url("assets/icons/lock.svg"); }
-.lesson-card.available .lesson-state::before { --control-icon: url("assets/icons/unlock.svg"); }
-.lesson-card.done .lesson-state::before, .feedback.success::before { --control-icon: url("assets/icons/check.svg"); }
-.feedback.error::before { --control-icon: url("assets/icons/wrong.svg"); }
-.script-toggle::before, [onclick="revealReviewAnswer()"]::before, [onclick="toggleKanjiModel()"]::before { --control-icon: url("assets/icons/eye.svg"); }
-#startReviewBtn::before, [onclick="undoStroke()"]::before { --control-icon: url("assets/icons/review.svg"); }
-[onclick="clearWriting()"]::before { --control-icon: url("assets/icons/close.svg"); }
-.exam-disclaimer::before { --control-icon: url("assets/icons/info.svg"); }
-.reset-btn::before { --control-icon: url("assets/icons/warning.svg"); }
-.cloud-title::before { --control-icon: url("assets/icons/cloud.svg"); }
-.cloud-panel[data-cloud-state="offline"] .cloud-title::before { --control-icon: url("assets/icons/wifi-off.svg"); }
-.cloud-panel:is([data-cloud-state="loading"], [data-cloud-state="pending"]) .cloud-title::before { --control-icon: url("assets/icons/sync.svg"); }
-#cloudLoginBtn::before { --control-icon: url("assets/icons/login.svg"); }
-#cloudLogoutBtn::before { --control-icon: url("assets/icons/logout.svg"); }
-#authMode::before { --control-icon: url("assets/icons/profile.svg"); }
-#authReset::before { --control-icon: url("assets/icons/shield.svg"); }
+#todayLabel::before { --control-icon: url("../assets/icons/calendar.svg"); }
+.journey-actions .secondary::before { --control-icon: url("../assets/icons/bell.svg"); }
+#sideLevel::before { --control-icon: url("../assets/icons/crown.svg"); }
+.path-banner h2::before { --control-icon: url("../assets/icons/fuji.svg"); }
+.home-metric:first-child > span::before { --control-icon: url("../assets/icons/gem.svg"); }
+.review-help::before { --control-icon: url("../assets/icons/heart.svg"); }
+#page-home > .section-head h2::before { --control-icon: url("../assets/icons/petal.svg"); }
+#page-practice > .screen-heading:last-of-type::before { --control-icon: url("../assets/icons/bookmarked.svg"); }
+.weak-card h3::before { --control-icon: url("../assets/icons/search.svg"); }
+.listening-box label::before { --control-icon: url("../assets/icons/settings.svg"); }
+#page-progress h3[data-stat-label="4"]::before { --control-icon: url("../assets/icons/trophy.svg"); }
+.auth-dialog[data-auth-mode="update"] #authSubmit::before { --control-icon: url("../assets/icons/save.svg"); }
+.back-btn::before, [onclick="previousKanji()"]::before { --control-icon: url("../assets/icons/back.svg"); }
+[onclick="nextKanji()"]::before, #nextQ::before { --control-icon: url("../assets/icons/next.svg"); }
+.speak::before, .listen-btn::before { --control-icon: url("../assets/icons/volume.svg"); }
+.lesson-words::before { --control-icon: url("../assets/icons/vocabulary.svg"); }
+.lesson-grammar::before { --control-icon: url("../assets/icons/grammar.svg"); }
+.lesson-check::before { --control-icon: url("../assets/icons/exam.svg"); }
+.exam-clock::before { --control-icon: url("../assets/icons/clock.svg"); }
+.exam-tile .primary::before, #nextLesson::before { --control-icon: url("../assets/icons/play.svg"); }
+.lesson-card.locked .lesson-state::before { --control-icon: url("../assets/icons/lock.svg"); }
+.lesson-card.available .lesson-state::before { --control-icon: url("../assets/icons/unlock.svg"); }
+.lesson-card.done .lesson-state::before, .feedback.success::before { --control-icon: url("../assets/icons/check.svg"); }
+.feedback.error::before { --control-icon: url("../assets/icons/wrong.svg"); }
+.script-toggle::before, [onclick="revealReviewAnswer()"]::before, [onclick="toggleKanjiModel()"]::before { --control-icon: url("../assets/icons/eye.svg"); }
+#startReviewBtn::before, [onclick="undoStroke()"]::before { --control-icon: url("../assets/icons/review.svg"); }
+[onclick="clearWriting()"]::before { --control-icon: url("../assets/icons/close.svg"); }
+.exam-disclaimer::before { --control-icon: url("../assets/icons/info.svg"); }
+.reset-btn::before { --control-icon: url("../assets/icons/warning.svg"); }
+.cloud-title::before { --control-icon: url("../assets/icons/cloud.svg"); }
+.cloud-panel[data-cloud-state="offline"] .cloud-title::before { --control-icon: url("../assets/icons/wifi-off.svg"); }
+.cloud-panel:is([data-cloud-state="loading"], [data-cloud-state="pending"]) .cloud-title::before { --control-icon: url("../assets/icons/sync.svg"); }
+#cloudLoginBtn::before { --control-icon: url("../assets/icons/login.svg"); }
+#cloudLogoutBtn::before { --control-icon: url("../assets/icons/logout.svg"); }
+#authMode::before { --control-icon: url("../assets/icons/profile.svg"); }
+#authReset::before { --control-icon: url("../assets/icons/shield.svg"); }
 #todayLabel::before,
 .journey-actions .secondary::before,
 #sideLevel::before,
@@ -336,13 +336,13 @@ body .auth-dialog .auth-link { color: #215f4b; }
   height: 25px;
   background: var(--badge-art) center top / 26px 30px no-repeat;
 }
-.cloud-panel[data-cloud-state="synced"] .cloud-title::before { --badge-art: url("assets/badges/cloud-synced.svg"); }
-#writingFeedback:not(:empty)::before { --badge-art: url("assets/badges/kanji-master.svg"); }
+.cloud-panel[data-cloud-state="synced"] .cloud-title::before { --badge-art: url("../assets/badges/cloud-synced.svg"); }
+#writingFeedback:not(:empty)::before { --badge-art: url("../assets/badges/kanji-master.svg"); }
 .quiz-panel:not(.quiz-exam) .reading-passage::before {
-  --badge-art: url("assets/badges/reader.svg");
+  --badge-art: url("../assets/badges/reader.svg");
   margin-inline-end: 6px;
 }
-.quiz-panel:not(.quiz-exam) .listening-box::before { --badge-art: url("assets/badges/listener.svg"); }
+.quiz-panel:not(.quiz-exam) .listening-box::before { --badge-art: url("../assets/badges/listener.svg"); }
 
 #todayLabel::before,
 .journey-actions .secondary::before,

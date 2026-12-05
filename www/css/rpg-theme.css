@@ -42,7 +42,7 @@ body .auth-dialog{border:1px solid #d3e6e8;border-radius:24px;box-shadow:0 30px 
 body .auth-dialog::backdrop{background:#101d37b8}
 body .auth-dialog input{border-color:#ccdfeb;border-radius:12px;background:#f9fcfd}
 body .auth-dialog .auth-link{color:#0d8194}
-.hero{min-height:350px;padding:48px clamp(22px,4vw,54px);background:linear-gradient(90deg,#0b1c3de8 0%,#0b1c3d99 41%,transparent 70%) center / cover no-repeat,url("./n5-quest-hero.webp") right 24% / cover no-repeat,url("./assets/n5-quest-hero.svg") right center / cover no-repeat #0b1c3d;border:1px solid #ffffff59;border-radius:28px;box-shadow:0 22px 46px #185c7940;isolation:isolate}
+.hero{min-height:350px;padding:48px clamp(22px,4vw,54px);background:linear-gradient(90deg,#0b1c3de8 0%,#0b1c3d99 41%,transparent 70%) center / cover no-repeat,url("../assets/n5-quest-hero.webp") right 24% / cover no-repeat,url("../assets/n5-quest-hero.svg") right center / cover no-repeat #0b1c3d;border:1px solid #ffffff59;border-radius:28px;box-shadow:0 22px 46px #185c7940;isolation:isolate}
 .hero::before{content:none}
 .hero-copy{max-width:59%;display:flex;flex-direction:column;justify-content:center}
 .hero .tag{color:#b8fff0;letter-spacing:2px;font-size:10px}
@@ -157,7 +157,7 @@ footer{color:#7a8e9a}
  body .cloud-actions .cloud-btn{padding-inline:8px}
  body .cloud-account{max-width:100%;font-size:11px}
  body .cloud-btn{min-height:44px}
- .hero{min-height:0;padding:29px 24px 180px;background:linear-gradient(180deg,#0b1c3d,transparent 48%) bottom / 100% 240px no-repeat,url("./n5-quest-hero.webp") right bottom / auto 240px no-repeat,url("./assets/n5-quest-hero.svg") right bottom / auto 240px no-repeat #0b1c3d;align-items:flex-start;border-radius:23px;display:block}
+ .hero{min-height:0;padding:29px 24px 180px;background:linear-gradient(180deg,#0b1c3d,transparent 48%) bottom / 100% 240px no-repeat,url("../assets/n5-quest-hero.webp") right bottom / auto 240px no-repeat,url("../assets/n5-quest-hero.svg") right bottom / auto 240px no-repeat #0b1c3d;align-items:flex-start;border-radius:23px;display:block}
  .hero-copy{max-width:100%;justify-content:flex-start}
  .hero h2{font-size:clamp(27px,7.3vw,35px);line-height:1.17;max-width:315px}
  .hero p{max-width:300px;font-size:14px;line-height:1.65}
@@ -228,7 +228,7 @@ footer{color:#7a8e9a}
 .speak,.secondary,.back-btn,.script-toggle,.flash-actions button{min-height:44px}
 .speak{min-width:44px}
 .screen-heading{margin:28px 0 14px;font-size:22px}
-.practice-banner{background:linear-gradient(90deg,#101f38 15%,#101f38ee 46%,transparent 80%),url("./n5-quest-hero.webp") right 24% / cover #101f38}
+.practice-banner{background:linear-gradient(90deg,#101f38 15%,#101f38ee 46%,transparent 80%),url("../assets/n5-quest-hero.webp") right 24% / cover #101f38}
 .practice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .practice-grid .practice-tile{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .practice-grid .practice-tile p{font-size:14px;margin:0 0 16px}
@@ -282,7 +282,7 @@ body .cloud-status,body .cloud-account{font-size:12px;overflow-wrap:anywhere}
  .path-banner{flex-wrap:wrap}
  .path-lessons,.exam-grid{grid-template-columns:1fr}
  .practice-grid .practice-tile{padding:16px}
- .practice-banner{background:linear-gradient(90deg,#101f38 20%,#101f38dc 65%,#101f384d),url("./n5-quest-hero.webp") right 22% / cover #101f38}
+ .practice-banner{background:linear-gradient(90deg,#101f38 20%,#101f38dc 65%,#101f384d),url("../assets/n5-quest-hero.webp") right 22% / cover #101f38}
  .lesson-panel .word-row{grid-template-columns:minmax(0,1fr) 44px;gap:3px 10px}
  .lesson-panel .word-row small,.lesson-panel .word-row span{grid-column:1}
  .lesson-panel .word-row .speak{grid-area:1/2/4/3}

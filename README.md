@@ -5,10 +5,10 @@
 ## Запуск
 
 1. Распакуйте ZIP-архив.
-2. Откройте `index.html` в современном браузере.
+2. Откройте `www/index.html` в современном браузере.
 3. Для PWA и Service Worker используйте локальный сервер из папки проекта:
-   - `python -m http.server 8000`
-   - откройте `http://localhost:8000`
+   - `python -m http.server 8000 --directory www`
+   - откройте `python -m http.server 8000 --directory www`
 
 Основная логика работает в браузере. Google Fonts загружаются из интернета. Озвучивание использует встроенный Speech Synthesis браузера и доступные в системе японские голоса.
 
@@ -37,11 +37,11 @@
 
 ## Структура
 
-- `index.html` — страницы приложения.
-- `styles.css` — адаптивный интерфейс и новые компоненты Stage 1.
-- `app.js` — контент N5, тесты, чтение, аудирование, таймер, прогресс.
-- `manifest.webmanifest` — PWA manifest.
-- `sw.js` — кэширование статических файлов.
+- `www/index.html` — страницы приложения.
+- `www/css/styles.css` — адаптивный интерфейс и новые компоненты Stage 1.
+- `www/js/app.js` — контент N5, тесты, чтение, аудирование, таймер, прогресс.
+- `www/manifest.webmanifest` — PWA manifest.
+- `www/sw.js` — кэширование статических файлов.
 
 ## Ограничения текущей версии
 
@@ -68,7 +68,7 @@
 
 ## Проверки Stage 3
 
-- Синтаксис JavaScript проверяется через `node --check app.js`.
+- Синтаксис JavaScript проверяется через `node --check www/js/app.js`.
 - Архив содержит те же файлы статического приложения; сборщик и серверная часть не требуются.
 - Материалы — авторский учебный набор для тренировки, не официальный полный перечень JLPT/NAT-TEST.
 
@@ -85,12 +85,12 @@
 
 ## Stage 5 — Email + password account (development branch)
 
-- Account dialog in `cloud-sync.js` supports email sign-up, sign-in, password-reset email, sign-out, and RU/EN/JA labels.
+- Account dialog in `www/js/cloud-sync.js` supports email sign-up, sign-in, password-reset email, sign-out, and RU/EN/JA labels.
 - If email confirmation is enabled in Supabase, the user must confirm their address before sign-in. Configure Auth URL redirects for the deployed origin and local testing origin.
 - No Google OAuth was enabled; no `service_role` key is used in frontend code.
 - LocalStorage key `n5quest` remains unchanged. Offline progress is kept locally and cloud sync is attempted only for authenticated users.
 - Supabase `public.n5_user_data` has RLS owner policies and SELECT/INSERT/UPDATE grants for authenticated users; anonymous access is revoked.
-- Run the app with `python -m http.server 8000`, then test registration using an email you control. Do not use `file://` for email redirects or PWA.
+- Run the app with `python -m http.server 8000 --directory www`, then test registration using an email you control. Do not use `file://` for email redirects or PWA.
 - Full end-to-end sign-up and confirmation flow requires a real confirmation email and an authorized test account; code-only checks do not establish this.
 - Security note: a single browser origin currently has a single local `n5quest` profile. Avoid switching different people’s accounts on a shared browser until local progress is namespaced per account.
 
@@ -103,12 +103,12 @@
 
 ## Stage 5 — Anime RPG web + mobile redesign (branch `stage-5-anime-rpg-redesign`)
 
-- Introduced `rpg-theme.css` as a separate design-system layer. The original `styles.css` remains intact, so existing lesson, quiz, review, writing, and stats styles remain available.
+- Introduced `www/css/rpg-theme.css` as a separate design-system layer. The original `www/css/styles.css` remains intact, so existing lesson, quiz, review, writing, and stats styles remain available.
 - New restrained **indigo / turquoise / coral** palette, scenic Japanese hero, updated sidebar, cards, practice and progress layouts.
 - Added a five-item touch-friendly bottom navigation for phones (home, learn, practice, review, progress). Other tools such as handwriting are still accessible inside Practice.
 - Reused all existing element IDs and JavaScript page names: no learning logic was rewritten, LocalStorage `n5quest` persists, and email/Supabase cloud sync integration remains untouched.
-- Service worker cache was bumped to `n5quest-v11` and includes the theme, local WebP mentor artwork, and SVG fallback for offline use.
-- Web preview: run `python -m http.server 8000` and browse `http://localhost:8000/`. An existing PWA tab may need to close and reopen before the new service worker activates.
+- Service worker cache was bumped to `n5quest-v12` and includes the theme, local WebP mentor artwork, and SVG fallback for offline use.
+- Web preview: run `python -m http.server 8000 --directory www` and browse `http://localhost:8000/`. An existing PWA tab may need to close and reopen before the new service worker activates.
 - QA checklist: desktop and mobile widths (320, 360, 390, 768, 1024, 1440), navigation across pages, quiz answer flow, lesson completion, canvas handwriting, email auth dialog and cloud sync, reduced-motion preference.
 - Automated source consistency checks are possible, but runtime tests in a browser with real accounts are still required before merging or deployment.
 
@@ -116,4 +116,4 @@
 
 ### Anime Kyoto
 
-The app loads `theme-kyoto-garden.css` and then `theme-anime-kyoto.css`. Screen artwork, icons, and badges are local and included in the PWA cache. The [art map](ANIME-ASSET-MAP.md) covers placement. [Asset preview](preview.html) shows the full icon set and button artwork.
+The app loads `www/css/theme-kyoto-garden.css` and then `www/css/theme-anime-kyoto.css`. Screen artwork, icons, and badges are local and included in the PWA cache. The [art map](docs/ANIME-ASSET-MAP.md) covers placement. [Asset preview](www/preview.html) shows the full icon set and button artwork.

@@ -9,8 +9,8 @@ This is the EXISTING N5 Quest HTML/CSS/JavaScript/PWA project for JLPT N5 and NA
 - Preserve 20 lessons, current lesson unlocking, all quiz modes, review/SRS, handwriting canvas, examination results, XP, history, RU/EN/JA translations, PWA.
 - Keep the existing `localStorage` key `n5quest` and current persisted progress. Don't reset, rename or migrate it casually.
 - Preserve Supabase `n5_user_data`, RLS, email/password login, account separation, recovery, and current offline progress behavior. No `service_role` client key. Google OAuth remains disabled.
-- Work incrementally in `index.html`, `rpg-theme.css`, and supporting files, preserving functional IDs and handlers from `app.js`.
-- Desired art: original anime girl mentor, recognizable snow-capped Mount Fuji, sakura, torii, Japanese town. Current local fallback `assets/n5-quest-hero.svg`. Keep assets local and PWA-cached.
+- Work incrementally in `www/index.html`, `www/css/rpg-theme.css`, and supporting files, preserving functional IDs and handlers from `www/js/app.js`.
+- Desired art: original anime girl mentor, recognizable snow-capped Mount Fuji, sakura, torii, Japanese town. Current local fallback `www/assets/n5-quest-hero.svg`. Keep assets local and PWA-cached.
 - Current mock exam modes (25 questions/20 minutes JLPT; 30 questions/30 minutes NAT) are training simulations, not full official exams.
 - Verify code and behavior. Do not call something browser-tested if you haven't actually tested it.
 - Explain changes and next steps in simple Russian.
