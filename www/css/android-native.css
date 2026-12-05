@@ -1,0 +1,37 @@
+/* N5 Quest Android-safe layout. Applied ONLY in a Capacitor WebView. */
+html.n5-native-android {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+html.n5-native-android body {
+  min-height: 100dvh;
+}
+html.n5-native-android button,
+html.n5-native-android input,
+html.n5-native-android select {
+  touch-action: manipulation;
+}
+html.n5-native-android button:focus-visible,
+html.n5-native-android input:focus-visible {
+  outline: 3px solid #E7AD66;
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  html.n5-native-android .main {
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+  html.n5-native-android .rpg-mobile-nav {
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+  }
+  html.n5-native-android .auth-dialog {
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  html.n5-native-android #writingCanvas {
+    touch-action: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.n5-native-android *, html.n5-native-android *::before,
+  html.n5-native-android *::after { scroll-behavior: auto !important; }
+}

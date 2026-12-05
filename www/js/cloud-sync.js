@@ -125,7 +125,9 @@
   const authSubmit = authDialog.querySelector("#authSubmit");
   const authMessage = authDialog.querySelector("#authMessage");
   let authMode = "signin";
-  const safeRedirectUrl = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname : undefined;
+  // Native Android cannot receive an https://localhost email link without a verified app link.
+  // Use Supabase's configured Site URL until Android deep-link callbacks are implemented.
+  const safeRedirectUrl = () => (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ? undefined : /^https?:$/.test(location.protocol) ? location.origin + location.pathname : undefined;
   function renderAuthForm() {
     authDialog.dataset.authMode = authMode;
     const x = t();

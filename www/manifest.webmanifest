@@ -4,8 +4,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f4f8",
-  "theme_color": "#1d1c32",
+  "background_color": "#eff6f8",
+  "theme_color": "#101f38",
   "description": "JLPT N5 and NAT-TEST 5Q Japanese learning and practice",
   "orientation": "portrait",
   "icons": [

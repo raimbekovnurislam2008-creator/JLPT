@@ -400,4 +400,4 @@ function renderWeakTopics(){const el=$('#weakTopics');if(!el)return;const stats=
 
 setLang(currentLang());renderReviewHome();go("home");
 
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('./sw.js').catch(()=>{});

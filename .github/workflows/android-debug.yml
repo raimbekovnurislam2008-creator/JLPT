@@ -1,0 +1,67 @@
+name: N5 Quest Android debug APK
+
+on:
+  push:
+    branches:
+      - stage-6-android-mvp
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK 35
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Validate JavaScript and web assets
+        run: |
+          node --check www/js/app.js
+          node --check www/js/cloud-sync.js
+          node --check www/js/android-bridge.js
+          test -f www/index.html
+          test -f www/assets/icon-512.png
+          test -f www/assets/anime/hero-anime-mentor-fuji.webp
+
+      - name: Generate Android project from existing Capacitor config
+        run: npx cap add android
+
+      - name: Copy app and sync native plugins
+        run: npx cap sync android
+
+      - name: Build Android debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: N5-Quest-Android-Debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
