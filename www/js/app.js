@@ -274,7 +274,7 @@ function kanjiEntry(char){
 }
 function interactiveKanjiText(word){
  return [...word].map(char=>{
-  if(!/\\p{Script=Han}/u.test(char))return char;
+  if(!/\p{Script=Han}/u.test(char))return char;
   return `<button type="button" class="kanji-inline" lang="ja" aria-label="Kanji ${char}" onclick='showKanjiInfo(${JSON.stringify(char)},${JSON.stringify(word)})'>${char}</button>`;
  }).join("");
 }
