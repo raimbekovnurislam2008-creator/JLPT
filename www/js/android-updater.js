@@ -115,6 +115,8 @@
     lastCheck = Date.now();
     try {
       const info = await app.getInfo();
+      // Only the separately signed Beta package can install this update in-place.
+      if (info.id !== "com.n5quest.app.beta") { panel.hidden = true; return; }
       installedBuild = Number(info.build);
       if (!Number.isSafeInteger(installedBuild)) throw new Error("Invalid native build number");
       const controller = new AbortController();
