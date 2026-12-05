@@ -19,9 +19,11 @@ function harness(){
   showModal(){this.open=true;},
   close(){this.open=false;},
   addEventListener(){},
-  querySelector(sel){return nodes[sel]??=((sel===".kanji-info-close"||sel==="#kanjiInfoSpeak")?{
-   addEventListener(){},
-  }:{textContent:""}));}
+  querySelector(sel){
+   if(!nodes[sel])nodes[sel]=sel===".kanji-info-close"||sel==="#kanjiInfoSpeak"?
+    {addEventListener(){},textContent:""}:{textContent:""};
+   return nodes[sel];
+  }
  };
  const context={
   extraKanji:[["日","にち / ひ","день / солнце"],["本","ほん","книга"]],
