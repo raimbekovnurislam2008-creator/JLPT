@@ -37,7 +37,7 @@ function harness({ native = true, build = "10001", data = [], language = "ru" } 
     Capacitor: {
       isNativePlatform: () => native,
       Plugins: {
-        App: { getInfo: async () => ({ build }), addListener: async () => ({ remove() {} }) },
+        App: { getInfo: async () => ({ build, id: 'com.n5quest.app.beta' }), addListener: async () => ({ remove() {} }) },
         Browser: { open: async ({ url }) => { opened = url; } }
       }
     }
