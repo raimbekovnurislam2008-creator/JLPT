@@ -266,8 +266,54 @@ function renderLessons(){
 }
 let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${w[0]}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${t.grammar}</p><div class="example">${t.example}</div></div><div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson")}
 let quiz=null;
-function startLessonQuiz(id){let l=lessons.find(x=>x.id===id);let qs=l.words.slice(0,5).map((w,i)=>{let choices=l.words.filter(x=>x!==w).slice(0,3).map(x=>localizedMeaning(x[0],x[2]));let correct=localizedMeaning(w[0],w[2]);let opts=[correct,...choices];return [w[0],correct,opts,0,`${w[0]} (${w[1]}) — ${correct}.`]});startCustomQuiz(qs,`${currentLang()==='ru'?'Урок':currentLang()==='ja'?'レッスン':'Lesson'} ${id}: ${localizedLesson(l).title}`,id,'vocab')}
-function startCustomQuiz(qs,title,lessonId=null,skill="mixed"){quiz={qs,index:0,score:0,answered:false,title,lessonId,skill,wrong:[]};renderQuestion();go("quiz")}
+// One reusable shuffle for lesson tests, mini-tests and mock exams.
+// Each question is copied before its option order changes; shared question banks stay unchanged.
+function shuffledQuizArray(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+function prepareQuizQuestions(items){
+ return items.map(question=>{
+   const q=[...question],options=Array.isArray(q[2])?[...q[2]]:[];
+   const correctIndex=Number(q[3]);
+   if(!Number.isInteger(correctIndex)||correctIndex<0||correctIndex>=options.length)
+     throw new Error("Quiz question has an invalid correct answer index");
+   const correct=options[correctIndex];
+   const pairs=shuffledQuizArray(options.map((answer,index)=>({answer,correct:index===correctIndex})));
+   q[2]=pairs.map(pair=>pair.answer);
+   q[3]=pairs.findIndex(pair=>pair.correct);
+   q[1]=correct;
+   return q;
+ });
+}
+function lessonQuizQuestions(lesson){
+ const items=shuffledQuizArray(lesson.words);
+ return items.slice(0,Math.min(5,items.length)).map(word=>{
+   const correct=localizedMeaning(word[0],word[2]);
+   const distractors=shuffledQuizArray(items.filter(item=>item!==word)
+     .map(item=>localizedMeaning(item[0],item[2]))
+     .filter((answer,index,all)=>answer!==correct&&all.indexOf(answer)===index)).slice(0,3);
+   return [word[0],correct,[correct,...distractors],0,`${word[0]} (${word[1]}) — ${correct}.`];
+ });
+}
+function startLessonQuiz(id){
+ const lesson=lessons.find(item=>item.id===id);
+ if(!lesson||!isLessonUnlocked(lessons.indexOf(lesson)))return;
+ const questions=lessonQuizQuestions(lesson);
+ if(!questions.length)return;
+ const title=`${currentLang()==='ru'?'Урок':currentLang()==='ja'?'レッスン':'Lesson'} ${id}: ${localizedLesson(lesson).title}`;
+ startCustomQuiz(questions,title,id,'vocab');
+}
+function startCustomQuiz(qs,title,lessonId=null,skill="mixed"){
+ if(!Array.isArray(qs)||!qs.length)return;
+ quiz={qs:prepareQuizQuestions(qs),index:0,score:0,answered:false,title,lessonId,skill,wrong:[]};
+ renderQuestion();
+ go("quiz");
+}
 function renderQuestion(){
  const question=quiz.qs[quiz.index], extra=question[5]||{};
  const mode=extra.passage?"reading":extra.audio?"listening":quiz.exam?"exam":quiz.skill;
