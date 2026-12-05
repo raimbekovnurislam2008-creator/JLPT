@@ -96,3 +96,19 @@ No commits are allowed to `main` and no PR can be merged without user permission
 ## Signed Android Beta automatic update checks
 
 See **[ANDROID-UPDATES.md](ANDROID-UPDATES.md)** for a simple, complete Russian-friendly process to register a private signing key and publish signed versions via `android-beta-10001`, `android-beta-10002`, etc. A separate app `com.n5quest.app.beta` avoids deleting previously installed debug builds, which have incompatible ephemeral signing certificates. Once installed, Beta checks GitHub Releases automatically and shows an Update button. No silent installs; Android system confirmation is required. **A release is not available until repository secrets are configured and a release tag has built successfully.** Never commit or share the signing kit.
+
+## Stage 6 Profile & Settings layout
+
+The profile is now a dedicated responsive `#page-profile` page accessible on both desktop and mobile. The Android mobile bottom navigation has five destinations: Home, Learn, Practice, Review, **Profile**. Statistics remains accessible through Profile → My statistics and on desktop via the sidebar.
+
+The Profile includes:
+- current XP, streak and completed lesson count sourced from existing app state (no fake values);
+- existing Supabase email login / logout and sync status, moved from the prominent app header into `#profileCloudHost`;
+- the **existing** RU/EN/JA language select with unchanged id `language`, moved into Profile;
+- a link to full Progress statistics and kanji handwriting;
+- Android Beta update check / download UI, moved into `#profileUpdateHost` (web app shows a short offline/in-browser explanation);
+- the existing destructive progress reset button and its confirmation dialog.
+
+Changes don't alter the storage key `n5quest`, RLS, cloud sync merge logic, or the lesson engine. The UI is styled in `www/css/android-native.css` but also works in browsers. Regression tests: `npm test`.
+
+To publish this new UI to users who installed signed Beta 10001, after reviewing the changes push **the next unused tag** `android-beta-10002` from the `stage-6-android-mvp` branch. See [ANDROID-UPDATES.md](ANDROID-UPDATES.md). Beta's update checker then prompts the user on the Profile page to open the new release APK.

@@ -54,6 +54,9 @@ jobs:
       - name: Copy app and sync native plugins
         run: npx cap sync android
 
+      - name: Integrate in-app Android APK installer
+        run: node scripts/integrate-android-updater.cjs
+
       - name: Build Android debug APK
         working-directory: android
         run: |

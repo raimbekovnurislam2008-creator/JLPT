@@ -137,3 +137,15 @@ Android development is tracked in `stage-6-android-mvp`. See [ANDROID-README.md]
 - Public GitHub releases must include the signed `n5-quest-android.apk` asset; users confirm installation through Android's installer.
 - Source validation: `npm test` (includes `tests/android-updater.test.cjs`).
 - Do not publish a release without a fixed signing key, successful regression tests, and a tested APK. No Android app data is intentionally cleared.
+
+## Anime Sakura RPG responsive redesign — mobile and website
+
+The chosen image mockups have been translated into the **actual existing N5 Quest frontend** rather than a static screenshot. The implementation is shared across Capacitor Android and the web PWA, with no copy of mockup sample data.
+
+- `www/css/quest-next.css` — coherent lilac/violet/sakura style, anime Fuji/mentor hero, sidebar desktop layout, compact mobile UI, adaptive course/path cards, practice, quiz and Profile settings.
+- `www/js/quest-next.js` — reads existing `state` (XP, streak, daily goal, answered questions, completed lesson IDs), shows a live progress ring and rank meter, selects the next actually unlocked lesson, and localizes new UI in RU/EN/JA.
+- `www/index.html` — live dashboard sections and navigation; preserves all original state-critical IDs, quiz and lesson handlers, Supabase controls and Android updater.
+- `www/sw.js` caches the new assets as `n5quest-v16`; Android simply packages the same `www/` files.
+- `tests/quest-next-design.test.cjs` verifies actual progress rendering, language switching, cloud/stats refresh, and end-of-curriculum behavior.
+
+Use `npm test` to run all feature tests. Review in a web browser using `python -m http.server 8000 --directory www`. For signed Android Beta delivery, create the **next unused** `android-beta-N` tag after CI passes. Do not commit directly to `main` without approval. Existing Beta installs receive a new screen only after a signed Beta release is published, not merely from a GitHub commit.

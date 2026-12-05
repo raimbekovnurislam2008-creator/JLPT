@@ -7,16 +7,20 @@ const vm = require("node:vm");
 
 const script = fs.readFileSync(path.join(__dirname, "../www/js/android-updater.js"), "utf8");
 const base = "https://github.com/raimbekovnurislam2008-creator/JLPT/releases/tag/";
+const assetBase = "https://github.com/raimbekovnurislam2008-creator/JLPT/releases/download/";
+const digest = "a".repeat(64);
 function release(code, extras = {}) {
   return {
     tag_name: "android-beta-" + code,
     draft: false,
     html_url: base + "android-beta-" + code,
-    assets: [{ name: "n5-quest-android.apk", state: "uploaded" }],
+    assets: [{ name: "n5-quest-android.apk", state: "uploaded",
+      browser_download_url: assetBase + "android-beta-" + code + "/n5-quest-android.apk",
+      digest: "sha256:" + digest }],
     ...extras
   };
 }
-function harness({ native = true, build = "10001", data = [], language = "ru" } = {}) {
+function harness({ native = true, build = "10001", data = [], language = "ru", appId = "com.n5quest.app.beta", installerAvailable = true } = {}) {
   const controls = {};
   for (const id of ["#androidUpdateTitle", "#androidUpdateStatus", "#androidUpdateCheck", "#androidUpdateLater", "#androidUpdateInstall"]) {
     controls[id] = {
@@ -32,16 +36,21 @@ function harness({ native = true, build = "10001", data = [], language = "ru" } 
   const lang = { value: language, addEventListener() {} };
   const memory = new Map();
   let opened = null;
+  let installs = [];
+  let fakeError = null;
   let fetches = 0;
   const window = {
     Capacitor: {
       isNativePlatform: () => native,
       Plugins: {
-        App: { getInfo: async () => ({ build, id: 'com.n5quest.app.beta' }), addListener: async () => ({ remove() {} }) },
-        Browser: { open: async ({ url }) => { opened = url; } }
+        App: { getInfo: async () => ({ build, id: appId }), addListener: async () => ({ remove() {} }) },
+        Browser: { open: async ({ url }) => { opened = url; } },
+        N5QuestInstaller: { installUpdate: async options => { installs.push(options); if(fakeError)throw fakeError; return {installerOpened:true}; },
+          addListener: async () => ({remove(){}}) }
       }
     }
   };
+  if (!installerAvailable) delete window.Capacitor.Plugins.N5QuestInstaller;
   const document = {
     querySelector(selector) {
       if (selector === ".main .topbar") return { insertAdjacentElement: () => { parentTouched = true; } };
@@ -63,7 +72,8 @@ function harness({ native = true, build = "10001", data = [], language = "ru" } 
     clearTimeout: () => {}
   };
   vm.runInNewContext(script, context, { filename: "android-updater.js" });
-  return { window, controls, get opened() { return opened; }, get fetches() { return fetches; }, get parentTouched() { return parentTouched; } };
+  return { window, controls, get opened() { return opened; }, get installs() { return installs; },
+    setInstallError(error) { fakeError = error; }, get fetches() { return fetches; }, get parentTouched() { return parentTouched; } };
 }
 
 test("browser build never injects update UI", () => {
@@ -80,7 +90,11 @@ test("newer APK is offered, not automatically installed or opened", async () => 
   assert.match(h.controls["#androidUpdateStatus"].textContent, /Доступна новая версия/);
   assert.equal(h.opened, null, "No download/opening without user tap");
   await h.controls["#androidUpdateInstall"].listeners.click();
-  assert.equal(h.opened, base + "android-beta-10002");
+  assert.equal(h.opened, null, "No GitHub browser navigation");
+  assert.equal(h.installs.length, 1);
+  assert.equal(h.installs[0].url, assetBase + "android-beta-10002/n5-quest-android.apk");
+  assert.equal(h.installs[0].sha256, digest);
+  assert.equal(h.installs[0].versionCode, 10002);
 });
 
 test("older or same version not offered", async () => {
@@ -88,6 +102,7 @@ test("older or same version not offered", async () => {
   await h.window.n5QuestUpdater.checkNow();
   assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
   assert.match(h.controls["#androidUpdateStatus"].textContent, /актуальная/);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /10001/);
 });
 
 test("select highest acceptable version irrespective of response order", () => {
@@ -96,6 +111,7 @@ test("select highest acceptable version irrespective of response order", () => {
     [release(10003), release(10005), release(10004)], 10001
   );
   assert.equal(result.versionCode, 10005);
+  assert.equal(result.downloadUrl, assetBase + "android-beta-10005/n5-quest-android.apk");
 });
 
 test("reject drafts, wrong release URLs and releases without uploaded APK", () => {
@@ -123,4 +139,76 @@ test("later action hides prompt but manual check can show it again", async () =>
   assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
   await h.window.n5QuestUpdater.checkNow();
   assert.equal(h.controls["#androidUpdateInstall"].hidden, false);
+});
+
+test("reject APK without checksum or with forged URL", () => {
+  const h = harness();
+  const badUrl = release(10004);
+  badUrl.assets[0].browser_download_url = "https://attacker.example/malware.apk";
+  const noDigest = release(10005);
+  delete noDigest.assets[0].digest;
+  const found = h.window.n5QuestUpdater.latestCompatibleRelease(
+    [badUrl, noDigest, release(10002)], 10001
+  );
+  assert.equal(found.versionCode, 10002);
+});
+
+test("installation permission request happens in Android, not a GitHub page", async () => {
+  const h = harness({data:[release(10002)]});
+  await h.window.n5QuestUpdater.checkNow();
+  h.setInstallError({code:"INSTALL_PERMISSION_REQUIRED"});
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.equal(h.opened,null);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/Разреши установку/);
+  assert.equal(h.installs.length,1);
+});
+
+test("manual check shows installed build even without any published newer APK", async () => {
+  const h = harness({build:"10004", data:[release(10004), release(10003)]});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/10004/);
+  assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
+  assert.equal(h.window.n5QuestUpdater.state().installedBuild,10004);
+});
+
+test("native installer errors are visible instead of an inert Update button", async () => {
+  const h = harness({data:[release(10005)]});
+  await h.window.n5QuestUpdater.checkNow();
+  h.setInstallError({code:"UPDATE_FAILED",message:"APK checksum mismatch"});
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/checksum mismatch/);
+  assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
+  assert.equal(h.installs.length,1);
+});
+
+test("legacy Android package keeps the update panel visible with clear guidance", async () => {
+  const h = harness({ appId:"com.n5quest.app", data:[release(10005)] });
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().legacyPackage, true);
+  assert.equal(h.controls["#androidUpdateCheck"].disabled, true);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /не поддерживает обновления Beta/);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
+});
+
+test("current signed Beta always has a visible manual check control", async () => {
+  const h = harness({ build:"10004", data:[release(10004)] });
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateCheck"].hidden, false);
+  assert.equal(h.controls["#androidUpdateCheck"].disabled, false);
+  assert.match(h.controls["#androidUpdateCheck"].textContent,/Проверить обновления/);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/10004/);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden,true);
+});
+
+test("missing native installer does not leave the Profile update panel empty", async () => {
+  const h = harness({ installerAvailable:false, data:[release(10006)] });
+  assert.equal(h.parentTouched,true);
+  assert.match(h.controls["#androidUpdateTitle"].textContent,/Обновления N5 Quest/);
+  assert.match(h.controls["#androidUpdateCheck"].textContent,/Проверить обновления/);
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden,false);
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/Native updater not available/);
 });

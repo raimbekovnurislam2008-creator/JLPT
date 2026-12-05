@@ -13,29 +13,32 @@
   const capacitor = window.Capacitor;
   if (!capacitor || typeof capacitor.isNativePlatform !== "function" || !capacitor.isNativePlatform()) return;
   const app = capacitor.Plugins?.App;
-  const browser = capacitor.Plugins?.Browser;
+  const installer = capacitor.Plugins?.N5QuestInstaller;
   if (!app || typeof app.getInfo !== "function") return;
 
   const messages = {
     ru: {
-      title: "Обновления N5 Quest", check: "Проверить", checking: "Проверяем новую версию…",
-      current: "Установлена актуальная версия", available: "Доступна новая версия",
+      title: "Обновления N5 Quest", check: "Проверить обновления", legacy: "Эта версия N5 Quest не поддерживает обновления Beta поверх установленного приложения. Установи подписанную N5 Quest Beta, не удаляя старую до синхронизации прогресса.", checking: "Проверяем новую версию…",
+      current: "Установлена актуальная версия", available: "Доступна новая версия", version: "Версия",
       install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Попробуй позже.",
-      instructions: "На странице выпуска скачай APK и подтверди установку. Не удаляй приложение.",
+      instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
+      downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
       openError: "Не получилось открыть страницу обновления."
     },
     en: {
-      title: "N5 Quest updates", check: "Check", checking: "Checking for updates…",
-      current: "Your app is up to date", available: "A new version is available",
+      title: "N5 Quest updates", check: "Check updates", legacy: "This N5 Quest package cannot install Beta updates over itself. Install signed N5 Quest Beta separately; keep your old app until progress is synced.", checking: "Checking for updates…",
+      current: "Your app is up to date", available: "A new version is available", version: "Version",
       install: "Update", later: "Later", offline: "Unable to check for updates. Try again later.",
-      instructions: "Download the APK from the release page and confirm installation. Do not uninstall your app.",
+      instructions: "Download the update inside the app and confirm Android installation.",
+      downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
       openError: "Couldn't open the update page."
     },
     ja: {
-      title: "N5 Quest 更新", check: "確認", checking: "更新を確認中…",
-      current: "最新版を利用中です", available: "新しいバージョンがあります",
+      title: "N5 Quest 更新", check: "更新を確認", legacy: "この N5 Quest では Beta を上書き更新できません。進捗を同期してから別アプリの N5 Quest Beta をインストールしてください。", checking: "更新を確認中…",
+      current: "最新版を利用中です", available: "新しいバージョンがあります", version: "バージョン",
       install: "更新する", later: "後で", offline: "更新を確認できませんでした。後でもう一度お試しください。",
-      instructions: "リリースページから APK をダウンロードして更新してください。アプリは削除しないでください。",
+      instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
+      downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
       openError: "更新ページを開けませんでした。"
     }
   };
@@ -56,13 +59,16 @@
         ? release.assets.find(asset => asset?.name === ASSET_NAME && asset?.state === "uploaded")
         : null;
       if (!apk) return [];
-      return [{ versionCode, url: expectedPage }];
+      const downloadUrl = "https://github.com/" + REPO + "/releases/download/" + release.tag_name + "/" + ASSET_NAME;
+      const digest = /^sha256:([0-9a-f]{64})$/i.exec(String(apk.digest || ""));
+      if (apk.browser_download_url !== downloadUrl || !digest) return [];
+      return [{ versionCode, url: expectedPage, downloadUrl, sha256: digest[1] }];
     });
     options.sort((a, b) => b.versionCode - a.versionCode);
     return options[0] || null;
   }
 
-  const parent = document.querySelector(".main .topbar");
+  const parent = document.querySelector("#profileUpdateHost") || document.querySelector(".main .topbar");
   if (!parent) return;
   const panel = document.createElement("section");
   panel.className = "android-update-panel";
@@ -78,7 +84,11 @@
       <button id="androidUpdateInstall" class="android-update-install" type="button" hidden></button>
     </div>
   `;
-  parent.insertAdjacentElement("afterend", panel);
+  if (parent.id === "profileUpdateHost") {
+    parent.querySelector(".profile-update-fallback")?.remove();
+    parent.querySelector(".profile-web-update-note")?.remove();
+    parent.appendChild(panel);
+  } else parent.insertAdjacentElement("afterend", panel);
   const title = panel.querySelector("#androidUpdateTitle");
   const status = panel.querySelector("#androidUpdateStatus");
   const check = panel.querySelector("#androidUpdateCheck");
@@ -89,6 +99,11 @@
   let lastCheck = 0;
   let statusKey = "";
   let installedBuild = null;
+  let downloadPercent = null;
+  let lastError = "";
+  let checkError = "";
+  let checkedAt = 0;
+  let legacyPackage = false;
 
   const language = () => messages[document.querySelector("#language")?.value] ? document.querySelector("#language").value : "ru";
   const t = () => messages[language()];
@@ -98,25 +113,42 @@
     check.textContent = m.check;
     later.textContent = m.later;
     install.textContent = m.install;
-    const key = latest ? "available" : statusKey;
+    const key = legacyPackage ? "legacy"
+      : ["downloading", "installed", "permission", "downloadError"].includes(statusKey)
+      ? statusKey : latest ? "available" : statusKey;
+    const currentBuild = Number.isSafeInteger(installedBuild) ? " · " + m.version + " " + installedBuild : "";
     status.textContent = key === "available"
-      ? m.available + " (" + latest.versionCode + "). " + m.instructions
+      ? m.available + " (" + latest.versionCode + ")" + currentBuild + ". " + m.instructions
+      : key === "downloading" ? m.downloading + (downloadPercent === null ? "" : " " + downloadPercent + "%")
+      : key === "current" ? m.current + currentBuild
+      : key === "offline" ? m.offline + (checkError ? " (" + checkError + ")" : "")
+      : key === "downloadError" ? m.downloadError + (lastError ? " (" + lastError + ")" : "")
       : key ? m[key] : "";
-    install.hidden = !latest;
-    later.hidden = !latest;
-    check.disabled = busy;
+    install.hidden = !latest || legacyPackage;
+    later.hidden = !latest || legacyPackage;
+    check.disabled = busy || legacyPackage;
+    install.disabled = busy;
+    later.disabled = busy;
   }
   async function checkForUpdates(forced = false) {
     if (busy || (!forced && Date.now() - lastCheck < CHECK_INTERVAL_MS)) return;
     busy = true;
     latest = null;
     statusKey = "checking";
+    checkError = "";
+    if (legacyPackage) { statusKey = "legacy"; render(); return; }
     render();
     lastCheck = Date.now();
     try {
       const info = await app.getInfo();
       // Only the separately signed Beta package can install this update in-place.
-      if (info.id !== "com.n5quest.app.beta") { panel.hidden = true; return; }
+      if (info.id !== "com.n5quest.app.beta") {
+        legacyPackage = true;
+        statusKey = "legacy";
+        latest = null;
+        return;
+      }
+      legacyPackage = false;
       installedBuild = Number(info.build);
       if (!Number.isSafeInteger(installedBuild)) throw new Error("Invalid native build number");
       const controller = new AbortController();
@@ -136,28 +168,59 @@
       const skipped = localStorage.getItem("n5quest-update-dismissed") || "";
       if (latest && !forced && String(latest.versionCode) === skipped) latest = null;
       statusKey = latest ? "available" : "current";
+      checkedAt = Date.now();
     } catch (error) {
       console.warn("[N5 Quest] Check for updates:", error);
+      checkError = String(error?.message || error || "").slice(0, 160);
       statusKey = "offline";
+      lastCheck = 0; // Retry automatically when returning to the app after a network error.
     } finally {
       busy = false;
       render();
     }
   }
   async function openUpdate() {
-    if (!latest) return;
-    const m = t();
+    if (!latest || busy) return;
+    const candidate = latest;
+    busy = true;
+    downloadPercent = null;
+    lastError = "";
+    statusKey = "downloading";
+    render();
     try {
-      if (browser && typeof browser.open === "function") {
-        await browser.open({ url: latest.url });
-      } else {
-        // For older APKs without the Browser plugin, offer a normal HTTPS link.
-        window.open(latest.url, "_blank", "noopener");
+      // Only use the native installer, which verifies the APK and invokes Android's
+      // system installation confirmation without opening GitHub or a web browser.
+      if (!installer || typeof installer.installUpdate !== "function") {
+        throw Object.assign(new Error("Native updater not available in this installed APK"), {code:"NATIVE_UPDATER_MISSING"});
       }
+      await installer.installUpdate({
+        url: candidate.downloadUrl,
+        sha256: candidate.sha256,
+        versionCode: candidate.versionCode
+      });
+      statusKey = "installed";
     } catch (error) {
-      console.warn("[N5 Quest] Open update:", error);
-      status.textContent = m.openError;
+      console.warn("[N5 Quest] Install update:", error);
+      lastError = String(error?.message || error || "").slice(0, 160);
+      statusKey = error?.code === "INSTALL_PERMISSION_REQUIRED" ? "permission" : "downloadError";
+    } finally {
+      busy = false;
+      downloadPercent = null;
+      render();
     }
+  }
+  // Native plugins can be absent in older APKs. Optional method invocation
+  // returns undefined, so attaching .catch directly used to throw TypeError
+  // before render() and button handlers ran, leaving an empty colored panel.
+  if (installer && typeof installer.addListener === "function") {
+    Promise.resolve(installer.addListener("downloadProgress", event => {
+      if (!busy || statusKey !== "downloading") return;
+      const percent = Number(event?.percent);
+      if (Number.isFinite(percent)) {
+        downloadPercent = Math.max(0, Math.min(100, Math.floor(percent)));
+        render();
+      }
+    })).catch(error => console.warn("[N5 Quest] Download progress listener:", error));
   }
 
   check.addEventListener("click", () => checkForUpdates(true));
@@ -169,12 +232,14 @@
     render();
   });
   document.querySelector("#language")?.addEventListener("change", render);
-  app.addListener?.("appStateChange", event => {
-    if (event.isActive) void checkForUpdates();
-  }).catch(error => console.warn("[N5 Quest] App state listener:", error));
+  if (typeof app.addListener === "function") {
+    Promise.resolve(app.addListener("appStateChange", event => {
+      if (event.isActive) void checkForUpdates();
+    })).catch(error => console.warn("[N5 Quest] App state listener:", error));
+  }
 
   // Public helpers aid the in-repo test harness and user-initiated rechecks.
-  window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease };
+  window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease, state: () => ({ installedBuild, latestBuild: latest?.versionCode || null, busy, statusKey, lastError, checkError, checkedAt, legacyPackage }) };
   render();
   setTimeout(() => void checkForUpdates(), 600);
 })();

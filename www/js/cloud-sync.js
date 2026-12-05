@@ -58,8 +58,9 @@
       <button class="cloud-btn" id="cloudLoginBtn" type="button">Войти / Регистрация</button>
       <button class="cloud-btn secondary" id="cloudLogoutBtn" type="button" hidden>Выйти</button>
     </div>`;
-  const topbar = document.querySelector(".topbar");
-  if (topbar) topbar.insertAdjacentElement("afterend", panel);
+  const accountHost = document.querySelector("#profileCloudHost");
+  if (accountHost) accountHost.appendChild(panel);
+  else document.querySelector(".topbar")?.insertAdjacentElement("afterend", panel);
 
   const statusEl = document.getElementById("cloudStatus");
   const loginBtn = document.getElementById("cloudLoginBtn");
