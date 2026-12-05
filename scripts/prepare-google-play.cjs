@@ -22,6 +22,11 @@ let html=fs.readFileSync(htmlPath,"utf8");
 const script='<script src="js/android-updater.js"></script>';
 if(!html.includes(script))throw Error("Missing Android updater script");
 html=html.replace(script,'<script>window.N5QUEST_PLAY_STORE=true;</script>\n'+script);
+// Play Store manages installation: replace the Beta APK check with guidance.
+html=html.replace(/<strong data-profile-i18n="updateChecking">[^<]*<\/strong>/,
+ '<strong>Обновления через Google Play</strong>');
+html=html.replace(/<p class="profile-web-update-note" data-profile-i18n="webUpdates">[^<]*<\/p>/,
+ '<p class="profile-web-update-note">Обновления устанавливает Google Play. Включи автоматическое обновление приложения в Play Store.</p>');
 fs.writeFileSync(htmlPath,html);
 const jsPath=path.join(root,"www/js/android-updater.js");
 let js=fs.readFileSync(jsPath,"utf8");
