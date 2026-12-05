@@ -92,3 +92,15 @@
 @media(prefers-reduced-motion:reduce){
  .st7-kana-group,.st7-chip{transition:none;transform:none!important;}
 }
+
+/* Preparation milestones are transparent goals, not an official JLPT score. */
+.st7-readiness{margin-top:17px;padding:16px 18px;border-radius:15px;
+ background:#FFF8F0;border:1px solid #E6C8B6;}
+.st7-readiness-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.st7-readiness h4{margin:0;color:#743248;font-size:16px;}
+.st7-milestone-summary{color:#934D4A;font-weight:800;font-size:13px;}
+.st7-readiness-metrics{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;}
+.st7-readiness-metrics span{border:1px solid #E6C6B3;background:#FFF1E3;
+ border-radius:8px;padding:7px 10px;color:#673949;font-size:12px;font-weight:750;}
+.st7-readiness p{margin:0 0 13px;color:#845F6B;font-size:12px;line-height:1.65;}
+.st7-readiness button{min-height:44px;padding:11px 19px;}
