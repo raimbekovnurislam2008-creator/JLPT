@@ -263,7 +263,7 @@ function renderLessons(){
    });
    return `<section class="path-chapter"><h3>${chapter}</h3><div class="path-lessons">${entries.join("")}</div></section>`;
  }).join("");
- window.n5QuestStage7?.mountCourse();
+ if(typeof window!=="undefined") window.n5QuestStage7?.mountCourse();
 }
 // N5 kanji helper: source readings and meanings from the app's existing word banks.
 function kanjiEntry(char){
