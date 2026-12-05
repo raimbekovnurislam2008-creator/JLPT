@@ -10,6 +10,8 @@ if (-not (Test-Path "www\index.html")) { throw "Missing web app at www\index.htm
 
 & npx.cmd cap sync android
 if ($LASTEXITCODE -ne 0) { throw "Capacitor sync failed." }
+& node scripts/integrate-android-updater.cjs
+if ($LASTEXITCODE -ne 0) { throw "Native updater integration failed." }
 
 Push-Location "android"
 try {
