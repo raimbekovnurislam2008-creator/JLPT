@@ -27,6 +27,7 @@ function harness(seed=5){
  const math=Object.create(Math);
  math.random=()=>{counter=(1664525*counter+1013904223)>>>0;return counter/4294967296;};
  const context={
+  window:{n5QuestExamPatterns:{get:()=>[]}},
   Math:math,lessons,quiz:null,localizedMeaning:(jp,meaning)=>meaning,
   localizedLesson:l=>l,currentLang:()=>"ru",
   isLessonUnlocked:i=>i===0,
