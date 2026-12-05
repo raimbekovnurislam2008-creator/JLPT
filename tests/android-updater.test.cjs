@@ -101,6 +101,7 @@ test("older or same version not offered", async () => {
   await h.window.n5QuestUpdater.checkNow();
   assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
   assert.match(h.controls["#androidUpdateStatus"].textContent, /актуальная/);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /10001/);
 });
 
 test("select highest acceptable version irrespective of response order", () => {
@@ -158,5 +159,24 @@ test("installation permission request happens in Android, not a GitHub page", as
   await h.controls["#androidUpdateInstall"].listeners.click();
   assert.equal(h.opened,null);
   assert.match(h.controls["#androidUpdateStatus"].textContent,/Разреши установку/);
+  assert.equal(h.installs.length,1);
+});
+
+test("manual check shows installed build even without any published newer APK", async () => {
+  const h = harness({build:"10004", data:[release(10004), release(10003)]});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/10004/);
+  assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
+  assert.equal(h.window.n5QuestUpdater.state().installedBuild,10004);
+});
+
+test("native installer errors are visible instead of an inert Update button", async () => {
+  const h = harness({data:[release(10005)]});
+  await h.window.n5QuestUpdater.checkNow();
+  h.setInstallError({code:"UPDATE_FAILED",message:"APK checksum mismatch"});
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/checksum mismatch/);
+  assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
   assert.equal(h.installs.length,1);
 });
