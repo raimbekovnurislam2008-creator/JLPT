@@ -124,6 +124,10 @@ jobs:
             --verify-tag --prerelease \
             --title "N5 Quest Android Beta $BUILD_CODE" \
             --notes "Signed beta app com.n5quest.app.beta; installs alongside old debug app. Later beta APKs update in place with same signing key. System installer confirmation is required."
+      - name: Publish independent checksum-pinned update manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/publish-android-update-manifest.cjs
       - name: Upload backup APK
         uses: actions/upload-artifact@v4
         with:
