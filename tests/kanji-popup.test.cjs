@@ -1,0 +1,70 @@
+"use strict";
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const root=path.resolve(__dirname,"..");
+const app=fs.readFileSync(path.join(root,"www/js/app.js"),"utf8");
+const css=fs.readFileSync(path.join(root,"www/css/theme-sunset-torii.css"),"utf8");
+const begin=app.indexOf("function kanjiEntry(");
+const end=app.indexOf("let currentLessonId=",begin);
+assert.ok(begin>=0&&end>begin,"Kanji popup source functions must be present");
+const code=app.slice(begin,end);
+function harness(){
+ const nodes={};
+ const dialog={
+  open:false,attrs:{},
+  setAttribute(name,value){this.attrs[name]=value;},
+  showModal(){this.open=true;},
+  close(){this.open=false;},
+  addEventListener(){},
+  querySelector(sel){return nodes[sel]??=(sel===".kanji-info-close"?{
+   addEventListener(){},
+  }:{textContent:""});}
+ };
+ const context={
+  extraKanji:[["日","にち / ひ","день / солнце"],["本","ほん","книга"]],
+  stage3Kanji:[["魚","ぎょ / さかな","рыба"]],
+  stage4KanjiHints:{"学":["がく・まなぶ","study","study"]},
+  lessons:[{words:[["日本","にほん · nihon","Япония"]]}],
+  localizedMeaning:(jp,ru)=>ru,
+  currentLang:()=>"ru",
+  document:{
+   body:{appendChild(node){nodes.dialog=node;}},
+   querySelector(sel){return sel==="#kanjiInfoDialog"?nodes.dialog:null;},
+   createElement(tag){assert.equal(tag,"dialog");return dialog;}
+  }
+ };
+ vm.createContext(context);vm.runInContext(code,context);
+ return {context,dialog,nodes};
+}
+test("kanji characters become accessible clickable hints, hiragana stays plain text",()=>{
+ const h=harness();
+ const out=vm.runInContext('interactiveKanjiText("日本語をべんきょう")',h.context);
+ assert.equal((out.match(/class="kanji-inline"/g)||[]).length,3);
+ assert.match(out,/showKanjiInfo/);
+ assert.match(out,/をべんきょう/);
+});
+test("clickable kanji dialog displays existing Japanese readings, meaning and word context",()=>{
+ const h=harness();
+ vm.runInContext('showKanjiInfo("日","日本")',h.context);
+ assert.equal(h.dialog.open,true);
+ assert.equal(h.nodes["#kanjiInfoTitle"].textContent,"日");
+ assert.equal(h.nodes["#kanjiInfoReading"].textContent,"にち / ひ");
+ assert.equal(h.nodes["#kanjiInfoMeaning"].textContent,"день / солнце");
+ assert.match(h.nodes["#kanjiInfoContext"].textContent,/日本/);
+ assert.equal(h.dialog.attrs["aria-labelledby"],"kanjiInfoTitle");
+});
+test("missing kanji uses a transparent dictionary fallback instead of invented readings",()=>{
+ const h=harness();
+ vm.runInContext('showKanjiInfo("漢")',h.context);
+ assert.equal(h.nodes["#kanjiInfoReading"].textContent,"Пока нет в словаре");
+});
+test("Japanese inline links and modal have responsive keyboard and finger styling",()=>{
+ assert.match(css,/\.kanji-inline/);
+ assert.match(css,/\.kanji-info-dialog::backdrop/);
+ assert.match(css,/:focus-visible/);
+ assert.match(css,/width:min\(340px,calc\(100vw - 36px\)\)/);
+ assert.match(app,/\$\{"\$\{"interactiveKanjiText\(w\[0\]\)"\}"\}/);
+});
