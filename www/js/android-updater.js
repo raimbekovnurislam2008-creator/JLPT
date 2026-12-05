@@ -18,7 +18,7 @@
 
   const messages = {
     ru: {
-      title: "Обновления N5 Quest", check: "Проверить", checking: "Проверяем новую версию…",
+      title: "Обновления N5 Quest", check: "Проверить обновления", legacy: "Эта версия N5 Quest не поддерживает обновления Beta поверх установленного приложения. Установи подписанную N5 Quest Beta, не удаляя старую до синхронизации прогресса.", checking: "Проверяем новую версию…",
       current: "Установлена актуальная версия", available: "Доступна новая версия", version: "Версия",
       install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Попробуй позже.",
       instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
@@ -26,7 +26,7 @@
       openError: "Не получилось открыть страницу обновления."
     },
     en: {
-      title: "N5 Quest updates", check: "Check", checking: "Checking for updates…",
+      title: "N5 Quest updates", check: "Check updates", legacy: "This N5 Quest package cannot install Beta updates over itself. Install signed N5 Quest Beta separately; keep your old app until progress is synced.", checking: "Checking for updates…",
       current: "Your app is up to date", available: "A new version is available", version: "Version",
       install: "Update", later: "Later", offline: "Unable to check for updates. Try again later.",
       instructions: "Download the update inside the app and confirm Android installation.",
@@ -34,7 +34,7 @@
       openError: "Couldn't open the update page."
     },
     ja: {
-      title: "N5 Quest 更新", check: "確認", checking: "更新を確認中…",
+      title: "N5 Quest 更新", check: "更新を確認", legacy: "この N5 Quest では Beta を上書き更新できません。進捗を同期してから別アプリの N5 Quest Beta をインストールしてください。", checking: "更新を確認中…",
       current: "最新版を利用中です", available: "新しいバージョンがあります", version: "バージョン",
       install: "更新する", later: "後で", offline: "更新を確認できませんでした。後でもう一度お試しください。",
       instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
@@ -85,6 +85,7 @@
     </div>
   `;
   if (parent.id === "profileUpdateHost") {
+    parent.querySelector(".profile-update-fallback")?.remove();
     parent.querySelector(".profile-web-update-note")?.remove();
     parent.appendChild(panel);
   } else parent.insertAdjacentElement("afterend", panel);
@@ -102,6 +103,7 @@
   let lastError = "";
   let checkError = "";
   let checkedAt = 0;
+  let legacyPackage = false;
 
   const language = () => messages[document.querySelector("#language")?.value] ? document.querySelector("#language").value : "ru";
   const t = () => messages[language()];
@@ -111,7 +113,8 @@
     check.textContent = m.check;
     later.textContent = m.later;
     install.textContent = m.install;
-    const key = ["downloading", "installed", "permission", "downloadError"].includes(statusKey)
+    const key = legacyPackage ? "legacy"
+      : ["downloading", "installed", "permission", "downloadError"].includes(statusKey)
       ? statusKey : latest ? "available" : statusKey;
     const currentBuild = Number.isSafeInteger(installedBuild) ? " · " + m.version + " " + installedBuild : "";
     status.textContent = key === "available"
@@ -121,9 +124,9 @@
       : key === "offline" ? m.offline + (checkError ? " (" + checkError + ")" : "")
       : key === "downloadError" ? m.downloadError + (lastError ? " (" + lastError + ")" : "")
       : key ? m[key] : "";
-    install.hidden = !latest;
-    later.hidden = !latest;
-    check.disabled = busy;
+    install.hidden = !latest || legacyPackage;
+    later.hidden = !latest || legacyPackage;
+    check.disabled = busy || legacyPackage;
     install.disabled = busy;
     later.disabled = busy;
   }
@@ -133,12 +136,19 @@
     latest = null;
     statusKey = "checking";
     checkError = "";
+    if (legacyPackage) { statusKey = "legacy"; render(); return; }
     render();
     lastCheck = Date.now();
     try {
       const info = await app.getInfo();
       // Only the separately signed Beta package can install this update in-place.
-      if (info.id !== "com.n5quest.app.beta") { panel.hidden = true; return; }
+      if (info.id !== "com.n5quest.app.beta") {
+        legacyPackage = true;
+        statusKey = "legacy";
+        latest = null;
+        return;
+      }
+      legacyPackage = false;
       installedBuild = Number(info.build);
       if (!Number.isSafeInteger(installedBuild)) throw new Error("Invalid native build number");
       const controller = new AbortController();
@@ -222,7 +232,7 @@
   }).catch(error => console.warn("[N5 Quest] App state listener:", error));
 
   // Public helpers aid the in-repo test harness and user-initiated rechecks.
-  window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease, state: () => ({ installedBuild, latestBuild: latest?.versionCode || null, busy, statusKey, lastError, checkError, checkedAt }) };
+  window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease, state: () => ({ installedBuild, latestBuild: latest?.versionCode || null, busy, statusKey, lastError, checkError, checkedAt, legacyPackage }) };
   render();
   setTimeout(() => void checkForUpdates(), 600);
 })();
