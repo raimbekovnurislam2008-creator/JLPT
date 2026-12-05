@@ -1,0 +1,220 @@
+/* Sunset Torii · N5 Quest theme
+   Sunset orange, burgundy, antique gold and warm paper.
+   Load LAST, after quest-next.css, so it changes only the paint layer.
+   Responsive layouts, navigation, quiz states and native bridge remain intact. */
+:root {
+  color-scheme: light;
+  --quest-ink:#3B1728;
+  --quest-muted:#806476;
+  --quest-purple:#B84735; /* legacy name used by existing UI */
+  --quest-deep:#3B1728;
+  --quest-pink:#F5B677;
+  --quest-line:#EED8CD;
+  --quest-surface:#FFFBF7;
+  --quest-lavender:#FFF0E1;
+  --quest-shadow:0 10px 27px #753D3520;
+  --ink:#3B1728;
+  --muted:#806476;
+  --line:#EED8CD;
+  --accent:#B84735;
+  --sunset-ink:#3B1728;
+  --sunset-burgundy:#8C3048;
+  --sunset-torii:#C95240;
+  --sunset-orange:#E46F50;
+  --sunset-gold:#F5B677;
+  --sunset-paper:#FFF5E9;
+}
+html,body {background:#FFF5E9;color:#3B1728}
+body::before {
+  background:radial-gradient(ellipse at 88% 5%,#FFDCCB9C,transparent 38%),
+   radial-gradient(ellipse at 4% 85%,#FFE9CEAB,transparent 36%);
+}
+.main {background:transparent}
+.sidebar {
+  background:linear-gradient(167deg,#3B1728 0%,#60253A 53%,#8C3048 100%);
+  border-right:1px solid #EBC4B46E;
+  box-shadow:7px 0 28px #3B172829;
+}
+.sidebar:before{background:radial-gradient(circle at 78% 0%,#E46F5050,transparent 72%)}
+.brand-mark{background:linear-gradient(140deg,#FFF1D8,#F5B677);color:#7F2B35;
+ border-color:#FFF8ED;box-shadow:0 7px 17px #3B172839}
+.brand b{color:#FFF8EC}
+.brand small{color:#F6D9C8}
+.sidebar .nav-btn {color:#F8DCCC}
+.sidebar .nav-btn.active,.sidebar .nav-btn:hover {
+  background:linear-gradient(110deg,#E46F50,#B94347);
+  border-color:#FFC98E99;
+  box-shadow:0 7px 17px #2C0E2059;
+  color:#FFFDFC;
+}
+.sidebar .level-pill {background:#79374D;color:#FFF0D8;border-color:#ECAEA1}
+.quest-side-art{
+  background:linear-gradient(180deg,#3B172800 0%,#4B1D2A66 40%,#3B1728D9 100%),
+    url("../assets/anime/chapter-village.webp") center bottom/cover no-repeat;
+}
+.topbar{background:#FFFBF7E8;border-color:#EBCBBE;box-shadow:var(--quest-shadow)}
+.topbar .eyebrow{color:#9D4850}
+.topbar h1{color:#5A2638}
+.top-stats .stat{background:#FFF0E4;border-color:#EBD1C2;color:#8C3048}
+#page-home .hero {
+  background:linear-gradient(90deg,#3B172855 0%,#8C304810 55%,#7A233F1A),
+    url("../assets/anime/hero-anime-mentor-fuji.webp") center 45%/cover no-repeat;
+  border-color:#F0C2A4;
+  box-shadow:0 16px 34px #8C304824;
+}
+#page-home .hero:after{color:#FFF0E4}
+#page-home .hero-copy{
+  background:#FFF8F0E8;
+  box-shadow:0 9px 24px #4C24332B;
+}
+#page-home .hero .tag {color:#8C3048;background:#FFE4CE;border-color:#F4B78D}
+#page-home .hero h2{color:#572037}
+#page-home .hero p {color:#63364A}
+#page-home .hero #heroProgress{color:#A94743}
+#page-home .hero .primary,.primary,#nextLesson,
+.practice-tile .primary {
+  background:linear-gradient(120deg,#E46F50,#B7433E);
+  border:1px solid #E77E5D;
+  color:#FFFFFF;
+  box-shadow:0 6px 16px #A64A3939;
+}
+:is(.primary,#nextLesson,.practice-tile .primary):hover{filter:brightness(1.06)}
+.quest-overview-card,.quest-story-panel,.quest-next-lesson,.quest-study-skills,.quest-rewards{
+  background:linear-gradient(155deg,#FFFCF8,#FFF3E6);
+  border-color:#EBD6C8;
+  box-shadow:var(--quest-shadow);
+}
+.quest-panel-heading h3 {color:#652B3E}
+.quest-progress-ring {
+  background:conic-gradient(#C95240 calc(var(--ring)*1%),#F6E1D3 0);
+  box-shadow:inset 0 0 0 1px #F0CCB6;
+}
+.quest-progress-ring:before{background:linear-gradient(#FFFDF9,#FFF4E9)}
+.quest-progress-ring strong{color:#7E3046}
+.quest-progress-ring small,.quest-mastery-list>div{color:#896678}
+.quest-mastery-list>div{border-bottom-color:#EEDBD0}
+.quest-mastery-list strong{color:#572638}
+.quest-rank{background:linear-gradient(120deg,#FFE8D2,#FFF4E7 70%,#F7DBD8)}
+.quest-rank-top strong,.quest-rank-tiles strong{color:#7D3041}
+.quest-rank-top small,.quest-rank-caption,.quest-rank-tiles small{color:#8C5D64}
+.quest-stars{color:#D58751}
+.quest-rank-track {background:#F2DCCF;border-color:#E5BEA9}
+.quest-rank-track>div{background:linear-gradient(90deg,#F5B677,#E46F50,#B74345)}
+.quest-rank-tiles>div{background:#FFFAF3CC;border-color:#EDD4C2}
+.quest-account-cover{
+  background:linear-gradient(0deg,#9E4E3659,#B5464622),
+    url("../assets/anime/journey-fuji-sakura.webp") center/cover;
+}
+.quest-account-main strong,.quest-continue-copy strong{color:#65283E}
+.quest-account-main span,.quest-continue-copy>span{color:#846271}
+.quest-inline-link{background:#FCE7D7;color:#9C3C3D;border-color:#EECAB4}
+.quest-story-steps:before{background:#E6A985}
+.quest-story-step{background:linear-gradient(120deg,#FFF9F2,#FFEBDD);border-color:#EED0BC;
+ box-shadow:0 3px 10px #A95D3915}
+.quest-story-step:hover{background:#FFE8D6;border-color:#E2A276}
+.quest-story-icon{background:#FFFDF6;border-color:#F1D7C1}
+.quest-story-step strong{color:#753348}
+.quest-story-step small{color:#9B7174}
+.quest-story-step b{color:#A94846}
+.quest-continue-tile{background:linear-gradient(100deg,#FFF9F2,#FFEDDD);border-color:#EED0B8}
+.quest-continue-tile:hover{border-color:#D98B64;box-shadow:0 5px 18px #B95F3826}
+.quest-continue-copy small{color:#A45753}
+.quest-play{background:linear-gradient(145deg,#E46F50,#B94141);box-shadow:0 4px 13px #B1473C3B}
+.quest-skills-grid button{background:linear-gradient(#FFFCF8,#FFF1E6);border-color:#EBD4C6;
+ box-shadow:0 4px 12px #A9593915;color:#59273C}
+.quest-skills-grid button:hover{border-color:#D58C68;box-shadow:0 6px 16px #B55C452B}
+.quest-skill-icon{background:#FFE2CD;color:#A9403F}
+.quest-skills-grid button:nth-child(2) .quest-skill-icon{background:#F7D6CC;color:#8C3048}
+.quest-skills-grid button:nth-child(3) .quest-skill-icon{background:#FFE7BB;color:#965839}
+.quest-skills-grid strong{color:#62283D}
+.quest-skills-grid small{color:#966B70}
+.quest-rewards .quest-panel-heading button{color:#A84544}
+.quest-reward-items>span{background:#FFF0E1;border-color:#EED3BF}
+.quest-reward-items small{color:#815263}
+#page-learn .path-banner{
+ background:linear-gradient(110deg,#592238D9,#A7474399),
+   url("../assets/anime/journey-fuji-sakura.webp") center/cover;
+ border-color:#EAB795;
+}
+#page-learn .path-banner h2,#page-learn .path-banner p{color:#FFFCF7}
+.quest-learn-tabs{background:#FFFBF7;border-color:#EBD0BE;color:#973F45}
+.quest-learn-tabs span:last-child{color:#A77C71}
+.path-chapter{background:#FFFBF7C9;border-left-color:#E1A47B;box-shadow:0 5px 19px #8E443C18}
+.path-chapter h3{color:#83394A!important}
+.path-lessons .lesson-card,.lesson-card{background:linear-gradient(120deg,#FFFCF8,#FFF2E8);
+ border-color:#EBD5C8;box-shadow:0 4px 11px #A6583815}
+.path-lessons .lesson-card.done,.lesson-card.done{background:#F8EAE3;border-color:#DBBFAE}
+.path-lessons .lesson-card.available,.lesson-card.available{
+ background:linear-gradient(115deg,#FFF3E7,#FFE2CF);
+ border-color:#D38C64;box-shadow:0 4px 16px #AD5B3B2A;
+}
+.path-lessons .lesson-card.locked,.lesson-card.locked{background:#F6EFEB;border-color:#E6D8D1}
+.lesson-icon{background:#FFE1CD;color:#9C3C3D}
+.lesson-copy strong{color:#663044}
+#page-practice .practice-banner,.practice-banner {
+ background:linear-gradient(105deg,#5D213CBD,#B44845A3),
+   url("../assets/anime/chapter-sakura.webp") center/cover;
+}
+.practice-banner h2,.practice-banner p{color:#FFFAF3}
+.practice-tile,.card,.review-intro,.quiz-panel,.lesson-panel,.writing-panel{
+ border-color:#E8D2C7;box-shadow:var(--quest-shadow);
+}
+.practice-tile{background:linear-gradient(145deg,#FFFCF8,#FFF0E4)}
+#page-progress .big-stat{background:linear-gradient(135deg,#FFFAF5,#FCE7DA)}
+#page-profile .profile-hero{
+ background:linear-gradient(115deg,#57213AB9,#A54943A1),
+   url("../assets/anime/journey-fuji-sakura.webp") center/cover;
+ border-color:#E7AE91;
+}
+#page-profile .profile-settings-card{background:#FFFBF7;border-color:#EBD2C2}
+#page-profile .profile-card-header h3{color:#703248}
+#page-profile .profile-setting-action:hover{background:#FFF0E6}
+#page-profile .profile-setting-action strong{color:#57283C}
+#page-profile .profile-setting-action>span:last-child{color:#A94444}
+#page-profile .profile-setting-row #language{background:#FFF0E5;border-color:#E9C7B4;color:#743347}
+#profileCloudHost .cloud-panel{background:#FFF3E8!important;border-color:#EAD1C0!important}
+#profileUpdateHost .android-update-panel{
+ background:#FFF1E5!important;border-color:#E5C9B8!important;
+}
+#profileUpdateHost .profile-update-fallback{
+ background:#FFF1E5;border-color:#E5C9B8;color:#733347;
+}
+#profileUpdateHost .android-update-text strong{color:#713243}
+#profileUpdateHost .android-update-text small{color:#785368}
+#profileUpdateHost .android-update-install{
+ background:linear-gradient(115deg,#E46F50,#B7433E);border-color:#CC6853;color:white;
+}
+#profileUpdateHost .android-update-check,#profileUpdateHost .android-update-later{
+ background:#FCE3D2;border-color:#EBC1A8;color:#783446;
+}
+#page-quiz .quiz-panel{background:linear-gradient(155deg,#FFFCF8,#FFF0E5)}
+#page-quiz .quiz-options .option{background:#FFFCF8;border-color:#E5C6B8;
+ color:#56283D;box-shadow:0 3px 10px #8E52311D}
+#page-quiz .quiz-options .option:hover{border-color:#D18D6E;background:#FFF2E8}
+#page-quiz .quiz-options .option.correct{background:#E3F6E6;border-color:#69BD8B;color:#235D3C}
+#page-quiz .quiz-options .option.wrong{background:#FDECE9;border-color:#D57978;color:#873B42}
+#page-quiz .feedback.success{background:#E9F8ED;border-left-color:#52AC71}
+#page-quiz .feedback.error{background:#FFF0E9;border-left-color:#CD6854}
+#page-review .flashcard{background:radial-gradient(ellipse at top,#FFE8D5,#FFFCF8 70%);
+ border-color:#E8CEBC}
+#page-review .flash-actions button{border-color:#E9CFC3}
+#page-progress .history{background:#FFFCF8}
+:where(button,select,input,textarea,a):focus-visible{outline:3px solid #C95240;outline-offset:3px}
+@media(max-width:700px){
+ html,body{background:#FFF5E9}
+ .topbar{background:transparent}
+ .topbar h1{color:#6C2B41}
+ .topbar .stat{background:#FFF9F2;border-color:#EDD2C0}
+ .quest-mobile-greeting .quest-small-label{color:#9D5052}
+ #page-home .hero{border-color:#EDC1A3}
+ #page-home .hero-copy{background:#FFFAF2EE}
+ #page-home .hero h2{color:#642C40}
+ .rpg-mobile-nav{background:#FFF9F2F2!important;
+  border-top:1px solid #E9C8B9;box-shadow:0 -9px 27px #7A3E3521}
+ .rpg-mobile-nav .nav-btn{color:#805267!important}
+ .rpg-mobile-nav .nav-btn.active{background:#FCE2CF!important;color:#AA443F!important}
+ .quest-skills-grid button{background:#FFFAF4}
+}
+@media(prefers-reduced-motion:reduce){
+ .quest-rank-track>div,.quest-progress-ring{transition:none}
+}
