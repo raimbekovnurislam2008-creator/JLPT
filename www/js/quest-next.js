@@ -80,14 +80,15 @@
       setText("#questLessonRatio", completed+" / "+items.length);
       setText("#questXPStat", xp.toLocaleString(lang())+" XP");
       setText("#questAccuracy", attempts ? Math.round(correct/attempts*100)+"%" : "—");
-      setText("#questLevelLabel",copy.level);
-      setText("#questRankCaption",(xp%500)+" / 500 XP");
+      const learnerRank=window.n5QuestLevel?.get(xp,lang());
+      setText("#questLevelLabel",learnerRank?.label||copy.level);
+      setText("#questRankCaption",learnerRank?learnerRank.progress+" / "+learnerRank.goal+" XP":"0 / 250 XP");
       setText("#questStreakStat",streak);
       setText("#questDailyDone",daily);
       const ring = $("#questProgressRing");
       if (ring) ring.style.setProperty("--ring", String(percent));
       const rank = $("#questRankFill");
-      if (rank) rank.style.width = ((xp%500)/500*100)+"%";
+      if (rank) { rank.style.width = (learnerRank?.percent||0)+"%"; rank.setAttribute("role","progressbar"); rank.setAttribute("aria-valuemin","0"); rank.setAttribute("aria-valuemax",String(learnerRank?.goal||250)); rank.setAttribute("aria-valuenow",String(learnerRank?.progress||0)); }
       [0,7,14].forEach((start,i)=>{
         const end = i===2 ? items.length : [7,14][i];
         const count = items.slice(start,end).filter(item => done.includes(item.id)).length;
