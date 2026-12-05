@@ -218,3 +218,91 @@ body::before {
 @media(prefers-reduced-motion:reduce){
  .quest-rank-track>div,.quest-progress-ring{transition:none}
 }
+
+
+/* Sunset Torii consistency pass: override hard-coded emerald / jade styles
+   inherited from older Kyiv/Kyoto themes, without affecting JS or layout. */
+:root{
+ --bg:#FFF5E9;--card:#FFFCF8;--purple:#C95240;--pink:#F5B677;
+ --green:#BD7057;--rpg-navy:#3B1728;--rpg-navy2:#6E3041;
+ --rpg-accent:#C95240;--rpg-coral:#E46F50;--rpg-gold:#F5B677;
+ --kyoto-forest:#3B1728;--kyoto-gold:#F5B677;--kyoto-paper:#FFFCF8;
+ --kyoto-ink-light:#FFFFFF;
+}
+/* Primary actions, including cloud login/sync and the examination controls.
+   Specific body-scoped selectors supersede older body .cloud-btn styles. */
+body .primary,body button.primary,body #nextLesson,
+body .practice-tile .primary,body .exam-tile .primary,
+body #startReviewBtn,body #nextQ,body #authSubmit,
+body .cloud-btn:not(.secondary),body .auth-dialog button.primary,
+body #profileCloudHost .cloud-btn:not(.secondary){
+ background:linear-gradient(115deg,#D76A45,#AD4740);
+ color:#FFFFFF;border:1px solid #CB624B;
+ box-shadow:0 5px 14px #9C443625;
+}
+body .primary:hover,body .cloud-btn:not(.secondary):hover,
+body .auth-dialog button.primary:hover{filter:brightness(1.07)}
+/* Secondary interactions are creamy, not green. Keep accessible contrasts. */
+body .secondary,body button.secondary,body .cloud-btn.secondary,
+body .profile-setting-action,body .script-toggle,
+body .speak,body .listen-btn,body .writing-tools button.secondary,
+body .flash-actions button,body .back-btn,
+body .weak-topic button,body .auth-link,
+body #profileUpdateHost .android-update-check,
+body #profileUpdateHost .android-update-later{
+ background:#FFF0E2;color:#70384A;border:1px solid #E9CCB7;
+ box-shadow:none;
+}
+body .back-btn,body .auth-link,body .text-btn{color:#9F4948}
+body .back-btn:hover,body .secondary:hover,body .cloud-btn.secondary:hover,
+body .profile-setting-action:hover,body .flash-actions button:hover{
+ background:#FFE6D2;border-color:#DDAE91;
+}
+/* Neutral text and form styling that old green theme previously owned. */
+body .auth-dialog,body .cloud-panel,body #profileCloudHost .cloud-panel{
+ color:#55283B;border-color:#ECD3C3;background:#FFF9F1;
+}
+body .auth-dialog input,body .auth-dialog select,body #language{
+ background:#FFFCF8;color:#55283B;border-color:#E3C9B7;
+}
+body .cloud-title,body .cloud-status,body .cloud-account,
+body .profile-setting-action strong,body .profile-setting-action>span:last-child,
+body .auth-dialog .auth-link{color:#713448}
+body .progress-fill,body .progress-fill.gold,
+body .quiz-panel .progress-fill,body .lesson-panel .progress-fill{
+ background:linear-gradient(90deg,#F5B677,#E46F50)!important;
+}
+/* Replace decorative stripes/lines with subtle neutral card separation.
+   Preserve validation feedback (success/error) indicators in quizzes. */
+body .lesson-card:not(.locked)::before{content:none!important;display:none!important}
+body .path-chapter{border-inline-start:0;border-left:0}
+body .lesson-panel .example{border-inline-start:0;border-left:0;
+ background:#FFF4E8;color:#55283B}
+body .weak-card{border-left:1px solid #EBD2C2}
+body .profile-settings-card,body .practice-tile,body .lesson-card,
+body .path-chapter,body .history,body .review-intro,
+body #profileUpdateHost .android-update-panel{
+ border-color:#EBD7CA;
+}
+/* Old standalone green flash-card/review components. */
+body .flashcard,body .review-session{border-color:#EBD3C4}
+body .flash-actions button.good,body .flash-actions button.easy{
+ background:#FBE7C9;border-color:#E6B889;color:#6B3D36;
+}
+body .flash-actions button.again,body .flash-actions button.hard{
+ background:#FFF3E7;border-color:#EBD1B7;color:#7C4250;
+}
+/* These indications convey actual answers, do not remove them. */
+body #page-quiz .option.correct{background:#E3F6E6;border-color:#69BD8B;color:#235D3C}
+body #page-quiz .option.wrong{background:#FDECE9;border-color:#D57978;color:#873B42}
+body .feedback.success{background:#E9F8ED;border-inline-start-color:#52AC71}
+body .feedback.error{background:#FFF0E9;border-inline-start-color:#CD6854}
+/* Dark/burgundy primary navigation and warm cream Android navigation. */
+body .sidebar .nav-btn.active,body .sidebar .nav-btn:hover{
+ background:linear-gradient(110deg,#D76849,#A83E41);color:#FFF9F2;
+ border-color:#ECA87D88;
+}
+@media(max-width:700px){
+ body .rpg-mobile-nav{background:#FFF9F2F2!important;border-top-color:#E9D0C1}
+ body .rpg-mobile-nav .nav-btn.active{background:#FCE2CF!important;color:#953C41!important}
+}
