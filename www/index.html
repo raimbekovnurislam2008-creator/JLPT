@@ -23,12 +23,13 @@
       <button class="nav-btn" data-page="progress"><img class="rpg-nav-icon" src="assets/icons/progress.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="progress">Прогресс</span></button>
       <button class="nav-btn" data-page="writing"><img class="rpg-nav-icon" src="assets/icons/writing.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="writeNav">Письмо кандзи</span></button>
       <button class="nav-btn" data-page="review"><img class="rpg-nav-icon" src="assets/icons/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span><small id="reviewDueBadge" class="nav-count">0</small></button>
+      <button class="nav-btn" data-page="profile"><img class="rpg-nav-icon" src="assets/icons/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
     </nav>
     <div class="side-bottom"><div class="level-pill">🌸 <span id="sideLevel">N5 · Ученик</span></div><small id="sideCloudStatus"></small></div>
   </aside>
   <main class="main">
     <header class="topbar"><div><span class="eyebrow" data-i18n="welcome">ТВОЁ ПУТЕШЕСТВИЕ В ЯПОНИЮ</span><h1 id="pageTitle" tabindex="-1">おかえり！ <span>С возвращением</span></h1></div>
-      <div class="top-stats"><div class="stat"><img class="kyoto-icon" src="assets/icons/fire.svg" alt="" width="24" height="24"> <b id="streak">0</b><small data-i18n="streak">дней</small></div><div class="stat"><img class="kyoto-icon" src="assets/icons/star.svg" alt="" width="24" height="24"> <b id="xp">0</b><small>XP</small></div><select id="language" data-label="language" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="ja">日本語</option></select></div>
+      <div class="top-stats"><div class="stat"><img class="kyoto-icon" src="assets/icons/fire.svg" alt="" width="24" height="24"> <b id="streak">0</b><small data-i18n="streak">дней</small></div><div class="stat"><img class="kyoto-icon" src="assets/icons/star.svg" alt="" width="24" height="24"> <b id="xp">0</b><small>XP</small></div></div>
     </header>
     <section id="page-home" class="page active">
       <div class="hero"><div class="hero-copy"><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
@@ -76,7 +77,56 @@
       <div id="grammarGuide" class="grammar-guide"></div>
     </section>
     <section id="page-review" class="page"><div class="section-head"><div><h2 data-i18n="reviewTitle">Умное повторение</h2><p class="muted" data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p></div><div class="review-summary"><b id="reviewDue">0</b><span data-i18n="dueToday">к повторению сегодня</span></div></div><div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div><button class="secondary" id="reviewLearn" onclick="go('learn')" data-i18n="openPath" hidden>Открыть программу →</button><div id="reviewSession" class="review-session" hidden></div><div class="review-help muted" data-i18n="reviewHint">Подсказка: отвечай по памяти до того, как откроешь перевод.</div></section>
-    <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div><button class="reset-btn" onclick="resetProgress()" data-i18n="reset">Сбросить прогресс</button></div></section>
+    <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
+    <section id="page-profile" class="page" aria-labelledby="profileHeading">
+      <div class="profile-hero">
+        <img class="profile-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="108" height="108">
+        <div class="profile-hero-copy">
+          <span class="eyebrow">N5 QUEST · MY ACCOUNT</span>
+          <h2 id="profileHeading" data-profile-i18n="heading">Мой профиль</h2>
+          <p data-profile-i18n="subtitle">Твой аккаунт, настройки и сохранение путешествия по японскому языку.</p>
+          <div class="profile-quick-stats">
+            <span><b id="profileXP">0</b> XP</span>
+            <span><b id="profileStreak">0</b> <span data-profile-i18n="days">дней</span></span>
+            <span><b id="profileLessons">0</b> <span data-profile-i18n="lessons">уроков</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-settings-grid">
+        <section class="profile-settings-card" aria-labelledby="profileAccountTitle">
+          <div class="profile-card-header"><img src="assets/icons/profile.svg" alt="" width="28" height="28"><h3 id="profileAccountTitle" data-profile-i18n="account">Аккаунт и облако</h3></div>
+          <p class="muted" data-profile-i18n="cloudHelp">Войди, чтобы сохранять прогресс между телефоном и сайтом.</p>
+          <div id="profileCloudHost"></div>
+        </section>
+        <section class="profile-settings-card" aria-labelledby="profileLanguageTitle">
+          <div class="profile-card-header"><img src="assets/icons/settings.svg" alt="" width="28" height="28"><h3 id="profileLanguageTitle" data-profile-i18n="preferences">Настройки</h3></div>
+          <label class="profile-setting-row" for="language">
+            <span class="profile-setting-copy"><strong data-profile-i18n="language">Язык приложения</strong><small data-profile-i18n="languageHelp">Язык кнопок и объяснений</small></span>
+            <select id="language" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="ja">日本語</option></select>
+          </label>
+          <button class="profile-setting-action" type="button" onclick="go('progress')">
+            <img src="assets/icons/progress.svg" alt="" width="24" height="24">
+            <span><strong data-profile-i18n="statistics">Моя статистика</strong><small data-profile-i18n="statisticsHelp">XP, история и достижения</small></span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="profile-setting-action" type="button" onclick="go('writing')">
+            <img src="assets/icons/writing.svg" alt="" width="24" height="24">
+            <span><strong data-profile-i18n="handwriting">Письмо кандзи</strong><small data-profile-i18n="handwritingHelp">Тренировка написания</small></span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section class="profile-settings-card" aria-labelledby="profileUpdatesTitle">
+          <div class="profile-card-header"><img src="assets/icons/sync.svg" alt="" width="28" height="28"><h3 id="profileUpdatesTitle" data-profile-i18n="updates">Обновления приложения</h3></div>
+          <p class="muted" data-profile-i18n="updatesHelp">Новые версии N5 Quest Beta и исправления ошибок.</p>
+          <div id="profileUpdateHost"><p class="profile-web-update-note" data-profile-i18n="webUpdates">Проверка APK доступна в Android Beta. Веб-версия обновляется через сайт.</p></div>
+        </section>
+        <section class="profile-settings-card profile-danger-card" aria-labelledby="profileDataTitle">
+          <div class="profile-card-header"><img src="assets/icons/shield.svg" alt="" width="28" height="28"><h3 id="profileDataTitle" data-profile-i18n="data">Данные и безопасность</h3></div>
+          <p class="muted" data-profile-i18n="resetHelp">Сброс прогресса удаляет данные обучения. Используй только при необходимости.</p>
+          <button class="reset-btn profile-reset" type="button" onclick="resetProgress()" data-i18n="reset">Сбросить прогресс</button>
+        </section>
+      </div>
+    </section>
     <section id="page-writing" class="page"><button class="back-btn" onclick="go('practice')"><span data-i18n="back">Назад</span></button><div class="writing-panel"><span class="eyebrow">KANJI WRITING · 書き取り</span><h2 data-i18n="writeTitle">Тренировка написания кандзи</h2><p class="muted" data-i18n="writeDesc">Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.</p><p class="muted" data-i18n="writingSelf">Сравни написание с образцом и оцени себя самостоятельно.</p><div class="writing-kanji-head"><button class="secondary" onclick="previousKanji()" data-label="previous">←</button><div><div id="writingKanji" class="writing-kanji">日</div><div id="writingReading" class="muted">にち · ひ</div><b id="writingMeaning">sun / day</b></div><button class="secondary" onclick="nextKanji()" data-label="next">→</button></div><div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Kanji handwriting area"></canvas><div id="kanjiModel" class="kanji-model" hidden></div></div><div class="writing-tools"><button class="secondary" onclick="clearWriting()" data-i18n="clear">Очистить</button><button class="secondary" onclick="undoStroke()" data-i18n="undo">Отменить штрих</button><button class="secondary" onclick="toggleKanjiModel()" aria-pressed="false" data-i18n="showModel">Показать образец</button><button class="primary" onclick="markKanjiPracticed()" data-i18n="selfCheck">Я написал правильно</button></div><p id="writingFeedback" class="muted" aria-live="polite"></p><div class="writing-progress"><span id="writingCount">0 / 0</span><span id="writingStreak">0 practiced</span></div></div></section>
     <section id="page-lesson" class="page"><button class="back-btn" onclick="go('learn')"><span data-i18n="back">К программе</span></button><div id="lessonContent"></div></section>
     <section id="page-quiz" class="page"><button class="back-btn" onclick="go(quizReturnPage)"><span data-i18n="back">Назад</span></button><div id="quizContent"></div></section>
@@ -88,12 +138,13 @@
     <button class="nav-btn" data-page="learn" type="button" onclick="go('learn')"><img class="rpg-nav-icon" src="assets/icons/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
     <button class="nav-btn" data-page="practice" type="button" onclick="go('practice')"><img class="rpg-nav-icon" src="assets/icons/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
     <button class="nav-btn" data-page="review" type="button" onclick="go('review')"><img class="rpg-nav-icon" src="assets/icons/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span></button>
-    <button class="nav-btn" data-page="progress" type="button" onclick="go('progress')"><img class="rpg-nav-icon" src="assets/icons/progress.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="progress">Прогресс</span></button>
+    <button class="nav-btn" data-page="profile" type="button" onclick="go('profile')"><img class="rpg-nav-icon" src="assets/icons/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
   </nav>
 </div>
 <div id="appNotice" role="status" aria-live="polite"></div>
 <script src="js/app.js"></script>
 <script src="js/android-bridge.js"></script>
+<script src="js/profile.js"></script>
 <script src="js/android-updater.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/cloud-sync.js"></script>
