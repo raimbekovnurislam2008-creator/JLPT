@@ -146,6 +146,29 @@
     <span>${info.goodMocks>=2?"✓":"○"} ${labelMock}: ${Math.min(info.goodMocks,2)}/2</span></div>
    <p>${note}</p><button id="st7NextAction" class="primary" type="button">${next[info.next]} →</button></section>`;
 }
+  function mountHomeBeginner(){
+  const hero=document.querySelector("#page-home .hero");
+  if(!hero)return;
+  let section=document.querySelector("#st7HomeStart");
+  if(!section){
+    section=document.createElement("section");
+    section.id="st7HomeStart";
+    section.className="st7-home-start";
+    hero.insertAdjacentElement("afterend",section);
+  }
+  const data=progress();
+  const next=starterGroups.findIndex(g=>!data.kanaDone.includes(g.id));
+  section.hidden=next<0;
+  if(next<0)return;
+  const l=lang();
+  const title=l==="en"?"New to Japanese? Start here":l==="ja"?"日本語は初めて？ ここから！":"Впервые изучаешь японский?";
+  const body=l==="en"?"Learn hiragana and katakana before your first JLPT N5 lesson.":
+    l==="ja"?"まずはひらがな・カタカナから始めましょう。":"Начни с хираганы и катаканы, а затем переходи к урокам JLPT N5.";
+  const button=l==="en"?"Start from zero":l==="ja"?"最初から学ぶ":"Начать с нуля";
+  section.innerHTML=`<div class="st7-home-copy"><span>🌱 STARTER</span><strong>${title}</strong><p>${body}</p></div>
+    <button class="primary" type="button" id="st7HomeStartButton">${button} →</button>`;
+  section.querySelector("button")?.addEventListener("click",()=>{go("learn");openKana(next)});
+}
   function mountCourse(){
     const list=document.querySelector("#lessonList");
     if(!list)return;
@@ -176,6 +199,7 @@
       else go("review");
     });
     root.querySelectorAll("[data-st7-group]").forEach(button=>button.addEventListener("click",()=>openKana(Number(button.dataset.st7Group))));
+    mountHomeBeginner();
   }
   function ensureKanaDialog(){
     let dialog=document.querySelector("#st7KanaDialog");
@@ -381,7 +405,7 @@
   mountCourse();
   window.n5QuestStage7={
     letters,starterGroups,sentenceSets,kanaChoices,makeSentenceSession,validSentence,
-    mountCourse,mountLesson,openKana,progress,milestones,
+    mountCourse,mountLesson,mountHomeBeginner,openKana,progress,milestones,
     getCurrentSentence:()=>wordSession
   };
 })();
