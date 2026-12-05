@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v14";
+const CACHE = "n5quest-v15";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const ASSETS = [
   "./js/app.js",
   "./js/android-bridge.js",
   "./js/android-updater.js",
+  "./js/profile.js",
   "./css/android-native.css",
   "./js/cloud-sync.js",
   "./manifest.webmanifest",
