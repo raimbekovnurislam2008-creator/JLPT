@@ -47,6 +47,10 @@ jobs:
           npm test
           node --check www/js/android-updater.js
           node --check www/js/cloud-sync.js
+      - name: Security policy and production dependency audit (release gate)
+        run: |
+          node scripts/security-check.cjs
+          npm audit --omit=dev --audit-level=high
       - name: Load private beta signing credentials
         env:
           SIGNING_BASE64: ${{ secrets.N5_ANDROID_KEYSTORE_BASE64 }}
@@ -104,6 +108,13 @@ jobs:
           test -s android/app/build/outputs/apk/release/app-release.apk
           mkdir -p dist
           cp android/app/build/outputs/apk/release/app-release.apk dist/n5-quest-android.apk
+      - name: Antivirus scan signed release APK before publishing
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clamav clamav-freshclam
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          clamscan --infected --no-summary dist/n5-quest-android.apk
       - name: Publish beta update on GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
