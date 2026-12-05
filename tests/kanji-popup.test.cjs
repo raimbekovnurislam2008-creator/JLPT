@@ -68,3 +68,13 @@ test("Japanese inline links and modal have responsive keyboard and finger stylin
  assert.match(css,/width:min\(340px,calc\(100vw - 36px\)\)/);
  assert.ok(app.includes('${interactiveKanjiText(w[0])}'));
 });
+
+test("grammar examples preserve line breaks and expose tappable kanji",()=>{
+ const h=harness();
+ h.context.example='日本語です。<br>本をよみます。';
+ const rendered=vm.runInContext('interactiveKanjiHtml(example)',h.context);
+ assert.ok(rendered.includes("<br>"),"HTML line break remains intact");
+ assert.equal((rendered.match(/class="kanji-inline"/g)||[]).length,4);
+ assert.ok(app.includes('${interactiveKanjiHtml(t.grammar)}'));
+ assert.ok(app.includes('${interactiveKanjiHtml(t.example)}'));
+});
