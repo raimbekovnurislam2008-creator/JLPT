@@ -191,7 +191,7 @@
       // Only use the native installer, which verifies the APK and invokes Android's
       // system installation confirmation without opening GitHub or a web browser.
       if (!installer || typeof installer.installUpdate !== "function") {
-        throw new Error("Native updater not available in this installed APK");
+        throw Object.assign(new Error("Native updater not available in this installed APK"), {code:"NATIVE_UPDATER_MISSING"});
       }
       await installer.installUpdate({
         url: candidate.downloadUrl,
@@ -209,14 +209,19 @@
       render();
     }
   }
-  installer?.addListener?.("downloadProgress", event => {
-    if (!busy || statusKey !== "downloading") return;
-    const percent = Number(event?.percent);
-    if (Number.isFinite(percent)) {
-      downloadPercent = Math.max(0, Math.min(100, Math.floor(percent)));
-      render();
-    }
-  }).catch(error => console.warn("[N5 Quest] Download progress listener:", error));
+  // Native plugins can be absent in older APKs. Optional method invocation
+  // returns undefined, so attaching .catch directly used to throw TypeError
+  // before render() and button handlers ran, leaving an empty colored panel.
+  if (installer && typeof installer.addListener === "function") {
+    Promise.resolve(installer.addListener("downloadProgress", event => {
+      if (!busy || statusKey !== "downloading") return;
+      const percent = Number(event?.percent);
+      if (Number.isFinite(percent)) {
+        downloadPercent = Math.max(0, Math.min(100, Math.floor(percent)));
+        render();
+      }
+    })).catch(error => console.warn("[N5 Quest] Download progress listener:", error));
+  }
 
   check.addEventListener("click", () => checkForUpdates(true));
   install.addEventListener("click", openUpdate);
@@ -227,9 +232,11 @@
     render();
   });
   document.querySelector("#language")?.addEventListener("change", render);
-  app.addListener?.("appStateChange", event => {
-    if (event.isActive) void checkForUpdates();
-  }).catch(error => console.warn("[N5 Quest] App state listener:", error));
+  if (typeof app.addListener === "function") {
+    Promise.resolve(app.addListener("appStateChange", event => {
+      if (event.isActive) void checkForUpdates();
+    })).catch(error => console.warn("[N5 Quest] App state listener:", error));
+  }
 
   // Public helpers aid the in-repo test harness and user-initiated rechecks.
   window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease, state: () => ({ installedBuild, latestBuild: latest?.versionCode || null, busy, statusKey, lastError, checkError, checkedAt, legacyPackage }) };
