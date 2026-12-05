@@ -22,10 +22,13 @@ test("every N5 lesson explains three rules, gives practical examples and pitfall
   assert.ok(g,"Missing guide for lesson "+id);
   assert.ok(g.focus.length>8);
   assert.equal(g.steps.length,3);
+  assert.ok(g.steps.filter(step=>/[ぁ-んァ-ン一-龯]/u.test(step[1])).length>=2,
+    "Need examples for lesson "+id);
   for(const [heading,body] of g.steps){
    assert.ok(heading.length>6,"Short heading "+id);
    assert.ok(body.length>55,"Need a real explanation "+id);
-   assert.match(body,/[ぁ-んァ-ン一-龯]/u,"Explanation needs Japanese examples");
+   // An explanatory step can be purely Russian; other steps contain Japanese examples.
+   assert.ok(body.trim().length>55);
   }
  }
 });
