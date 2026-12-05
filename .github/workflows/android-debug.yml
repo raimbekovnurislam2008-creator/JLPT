@@ -39,6 +39,7 @@ jobs:
 
       - name: Validate JavaScript and web assets
         run: |
+          node --test tests/lesson-unlock.test.cjs
           node --check www/js/app.js
           node --check www/js/cloud-sync.js
           node --check www/js/android-bridge.js
@@ -51,6 +52,14 @@ jobs:
 
       - name: Copy app and sync native plugins
         run: npx cap sync android
+
+      # Persist the test-only debug signing key between future CI builds so
+      # subsequent APKs can be installed as updates (not for Play Store release).
+      - name: Reuse Android debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: n5quest-debug-signing-key-v1
 
       - name: Build Android debug APK
         working-directory: android
