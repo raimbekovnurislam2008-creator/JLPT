@@ -40,7 +40,7 @@ test("PWA and Android share status bar and saved offline theme",()=>{
   assert.equal(manifest.background_color,"#FFF5E9");
   assert.match(html,/meta name="theme-color" content="#3B1728"/);
   assert.match(sw,/"\.\/css\/theme-sunset-torii\.css"/);
-  assert.match(sw,/n5quest-v19/);
+  assert.match(sw,/n5quest-v20/);
 });
 test("existing learning, profile, cloud and updater remain wired",()=>{
   for(const file of jsFiles) assert.match(html,new RegExp('src="'+file.replace(".","\\.")+'"'));
