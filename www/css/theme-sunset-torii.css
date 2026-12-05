@@ -349,3 +349,22 @@ body .sidebar .nav-btn.active,body .sidebar .nav-btn:hover{
  background:#FFF0E5;border-radius:12px;margin:17px 0 0;padding:12px;
  font-size:12px;line-height:1.65;overflow-wrap:anywhere;
 }
+
+
+/* Real JLPT N5 learning sequence: grammar examples + reading before assessment. */
+.lesson-panel .lesson-jlpt-format{
+  background:linear-gradient(160deg,#FFFDF9,#FFF3E7);
+  padding:18px;border:1px solid #EAD3C2;border-radius:17px;
+  margin-top:20px;
+}
+.lesson-jlpt-format h3{margin-top:0;color:#773C4C}
+.lesson-jlpt-format h4{margin:19px 0 9px;color:#753247;font-size:15px}
+.lesson-jlpt-format .lesson-jlpt-passage{
+  padding:16px;margin:10px 0 14px;border-radius:12px;
+  background:#FFFBF6;border-inline-start:3px solid #E5AC78;
+  color:#4F2939;font-size:16px;line-height:2;
+  overflow-wrap:anywhere;
+}
+.lesson-jlpt-format details{margin-top:12px;background:#FFECD9;border-radius:10px;padding:10px 12px}
+.lesson-jlpt-format summary{cursor:pointer;color:#8B3B40;font-weight:800}
+.lesson-jlpt-format details p{font-size:13px;line-height:1.7}
