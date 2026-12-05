@@ -20,7 +20,7 @@ function release(code, extras = {}) {
     ...extras
   };
 }
-function harness({ native = true, build = "10001", data = [], language = "ru", appId = "com.n5quest.app.beta" } = {}) {
+function harness({ native = true, build = "10001", data = [], language = "ru", appId = "com.n5quest.app.beta", installerAvailable = true } = {}) {
   const controls = {};
   for (const id of ["#androidUpdateTitle", "#androidUpdateStatus", "#androidUpdateCheck", "#androidUpdateLater", "#androidUpdateInstall"]) {
     controls[id] = {
@@ -50,6 +50,7 @@ function harness({ native = true, build = "10001", data = [], language = "ru", a
       }
     }
   };
+  if (!installerAvailable) delete window.Capacitor.Plugins.N5QuestInstaller;
   const document = {
     querySelector(selector) {
       if (selector === ".main .topbar") return { insertAdjacentElement: () => { parentTouched = true; } };
@@ -198,4 +199,16 @@ test("current signed Beta always has a visible manual check control", async () =
   assert.match(h.controls["#androidUpdateCheck"].textContent,/Проверить обновления/);
   assert.match(h.controls["#androidUpdateStatus"].textContent,/10004/);
   assert.equal(h.controls["#androidUpdateInstall"].hidden,true);
+});
+
+test("missing native installer does not leave the Profile update panel empty", async () => {
+  const h = harness({ installerAvailable:false, data:[release(10006)] });
+  assert.equal(h.parentTouched,true);
+  assert.match(h.controls["#androidUpdateTitle"].textContent,/Обновления N5 Quest/);
+  assert.match(h.controls["#androidUpdateCheck"].textContent,/Проверить обновления/);
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.controls["#androidUpdateInstall"].hidden,false);
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/Native updater not available/);
 });
