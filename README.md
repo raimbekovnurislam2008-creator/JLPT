@@ -166,3 +166,16 @@ Selected color palette implemented as an **additive CSS theme**, `www/css/theme-
 Includes global navigation, hero, progress, course cards, quiz feedback, Profile, cloud sync, Android update panel and mobile bottom navigation. Correct/wrong quiz states remain green/red and remain distinguishable. The PWA manifest, HTML theme-color, and service-worker cache were updated to match the theme.
 
 Validate with `npm test`; `tests/sunset-torii-theme.test.cjs` checks palette, responsive layout coverage, critical app hooks and accessibility states. **No changes to `n5quest` storage, Supabase tables/auth, scoring logic, or signed APK release workflow.** Publishing a new version to installed Android Beta requires tagging the next unused signed release as documented in `ANDROID-UPDATES.md`, not installing the unsigned debug artifact over a signed Beta app.
+
+## Learning-engine improvement: randomized, answer-safe quizzes
+
+The first functional improvement after design work fixes the previously fixed answer in position **A** in N5 lesson quizzes. `www/js/app.js` now provides `shuffledQuizArray`, `prepareQuizQuestions`, and `lessonQuizQuestions`:
+
+- Each lesson attempt samples up to five words from the whole lesson rather than only its first five, with varied distractors and order. The lesson remains gated by earlier completed lessons.
+- Each practice/mixed/mock-exam choice list is shuffled **without mutating source question banks**. The correct-answer index is rebuilt from original option identity; listening/reading metadata and explanations remain attached.
+- Invalid answer indices and empty quizzes cannot accidentally award XP or pass lessons.
+- The existing 60% lesson pass threshold, XP, mistake review, cloud-progress persistence and Android updater stay unchanged.
+
+`tests/quiz-logic.test.cjs` includes dynamic tests using the **actual application functions**, checking repeated attempts, correct-answer positions, option uniqueness, exam metadata, and locked lessons. `npm test` executes these alongside the existing regression suite.
+
+A signed Android Beta or a deployed website update is still required before users receive these changes.
