@@ -247,7 +247,7 @@
       const action=control.dataset.st7SentenceAction;
       if(action==="check")checkSentence();
       if(action==="reset"){wordSession.answer=[];wordSession.feedback="";renderSentence();}
-      if(action==="next"){wordSession.index++;wordSession.answer=[];wordSession.feedback="";renderSentence();}
+      if(action==="next"){wordSession.index++;wordSession.answer=[];wordSession.feedback="";wordSession.passed=false;renderSentence();}
     }
   }
   function animateChip(from,to,done){
