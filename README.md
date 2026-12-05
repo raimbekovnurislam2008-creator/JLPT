@@ -149,3 +149,20 @@ The chosen image mockups have been translated into the **actual existing N5 Ques
 - `tests/quest-next-design.test.cjs` verifies actual progress rendering, language switching, cloud/stats refresh, and end-of-curriculum behavior.
 
 Use `npm test` to run all feature tests. Review in a web browser using `python -m http.server 8000 --directory www`. For signed Android Beta delivery, create the **next unused** `android-beta-N` tag after CI passes. Do not commit directly to `main` without approval. Existing Beta installs receive a new screen only after a signed Beta release is published, not merely from a GitHub commit.
+
+## Sunset Torii color system (web + Android)
+
+Selected color palette implemented as an **additive CSS theme**, `www/css/theme-sunset-torii.css`, loaded **after** all existing styles (including `quest-next.css`) so both Capacitor Android and the website receive the same appearance while keeping the responsive structure and working JavaScript.
+
+| Role | Hex |
+|---|---|
+| Burgundy / main text | `#3B1728` |
+| Dark rose / side navigation | `#8C3048` |
+| Torii red-orange / primary action | `#C95240` |
+| Sunset orange / highlights | `#E46F50` |
+| Golden sunset / supporting accent | `#F5B677` |
+| Warm cream / background | `#FFF5E9` |
+
+Includes global navigation, hero, progress, course cards, quiz feedback, Profile, cloud sync, Android update panel and mobile bottom navigation. Correct/wrong quiz states remain green/red and remain distinguishable. The PWA manifest, HTML theme-color, and service-worker cache were updated to match the theme.
+
+Validate with `npm test`; `tests/sunset-torii-theme.test.cjs` checks palette, responsive layout coverage, critical app hooks and accessibility states. **No changes to `n5quest` storage, Supabase tables/auth, scoring logic, or signed APK release workflow.** Publishing a new version to installed Android Beta requires tagging the next unused signed release as documented in `ANDROID-UPDATES.md`, not installing the unsigned debug artifact over a signed Beta app.
