@@ -94,3 +94,17 @@ test("lesson study and quiz prompts wire kanji lookup for every visible kanji",(
  assert.ok(app.includes("interactiveKanjiHtml(extra.passage)"));
  assert.ok(app.includes('dialog.querySelector("#kanjiInfoSpeak")'));
 });
+
+test("lesson quiz answer choices expose separate kanji lookup controls",()=>{
+ const h=harness();
+ const start=app.indexOf("function quizOptionKanjiHelp(");
+ const end=app.indexOf("function renderQuestion()",start);
+ assert.ok(start>0&&end>start);
+ vm.runInContext(app.slice(start,end),h.context);
+ const html=vm.runInContext('quizOptionKanjiHelp("日本語")',h.context);
+ assert.match(html,/quiz-kanji-help-btn/);
+ assert.equal((html.match(/quiz-kanji-help-btn/g)||[]).length,3);
+ assert.doesNotMatch(html,/onclick="answer\(/);
+ assert.ok(app.includes('quiz.lessonId?quizOptionKanjiHelp(option):""'));
+ assert.ok(css.includes(".quiz-option-row>.option"));
+});
