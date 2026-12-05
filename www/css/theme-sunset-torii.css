@@ -410,3 +410,22 @@ body .sidebar .nav-btn.active,body .sidebar .nav-btn:hover{
  .lesson-guide{padding:15px;margin-block:14px}
  .lesson-guide-step p{font-size:14px;line-height:1.9}
 }
+
+
+/* In lesson assessments, hints are separate buttons beside the answer
+   (never nested in the answer button, so consulting them cannot submit). */
+.quiz-options .quiz-option-row{display:flex;flex-direction:column;gap:5px;min-width:0}
+.quiz-options .quiz-option-row>.option{width:100%;min-width:0}
+.quiz-option-kanji-help{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.quiz-option-kanji-help .quiz-kanji-help-btn{
+ background:#FFF0E2;color:#853F50;
+ border:1px solid #E5C9B9;border-radius:10px;
+ padding:5px 9px;min-height:32px;font:inherit;font-size:12px;
+ box-shadow:none;cursor:pointer;
+}
+.quiz-option-kanji-help .quiz-kanji-help-btn:hover{
+ background:#FFE4CF;border-color:#CE9574
+}
+.quiz-option-kanji-help .quiz-kanji-help-btn:focus-visible{
+ outline:2px solid #B85E47;outline-offset:2px
+}
