@@ -28,3 +28,13 @@ test("source guard covers public assets, privileged secrets and updater integrit
  for(const word of ["publishedFiles","PRIVATE KEY","service_role","sha256","Symlink","eval"])
   assert.ok(js.includes(word),word);
 });
+
+test("signed release metadata is published after the APK release and includes SHA-256",()=>{
+ const yml=read(".github/workflows/android-beta-release.yml");
+ const publish=yml.indexOf("gh release create");
+ const manifest=yml.indexOf("node scripts/publish-android-update-manifest.cjs");
+ assert.ok(publish>=0&&manifest>publish,"Static update manifest must follow successful signed release publication");
+ const js=read("scripts/publish-android-update-manifest.cjs");
+ for(const word of ["createHash","sha256","versionCode","downloadUrl","tag_name","stage-6-android-mvp"])
+  assert.ok(js.includes(word),"Manifest generator missing "+word);
+});
