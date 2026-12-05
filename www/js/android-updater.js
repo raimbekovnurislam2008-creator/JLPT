@@ -13,7 +13,7 @@
   const capacitor = window.Capacitor;
   if (!capacitor || typeof capacitor.isNativePlatform !== "function" || !capacitor.isNativePlatform()) return;
   const app = capacitor.Plugins?.App;
-  const browser = capacitor.Plugins?.Browser;
+  const installer = capacitor.Plugins?.N5QuestInstaller;
   if (!app || typeof app.getInfo !== "function") return;
 
   const messages = {
@@ -21,21 +21,24 @@
       title: "Обновления N5 Quest", check: "Проверить", checking: "Проверяем новую версию…",
       current: "Установлена актуальная версия", available: "Доступна новая версия",
       install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Попробуй позже.",
-      instructions: "На странице выпуска скачай APK и подтверди установку. Не удаляй приложение.",
+      instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
+      downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
       openError: "Не получилось открыть страницу обновления."
     },
     en: {
       title: "N5 Quest updates", check: "Check", checking: "Checking for updates…",
       current: "Your app is up to date", available: "A new version is available",
       install: "Update", later: "Later", offline: "Unable to check for updates. Try again later.",
-      instructions: "Download the APK from the release page and confirm installation. Do not uninstall your app.",
+      instructions: "Download the update inside the app and confirm Android installation.",
+      downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
       openError: "Couldn't open the update page."
     },
     ja: {
       title: "N5 Quest 更新", check: "確認", checking: "更新を確認中…",
       current: "最新版を利用中です", available: "新しいバージョンがあります",
       install: "更新する", later: "後で", offline: "更新を確認できませんでした。後でもう一度お試しください。",
-      instructions: "リリースページから APK をダウンロードして更新してください。アプリは削除しないでください。",
+      instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
+      downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
       openError: "更新ページを開けませんでした。"
     }
   };
@@ -56,7 +59,10 @@
         ? release.assets.find(asset => asset?.name === ASSET_NAME && asset?.state === "uploaded")
         : null;
       if (!apk) return [];
-      return [{ versionCode, url: expectedPage }];
+      const downloadUrl = "https://github.com/" + REPO + "/releases/download/" + release.tag_name + "/" + ASSET_NAME;
+      const digest = /^sha256:([0-9a-f]{64})$/i.exec(String(apk.digest || ""));
+      if (apk.browser_download_url !== downloadUrl || !digest) return [];
+      return [{ versionCode, url: expectedPage, downloadUrl, sha256: digest[1] }];
     });
     options.sort((a, b) => b.versionCode - a.versionCode);
     return options[0] || null;
@@ -92,6 +98,7 @@
   let lastCheck = 0;
   let statusKey = "";
   let installedBuild = null;
+  let downloadPercent = null;
 
   const language = () => messages[document.querySelector("#language")?.value] ? document.querySelector("#language").value : "ru";
   const t = () => messages[language()];
@@ -104,10 +111,13 @@
     const key = latest ? "available" : statusKey;
     status.textContent = key === "available"
       ? m.available + " (" + latest.versionCode + "). " + m.instructions
+      : key === "downloading" ? m.downloading + (downloadPercent === null ? "" : " " + downloadPercent + "%")
       : key ? m[key] : "";
     install.hidden = !latest;
     later.hidden = !latest;
     check.disabled = busy;
+    install.disabled = busy;
+    later.disabled = busy;
   }
   async function checkForUpdates(forced = false) {
     if (busy || (!forced && Date.now() - lastCheck < CHECK_INTERVAL_MS)) return;
@@ -148,20 +158,41 @@
     }
   }
   async function openUpdate() {
-    if (!latest) return;
-    const m = t();
+    if (!latest || busy) return;
+    const candidate = latest;
+    busy = true;
+    downloadPercent = null;
+    statusKey = "downloading";
+    render();
     try {
-      if (browser && typeof browser.open === "function") {
-        await browser.open({ url: latest.url });
-      } else {
-        // For older APKs without the Browser plugin, offer a normal HTTPS link.
-        window.open(latest.url, "_blank", "noopener");
+      // Only use the native installer, which verifies the APK and invokes Android's
+      // system installation confirmation without opening GitHub or a web browser.
+      if (!installer || typeof installer.installUpdate !== "function") {
+        throw new Error("Native updater not available in this installed APK");
       }
+      await installer.installUpdate({
+        url: candidate.downloadUrl,
+        sha256: candidate.sha256,
+        versionCode: candidate.versionCode
+      });
+      statusKey = "installed";
     } catch (error) {
-      console.warn("[N5 Quest] Open update:", error);
-      status.textContent = m.openError;
+      console.warn("[N5 Quest] Install update:", error);
+      statusKey = error?.code === "INSTALL_PERMISSION_REQUIRED" ? "permission" : "downloadError";
+    } finally {
+      busy = false;
+      downloadPercent = null;
+      render();
     }
   }
+  installer?.addListener?.("downloadProgress", event => {
+    if (!busy || statusKey !== "downloading") return;
+    const percent = Number(event?.percent);
+    if (Number.isFinite(percent)) {
+      downloadPercent = Math.max(0, Math.min(100, Math.floor(percent)));
+      render();
+    }
+  }).catch(error => console.warn("[N5 Quest] Download progress listener:", error));
 
   check.addEventListener("click", () => checkForUpdates(true));
   install.addEventListener("click", openUpdate);
