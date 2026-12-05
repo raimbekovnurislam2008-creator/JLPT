@@ -188,3 +188,15 @@ A signed Android Beta or a deployed website update is still required before user
 - Regression tests: `tests/quiz-logic.test.cjs` and `tests/kanji-popup.test.cjs`. The PWA asset cache advances to `n5quest-v20`.
 
 **Release note:** this is committed to `stage-6-android-mvp`, not yet a published Android Beta. A signed release requires tagging the tested branch commit `android-beta-10009` as described in `ANDROID-UPDATES.md`. Never install an unsigned Debug APK over the signed Beta package.
+
+## JLPT N5 practice based on the official test format + XP-level fix
+
+The learning structure was reviewed against the user's JLPT **N5 Official Practice Workbook Vol. 2** (日本語能力試験 公式問題集 第二集 N5). The book includes vocabulary/kanji readings, written forms, vocabulary in context and paraphrase, grammar blanks and sentence ordering, reading comprehension and listening. **The questions in N5 Quest are original, not copied from the workbook.** This is exam-format-aligned practice, not official JLPT content or an official certification.
+
+- `www/js/n5-exam-patterns.js`: 20 original topic-aligned grammar questions and 20 short reading exercises, with four possible answers, explanations and Russian passage translations.
+- `www/js/app.js`: lesson study page now shows a grammar example and short reading with an optional explanation before the test; `lessonQuizQuestions()` mixes the new exam-style tasks with existing vocabulary meaning/reverse/reading tasks. With 5–6 words a lesson now has 17–20 questions; with 10 words it has 32.
+- `www/js/level-system.js`: the RPG learner level increases **every 250 total XP**, calculated from the existing `state.xp`. Learner level and real JLPT proficiency (N5/N4/N3) are separate.
+- `www/js/quest-next.js` plus `www/js/app.js`: the rank name, level number and progress bar use the same calculation; the saved XP, pass threshold, Supabase and Android updater are not reset or altered.
+- `tests/n5-official-format-and-level.test.cjs` validates level thresholds, localization, 20 question packs, answer keys and lesson integration. The PWA cache key was refreshed so new scripts are available offline after deployment.
+
+Shipping requires a tested signed Android Beta tag; development commits alone do not update the installed Android app.
