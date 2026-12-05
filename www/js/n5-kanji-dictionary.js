@@ -177,6 +177,7 @@ const entries={
 };
 // Kanji used by the current reading passages, grammar and lesson notes.
 Object.assign(entries,{
+"々":["どき（時々: ときどき）","знак повторения предыдущего кандзи; чтение зависит от слова","repetition mark; reading varies with the word"],
 "事":["じ・こと","дело / событие","matter / event"],
 "交":["こう・まじわる","общаться / пересекаться","intersect / associate"],
 "仕":["し・つかえる","служить / работа","serve / work"],
