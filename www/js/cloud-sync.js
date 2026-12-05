@@ -240,12 +240,20 @@
       const a = local.kanjiWriteStats[key], b = (remote.kanjiWriteStats || {})[key];
       if (!b || (a.count || 0) > (b.count || 0)) merged.kanjiWriteStats[key] = a;
     }
+    const a=local.stage7||{},b=remote.stage7||{};
+    const union=(x,y)=>[...new Set([...(Array.isArray(x)?x:[]),...(Array.isArray(y)?y:[])])];
+    merged.stage7={...a,...b,
+      kanaDone:union(a.kanaDone,b.kanaDone),
+      sentenceDone:union(a.sentenceDone,b.sentenceDone),
+      awards:union(a.awards,b.awards)
+    };
     return merged;
   }
 
   function refreshApp() {
     try {
       renderLessons();
+      window.n5QuestStage7?.mountCourse();
       renderStats();
       renderReviewHome();
       renderWeakTopics();
