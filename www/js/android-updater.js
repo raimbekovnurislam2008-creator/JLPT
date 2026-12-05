@@ -67,7 +67,7 @@
   const panel = document.createElement("section");
   panel.className = "android-update-panel";
   panel.setAttribute("aria-label", "N5 Quest updates");
-  panel.innerHTML = \`
+  panel.innerHTML = `
     <div class="android-update-text">
       <strong id="androidUpdateTitle"></strong>
       <small id="androidUpdateStatus" role="status" aria-live="polite"></small>
@@ -77,7 +77,7 @@
       <button id="androidUpdateLater" class="android-update-later" type="button" hidden></button>
       <button id="androidUpdateInstall" class="android-update-install" type="button" hidden></button>
     </div>
-  \`;
+  `;
   parent.insertAdjacentElement("afterend", panel);
   const title = panel.querySelector("#androidUpdateTitle");
   const status = panel.querySelector("#androidUpdateStatus");
