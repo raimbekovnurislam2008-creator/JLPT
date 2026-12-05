@@ -56,3 +56,10 @@ test("lesson generator combines original exam-style tasks with word practice",()
  assert.match(appSrc,/shuffledQuizArray\(\[\.\.\.questions,\.\.\.examStyle\]\)/);
  assert.ok(html.indexOf('src="js/n5-exam-patterns.js"')<html.indexOf('src="js/app.js"'));
 });
+
+test("lesson study page exposes exam examples and reading passages before the quiz",()=>{
+ assert.match(appSrc,/function lessonExamStudyHtml\(id\)/);
+ assert.match(appSrc,/lessonExamStudyHtml\(id\)/);
+ assert.match(appSrc,/lesson-jlpt-passage/);
+ assert.match(appSrc,/interactiveKanjiHtml\(passage\)/);
+});
