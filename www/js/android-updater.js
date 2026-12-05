@@ -19,7 +19,7 @@
   const messages = {
     ru: {
       title: "Обновления N5 Quest", check: "Проверить", checking: "Проверяем новую версию…",
-      current: "Установлена актуальная версия", available: "Доступна новая версия",
+      current: "Установлена актуальная версия", available: "Доступна новая версия", version: "Версия",
       install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Попробуй позже.",
       instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
       downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
@@ -27,7 +27,7 @@
     },
     en: {
       title: "N5 Quest updates", check: "Check", checking: "Checking for updates…",
-      current: "Your app is up to date", available: "A new version is available",
+      current: "Your app is up to date", available: "A new version is available", version: "Version",
       install: "Update", later: "Later", offline: "Unable to check for updates. Try again later.",
       instructions: "Download the update inside the app and confirm Android installation.",
       downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
@@ -35,7 +35,7 @@
     },
     ja: {
       title: "N5 Quest 更新", check: "確認", checking: "更新を確認中…",
-      current: "最新版を利用中です", available: "新しいバージョンがあります",
+      current: "最新版を利用中です", available: "新しいバージョンがあります", version: "バージョン",
       install: "更新する", later: "後で", offline: "更新を確認できませんでした。後でもう一度お試しください。",
       instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
       downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
@@ -99,6 +99,9 @@
   let statusKey = "";
   let installedBuild = null;
   let downloadPercent = null;
+  let lastError = "";
+  let checkError = "";
+  let checkedAt = 0;
 
   const language = () => messages[document.querySelector("#language")?.value] ? document.querySelector("#language").value : "ru";
   const t = () => messages[language()];
@@ -110,9 +113,13 @@
     install.textContent = m.install;
     const key = ["downloading", "installed", "permission", "downloadError"].includes(statusKey)
       ? statusKey : latest ? "available" : statusKey;
+    const currentBuild = Number.isSafeInteger(installedBuild) ? " · " + m.version + " " + installedBuild : "";
     status.textContent = key === "available"
-      ? m.available + " (" + latest.versionCode + "). " + m.instructions
+      ? m.available + " (" + latest.versionCode + ")" + currentBuild + ". " + m.instructions
       : key === "downloading" ? m.downloading + (downloadPercent === null ? "" : " " + downloadPercent + "%")
+      : key === "current" ? m.current + currentBuild
+      : key === "offline" ? m.offline + (checkError ? " (" + checkError + ")" : "")
+      : key === "downloadError" ? m.downloadError + (lastError ? " (" + lastError + ")" : "")
       : key ? m[key] : "";
     install.hidden = !latest;
     later.hidden = !latest;
@@ -125,6 +132,7 @@
     busy = true;
     latest = null;
     statusKey = "checking";
+    checkError = "";
     render();
     lastCheck = Date.now();
     try {
@@ -150,9 +158,12 @@
       const skipped = localStorage.getItem("n5quest-update-dismissed") || "";
       if (latest && !forced && String(latest.versionCode) === skipped) latest = null;
       statusKey = latest ? "available" : "current";
+      checkedAt = Date.now();
     } catch (error) {
       console.warn("[N5 Quest] Check for updates:", error);
+      checkError = String(error?.message || error || "").slice(0, 160);
       statusKey = "offline";
+      lastCheck = 0; // Retry automatically when returning to the app after a network error.
     } finally {
       busy = false;
       render();
@@ -163,6 +174,7 @@
     const candidate = latest;
     busy = true;
     downloadPercent = null;
+    lastError = "";
     statusKey = "downloading";
     render();
     try {
@@ -179,6 +191,7 @@
       statusKey = "installed";
     } catch (error) {
       console.warn("[N5 Quest] Install update:", error);
+      lastError = String(error?.message || error || "").slice(0, 160);
       statusKey = error?.code === "INSTALL_PERMISSION_REQUIRED" ? "permission" : "downloadError";
     } finally {
       busy = false;
@@ -209,7 +222,7 @@
   }).catch(error => console.warn("[N5 Quest] App state listener:", error));
 
   // Public helpers aid the in-repo test harness and user-initiated rechecks.
-  window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease };
+  window.n5QuestUpdater = { checkNow: () => checkForUpdates(true), latestCompatibleRelease, state: () => ({ installedBuild, latestBuild: latest?.versionCode || null, busy, statusKey, lastError, checkError, checkedAt }) };
   render();
   setTimeout(() => void checkForUpdates(), 600);
 })();
