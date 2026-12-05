@@ -372,8 +372,10 @@ function lessonQuizQuestions(lesson){
    word[0]+" — "+word[1]+" ("+correct+")."
   ]);
  }
- // Mix different question types to avoid three consecutive questions on one word.
- return shuffledQuizArray(questions);
+ // Alongside vocabulary practice, teach the original grammar and short-reading
+ // task formats modelled on the structure of the official JLPT N5 example.
+ const examStyle=window.n5QuestExamPatterns?.get(lesson.id)||[];
+ return shuffledQuizArray([...questions,...examStyle]);
 }
 function startLessonQuiz(id){
  const lesson=lessons.find(item=>item.id===id);
