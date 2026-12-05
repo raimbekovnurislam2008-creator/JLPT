@@ -129,3 +129,11 @@ Android development is tracked in `stage-6-android-mvp`. See [ANDROID-README.md]
 - [GitHub Actions Android debug APK](.github/workflows/android-debug.yml): automated debug build from this branch; artifacts available only if the workflow succeeds.
 - Hardware back button, Android-only safe-area CSS, PWA service worker suppression in native WebView, and Supabase redirect safety are included.
 - Android `https://localhost` storage is separate from browser localhost; use the same signed-in Supabase account to transfer progress. Existing `main` is unchanged.
+
+## Stage 6 — Signed Android Beta updates
+
+- [ANDROID-UPDATES.md](ANDROID-UPDATES.md) covers the one-time private signing secret configuration and the tagged-release process. APK update checking happens in `www/js/android-updater.js`.
+- Only app ID `com.n5quest.app.beta` sees update prompts. The earlier debug package `com.n5quest.app` remains installed separately.
+- Public GitHub releases must include the signed `n5-quest-android.apk` asset; users confirm installation through Android's installer.
+- Source validation: `npm test` (includes `tests/android-updater.test.cjs`).
+- Do not publish a release without a fixed signing key, successful regression tests, and a tested APK. No Android app data is intentionally cleared.
