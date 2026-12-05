@@ -264,7 +264,51 @@ function renderLessons(){
    return `<section class="path-chapter"><h3>${chapter}</h3><div class="path-lessons">${entries.join("")}</div></section>`;
  }).join("");
 }
-let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${w[0]}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${t.grammar}</p><div class="example">${t.example}</div></div><div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson")}
+// N5 kanji helper: source readings and meanings from the app's existing word banks.
+function kanjiEntry(char){
+ const found=[...extraKanji,...stage3Kanji].find(item=>item[0]===char);
+ if(found)return {reading:found[1],meaning:localizedMeaning(char,found[2])};
+ const hint=stage4KanjiHints[char];
+ if(hint)return {reading:hint[0],meaning:localizedMeaning(char,hint[1])};
+ return null;
+}
+function interactiveKanjiText(word){
+ return [...word].map(char=>{
+  if(!/\\p{Script=Han}/u.test(char))return char;
+  return `<button type="button" class="kanji-inline" lang="ja" aria-label="Kanji ${char}" onclick='showKanjiInfo(${JSON.stringify(char)},${JSON.stringify(word)})'>${char}</button>`;
+ }).join("");
+}
+function showKanjiInfo(char,contextWord=""){
+ let dialog=document.querySelector("#kanjiInfoDialog");
+ if(!dialog){
+  dialog=document.createElement("dialog");
+  dialog.id="kanjiInfoDialog";
+  dialog.className="kanji-info-dialog";
+  dialog.setAttribute("aria-labelledby","kanjiInfoTitle");
+  dialog.innerHTML=`<button type="button" class="kanji-info-close" aria-label="Close">×</button>
+   <div id="kanjiInfoTitle" class="kanji-info-char" lang="ja"></div>
+   <p class="kanji-info-label" id="kanjiInfoReadingLabel"></p><p id="kanjiInfoReading" lang="ja"></p>
+   <p class="kanji-info-label" id="kanjiInfoMeaningLabel"></p><p id="kanjiInfoMeaning"></p>
+   <p class="kanji-info-context" id="kanjiInfoContext"></p>`;
+  document.body.appendChild(dialog);
+  dialog.querySelector(".kanji-info-close").addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
+ }
+ const labels=currentLang()==="ru"?["Чтения","Значение","В слове","Пока нет в словаре"]:
+  currentLang()==="en"?["Readings","Meaning","In word","Not yet in the dictionary"]:
+  ["読み方","意味","単語","辞書にありません"];
+ const entry=kanjiEntry(char);
+ dialog.querySelector("#kanjiInfoTitle").textContent=char;
+ dialog.querySelector("#kanjiInfoReadingLabel").textContent=labels[0];
+ dialog.querySelector("#kanjiInfoReading").textContent=entry?.reading||labels[3];
+ dialog.querySelector("#kanjiInfoMeaningLabel").textContent=labels[1];
+ dialog.querySelector("#kanjiInfoMeaning").textContent=entry?.meaning||labels[3];
+ const example=lessons.flatMap(lesson=>lesson.words).find(word=>word[0]===contextWord);
+ dialog.querySelector("#kanjiInfoContext").textContent=example?
+  labels[2]+": "+example[0]+" ("+example[1]+") — "+localizedMeaning(example[0],example[2]):"";
+ if(!dialog.open)dialog.showModal();
+}
+let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${t.grammar}</p><div class="example">${t.example}</div></div><div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson")}
 let quiz=null;
 // One reusable shuffle for lesson tests, mini-tests and mock exams.
 // Each question is copied before its option order changes; shared question banks stay unchanged.
@@ -291,14 +335,40 @@ function prepareQuizQuestions(items){
  });
 }
 function lessonQuizQuestions(lesson){
- const items=shuffledQuizArray(lesson.words);
- return items.slice(0,Math.min(5,items.length)).map(word=>{
-   const correct=localizedMeaning(word[0],word[2]);
-   const distractors=shuffledQuizArray(items.filter(item=>item!==word)
-     .map(item=>localizedMeaning(item[0],item[2]))
-     .filter((answer,index,all)=>answer!==correct&&all.indexOf(answer)===index)).slice(0,3);
-   return [word[0],correct,[correct,...distractors],0,`${word[0]} (${word[1]}) — ${correct}.`];
- });
+ const words=shuffledQuizArray(lesson.words);
+ const fullBank=lessons.flatMap(item=>item.words);
+ const uniqueOptions=(correct,items)=>[correct,...shuffledQuizArray([...new Set(items.filter(item=>item&&item!==correct))]).slice(0,3)];
+ const meaning=word=>localizedMeaning(word[0],word[2]);
+ const reading=word=>word[1].split(" · ")[0].trim();
+ const lang=currentLang();
+ const prompt={
+  meaning:lang==="ru"?"Что означает":lang==="en"?"What does": "意味を選んでください",
+  reverse:lang==="ru"?"Как по-японски":lang==="en"?"Which Japanese word means": "日本語を選んでください",
+  reading:lang==="ru"?"Как читается":lang==="en"?"How is this read": "読み方を選んでください"
+ };
+ const questions=[];
+ for(const word of words){
+  const correct=meaning(word);
+  const others=fullBank.filter(item=>item!==word);
+  questions.push([
+   prompt.meaning+": "+word[0]+"?",correct,
+   uniqueOptions(correct,others.map(meaning)),0,
+   word[0]+" ("+word[1]+") — "+correct+"."
+  ]);
+  questions.push([
+   prompt.reverse+": "+correct+"?",word[0],
+   uniqueOptions(word[0],others.map(item=>item[0])),0,
+   word[0]+" ("+word[1]+") — "+correct+"."
+  ]);
+  const correctReading=reading(word);
+  questions.push([
+   prompt.reading+": "+word[0]+"?",correctReading,
+   uniqueOptions(correctReading,others.map(reading)),0,
+   word[0]+" — "+word[1]+" ("+correct+")."
+  ]);
+ }
+ // Mix different question types to avoid three consecutive questions on one word.
+ return shuffledQuizArray(questions);
 }
 function startLessonQuiz(id){
  const lesson=lessons.find(item=>item.id===id);
