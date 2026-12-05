@@ -13,4 +13,4 @@ Stage 4 prepares the existing web app for a Capacitor Android wrapper. The web/P
 3. Run `npx cap sync android` after web changes.
 4. Run `npx cap open android` and build/run from Android Studio.
 
-`capacitor.config.json` uses the current project folder as the web directory to keep the original file structure intact. Before publishing, set a production app icon, splash screen, package signing, privacy policy and Play Console metadata. Test offline storage and speech synthesis on physical Android devices.
+`capacitor.config.json` uses the shared web source directory, `www/`. Before publishing, set a production app icon, splash screen, package signing, privacy policy and Play Console metadata. Test offline storage and speech synthesis on physical Android devices.

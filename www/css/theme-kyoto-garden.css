@@ -1,0 +1,38 @@
+/* N5 Quest — Kyoto Garden / Jade & Vermilion palette (optional theme layer) */
+:root {
+ --bg:#FBF6EC;
+ --ink:#20342E;
+ --muted:#647469;
+ --purple:#25806B; /* Legacy variable name used by original app */
+ --pink:#CF654E;
+ --line:#DAE5D6;
+ --card:#FFFDF7;
+ --green:#549F73;
+ --rpg-navy:#18332D;
+ --rpg-navy2:#244D3D;
+ --rpg-accent:#25806B;
+ --rpg-coral:#CF654E;
+ --rpg-gold:#E2B665;
+}
+/* Use AFTER rpg-theme.css. This file modifies only visual styles. */
+body{background:radial-gradient(circle at 90% 0%,#E1EEDB 0,transparent 26rem),#FBF6EC;color:#20342E}
+.sidebar{background:linear-gradient(170deg,#132D27 0%,#205445 78%,#28634C 100%)}
+.brand-mark{background:linear-gradient(140deg,#F4DDAF,#99BDA1);color:#18332D}
+.sidebar .nav-btn.active{background:linear-gradient(100deg,#267A60,#4C9778);box-shadow:0 8px 22px #102E2966}
+.topbar h1,.section-head h2{color:#20342E}
+.eyebrow{color:#27735D}
+.card,.quick-card,.lesson-card,.practice-tile{background:#FFFDF7;border-color:#DAE5D6}
+.hero{background-color:#18332D}
+.hero .primary{background:linear-gradient(100deg,#E2B665,#F5D999);color:#18332D}
+.primary{background:linear-gradient(100deg,#25806B,#145C4E);color:#FFFDF7}
+.progress-fill{background:linear-gradient(90deg,#287B5F,#78BD86)!important}
+.lesson-icon,.round-icon{background:#EAF3E3;color:#145C4E}
+.quick-card:nth-child(n){background:linear-gradient(150deg,#FFFDF7 57%,#EAF3E3)!important}
+.quick-card:nth-child(3n){background:linear-gradient(150deg,#FFFDF7 57%,#FAE7D9)!important}
+.option:hover{border-color:#25806B;background:#EAF3E3}
+.option.correct{border-color:#549F73;background:#E8F4E9}
+.option.wrong{border-color:#CF654E;background:#F9E7E0}
+body .cloud-panel{background:#FFFDF7;border-color:#DAE5D6}
+body .cloud-btn{background:linear-gradient(100deg,#25806B,#145C4E)}
+body .cloud-title,body .cloud-account{color:#18332D}
+@media(max-width:680px){.rpg-mobile-nav .nav-btn.active{background:#DFEEDD;color:#145C4E}}
