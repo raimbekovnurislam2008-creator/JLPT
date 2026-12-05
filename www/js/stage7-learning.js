@@ -119,6 +119,33 @@
     return indices.length===sentence.tokens.length && indices.every((item,i)=>Number.isInteger(item)&&item===i);
   }
   let kanaSession=null,wordSession=null;
+  function milestones(snapshot){
+  const completed=new Set(snapshot?.stage7?.kanaDone||[]);
+  const finishedLessons=new Set(snapshot?.done||[]);
+  const goodMocks=(snapshot?.examHistory||[]).filter(exam=>exam?.examType==="jlpt" && Number(exam.total)>=20 && Number(exam.pct)>=80).length;
+  const kanaDone=starterGroups.filter(g=>completed.has(g.id)).length;
+  const lessonsDone=[...Array(20)].filter((_,i)=>finishedLessons.has(i+1)).length;
+  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<10?"kana":lessonsDone<20?"lesson":goodMocks<2?"mock":"review",
+    ready:kanaDone===10&&lessonsDone===20&&goodMocks>=2};
+}
+  function stage7ReadinessHTML(info){
+  const isRu=lang()==="ru",isEn=lang()==="en";
+  const title=isRu?"Твой путь к JLPT N5":isEn?"Your JLPT N5 study route":"JLPT N5 の学習ルート";
+  const labelKana=isRu?"Азбука":isEn?"Scripts":"かな";
+  const labelLesson=isRu?"Основные уроки":isEn?"Core lessons":"基礎レッスン";
+  const labelMock=isRu?"Пробники ≥80%":isEn?"Practice tests ≥80%":"練習テスト 80%以上";
+  const next={kana:isRu?"Изучать азбуку":isEn?"Study kana":"かなを勉強",lesson:isRu?"Продолжить урок":isEn?"Continue lesson":"レッスンに進む",
+    mock:isRu?"Пройти пробный экзамен":isEn?"Take practice test":"模擬試験を始める",
+    review:isRu?"Повторить слабые темы":isEn?"Review weak areas":"苦手なところを復習"};
+  const note=isRu?"Это учебные ориентиры, а не официальный прогноз балла или гарантия сдачи JLPT.":
+    isEn?"Study milestones, not a predicted official JLPT score or a pass guarantee.":
+    "学習の目安であり、公式の得点予測や合格保証ではありません。";
+  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===10)+Number(info.lessonsDone===20)+Number(info.goodMocks>=2)}/3</span></div>
+   <div class="st7-readiness-metrics"><span>${info.kanaDone===10?"✓":"○"} ${labelKana}: ${info.kanaDone}/10</span>
+    <span>${info.lessonsDone===20?"✓":"○"} ${labelLesson}: ${info.lessonsDone}/20</span>
+    <span>${info.goodMocks>=2?"✓":"○"} ${labelMock}: ${Math.min(info.goodMocks,2)}/2</span></div>
+   <p>${note}</p><button id="st7NextAction" class="primary" type="button">${next[info.next]} →</button></section>`;
+}
   function mountCourse(){
     const list=document.querySelector("#lessonList");
     if(!list)return;
@@ -135,6 +162,19 @@
       <span class="st7-kana-sample" lang="ja">${group.items.slice(0,3).map(x=>x.glyph).join(" ")}</span>
       <strong>${group.script==="hiragana"?t().hiragana:t().katakana} · ${group.number}</strong>
       <small>${data.kanaDone.includes(group.id)?"✓ "+t().done:t().study}</small></button>`).join("")}</div>`;
+    const info=milestones(state);
+    root.insertAdjacentHTML("beforeend",stage7ReadinessHTML(info));
+    root.querySelector("#st7NextAction")?.addEventListener("click",()=>{
+      if(info.next==="kana"){
+        const data=progress();
+        const next=starterGroups.findIndex(group=>!data.kanaDone.includes(group.id));
+        openKana(next<0?0:next);
+      }else if(info.next==="lesson"){
+        const nextId=[...Array(20)].findIndex((_,i)=>!(state.done||[]).includes(i+1))+1;
+        openLesson(Math.max(1,nextId));
+      }else if(info.next==="mock")startMockExam("jlpt");
+      else go("review");
+    });
     root.querySelectorAll("[data-st7-group]").forEach(button=>button.addEventListener("click",()=>openKana(Number(button.dataset.st7Group))));
   }
   function ensureKanaDialog(){
@@ -341,7 +381,7 @@
   mountCourse();
   window.n5QuestStage7={
     letters,starterGroups,sentenceSets,kanaChoices,makeSentenceSession,validSentence,
-    mountCourse,mountLesson,openKana,progress,
+    mountCourse,mountLesson,openKana,progress,milestones,
     getCurrentSentence:()=>wordSession
   };
 })();
