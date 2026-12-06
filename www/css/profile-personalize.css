@@ -118,3 +118,64 @@ html[data-theme="dark"] .auth-dialog input{background:#2E2439!important;color:#F
 html[data-theme="dark"] .rpg-mobile-nav{background:#211829F5!important;border-color:#55415C!important}
 html[data-theme="dark"] .rpg-mobile-nav .nav-btn{color:#D9C5D4!important}
 html[data-theme="dark"] .rpg-mobile-nav .nav-btn.active{background:#58354E!important;color:#FFE5D6!important}
+
+
+/* Always-visible profile edit pencil: anchored to the cover, not its text. */
+#page-profile .profile-hero{
+ position:relative;
+ isolation:isolate;
+}
+#page-profile .profile-hero #profileEditButton{
+ position:absolute!important;
+ top:14px!important;
+ right:14px!important;
+ left:auto!important;
+ bottom:auto!important;
+ z-index:20!important;
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ width:48px;
+ height:48px;
+ min-width:48px;
+ min-height:48px;
+ margin:0!important;
+ padding:0!important;
+ border:1px solid #FFFFFFBA;
+ border-radius:15px;
+ background:#FFF8F1EF!important;
+ color:#793343!important;
+ box-shadow:0 4px 15px #3313255C;
+ cursor:pointer;
+ backdrop-filter:blur(10px);
+ pointer-events:auto!important;
+}
+#page-profile .profile-hero #profileEditButton svg{
+ display:block;
+ width:23px;
+ height:23px;
+ flex:none;
+ stroke:currentColor;
+}
+#page-profile .profile-hero #profileEditButton:hover{
+ background:#FFE8D5!important;
+ transform:translateY(-1px);
+}
+#page-profile .profile-hero #profileEditButton:focus-visible{
+ outline:3px solid #D56646;
+ outline-offset:3px;
+}
+html[data-theme="dark"] #page-profile .profile-hero #profileEditButton{
+ background:#2E2336F2!important;
+ color:#FFE9F0!important;
+ border-color:#BBA1B5;
+}
+@media(max-width:700px){
+ #page-profile .profile-hero #profileEditButton{
+  top:10px!important;right:10px!important;
+  width:46px;height:46px;min-width:46px;min-height:46px;
+ }
+ #page-profile .profile-hero .profile-hero-copy{
+  padding-right:52px;
+ }
+}
