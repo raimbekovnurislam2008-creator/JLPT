@@ -20,9 +20,9 @@ function release(code, extras = {}) {
     ...extras
   };
 }
-function harness({ native = true, build = "10001", data = [], language = "ru", appId = "com.n5quest.app.beta", installerAvailable = true } = {}) {
+function harness({ native = true, build = "10001", data = [], language = "ru", appId = "com.n5quest.app.beta", installerAvailable = true, apiStatus = 200, manifest = null } = {}) {
   const controls = {};
-  for (const id of ["#androidUpdateTitle", "#androidUpdateStatus", "#androidUpdateCheck", "#androidUpdateLater", "#androidUpdateInstall"]) {
+  for (const id of ["#androidUpdateTitle", "#androidUpdateStatus", "#androidUpdateCheck", "#androidUpdateLater", "#androidUpdateInstall", "#androidUpdateReleases"]) {
     controls[id] = {
       textContent: "", hidden: false, disabled: false, listeners: {},
       addEventListener(type, handler) { this.listeners[type] = handler; }
@@ -61,7 +61,13 @@ function harness({ native = true, build = "10001", data = [], language = "ru", a
   };
   const context = {
     window, document, console,
-    fetch: async () => { fetches++; return { ok: true, json: async () => data }; },
+    fetch: async url => {
+      fetches++;
+      if (url.includes("raw.githubusercontent.com")) {
+        return manifest ? {ok:true,status:200,json:async()=>manifest} : {ok:false,status:404};
+      }
+      return {ok:apiStatus===200,status:apiStatus,json:async()=>data};
+    },
     localStorage: {
       getItem: key => memory.get(key) || null,
       setItem: (key, value) => memory.set(key, value)
@@ -211,4 +217,117 @@ test("missing native installer does not leave the Profile update panel empty", a
   await h.controls["#androidUpdateInstall"].listeners.click();
   assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
   assert.match(h.controls["#androidUpdateStatus"].textContent,/Native updater not available/);
+});
+
+test("GitHub API HTTP 403 shows official releases button rather than a dead end", async () => {
+  const h = harness({apiStatus:403});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().statusKey,"rateLimited");
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/403/);
+  await h.controls["#androidUpdateReleases"].listeners.click();
+  assert.equal(h.opened,"https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
+});
+test("private GitHub repo HTTP 404 offers a signed-in manual update path without a misleading network error", async () => {
+  const h = harness({apiStatus:404,build:"10014"});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().statusKey, "privateRepo");
+  assert.equal(h.window.n5QuestUpdater.state().installedBuild, 10014);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true, "Never install an unverified APK");
+  assert.equal(h.controls["#androidUpdateReleases"].hidden, false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /GitHub.*HTTP 404.*закрытого репозитория/);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /не удаляй приложение/i);
+  assert.doesNotMatch(h.controls["#androidUpdateStatus"].textContent, /Update API HTTP 404/);
+  await h.controls["#androidUpdateReleases"].listeners.click();
+  assert.equal(h.opened, "https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
+  assert.equal(h.installs.length, 0);
+});
+
+test("private repo error is translated into English and Japanese", async () => {
+  for (const language of ["en","ja"]) {
+    const h=harness({apiStatus:404,language});
+    await h.window.n5QuestUpdater.checkNow();
+    assert.equal(h.window.n5QuestUpdater.state().statusKey,"privateRepo");
+    assert.match(h.controls["#androidUpdateStatus"].textContent,/404/);
+    assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+  }
+});
+
+test("verified static update manifest avoids GitHub API and securely installs APK", async () => {
+  const manifest={
+    versionCode:10013,tag_name:"android-beta-10013",
+    html_url:base+"android-beta-10013",
+    downloadUrl:assetBase+"android-beta-10013/n5-quest-android.apk",
+    sha256:digest
+  };
+  const h=harness({manifest,apiStatus:403,build:"10012"});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().latestBuild,10013);
+  assert.equal(h.fetches,1,"API is not contacted when valid manifest is available");
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,false,"Manual recovery link is always visible");
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.equal(h.installs[0].sha256,digest);
+});
+test("forged or incomplete static manifest is ignored and no unverified APK installs", async () => {
+ const manifest={versionCode:10013,tag_name:"android-beta-10013",
+  html_url:"https://attacker.example/evil",downloadUrl:assetBase+"android-beta-10013/n5-quest-android.apk",
+  sha256:digest};
+ const h=harness({manifest,apiStatus:403});
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.controls["#androidUpdateInstall"].hidden,true);
+ assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+});
+test("when manifest version is installed no repeated API requests are needed",async()=>{
+ const manifest={versionCode:10013,tag_name:"android-beta-10013",
+  html_url:base+"android-beta-10013",
+  downloadUrl:assetBase+"android-beta-10013/n5-quest-android.apk",
+  sha256:digest};
+ const h=harness({build:"10013",manifest,apiStatus:403});
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
+ assert.equal(h.fetches,1);
+});
+
+test("network error keeps the official releases button visible for manual recovery",async()=>{
+ const h=harness({apiStatus:503});
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"offline");
+ assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+ assert.match(h.controls["#androidUpdateStatus"].textContent,/релизы/);
+ await h.controls["#androidUpdateReleases"].listeners.click();
+ assert.equal(h.opened,"https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
+});
+test("manual release button remains visible even after a successful up-to-date check",async()=>{
+ const h=harness({build:"10015",manifest:{
+  versionCode:10015,tag_name:"android-beta-10015",
+  html_url:base+"android-beta-10015",
+  downloadUrl:assetBase+"android-beta-10015/n5-quest-android.apk",
+  sha256:digest
+ }});
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
+ assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+ assert.equal(h.fetches,1,"Use verified manifest without redundant API call");
+});
+test("both update endpoints have independent bounded timeouts",()=>{
+ assert.match(script,/async function fetchBounded\(/);
+ assert.match(script,/async function getInstalledInfo\(/);
+ assert.match(script,/fetchBounded\(MANIFEST_URL/);
+ assert.match(script,/fetchBounded\(RELEASES_API/);
+ assert.doesNotMatch(script,/controller\.signal,\n\s*cache:/);
+});
+
+test("persistent official releases link is part of profile even when updater fails to initialize",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../www/index.html"),"utf8");
+ const style=fs.readFileSync(path.join(__dirname,"../www/css/profile-personalize.css"),"utf8");
+ assert.match(html,/class="profile-updates-manual-link"/);
+ assert.match(html,/href="https:\/\/github\.com\/raimbekovnurislam2008-creator\/JLPT\/releases"/);
+ assert.match(style,/\.profile-updates-manual-link/);
+});
+test("legacy-package status never leaves the update check stuck busy",async()=>{
+ const h=harness({appId:"com.n5quest.app"});
+ await h.window.n5QuestUpdater.checkNow();
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().busy,false);
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"legacy");
 });

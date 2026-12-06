@@ -1,0 +1,195 @@
+/* N5 Quest editable profile & themes — added after Sunset Torii and Stage 7 */
+.profile-edit-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;padding:10px 15px;min-height:42px;border-radius:12px;border:1px solid #FFE1C6;background:#FFF3E8;color:#873C49;cursor:pointer;font:700 13px Manrope,system-ui,sans-serif;box-shadow:0 3px 10px #38102225}
+.profile-edit-button:hover{background:#FFDECB}
+.profile-hero{--profile-cover:url("../assets/anime/journey-fuji-sakura.webp");background:linear-gradient(115deg,#57213AB9,#A54943A1),var(--profile-cover) center/cover!important;}
+.quest-account-cover{--profile-cover:url("../assets/anime/journey-fuji-sakura.webp");background:linear-gradient(0deg,#9E4E3659,#B5464622),var(--profile-cover) center/cover!important;}
+.profile-avatar,.quest-account-main img{object-fit:cover;object-position:center;}
+.profile-theme-row{margin-top:12px;padding:15px 0 3px;border-top:1px solid #E8C7B8;display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;}
+.profile-theme-row>strong{color:#673248;font-size:13px}
+.profile-theme-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.profile-theme-buttons button{border-radius:11px;border:1px solid #E8C6B1;background:#FFF2E5;color:#74384A;min-height:40px;padding:8px 12px;font:700 12px Manrope,system-ui,sans-serif;cursor:pointer}
+.profile-theme-buttons button[aria-pressed="true"]{background:#C95240;color:#FFF;border-color:#C95240;box-shadow:0 3px 10px #C9524038}
+#homePersonalGreeting{margin:0 0 9px;color:#8E3B48;font-size:14px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.profile-personalize-dialog{width:min(620px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:1px solid #E6C5AE;border-radius:22px;background:#FFFCF8;color:#532C3D;padding:22px;box-shadow:0 25px 70px #30142665;}
+.profile-personalize-dialog::backdrop{background:#281423AD;backdrop-filter:blur(4px)}
+.personalize-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.personalize-head h2{margin:0;font-size:21px;color:#763447}
+.personalize-head button{border:1px solid #E4C4B0;background:#FFF0E4;color:#78394C;border-radius:50%;height:40px;width:40px;min-height:40px;font-size:23px;cursor:pointer}
+.personalize-label{display:block;font-size:13px;font-weight:750;margin:17px 0 0}
+.personalize-label span{display:block;margin-bottom:7px}
+.personalize-label input{display:block;box-sizing:border-box;width:100%;min-height:45px;border-radius:10px;border:1px solid #E4C7B6;background:#FFF9F4;color:#532C3D;font:inherit;padding:10px 12px}
+.profile-personalize-dialog h3{font-size:15px;color:#7B3B4C;margin:21px 0 10px}
+.personalize-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.personalize-choice{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;background:#FFF2E5;border:2px solid transparent;border-radius:13px;padding:7px;color:#6F3C4D;cursor:pointer;min-height:90px}
+.personalize-choice[aria-pressed="true"]{border-color:#C95240;background:#FFE3D2}
+.personalize-choice img{width:100%;height:60px;border-radius:10px;object-fit:cover}
+.personalize-choice small{font-size:10px;font-weight:700;overflow-wrap:anywhere}
+.personalize-covers .personalize-choice img{height:50px}
+.personalize-upload{display:block;margin-top:11px;padding:10px 12px;background:#FFF4EA;border:1px dashed #DFAC94;border-radius:12px;font-size:12px;font-weight:700;color:#723D50;cursor:pointer}
+.personalize-upload input{display:block;width:100%;margin-top:8px;font-size:12px;max-width:100%}
+.personalize-note{font-size:11px;color:#866475;margin:11px 0;line-height:1.6}
+#personalizeError{font-size:12px;color:#C04447;min-height:18px;font-weight:700}
+.personalize-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.personalize-actions button{min-height:45px;padding:11px 17px;border-radius:11px;cursor:pointer;font-weight:800}
+.personalize-cancel{border:1px solid #E7CCBC;background:#FFF3E8;color:#743D50}
+.profile-personalize-dialog button:focus-visible,.profile-theme-row button:focus-visible,.profile-edit-button:focus-visible{outline:3px solid #B95B45;outline-offset:3px}
+@media(max-width:600px){.profile-personalize-dialog{padding:15px}.personalize-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-hero .profile-edit-button{width:max-content;max-width:100%}}
+
+/* Dark mode changes actual content surfaces, not only the page background. */
+html[data-theme="dark"]{color-scheme:dark;
+ --bg:#1A1425;--card:#282134;--ink:#F4DFE9;--muted:#C3AFC4;--line:#63465D;
+ --quest-ink:#F4DFE9;--quest-muted:#C3AFC4;--quest-surface:#282134;
+ --quest-lavender:#322438;--quest-line:#63465D;--quest-deep:#170F25;
+ --kyoto-paper:#282134;--kyoto-forest:#E8CDDD;--rpg-navy:#1A1425;
+}
+html[data-theme="dark"] body{background:#1A1425!important;color:#F4DFE9!important}
+html[data-theme="dark"] body::before{background:radial-gradient(ellipse at 75% 4%,#5A2F4C60,transparent 46%),radial-gradient(ellipse at 10% 83%,#34305460,transparent 44%);}
+html[data-theme="dark"] .main{background:transparent!important;color:#F4DFE9}
+html[data-theme="dark"] .sidebar{background:linear-gradient(160deg,#151120,#21182D,#3E263C)!important}
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .quest-overview-card,
+html[data-theme="dark"] .quest-story-panel,
+html[data-theme="dark"] .quest-next-lesson,
+html[data-theme="dark"] .quest-study-skills,
+html[data-theme="dark"] .quest-rewards,
+html[data-theme="dark"] .profile-settings-card,
+html[data-theme="dark"] #page-profile .profile-settings-card,
+html[data-theme="dark"] .lesson-panel,
+html[data-theme="dark"] .quiz-panel,
+html[data-theme="dark"] #page-quiz .quiz-panel,
+html[data-theme="dark"] .practice-panel,
+html[data-theme="dark"] .progress-card,
+html[data-theme="dark"] .grammar-card,
+html[data-theme="dark"] .review-card,
+html[data-theme="dark"] .writing-panel,
+html[data-theme="dark"] .lesson-section,
+html[data-theme="dark"] .lesson-guide,
+html[data-theme="dark"] .lesson-jlpt-format,
+html[data-theme="dark"] .st7-path,
+html[data-theme="dark"] .st7-sentence,
+html[data-theme="dark"] .st7-readiness,
+html[data-theme="dark"] .st7-home-start,
+html[data-theme="dark"] .st7-dialog,
+html[data-theme="dark"] .profile-personalize-dialog,
+html[data-theme="dark"] .kanji-info-dialog{background:#282134!important;border-color:#61475E!important;color:#F5E4EB!important;box-shadow:0 8px 24px #05030B33;}
+html[data-theme="dark"] .quest-rank{background:linear-gradient(130deg,#392740,#302237)!important}
+html[data-theme="dark"] .topbar h1,
+html[data-theme="dark"] .topbar .eyebrow,
+html[data-theme="dark"] .quest-panel-heading h3,
+html[data-theme="dark"] .quest-continue-copy strong,
+html[data-theme="dark"] .quest-account-main strong,
+html[data-theme="dark"] .quest-mastery-list strong,
+html[data-theme="dark"] .quest-rank-top strong,
+html[data-theme="dark"] .quest-rank-tiles strong,
+html[data-theme="dark"] .quest-story-step strong,
+html[data-theme="dark"] .profile-card-header h3,
+html[data-theme="dark"] .profile-setting-action strong,
+html[data-theme="dark"] .lesson-panel h2,
+html[data-theme="dark"] .lesson-panel h3,
+html[data-theme="dark"] .quiz-panel h2,
+html[data-theme="dark"] .grammar-card strong,
+html[data-theme="dark"] .st7-sentence h3,
+html[data-theme="dark"] .st7-path h3,
+html[data-theme="dark"] .lesson-guide-step h4,
+html[data-theme="dark"] .profile-personalize-dialog h2,
+html[data-theme="dark"] .profile-personalize-dialog h3{color:#F7E2EF!important;}
+html[data-theme="dark"] :is(.quest-continue-copy>span,.quest-mastery-list>div,.quest-rank-caption,.quest-rank-top small,.quest-continue-copy small,.quest-story-step small,.muted,.st7-path p,.lesson-guide-step p,.st7-readiness p,.profile-setting-copy small,.profile-hero-copy p){color:#C4AFC0!important}
+html[data-theme="dark"] :is(.quest-story-step,.quest-continue-tile,.quest-skills-grid button,.quest-rank-tiles>div,.quest-reward-items>span,.quest-inline-link,.quest-rank-track,.top-stats .stat,.st7-answer-slots,.st7-wordbank,.st7-slot,.st7-chip,.st7-kana-group,.st7-translate,.st7-kana-study-item,.st7-option,.st7-readiness-metrics span,.profile-theme-buttons button,.profile-edit-button,.profile-setting-action,.personalize-choice,.personalize-upload,.personalize-cancel,.personalize-label input){background:#392A40!important;border-color:#695169!important;color:#F5E1EC!important}
+html[data-theme="dark"] .profile-theme-buttons button[aria-pressed="true"],
+html[data-theme="dark"] .personalize-choice[aria-pressed="true"]{background:#A34D62!important;border-color:#E99C81!important;color:#fff!important}
+html[data-theme="dark"] :is(.lesson-jlpt-passage,.lesson-guide-step,.lesson-panel .example,.quiz-options .option,.quiz-panel .quiz-options .option,.quiz-q,.quiz-prompt,.kanji-inline,.personalize-label input){color:#F5E1EC!important}
+html[data-theme="dark"] :is(.quiz-options .option,#page-quiz .quiz-options .option,.lesson-panel .example,.lesson-jlpt-passage,.profile-update-fallback,#profileUpdateHost .profile-update-fallback){background:#372940!important;border-color:#70556B!important;color:#F2E3EC!important}
+html[data-theme="dark"] .quiz-options .option.correct{background:#244B3A!important;color:#E7FFEF!important;border-color:#4DA17D!important}
+html[data-theme="dark"] .quiz-options .option.wrong{background:#59303B!important;color:#FFE5E5!important;border-color:#C7737D!important}
+html[data-theme="dark"] #page-home .hero-copy{background:#291B2AF0!important}
+html[data-theme="dark"] #page-home .hero h2{color:#FFE4EA!important}
+html[data-theme="dark"] #page-home .hero p{color:#EDC9D9!important}
+html[data-theme="dark"] #homePersonalGreeting{color:#FFC6AA!important}
+html[data-theme="dark"] #profileCloudHost .cloud-panel,
+html[data-theme="dark"] #profileUpdateHost .android-update-panel,
+html[data-theme="dark"] #profileUpdateHost .profile-update-fallback{background:#32253D!important;border-color:#72536F!important;color:#F5E4EC!important}
+html[data-theme="dark"] .cloud-title,
+html[data-theme="dark"] .cloud-account,
+html[data-theme="dark"] .cloud-status,
+html[data-theme="dark"] #profileUpdateHost .android-update-text strong,
+html[data-theme="dark"] #profileUpdateHost .android-update-text small{color:#F3DEE9!important}
+html[data-theme="dark"] .auth-dialog,
+html[data-theme="dark"] .auth-dialog input{background:#2E2439!important;color:#F5E4EC!important;border-color:#705A76!important}
+html[data-theme="dark"] .rpg-mobile-nav{background:#211829F5!important;border-color:#55415C!important}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn{color:#D9C5D4!important}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn.active{background:#58354E!important;color:#FFE5D6!important}
+
+
+/* Always-visible profile edit pencil: anchored to the cover, not its text. */
+#page-profile .profile-hero{
+ position:relative;
+ isolation:isolate;
+}
+#page-profile .profile-hero #profileEditButton{
+ position:absolute!important;
+ top:14px!important;
+ right:14px!important;
+ left:auto!important;
+ bottom:auto!important;
+ z-index:20!important;
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ width:48px;
+ height:48px;
+ min-width:48px;
+ min-height:48px;
+ margin:0!important;
+ padding:0!important;
+ border:1px solid #FFFFFFBA;
+ border-radius:15px;
+ background:#FFF8F1EF!important;
+ color:#793343!important;
+ box-shadow:0 4px 15px #3313255C;
+ cursor:pointer;
+ backdrop-filter:blur(10px);
+ pointer-events:auto!important;
+}
+#page-profile .profile-hero #profileEditButton svg{
+ display:block;
+ width:23px;
+ height:23px;
+ flex:none;
+ stroke:currentColor;
+}
+#page-profile .profile-hero #profileEditButton:hover{
+ background:#FFE8D5!important;
+ transform:translateY(-1px);
+}
+#page-profile .profile-hero #profileEditButton:focus-visible{
+ outline:3px solid #D56646;
+ outline-offset:3px;
+}
+html[data-theme="dark"] #page-profile .profile-hero #profileEditButton{
+ background:#2E2336F2!important;
+ color:#FFE9F0!important;
+ border-color:#BBA1B5;
+}
+@media(max-width:700px){
+ #page-profile .profile-hero #profileEditButton{
+  top:10px!important;right:10px!important;
+  width:46px;height:46px;min-width:46px;min-height:46px;
+ }
+ #page-profile .profile-hero .profile-hero-copy{
+  padding-right:52px;
+ }
+}
+
+/* Always-available recovery link, even if the Android updater cannot initialize. */
+.profile-updates-manual-link{
+ display:inline-flex;align-items:center;gap:8px;
+ min-height:42px;padding:10px 13px;margin:12px 0 3px;
+ border:1px solid #E9C5B0;border-radius:12px;
+ background:#FFF2E5;color:#8A3F4D;font-size:13px;
+ font-weight:750;text-decoration:none;line-height:1.45;
+}
+.profile-updates-manual-link:hover{background:#FFE6D2}
+.profile-updates-manual-link:focus-visible{outline:3px solid #C85E43;outline-offset:3px}
+html[data-theme="dark"] .profile-updates-manual-link{
+ color:#FFE2E8;background:#3C2C42;border-color:#825E79
+}

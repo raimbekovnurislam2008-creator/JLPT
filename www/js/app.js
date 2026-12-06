@@ -263,18 +263,204 @@ function renderLessons(){
    });
    return `<section class="path-chapter"><h3>${chapter}</h3><div class="path-lessons">${entries.join("")}</div></section>`;
  }).join("");
+ if(typeof window!=="undefined") window.n5QuestStage7?.mountCourse();
 }
-let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${w[0]}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${t.grammar}</p><div class="example">${t.example}</div></div><div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson")}
+// N5 kanji helper: source readings and meanings from the app's existing word banks.
+function kanjiEntry(char){
+ const found=[...extraKanji,...stage3Kanji].find(item=>item[0]===char);
+ if(found)return {reading:found[1],meaning:localizedMeaning(char,found[2])};
+ const supplemental=window.n5QuestKanjiDictionary?.get(char,currentLang());
+ if(supplemental)return supplemental;
+ const hint=stage4KanjiHints[char];
+ if(hint)return {reading:hint[0],meaning:localizedMeaning(char,hint[1])};
+ return null;
+}
+function interactiveKanjiText(word){
+ return [...word].map(char=>{
+  if(!/\p{Script=Han}/u.test(char))return char;
+  return `<button type="button" class="kanji-inline" lang="ja" aria-label="Kanji ${char}" onclick='showKanjiInfo(${JSON.stringify(char)},${JSON.stringify(word)})'>${char}</button>`;
+ }).join("");
+}
+function interactiveKanjiHtml(html){
+ // Lesson grammar/examples may include <br>; keep markup while making text tappable.
+ return String(html).split(/(<[^>]*>)/g).map(chunk=>
+  chunk.startsWith("<")?chunk:interactiveKanjiText(chunk)).join("");
+}
+function showKanjiInfo(char,contextWord=""){
+ let dialog=document.querySelector("#kanjiInfoDialog");
+ if(!dialog){
+  dialog=document.createElement("dialog");
+  dialog.id="kanjiInfoDialog";
+  dialog.className="kanji-info-dialog";
+  dialog.setAttribute("aria-labelledby","kanjiInfoTitle");
+  dialog.innerHTML=`<button type="button" class="kanji-info-close" aria-label="Close">×</button>
+   <div id="kanjiInfoTitle" class="kanji-info-char" lang="ja"></div>
+   <p class="kanji-info-label" id="kanjiInfoReadingLabel"></p><p id="kanjiInfoReading" lang="ja"></p>
+   <p class="kanji-info-label" id="kanjiInfoMeaningLabel"></p><p id="kanjiInfoMeaning"></p>
+   <p class="kanji-info-context" id="kanjiInfoContext"></p>
+   <p class="kanji-info-note" id="kanjiInfoNote"></p>
+   <button type="button" class="kanji-info-speak" id="kanjiInfoSpeak">▶</button>`;
+  document.body.appendChild(dialog);
+  dialog.querySelector(".kanji-info-close").addEventListener("click",()=>dialog.close());
+  dialog.querySelector("#kanjiInfoSpeak").addEventListener("click",()=>speak(dialog.dataset.speakText||dialog.querySelector("#kanjiInfoTitle").textContent));
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
+ }
+ const labels=currentLang()==="ru"?["Чтения","Значение","В слове","Пока нет в словаре"]:
+  currentLang()==="en"?["Readings","Meaning","In word","Not yet in the dictionary"]:
+  ["読み方","意味","単語","辞書にありません"];
+ const entry=kanjiEntry(char);
+ dialog.querySelector("#kanjiInfoTitle").textContent=char;
+ dialog.querySelector("#kanjiInfoReadingLabel").textContent=labels[0];
+ dialog.querySelector("#kanjiInfoReading").textContent=entry?.reading||labels[3];
+ dialog.querySelector("#kanjiInfoMeaningLabel").textContent=labels[1];
+ dialog.querySelector("#kanjiInfoMeaning").textContent=entry?.meaning||labels[3];
+ const example=lessons.flatMap(lesson=>lesson.words).find(word=>
+  word[0].includes(char)&&(contextWord===word[0]||String(contextWord).includes(word[0])));
+ const fallbackExample=example||[...extraVocab,...stage3Vocab].find(word=>
+  word[0].includes(char)&&(contextWord===word[0]||String(contextWord).includes(word[0])));
+ const wordInContext=fallbackExample || [...lessons.flatMap(lesson=>lesson.words),...extraVocab,...stage3Vocab].find(word=>word[0].includes(char));
+ dialog.querySelector("#kanjiInfoContext").textContent=wordInContext?
+  labels[2]+": "+wordInContext[0]+" ("+wordInContext[1].split(" · ")[0]+") — "+localizedMeaning(wordInContext[0],wordInContext[2]):"";
+ const note=currentLang()==="ru"?"У одного кандзи бывает несколько чтений; в слове они могут отличаться.":
+   currentLang()==="en"?"One kanji may have several readings. The reading depends on the word.":
+   "漢字の読み方は単語によって変わります。";
+ dialog.querySelector("#kanjiInfoNote").textContent=note;
+ dialog.querySelector("#kanjiInfoSpeak").textContent=currentLang()==="ru"?"▶ Произнести":
+   currentLang()==="en"?"▶ Listen":"▶ 読み上げ";
+ dialog.dataset.speakText=wordInContext?.[0]||char;
+ if(!dialog.open)dialog.showModal();
+}
+function lessonGuideHtml(id){
+ const guide=window.n5QuestLessonGuides?.get(id);
+ if(!guide)return "";
+ const isRu=currentLang()==="ru",isEn=currentLang()==="en";
+ const title=isRu?"Подробное объяснение":isEn?"Step-by-step explanation":"くわしい説明";
+ const intro=isRu?"Разбираем правило, применение и типичные ошибки перед тестом.":
+  isEn?"Study the rule, usage, and common mistakes before the quiz.":
+  "テストの前にルールと例を確認しましょう。";
+ return `<section class="lesson-section lesson-guide" aria-label="${title}">
+  <h3>📖 ${title}</h3><p class="muted">${intro}</p>
+  ${guide.steps.map((step,index)=>`<div class="lesson-guide-step">
+   <h4>${index+1}. ${step[0]}</h4>
+   <p>${interactiveKanjiHtml(step[1])}</p>
+  </div>`).join("")}
+ </section>`;
+}
+function lessonExamStudyHtml(id){
+ const samples=window.n5QuestExamPatterns?.get(id)||[];
+ if(samples.length<2)return "";
+ const language=currentLang();
+ const texts=language==="en"?["JLPT N5 exam formats","Grammar example","Reading practice","Explanation","Read the passage and find the answer."]:
+  language==="ja"?["JLPT N5 の出題形式","文法の例","読解の練習","解説","文章を読んで答えを探しましょう。"]:
+  ["Форматы заданий JLPT N5","Пример по грамматике","Короткий текст для чтения","Объяснение","Прочитай текст и найди ответ на вопрос."];
+ const [grammar,reading]=samples;
+ const passage=reading[5]?.passage||"";
+ const question=reading[0].split("\n\n").at(-1);
+ return `<section class="lesson-section lesson-jlpt-format">
+  <h3>${texts[0]}</h3>
+  <p class="muted">${texts[1]}</p>
+  <div class="example">${interactiveKanjiHtml(grammar[0])}</div>
+  <p><strong>${grammar[1]}</strong> — ${interactiveKanjiHtml(grammar[4])}</p>
+  <h4>${texts[2]}</h4>
+  <p class="muted">${texts[4]}</p>
+  <blockquote lang="ja" class="lesson-jlpt-passage">${interactiveKanjiHtml(passage)}</blockquote>
+  <p lang="ja">${interactiveKanjiHtml(question)}</p>
+  <details><summary>${texts[3]}</summary><p>${reading[5]?.translation||""}</p><p>${reading[4]}</p></details>
+ </section>`;
+}
+let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonGuideHtml(id)}${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson");window.n5QuestStage7?.mountLesson(id)}
 let quiz=null;
-function startLessonQuiz(id){let l=lessons.find(x=>x.id===id);let qs=l.words.slice(0,5).map((w,i)=>{let choices=l.words.filter(x=>x!==w).slice(0,3).map(x=>localizedMeaning(x[0],x[2]));let correct=localizedMeaning(w[0],w[2]);let opts=[correct,...choices];return [w[0],correct,opts,0,`${w[0]} (${w[1]}) — ${correct}.`]});startCustomQuiz(qs,`${currentLang()==='ru'?'Урок':currentLang()==='ja'?'レッスン':'Lesson'} ${id}: ${localizedLesson(l).title}`,id,'vocab')}
-function startCustomQuiz(qs,title,lessonId=null,skill="mixed"){quiz={qs,index:0,score:0,answered:false,title,lessonId,skill,wrong:[]};renderQuestion();go("quiz")}
+// One reusable shuffle for lesson tests, mini-tests and mock exams.
+// Each question is copied before its option order changes; shared question banks stay unchanged.
+function shuffledQuizArray(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+function prepareQuizQuestions(items){
+ return items.map(question=>{
+   const q=[...question],options=Array.isArray(q[2])?[...q[2]]:[];
+   const correctIndex=Number(q[3]);
+   if(!Number.isInteger(correctIndex)||correctIndex<0||correctIndex>=options.length)
+     throw new Error("Quiz question has an invalid correct answer index");
+   const correct=options[correctIndex];
+   const pairs=shuffledQuizArray(options.map((answer,index)=>({answer,correct:index===correctIndex})));
+   q[2]=pairs.map(pair=>pair.answer);
+   q[3]=pairs.findIndex(pair=>pair.correct);
+   q[1]=correct;
+   return q;
+ });
+}
+function lessonQuizQuestions(lesson){
+ const words=shuffledQuizArray(lesson.words);
+ const fullBank=lessons.flatMap(item=>item.words);
+ const uniqueOptions=(correct,items)=>[correct,...shuffledQuizArray([...new Set(items.filter(item=>item&&item!==correct))]).slice(0,3)];
+ const meaning=word=>localizedMeaning(word[0],word[2]);
+ const reading=word=>word[1].split(" · ")[0].trim();
+ const lang=currentLang();
+ const prompt={
+  meaning:lang==="ru"?"Что означает":lang==="en"?"What does": "意味を選んでください",
+  reverse:lang==="ru"?"Как по-японски":lang==="en"?"Which Japanese word means": "日本語を選んでください",
+  reading:lang==="ru"?"Как читается":lang==="en"?"How is this read": "読み方を選んでください"
+ };
+ const questions=[];
+ for(const word of words){
+  const correct=meaning(word);
+  const others=fullBank.filter(item=>item!==word);
+  questions.push([
+   prompt.meaning+": "+word[0]+"?",correct,
+   uniqueOptions(correct,others.map(meaning)),0,
+   word[0]+" ("+word[1]+") — "+correct+"."
+  ]);
+  questions.push([
+   prompt.reverse+": "+correct+"?",word[0],
+   uniqueOptions(word[0],others.map(item=>item[0])),0,
+   word[0]+" ("+word[1]+") — "+correct+"."
+  ]);
+  const correctReading=reading(word);
+  questions.push([
+   prompt.reading+": "+word[0]+"?",correctReading,
+   uniqueOptions(correctReading,others.map(reading)),0,
+   word[0]+" — "+word[1]+" ("+correct+")."
+  ]);
+ }
+ // Alongside vocabulary practice, teach the original grammar and short-reading
+ // task formats modelled on the structure of the official JLPT N5 example.
+ const examStyle=window.n5QuestExamPatterns?.get(lesson.id)||[];
+ return shuffledQuizArray([...questions,...examStyle]);
+}
+function startLessonQuiz(id){
+ const lesson=lessons.find(item=>item.id===id);
+ if(!lesson||!isLessonUnlocked(lessons.indexOf(lesson)))return;
+ const questions=lessonQuizQuestions(lesson);
+ if(!questions.length)return;
+ const title=`${currentLang()==='ru'?'Урок':currentLang()==='ja'?'レッスン':'Lesson'} ${id}: ${localizedLesson(lesson).title}`;
+ startCustomQuiz(questions,title,id,'vocab');
+}
+function startCustomQuiz(qs,title,lessonId=null,skill="mixed"){
+ if(!Array.isArray(qs)||!qs.length)return;
+ quiz={qs:prepareQuizQuestions(qs),index:0,score:0,answered:false,title,lessonId,skill,wrong:[]};
+ renderQuestion();
+ go("quiz");
+}
+function quizOptionKanjiHelp(option){
+ const chars=[...new Set([...String(option)].filter(char=>/\p{Script=Han}/u.test(char)))];
+ if(!chars.length)return "";
+ const label=currentLang()==="ru"?"Подсказка кандзи":currentLang()==="en"?"Kanji hint":"漢字ヒント";
+ return `<div class="quiz-option-kanji-help" aria-label="${label}">
+  ${chars.map(char=>`<button type="button" class="quiz-kanji-help-btn" onclick='showKanjiInfo(${JSON.stringify(char)},${JSON.stringify(String(option))})' aria-label="${label}: ${char}">${char} ?</button>`).join("")}
+ </div>`;
+}
 function renderQuestion(){
  const question=quiz.qs[quiz.index], extra=question[5]||{};
  const mode=extra.passage?"reading":extra.audio?"listening":quiz.exam?"exam":quiz.skill;
  const total=quiz.qs.length;
  const position=quiz.index+1;
  const progress=quiz.index/total*100;
- const passage=extra.passage?`<article class="reading-passage" lang="ja">${extra.passage}</article>`:"";
+ const passage=extra.passage?`<article class="reading-passage" lang="ja">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95">0.95×</option><option value="1.08">1.08×</option></select></label>
@@ -282,13 +468,14 @@ function renderQuestion(){
    <p id="listeningScript" class="listening-script" lang="ja" hidden>${extra.audio}</p>
  </div>`:"";
  const prompt=extra.passage?question[0].split("\n\n").at(-1):question[0];
- const displayPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
+ const formattedPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
+ const displayPrompt=quiz.lessonId?interactiveKanjiHtml(formattedPrompt):formattedPrompt;
  $("#quizContent").innerHTML=`<div class="quiz-panel quiz-${mode}${quiz.exam?" quiz-exam":""}">
    <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p></div>${quiz.exam?`<div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div>`:""}</header>
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
    <div class="quiz-layout">${passage}<div class="quiz-task">${player}
      <div class="quiz-q"><span class="quiz-prompt">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
-     <div class="quiz-options">${question[2].map((option,index)=>`<button class="option" type="button" onclick="answer(${index})">${option}</button>`).join("")}</div>
+     <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
      <div id="feedback" role="status" aria-live="polite"></div>
      <div class="quiz-footer"><span class="muted">+5 XP</span><button id="nextQ" class="primary" hidden onclick="nextQuestion()">${position===total?stage4Text("quizFinish"):stage4Text("quizNext")}</button></div>
    </div></div>
@@ -331,7 +518,7 @@ function finishQuiz(timedOut=false){
  $("#quizContent").innerHTML=`<div class="quiz-panel result"><div class="result-mark ${quiz.exam&&pct>=80?"exam-ace":""}" aria-hidden="true"></div><span class="eyebrow">${quiz.exam?"MOCK EXAM COMPLETED":"QUIZ COMPLETED"}</span><h2>${timedOut?stage4Text('timeUp'):stage4Text('resultHeading')}</h2><div class="score">${quiz.score}/${quiz.qs.length}</div><p>${pct}% ${currentLang()==='ru'?'правильных ответов':currentLang()==='en'?'correct answers':'正解'}</p><p class="muted">${currentLang()==='ru'?(pct>=80?'Прекрасный результат! Продолжай в том же духе.':pct>=60?'Хорошая работа. Повтори ошибки и двигайся дальше.':'Не сдавайся! Повтори материал и попробуй ещё раз.'):(currentLang()==='en'?(pct>=80?'Excellent result! Keep it up.':pct>=60?'Good work. Review your mistakes and continue.':'Keep going. Review the material and try again.'):(pct>=80?'すばらしい結果です！この調子で続けましょう。':pct>=60?'よくできました。間違いを復習しましょう。':'あきらめずに復習して、もう一度挑戦しましょう。'))}</p>${analysis}${lessonFeedback}${nextLessonButton}${retryLessonButton}${quiz.exam?`<button class="secondary" onclick="go('progress')">${questText("examReview")}</button>`:""} <button class="primary" onclick="go('learn')">${stage4Text('resultGoLessons')}</button> <button class="secondary" onclick="go('practice')">${stage4Text('resultPractice')}</button></div>`;
 }
 
-function renderStats(){let n=state.done.length,p=Math.round(n/lessons.length*100);$("#xp").textContent=state.xp||0;$("#totalXP").textContent=state.xp||0;$("#streak").textContent=state.streak||0;$("#streakBig").textContent=state.streak||0;$("#doneLessons").textContent=n;$("#lessonCount").textContent=n+" / "+lessons.length;$("#homeProgress").style.width=p+"%";$("#progressText").textContent=p+"% "+questText("completed");$("#heroProgress").textContent=n===0?questText("startJourney"):n===lessons.length?questText("completedJourney"):n+" / "+lessons.length+" · "+p+"% "+questText("completed");$("#homeXP").textContent=state.xp||0;$("#homeStreak").textContent=state.streak||0;$("#todayLabel").textContent=new Intl.DateTimeFormat(currentLang(),{weekday:"long",day:"numeric",month:"long"}).format(new Date());$("#goalDone").textContent=state.dailyDate===today()?state.dailyXP||0:0;$("#goalProgress").style.width=Math.min(100,(state.dailyDate===today()?state.dailyXP||0:0)/20*100)+"%";$("#accuracy").textContent=state.attempts?Math.round(state.correct/state.attempts*100)+"%":"—";const eh=$("#examHistory");if(eh)eh.innerHTML=(state.examHistory||[]).length?state.examHistory.map(e=>`<div class="activity-item"><span>${e.date} · ${e.examType==="nat"?"NAT-TEST 5Q":"JLPT N5"} · ${e.score}/${e.total} · ${e.pct}%</span><b>${e.pct}%</b></div>`).join(""):questText("noExams");$("#activityList").innerHTML=(state.activity||[]).length?state.activity.map(a=>`<div class="activity-item"><span>${a.action} · ${a.date}</span><b>+${a.xp} XP</b></div>`).join(""):questText("noActivity");$("#sideLevel").textContent=(state.xp||0)>=500?"N5 · ★★":"N5 · ★";$("#homeLevel").textContent=$("#sideLevel").textContent;window.n5QuestProfile?.render()}
+function renderStats(){let n=state.done.length,p=Math.round(n/lessons.length*100);$("#xp").textContent=state.xp||0;$("#totalXP").textContent=state.xp||0;$("#streak").textContent=state.streak||0;$("#streakBig").textContent=state.streak||0;$("#doneLessons").textContent=n;$("#lessonCount").textContent=n+" / "+lessons.length;$("#homeProgress").style.width=p+"%";$("#progressText").textContent=p+"% "+questText("completed");$("#heroProgress").textContent=n===0?questText("startJourney"):n===lessons.length?questText("completedJourney"):n+" / "+lessons.length+" · "+p+"% "+questText("completed");$("#homeXP").textContent=state.xp||0;$("#homeStreak").textContent=state.streak||0;$("#todayLabel").textContent=new Intl.DateTimeFormat(currentLang(),{weekday:"long",day:"numeric",month:"long"}).format(new Date());$("#goalDone").textContent=state.dailyDate===today()?state.dailyXP||0:0;$("#goalProgress").style.width=Math.min(100,(state.dailyDate===today()?state.dailyXP||0:0)/20*100)+"%";$("#accuracy").textContent=state.attempts?Math.round(state.correct/state.attempts*100)+"%":"—";const eh=$("#examHistory");if(eh)eh.innerHTML=(state.examHistory||[]).length?state.examHistory.map(e=>`<div class="activity-item"><span>${e.date} · ${e.examType==="nat"?"NAT-TEST 5Q":"JLPT N5"} · ${e.score}/${e.total} · ${e.pct}%</span><b>${e.pct}%</b></div>`).join(""):questText("noExams");$("#activityList").innerHTML=(state.activity||[]).length?state.activity.map(a=>`<div class="activity-item"><span>${a.action} · ${a.date}</span><b>+${a.xp} XP</b></div>`).join(""):questText("noActivity");const learnerRank=window.n5QuestLevel?.get(state.xp,currentLang());$("#sideLevel").textContent=learnerRank?"N5 · "+learnerRank.label:"N5";$("#homeLevel").textContent=$("#sideLevel").textContent;window.n5QuestProfile?.render()}
 function resetProgress(){if(confirm(questText("resetPrompt"))){localStorage.removeItem("n5quest");defaults();save();renderLessons();renderWeakTopics();renderReviewHome()}}
 
 
@@ -368,24 +555,22 @@ function notifyPlayer(message){
  noticeTimer=setTimeout(()=>{target.textContent=""},2600);
 }
 function speak(text){
- if(!("speechSynthesis" in window)){
-   notifyPlayer(questText("noVoice"));
-   return;
- }
- const voices=speechSynthesis.getVoices();
- const japaneseVoice=voices.find(voice=>/^ja(?:-|$)/i.test(voice.lang));
- if(voices.length&&!japaneseVoice)notifyPlayer(questText("noVoice"));
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="ja-JP";
- utterance.rate=currentVoiceRate;
- if(japaneseVoice)utterance.voice=japaneseVoice;
- utterance.onerror=event=>{
-   if(!["canceled","interrupted"].includes(event.error))notifyPlayer(questText("noVoice"));
- };
- speechSynthesis.speak(utterance);
+  if(window.n5QuestVoice?.speak){
+    // Native Android TTS first; browser voice used only as fallback.
+    void window.n5QuestVoice.speak(text,currentVoiceRate);
+    return;
+  }
+  // Fallback for users whose previously cached app has not loaded the voice module.
+  if(!("speechSynthesis" in window)){
+    notifyPlayer(questText("noVoice"));
+    return;
+  }
+  const utterance=new SpeechSynthesisUtterance(String(text));
+  utterance.lang="ja-JP";
+  utterance.rate=currentVoiceRate;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
 }
-
 
 // Stage 2: persistent spaced-repetition vocabulary trainer
 function reviewLang(){return $("#language").value||"ru"}

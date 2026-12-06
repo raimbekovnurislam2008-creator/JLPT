@@ -57,6 +57,9 @@ jobs:
       - name: Integrate in-app Android APK installer
         run: node scripts/integrate-android-updater.cjs
 
+      - name: Enable native Android Japanese pronunciation
+        run: node scripts/integrate-android-tts.cjs
+
       - name: Build Android debug APK
         working-directory: android
         run: |

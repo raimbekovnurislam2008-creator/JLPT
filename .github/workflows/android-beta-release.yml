@@ -26,7 +26,12 @@ jobs:
           build_code="${BASH_REMATCH[1]}"
           if (( 10#$build_code < 10001 || 10#$build_code > 2000000000 )); then exit 1; fi
           git fetch origin stage-6-android-mvp
-          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD || exit 1
+          # Never publish an old commit as a new beta. This caused Beta 10015
+          # to be signed without the newest code despite its newer versionCode.
+          if [[ "$GITHUB_SHA" != "$(git rev-parse FETCH_HEAD)" ]]; then
+            echo "Refusing a stale tag: tag must point to current stage-6-android-mvp HEAD" >&2
+            exit 1
+          fi
           echo "build_code=$build_code" >> "$GITHUB_OUTPUT"
       - name: Node.js 22
         uses: actions/setup-node@v4
@@ -47,6 +52,10 @@ jobs:
           npm test
           node --check www/js/android-updater.js
           node --check www/js/cloud-sync.js
+      - name: Security policy and production dependency audit (release gate)
+        run: |
+          node scripts/security-check.cjs
+          npm audit --omit=dev --audit-level=high
       - name: Load private beta signing credentials
         env:
           SIGNING_BASE64: ${{ secrets.N5_ANDROID_KEYSTORE_BASE64 }}
@@ -79,6 +88,7 @@ jobs:
           npx cap add android
           npx cap sync android
           node scripts/integrate-android-updater.cjs
+          node scripts/integrate-android-tts.cjs
           sed -i -E "s/versionCode [0-9]+/versionCode $BUILD_CODE/" android/app/build.gradle
           sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.5.$BUILD_CODE\"/" android/app/build.gradle
           grep -F "versionCode $BUILD_CODE" android/app/build.gradle
@@ -104,6 +114,13 @@ jobs:
           test -s android/app/build/outputs/apk/release/app-release.apk
           mkdir -p dist
           cp android/app/build/outputs/apk/release/app-release.apk dist/n5-quest-android.apk
+      - name: Antivirus scan signed release APK before publishing
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clamav clamav-freshclam
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          clamscan --infected --no-summary dist/n5-quest-android.apk
       - name: Publish beta update on GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -113,6 +130,10 @@ jobs:
             --verify-tag --prerelease \
             --title "N5 Quest Android Beta $BUILD_CODE" \
             --notes "Signed beta app com.n5quest.app.beta; installs alongside old debug app. Later beta APKs update in place with same signing key. System installer confirmation is required."
+      - name: Publish independent checksum-pinned update manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/publish-android-update-manifest.cjs
       - name: Upload backup APK
         uses: actions/upload-artifact@v4
         with:

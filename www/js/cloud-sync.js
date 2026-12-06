@@ -240,13 +240,31 @@
       const a = local.kanjiWriteStats[key], b = (remote.kanjiWriteStats || {})[key];
       if (!b || (a.count || 0) > (b.count || 0)) merged.kanjiWriteStats[key] = a;
     }
+    const a=local.stage7||{},b=remote.stage7||{};
+    const union=(x,y)=>[...new Set([...(Array.isArray(x)?x:[]),...(Array.isArray(y)?y:[])])];
+    merged.stage7={...a,...b,
+      kanaDone:union(a.kanaDone,b.kanaDone),
+      sentenceDone:union(a.sentenceDone,b.sentenceDone),
+      awards:union(a.awards,b.awards)
+    };
+    // Editable profile settings: the most recently saved profile wins, instead of
+    // cloud values overwriting local edits on login (or vice versa).
+    const localPersonal = local.personalization && typeof local.personalization === "object" ? local.personalization : null;
+    const remotePersonal = remote.personalization && typeof remote.personalization === "object" ? remote.personalization : null;
+    const updated = item => Number.isFinite(Number(item?.updatedAt)) ? Number(item.updatedAt) : 0;
+    if(localPersonal || remotePersonal) {
+      merged.personalization = updated(localPersonal) >= updated(remotePersonal)
+        ? (localPersonal || remotePersonal) : remotePersonal;
+    }
     return merged;
   }
 
   function refreshApp() {
     try {
       renderLessons();
+      window.n5QuestStage7?.mountCourse();
       renderStats();
+      window.n5QuestPersonalization?.render();
       renderReviewHome();
       renderWeakTopics();
       if (typeof renderKanjiWriter === "function" && document.querySelector("#page-writing.active")) renderKanjiWriter();

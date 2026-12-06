@@ -1,0 +1,30 @@
+"use strict";
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.resolve(__dirname,"..");
+const read=name=>fs.readFileSync(path.join(root,name),"utf8");
+test("Google Play variant builds AAB with API36 and no APK sideload permission",()=>{
+ const setup=read("scripts/prepare-google-play.cjs");
+ const workflow=read(".github/workflows/google-play-aab.yml");
+ assert.match(setup,/targetSdkVersion/);
+ assert.match(setup,/compileSdkVersion/);
+ assert.match(setup,/36/);
+ assert.match(setup,/REQUEST_INSTALL_PACKAGES/);
+ assert.match(setup,/N5QUEST_PLAY_STORE/);
+ assert.match(workflow,/bundleRelease/);
+ assert.match(workflow,/android-36/);
+ assert.match(workflow,/prepare-google-play\.cjs/);
+ assert.match(workflow,/n5-quest-google-play\.aab/);
+ assert.doesNotMatch(workflow,/node scripts\/integrate-android-updater\.cjs/);
+ assert.doesNotMatch(workflow,/gh release create|googleapis\.com\/androidpublisher/);
+});
+test("Google Play package ID matches signed Beta for possible safe migration",()=>{
+ const workflow=read(".github/workflows/google-play-aab.yml");
+ assert.match(workflow,/com\.n5quest\.app\.beta/);
+ const docs=read("GOOGLE-PLAY-RELEASE.md");
+ assert.match(docs,/12 тестировщиков/);
+ assert.match(docs,/14 дней/);
+ assert.match(docs,/подпись/i);
+});

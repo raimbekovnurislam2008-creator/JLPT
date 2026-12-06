@@ -149,3 +149,78 @@ The chosen image mockups have been translated into the **actual existing N5 Ques
 - `tests/quest-next-design.test.cjs` verifies actual progress rendering, language switching, cloud/stats refresh, and end-of-curriculum behavior.
 
 Use `npm test` to run all feature tests. Review in a web browser using `python -m http.server 8000 --directory www`. For signed Android Beta delivery, create the **next unused** `android-beta-N` tag after CI passes. Do not commit directly to `main` without approval. Existing Beta installs receive a new screen only after a signed Beta release is published, not merely from a GitHub commit.
+
+## Sunset Torii color system (web + Android)
+
+Selected color palette implemented as an **additive CSS theme**, `www/css/theme-sunset-torii.css`, loaded **after** all existing styles (including `quest-next.css`) so both Capacitor Android and the website receive the same appearance while keeping the responsive structure and working JavaScript.
+
+| Role | Hex |
+|---|---|
+| Burgundy / main text | `#3B1728` |
+| Dark rose / side navigation | `#8C3048` |
+| Torii red-orange / primary action | `#C95240` |
+| Sunset orange / highlights | `#E46F50` |
+| Golden sunset / supporting accent | `#F5B677` |
+| Warm cream / background | `#FFF5E9` |
+
+Includes global navigation, hero, progress, course cards, quiz feedback, Profile, cloud sync, Android update panel and mobile bottom navigation. Correct/wrong quiz states remain green/red and remain distinguishable. The PWA manifest, HTML theme-color, and service-worker cache were updated to match the theme.
+
+Validate with `npm test`; `tests/sunset-torii-theme.test.cjs` checks palette, responsive layout coverage, critical app hooks and accessibility states. **No changes to `n5quest` storage, Supabase tables/auth, scoring logic, or signed APK release workflow.** Publishing a new version to installed Android Beta requires tagging the next unused signed release as documented in `ANDROID-UPDATES.md`, not installing the unsigned debug artifact over a signed Beta app.
+
+## Learning-engine improvement: randomized, answer-safe quizzes
+
+The first functional improvement after design work fixes the previously fixed answer in position **A** in N5 lesson quizzes. `www/js/app.js` now provides `shuffledQuizArray`, `prepareQuizQuestions`, and `lessonQuizQuestions`:
+
+- Each lesson attempt samples up to five words from the whole lesson rather than only its first five, with varied distractors and order. The lesson remains gated by earlier completed lessons.
+- Each practice/mixed/mock-exam choice list is shuffled **without mutating source question banks**. The correct-answer index is rebuilt from original option identity; listening/reading metadata and explanations remain attached.
+- Invalid answer indices and empty quizzes cannot accidentally award XP or pass lessons.
+- The existing 60% lesson pass threshold, XP, mistake review, cloud-progress persistence and Android updater stay unchanged.
+
+`tests/quiz-logic.test.cjs` includes dynamic tests using the **actual application functions**, checking repeated attempts, correct-answer positions, option uniqueness, exam metadata, and locked lessons. `npm test` executes these alongside the existing regression suite.
+
+A signed Android Beta or a deployed website update is still required before users receive these changes.
+
+## Beta 10009 candidate — more lesson practice and kanji help
+
+- Lesson quizzes now offer **three types of tasks per vocabulary word**: Japanese → meaning, meaning → Japanese, and Japanese → reading. Lessons currently include five to six words, so each attempt has **15–18 questions** instead of five. Choice order is randomized; correct answers and explanations stay correct after shuffling.
+- In lessons, **tap a kanji** inside vocabulary, grammar, or example sentences to open a compact dialog showing the character, readings and meaning. Existing `extraKanji`, `stage3Kanji` and `stage4KanjiHints` data are used; missing entries explicitly say so instead of fabricating readings. For a vocabulary word, the dialog also displays the whole word and its reading in context. Close with the X button, Escape or by touching the backdrop.
+- The existing lesson unlock rule (60%), XP, Supabase sync, lesson history, Android update plumbing and Sunset Torii theme remain unchanged. No new storage keys or database migrations.
+- Regression tests: `tests/quiz-logic.test.cjs` and `tests/kanji-popup.test.cjs`. The PWA asset cache advances to `n5quest-v20`.
+
+**Release note:** this is committed to `stage-6-android-mvp`, not yet a published Android Beta. A signed release requires tagging the tested branch commit `android-beta-10009` as described in `ANDROID-UPDATES.md`. Never install an unsigned Debug APK over the signed Beta package.
+
+## JLPT N5 practice based on the official test format + XP-level fix
+
+The learning structure was reviewed against the user's JLPT **N5 Official Practice Workbook Vol. 2** (日本語能力試験 公式問題集 第二集 N5). The book includes vocabulary/kanji readings, written forms, vocabulary in context and paraphrase, grammar blanks and sentence ordering, reading comprehension and listening. **The questions in N5 Quest are original, not copied from the workbook.** This is exam-format-aligned practice, not official JLPT content or an official certification.
+
+- `www/js/n5-exam-patterns.js`: 20 original topic-aligned grammar questions and 20 short reading exercises, with four possible answers, explanations and Russian passage translations.
+- `www/js/app.js`: lesson study page now shows a grammar example and short reading with an optional explanation before the test; `lessonQuizQuestions()` mixes the new exam-style tasks with existing vocabulary meaning/reverse/reading tasks. With 5–6 words a lesson now has 17–20 questions; with 10 words it has 32.
+- `www/js/level-system.js`: the RPG learner level increases **every 250 total XP**, calculated from the existing `state.xp`. Learner level and real JLPT proficiency (N5/N4/N3) are separate.
+- `www/js/quest-next.js` plus `www/js/app.js`: the rank name, level number and progress bar use the same calculation; the saved XP, pass threshold, Supabase and Android updater are not reset or altered.
+- `tests/n5-official-format-and-level.test.cjs` validates level thresholds, localization, 20 question packs, answer keys and lesson integration. The PWA cache key was refreshed so new scripts are available offline after deployment.
+
+Shipping requires a tested signed Android Beta tag; development commits alone do not update the installed Android app.
+
+## Customizable learner profile and appearance
+
+The Profile page now includes **Edit profile** with a real name, a public-facing nickname, four bundled avatar options, four bundled cover backgrounds, and optional personal avatar/cover image uploads. The nickname appears on the home welcome ("С возвращением, <nickname>!") and in the home dashboard account card. A **Light / Dark** switch sits in Profile → Settings. The selected cover is reflected in both the profile header and home account preview.
+
+- The profile is stored in `state.personalization` in the existing `n5quest` localStorage entry. `window.save()` preserves the existing offline and Supabase sync pathways; no new database table or authorization role is created.
+- The cloud merge selects the more recently edited personalization by `updatedAt`. XP, lesson completion, streak and other learning counters are merged as before.
+- Uploaded photos are processed locally on-device via canvas, cropped to small thumbnail/cover dimensions, compressed to JPEG, and capped to reduce network/storage use. Only JPEG, PNG and WebP uploads below 5MB are accepted. Data URLs are strictly validated before rendering, and names/nicknames are displayed using `textContent` to avoid HTML injection.
+- Avatars, covers and theme are per-user preferences (independent from JLPT rank) and can be changed without resetting progress.
+- Built-in light and dark palettes respect responsive views. The PWA offline cache includes the new JS/CSS files.
+- Tests are in `tests/profile-personalize.test.cjs`. This work is committed to the development branch and will be available on Android after its next signed beta release, not simply by opening the old installed APK.
+
+Privacy note: custom images are saved as compact data URLs with the learner's progress and sync with that authenticated user's Supabase row. Never upload sensitive/private images if cloud storage is unwanted.
+
+## Sunset Torii icon harmony
+- 51 functional SVG icon assets now use consistent transparent 24×24 outline glyphs (stroke 1.9) with burgundy ink rather than the old jade/green background tile and repeated petals.
+- Home skill actions now display the same local SVG icon set as Practice; navigation, profile, and quick actions use the same visual language on desktop and mobile.
+- `www/css/icon-harmony.css` adds warm cream icon chips in light mode and readable pale icon treatment in dark mode, including active/inactive navigation states. Touch targets and existing handlers remain unchanged.
+- The 24 **preview-only** button SVG art assets have been re-toned from green to coral/cream/gold and simplified. The real action buttons remain HTML/CSS controls, not image-only buttons.
+- PWA cache updated to `n5quest-v29`. No lesson/progress storage keys or server integrations were changed.
+
+
+## UI quality fixes (web + Android)
+The incremental mobile/desktop theme and accessibility fixes are in `www/css/ui-quality.css`; they adjust icon chips, dark-mode cards, navigation, profile controls and Android update colors without changing saved progress. See [UIUX-QA.md](UIUX-QA.md) for verification scope and manual release checks. Run `npm test` before the next signed Beta release.

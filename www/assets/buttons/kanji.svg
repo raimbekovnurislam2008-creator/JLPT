@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="64" viewBox="0 0 280 64">
-<defs><linearGradient id="b" x2="0.95" y2="1"><stop stop-color="#4E8B69"/><stop offset="1" stop-color="#216C56"/></linearGradient></defs>
-<rect x="2" y="4" width="276" height="56" rx="16" fill="#173A32" opacity=".12"/>
-<rect x="2" y="1" width="276" height="56" rx="16" fill="url(#b)" stroke="#216C56" stroke-opacity=".5"/>
-<g transform="translate(19 15) scale(1.15)" fill="none" stroke="#FFFDF7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 11-11 4 4L8 21H4v-4ZM13 8l4 4M15 6l2-2a2 2 0 0 1 3 3l-2 2"/></g>
-<text x="58" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFDF7">Письмо кандзи</text>
-<g transform="translate(253 14)" opacity=".9"><path d="M0 0Q8-17 15-5Q11 8 0 0Z" fill="#FFE2BC"/><path d="M0 0Q-8-17-15-5Q-11 8 0 0Z" fill="#FFE2BC"/><path d="M0 0Q-5 18 8 15Q13 6 0 0Z" fill="#FFB09B"/><circle r="3" fill="#E2B665"/></g></svg>
+<defs><linearGradient id="b" x2="0.95" y2="1"><stop stop-color="#C95A4C"/><stop offset="1" stop-color="#963F4B"/></linearGradient></defs>
+<rect x="2" y="4" width="276" height="56" rx="16" fill="#4C2635" opacity=".12"/>
+<rect x="2" y="1" width="276" height="56" rx="16" fill="url(#b)" stroke="#963F4B" stroke-opacity=".5"/>
+<g transform="translate(19 15) scale(1.15)" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 11-11 4 4L8 21H4v-4ZM13 8l4 4M15 6l2-2a2 2 0 0 1 3 3l-2 2"/></g>
+<text x="58" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Письмо кандзи</text>
+</svg>
