@@ -20,19 +20,20 @@
 <link rel="stylesheet" href="css/typography-readability.css">
 <link rel="stylesheet" href="css/audio-dark-contrast.css">
 <link rel="stylesheet" href="css/photo-first-navigation.css">
+<link rel="stylesheet" href="css/figma-icon-system.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark">🌸</div><div><b>N5 QUEST</b><small>日本語を学ぼう</small></div></div>
     <nav data-nav aria-label="Разделы приложения">
-      <button type="button" class="nav-btn active" data-page="home"><img class="rpg-nav-icon" src="assets/icons/home.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="home">Главная</span></button>
-      <button type="button" class="nav-btn" data-page="learn"><img class="rpg-nav-icon" src="assets/icons/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
-      <button type="button" class="nav-btn" data-page="practice"><img class="rpg-nav-icon" src="assets/icons/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
-      <button type="button" class="nav-btn" data-page="progress"><img class="rpg-nav-icon" src="assets/icons/progress.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="progress">Прогресс</span></button>
+      <button type="button" class="nav-btn active" data-page="home"><img class="rpg-nav-icon" src="assets/iconly/home.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="home">Главная</span></button>
+      <button type="button" class="nav-btn" data-page="learn"><img class="rpg-nav-icon" src="assets/iconly/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
+      <button type="button" class="nav-btn" data-page="practice"><img class="rpg-nav-icon" src="assets/iconly/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
+      <button type="button" class="nav-btn" data-page="progress"><img class="rpg-nav-icon" src="assets/iconly/progress.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="progress">Прогресс</span></button>
       <button type="button" class="nav-btn" data-page="writing"><img class="rpg-nav-icon" src="assets/icons/writing.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="writeNav">Письмо кандзи</span></button>
-      <button type="button" class="nav-btn" data-page="review"><img class="rpg-nav-icon" src="assets/icons/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span><small id="reviewDueBadge" class="nav-count">0</small></button>
-      <button type="button" class="nav-btn" data-page="profile"><img class="rpg-nav-icon" src="assets/icons/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
+      <button type="button" class="nav-btn" data-page="review"><img class="rpg-nav-icon" src="assets/iconly/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span><small id="reviewDueBadge" class="nav-count">0</small></button>
+      <button type="button" class="nav-btn" data-page="profile"><img class="rpg-nav-icon" src="assets/iconly/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
     </nav>
     <div class="quest-side-art" aria-hidden="true"></div>
     <div class="side-bottom"><div class="level-pill">🌸 <span id="sideLevel">N5 · Ученик</span></div><small id="sideCloudStatus"></small></div>
@@ -168,7 +169,7 @@
       </div>
       <div class="profile-settings-grid">
         <section class="profile-settings-card" aria-labelledby="profileAccountTitle">
-          <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/profile.svg" alt="" width="28" height="28"></span><h3 id="profileAccountTitle" data-profile-i18n="account">Аккаунт и облако</h3></div>
+          <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/iconly/profile.svg" alt="" width="28" height="28"></span><h3 id="profileAccountTitle" data-profile-i18n="account">Аккаунт и облако</h3></div>
           <p class="muted" data-profile-i18n="cloudHelp">Войди, чтобы сохранять прогресс между телефоном и сайтом.</p>
           <div id="profileCloudHost"></div>
         </section>
@@ -179,7 +180,7 @@
             <select id="language" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="ja">日本語</option></select>
           </label>
           <button class="profile-setting-action" type="button" onclick="go('progress')">
-            <span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/progress.svg" alt="" width="24" height="24"></span>
+            <span class="n5-icon-chip" aria-hidden="true"><img src="assets/iconly/progress.svg" alt="" width="24" height="24"></span>
             <span><strong data-profile-i18n="statistics">Моя статистика</strong><small data-profile-i18n="statisticsHelp">XP, история и достижения</small></span>
             <span aria-hidden="true">→</span>
           </button>
@@ -209,11 +210,11 @@
   </main>
   <!-- Mobile-first touch navigation; uses the same page names as desktop. -->
   <nav class="rpg-mobile-nav" data-nav aria-label="Разделы приложения">
-    <button class="nav-btn active" data-page="home" type="button" onclick="go('home')"><img class="rpg-nav-icon" src="assets/icons/home.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="home">Главная</span></button>
-    <button class="nav-btn" data-page="learn" type="button" onclick="go('learn')"><img class="rpg-nav-icon" src="assets/icons/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
-    <button class="nav-btn" data-page="practice" type="button" onclick="go('practice')"><img class="rpg-nav-icon" src="assets/icons/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
-    <button class="nav-btn" data-page="review" type="button" onclick="go('review')"><img class="rpg-nav-icon" src="assets/icons/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span></button>
-    <button class="nav-btn" data-page="profile" type="button" onclick="go('profile')"><img class="rpg-nav-icon" src="assets/icons/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
+    <button class="nav-btn active" data-page="home" type="button" onclick="go('home')"><img class="rpg-nav-icon" src="assets/iconly/home.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="home">Главная</span></button>
+    <button class="nav-btn" data-page="learn" type="button" onclick="go('learn')"><img class="rpg-nav-icon" src="assets/iconly/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
+    <button class="nav-btn" data-page="practice" type="button" onclick="go('practice')"><img class="rpg-nav-icon" src="assets/iconly/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
+    <button class="nav-btn" data-page="review" type="button" onclick="go('review')"><img class="rpg-nav-icon" src="assets/iconly/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span></button>
+    <button class="nav-btn" data-page="profile" type="button" onclick="go('profile')"><img class="rpg-nav-icon" src="assets/iconly/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
   </nav>
 </div>
 <div id="appNotice" role="status" aria-live="polite"></div>
