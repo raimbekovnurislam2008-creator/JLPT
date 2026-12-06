@@ -12,7 +12,7 @@ test("the duplicate page heading, fire and XP row is hidden without losing data 
  assert.ok(html.includes('<div class="profile-hero">'));
  assert.ok(html.includes('href="css/topbar-cleanup.css"'));
  assert.ok(html.indexOf('href="css/topbar-cleanup.css"')>html.indexOf('href="css/study-pages.css"'));
- assert.ok(sw.includes('const CACHE = "n5quest-v46"'));
+ assert.ok(sw.includes('const CACHE = "n5quest-v47"'));
  assert.ok(sw.includes('"./css/topbar-cleanup.css"'));
 });
 test("navigation focuses visible page heading instead of hidden topbar and preserves profile",()=>{

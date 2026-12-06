@@ -69,7 +69,7 @@ test("Japanese kamon accents use supplied original vectors and never catch click
 });
 
 test("all nine exported SVGs and stylesheet are fully cached for Android PWA",()=>{
- assert.match(sw,/const CACHE = "n5quest-v46"/);
+ assert.match(sw,/const CACHE = "n5quest-v47"/);
  assert.match(sw,/"\.\/css\/figma-icon-system\.css"/);
  for(const name of names)assert.ok(sw.includes('"./assets/iconly/'+name+'.svg"'),name);
  for(const name of ["shippo","moon"])assert.ok(sw.includes('"./assets/kamon/'+name+'.svg"'),name);

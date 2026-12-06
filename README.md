@@ -273,3 +273,11 @@ New optional fields in `state.personalization`: `coverFit`, `coverX`, `coverY`, 
 ## N5 Mastery — дополнительные оригинальные задания (подготовка к JLPT / NAT-TEST 5Q)
 
 Добавлен `www/js/n5-mastery-bank.js`: 40 заданий по грамматике (по 2 дополнительные задачи для каждого из 20 уроков), 20 коротких текстов и объявлений на чтение, 20 аудиосценариев с вопросами, 10 задач на лексику в контексте и 10 на чтение кандзи — **100 новых тренировочных заданий**, не взятых из официального сборника. Все новые задания имеют четыре уникальных варианта, правильный ответ и объяснения на RU/EN/JA. В разделах навыков появляются случайные, ограниченные по длине попытки (слова и грамматика по 20, кандзи 15, чтение и аудирование по 12), смешанная тренировка — 20 по 4 задания из каждого навыка. Пробные JLPT 25/20 мин и NAT 30/30 мин остаются **учебными симуляциями** и получают более широкий случайный банк; их нельзя выдавать за полные официальные экзамены. Данные профиля, Supabase, сохранение SRS и разблокировка уроков не меняются. Новые упражнения доступны офлайн после загрузки PWA v46. Ни один курс или тренажёр не может гарантировать сдачу экзамена: рекомендуется отдельно решать официальные образцы.
+
+
+## N5 Vocabulary Expansion + Skill Diagnostics
+
+- Additional 146 hand-curated vocabulary entries in 12 themed groups with kana readings and Russian/English meanings, with duplicates of the existing 20 lessons and previous vocabulary removed at runtime. No lesson IDs or SRS keys change; the *unique* words are automatically used in vocabulary practice and spaced repetition.
+- Five-skill practice indicators on the Progress page: vocabulary, kanji, grammar, reading and listening. Indicators use existing `state.skillStats` correctly answered/attempted counts; target is **20 answers and at least 80% accuracy** per skill. This is a self-study threshold, **not** an official JLPT/NAT pass score prediction or a guarantee.
+- Each indicator has a working action to start its own training, and the copy is available in RU/EN/JA with light/dark responsive layouts. No new persisted fields, database or external services.
+- PWA precache v47 includes new local JS and CSS assets.
