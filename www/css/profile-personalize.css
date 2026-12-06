@@ -179,3 +179,17 @@ html[data-theme="dark"] #page-profile .profile-hero #profileEditButton{
   padding-right:52px;
  }
 }
+
+/* Always-available recovery link, even if the Android updater cannot initialize. */
+.profile-updates-manual-link{
+ display:inline-flex;align-items:center;gap:8px;
+ min-height:42px;padding:10px 13px;margin:12px 0 3px;
+ border:1px solid #E9C5B0;border-radius:12px;
+ background:#FFF2E5;color:#8A3F4D;font-size:13px;
+ font-weight:750;text-decoration:none;line-height:1.45;
+}
+.profile-updates-manual-link:hover{background:#FFE6D2}
+.profile-updates-manual-link:focus-visible{outline:3px solid #C85E43;outline-offset:3px}
+html[data-theme="dark"] .profile-updates-manual-link{
+ color:#FFE2E8;background:#3C2C42;border-color:#825E79
+}
