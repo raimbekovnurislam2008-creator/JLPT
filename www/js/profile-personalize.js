@@ -45,7 +45,12 @@ const picture=(type,p)=>p[type]==="custom"?imageSafe(p[type+"Image"]):
  (type==="avatar"?avatars:covers).find(x=>x[0]===p[type])?.[1]||"";
 function paintCover(image,p){
  if(!image)return;
- image.src=picture("cover",p);
+ const source=picture("cover",p);
+ // Avoid decoding the same large user photo on every drag/slider update.
+ if(image.dataset.n5CoverSource!==source){
+  image.src=source;
+  image.dataset.n5CoverSource=source;
+ }
  image.style.objectFit=p.coverFit;
  image.style.objectPosition=p.coverX+"% "+p.coverY+"%";
  image.style.transform="scale("+(p.coverZoom/100)+")";
