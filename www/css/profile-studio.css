@@ -2,7 +2,7 @@
    Responsive account dashboard built on the user's existing Figma Iconly
    assets. All original IDs, hooks, data fields and photo framing retained.
    This stylesheet is intentionally scoped to Profile + its editor dialog. */
-#page-profile.profile-page{
+#page-profile[data-profile-layout="studio"]{
   --ps-surface:#FFFCF9;
   --ps-soft:#F7F3F0;
   --ps-border:#E6DCD6;
@@ -16,7 +16,7 @@
   min-width:0;
   color:var(--ps-ink);
 }
-html[data-theme="dark"] #page-profile.profile-page{
+html[data-theme="dark"] #page-profile[data-profile-layout="studio"]{
   --ps-surface:#2B2634;
   --ps-soft:#38313F;
   --ps-border:#665B6D;
