@@ -31,7 +31,7 @@ test("home skill action images share the same assets as the rest of the UI",()=>
 test("icon harmony stylesheet is last and precached by service worker",()=>{
  assert.match(html,/href="css\/icon-harmony\.css"/);
  assert.ok(html.indexOf('href="css/icon-harmony.css"')>html.indexOf('href="css/profile-personalize.css"'));
- assert.match(sw,/n5quest-v29/);
+ assert.match(sw,/n5quest-v30/);
  assert.ok(sw.includes('"./css/icon-harmony.css"'));
  assert.match(css,/html\[data-theme="dark"\]/);
  assert.match(css,/\.sidebar \.nav-btn \.rpg-nav-icon/);

@@ -220,3 +220,7 @@ Privacy note: custom images are saved as compact data URLs with the learner's pr
 - `www/css/icon-harmony.css` adds warm cream icon chips in light mode and readable pale icon treatment in dark mode, including active/inactive navigation states. Touch targets and existing handlers remain unchanged.
 - The 24 **preview-only** button SVG art assets have been re-toned from green to coral/cream/gold and simplified. The real action buttons remain HTML/CSS controls, not image-only buttons.
 - PWA cache updated to `n5quest-v29`. No lesson/progress storage keys or server integrations were changed.
+
+
+## UI quality fixes (web + Android)
+The incremental mobile/desktop theme and accessibility fixes are in `www/css/ui-quality.css`; they adjust icon chips, dark-mode cards, navigation, profile controls and Android update colors without changing saved progress. See [UIUX-QA.md](UIUX-QA.md) for verification scope and manual release checks. Run `npm test` before the next signed Beta release.
