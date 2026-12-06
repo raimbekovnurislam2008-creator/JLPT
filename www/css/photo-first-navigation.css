@@ -1,0 +1,263 @@
+/* N5 Quest — photo-first banners and consistent back navigation.
+   Loaded after legacy themes so crimson tints cannot cover photos.
+   Keep Sunset Torii coral as an ACTION accent, not a screen-wide filter. */
+
+/* Back buttons: reuse the existing Kyoto back.svg pseudo-element, so there
+   is only ONE arrow, and keep current onclick destinations intact. */
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  max-width:100%;
+  min-height:48px;
+  margin:0 0 14px;
+  padding:7px 17px 7px 8px;
+  border:1px solid #DFCEBF!important;
+  border-radius:999px;
+  background:#FFFAF5!important;
+  background-image:none!important;
+  color:#503447!important;
+  box-shadow:0 4px 14px #4D344014!important;
+  font-size:15px!important;
+  font-weight:800;
+  line-height:1.4;
+  text-decoration:none;
+  white-space:normal;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,transform .16s ease;
+}
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn::before{
+  content:"";
+  display:inline-block;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
+  margin:0;
+  border:1px solid #EDD6C6;
+  border-radius:50%;
+  background:var(--control-icon) center/17px 17px no-repeat,#FFF0E3!important;
+}
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn span{
+  min-width:0;
+  color:inherit;
+  overflow-wrap:anywhere;
+  line-height:1.4;
+}
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:hover{
+  background:#FFF1E5!important;
+  border-color:#D9B49D!important;
+  transform:translateY(-1px);
+}
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:focus-visible{
+  outline:3px solid #B45A48;
+  outline-offset:3px;
+}
+html[data-theme="dark"] body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn{
+  background:#32283D!important;
+  background-image:none!important;
+  border-color:#816779!important;
+  color:#F9EAF2!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn::before{
+  background:var(--control-icon) center/17px 17px no-repeat,#FCE8D8!important;
+  border-color:#B89B8D;
+}
+html[data-theme="dark"] body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:hover{
+  background:#40324B!important;
+  border-color:#AA819A!important;
+}
+html[data-theme="dark"] body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:focus-visible{
+  outline-color:#FFD0AD;
+}
+
+/* No red veil on the photography. A LOCAL neutral fade lets the text stay
+   readable without repainting the image's original colors. */
+#page-home .hero{
+  background:url("../assets/anime/hero-anime-mentor-fuji.webp") center 45%/cover no-repeat #F4EBE2!important;
+  background-image:url("../assets/anime/hero-anime-mentor-fuji.webp")!important;
+}
+#page-home .hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#FFFAF2F0 0%,#FFFAF2C6 34%,#FFFAF20D 75%,transparent 100%)!important;
+}
+#page-home .hero-copy{
+  position:relative;
+  z-index:1;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html:not([data-theme="dark"]) #page-home .hero :is(h2,p,.tag){
+  color:#462E3E!important;
+}
+html[data-theme="dark"] #page-home .hero::before{
+  background:linear-gradient(90deg,#171D29E8 0%,#171D29BF 39%,#171D290D 78%,transparent 100%)!important;
+}
+html[data-theme="dark"] #page-home .hero h2{color:#FFF2F5!important}
+html[data-theme="dark"] #page-home .hero p{color:#F9E3EF!important}
+html[data-theme="dark"] #page-home .hero .tag{color:#FFE1C4!important}
+
+/* Study-area banners: original anime pictures occupy the RIGHT side on
+   larger screens; the text sits on real cream paper, not tinted artwork.
+   This also avoids low-contrast white text inherited from the old banners. */
+#page-learn .path-banner,
+#page-practice .practice-banner{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#FFF8F1!important;
+  background-image:none!important;
+  border:1px solid #E5D0C1!important;
+  box-shadow:0 9px 25px #38283412!important;
+  color:#3B1728!important;
+}
+#page-learn .path-banner::before,
+#page-practice .practice-banner::before{
+  content:"";
+  display:block;
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:45%;
+  z-index:0;
+  pointer-events:none;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,black 28%);
+  mask-image:linear-gradient(to right,transparent 0%,black 28%);
+}
+#page-learn .path-banner::before{
+  background-image:url("../assets/anime/journey-fuji-sakura.webp");
+}
+#page-practice .practice-banner::before{
+  background-image:url("../assets/anime/chapter-sakura.webp");
+}
+#page-learn .path-banner > *,
+#page-practice .practice-banner > *{
+  position:relative;
+  z-index:1;
+  min-width:0;
+}
+#page-learn .path-banner > div,
+#page-practice .practice-banner > div{
+  max-width:62%;
+}
+#page-learn .path-banner :is(h2,p),
+#page-practice .practice-banner :is(h2,p){
+  color:#3B1728!important;
+  text-shadow:none!important;
+}
+#page-learn .path-banner p,
+#page-practice .practice-banner p{
+  color:#614859!important;
+  font-size:15px;
+  line-height:1.6;
+}
+#page-learn .path-banner > label{
+  max-width:100%;
+}
+#page-learn .path-banner select{
+  background:#FFFCF8!important;
+  color:#503447!important;
+  border-color:#DFCCBE!important;
+}
+
+/* The user's profile photo is intentionally 100% unfiltered and editable.
+   Its actual image comes from .profile-cover-photo, not CSS backgrounds. */
+#page-profile .profile-hero{
+  background-image:none!important;
+}
+#page-profile .profile-hero::before{
+  content:none!important;
+  display:none!important;
+}
+#page-profile .profile-hero > .profile-cover-photo{
+  filter:none!important;
+  opacity:1!important;
+}
+/* Remove burgundy gradient on the decorative sidebar art too. */
+.quest-side-art{
+  background:url("../assets/anime/chapter-village.webp") center bottom/cover no-repeat!important;
+}
+
+/* Neutral page decoration, not a red lens across the whole application. */
+html:not([data-theme="dark"]) body::before{
+  background:
+    radial-gradient(ellipse at 86% 7%,#E6E8E76C,transparent 38%),
+    radial-gradient(ellipse at 7% 85%,#F4EDE581,transparent 38%)!important;
+}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(ellipse at 75% 4%,#343A4C58,transparent 46%),
+    radial-gradient(ellipse at 10% 83%,#2E344A55,transparent 44%)!important;
+}
+
+/* Dark-mode banners: neutral slate instead of burgundy, with clear text and
+   the same unfiltered photos, on all screens. */
+html[data-theme="dark"] #page-learn .path-banner,
+html[data-theme="dark"] #page-practice .practice-banner{
+  background:#292634!important;
+  background-image:none!important;
+  border-color:#6B6170!important;
+  color:#F8EAF1!important;
+}
+html[data-theme="dark"] #page-learn .path-banner :is(h2,p),
+html[data-theme="dark"] #page-practice .practice-banner :is(h2,p){
+  color:#F8EAF1!important;
+}
+html[data-theme="dark"] #page-learn .path-banner select{
+  background:#382F43!important;
+  color:#F7E9F1!important;
+  border-color:#81748B!important;
+}
+
+/* Small screens: artwork becomes a picture header above the text, NEVER a
+   translucent red wash behind headings or buttons. */
+@media(max-width:700px){
+  #page-home .hero::before{
+    background:linear-gradient(180deg,transparent 0%,#FFFAF21B 27%,#FFFAF2C8 58%,#FFFAF2F7 100%)!important;
+  }
+  html[data-theme="dark"] #page-home .hero::before{
+    background:linear-gradient(180deg,transparent 0%,#171D292A 25%,#171D29CF 58%,#171D29F5 100%)!important;
+  }
+  #page-learn .path-banner,
+  #page-practice .practice-banner{
+    padding-top:135px!important;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  #page-learn .path-banner::before,
+  #page-practice .practice-banner::before{
+    left:0;
+    right:0;
+    top:0;
+    bottom:auto;
+    width:100%;
+    height:120px;
+    -webkit-mask-image:linear-gradient(to bottom,black 0%,black 75%,transparent 100%);
+    mask-image:linear-gradient(to bottom,black 0%,black 75%,transparent 100%);
+  }
+  #page-learn .path-banner > div,
+  #page-practice .practice-banner > div{
+    max-width:100%;
+  }
+  #page-learn .path-banner > label{max-width:100%;}
+}
+@media(prefers-reduced-motion:reduce){
+  body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn{
+    transition:none!important;
+  }
+  body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:hover{
+    transform:none!important;
+  }
+}
