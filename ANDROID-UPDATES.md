@@ -124,3 +124,33 @@ Confirm signed release is green and `n5-quest-android.apk` exists under GitHub R
 - A debug build is a separate package `com.n5quest.app`; only the signed `com.n5quest.app.beta` supports in-place Beta updates. Never uninstall an app that still holds unsynced learning progress.
 - From the next signed Beta release, the app shows installed build numbers and a concrete network/checksum/install error after failed checks. These UI changes were committed to `stage-6-android-mvp`; installed applications **do not receive code changes until that next Beta APK is published**.
 - If the APK appears to download but won't install, check signed app package, Android install permissions, battery/storage restrictions, and the exact status/error message before changing code.
+
+## Private GitHub repository: Update API HTTP 404
+
+The source repository `raimbekovnurislam2008-creator/JLPT` is **private**.
+The signed APK does not contain a GitHub access token (and must never contain
+one). Unauthenticated calls to both `api.github.com/repos/.../releases`
+and `raw.githubusercontent.com/.../android-update-manifest.json` return
+**HTTP 404**, even when a new signed Beta release exists. This is an
+access-control restriction, not a missing APK or broken Supabase profile.
+
+The updater now identifies GitHub's 404 and shows a clear localized message
+instead of the confusing `Update API HTTP 404`. The **Open releases** control
+opens GitHub in the browser: sign in to the repository-owner account, download
+the most recent `n5-quest-android.apk`, and install it **over** the existing
+signed Beta, preserving `com.n5quest.app.beta` local progress. Do **not**
+uninstall the app first. Manual GitHub access is still needed; the native
+background APK downloader cannot authenticate to this private repository.
+
+To restore fully automatic in-app checking and downloads for general users,
+publish *only the signed Beta APK and SHA-256-pinned update metadata* from a
+separate publicly reachable update distribution endpoint, and then update the
+Java native downloader's allowlist and the JS manifest validation together.
+Do not expose a GitHub token in JS or the Android APK; do not make the entire
+source repository public merely to work around this error. Until a verified
+public distribution endpoint exists, in-app checks intentionally fall back
+to the manual authenticated browser flow.
+
+**Important:** A GitHub commit alone does not change installed APKs. Publish
+the next signed `android-beta-N` tag after tests pass and install that APK
+manually once. The new Beta displays this diagnostic on future 404 responses.
