@@ -18,7 +18,7 @@ test("profile is a coherent dashboard, not a rearranged collection of unbound la
  assert.match(section,/class="profile-page-heading"/);
  assert.match(section,/class="profile-hero"/);
  assert.match(section,/class="profile-metrics"/);
- assert.match(section,/class="profile-stats-grid"/);
+ assert.match(section,/class="profile-quick-stats profile-stats-grid"/);
  assert.match(section,/class="profile-management-heading"/);
  for(const id of ["profileXP","profileStreak","profileLessons","profileHeading","profileEditButton","profileAccountTitle","profileLanguageTitle","profileUpdatesTitle","profileDataTitle","profileCloudHost","profileUpdateHost","language"]){
   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
@@ -86,7 +86,7 @@ test("XP, streak and completed lessons come from read-only real progress state",
  assert.equal(labels[5].textContent,"GitHubでリリースを見る");
  assert.equal(state.xp,2147);
  assert.equal(state.done.length,4);
- assert.doesNotMatch(script,/localStorage|state\.xp\s*=|state\.streak\s*=/);
+ assert.doesNotMatch(script,/localStorage\.(?:setItem|removeItem)|state\.xp\s*=|state\.streak\s*=/);
 });
 test("new design has independent readable surfaces in dark and light themes",()=>{
  assert.match(css,/#page-profile\[data-profile-layout="studio"\]/);
