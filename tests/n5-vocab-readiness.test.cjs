@@ -58,7 +58,7 @@ test("readiness UI is based on actual current stats, changes language, and respo
  assert.equal(h.nodes.get("#n5ReadinessCount").textContent,"1 / 5");
  assert.equal((h.rows.innerHTML.match(/data-readiness-skill=/g)||[]).length,5);
  assert.ok(h.rows.innerHTML.includes("Грамматика"));
- assert.ok(h.rows.innerHTML.includes("Ещё 20 ответов"));
+ assert.ok(h.rows.innerHTML.includes("Нет ответов"),"unattempted skills must show an honest empty state");
  assert.ok(h.nodes.get("#n5ReadinessNote").textContent.includes("не"));
  h.language.value="en";h.events.change();
  assert.ok(h.rows.innerHTML.includes("Grammar"));
