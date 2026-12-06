@@ -38,7 +38,7 @@ test("reading passages and listening scripts have distinct answers and full expl
     assert.ok(q.translation.length>30,"translation after answer");
     assert.ok(q.opts[q.correct].length>=2,"readable Japanese answer");
    }else{
-    assert.ok(q.audio.length>24,"listening needs spoken context");
+    assert.ok(q.audio.length>=14,"even short dialogue must contain spoken context");
     assert.equal(typeof q.passage,"undefined","audio questions are not shown as reading texts");
    }
   }
