@@ -69,7 +69,7 @@
       if (Object.hasOwn(copy, key)) node.textContent = copy[key];
     });
     const langSelect = document.querySelector("#language");
-    if (langSelect) langSelect.setAttribute("aria-label", copy.language);
+    if (langSelect?.setAttribute) langSelect.setAttribute("aria-label", copy.language);
     document.querySelectorAll('.nav-btn[data-page="profile"] .nav-label').forEach(node => { node.textContent = copy.title; });
     if (document.querySelector("#page-profile.active")) {
       const title = document.querySelector("#pageTitle");
