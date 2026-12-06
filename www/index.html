@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/figma-icon-system.css">
 <link rel="stylesheet" href="css/profile-studio.css">
 <link rel="stylesheet" href="css/review-refresh.css">
+<link rel="stylesheet" href="css/study-pages.css">
 </head>
 <body>
 <div class="app-shell">
@@ -124,11 +125,20 @@
         <div><h2 data-i18n="path">Карта путешествия</h2><p data-i18n="curriculumText">Уроки открываются по мере прохождения. Начни с первого!</p><button class="primary" id="nextLesson" data-i18n="continue">Продолжить обучение →</button></div>
         <label><span class="sr-only" data-i18n="curriculum">Учебная программа</span><select id="levelSelect"><option>N5</option><option disabled id="levelN4">N4</option><option disabled id="levelN3">N3</option></select></label>
       </div>
+      <section class="study-route-card" aria-label="N5 course progress">
+        <div class="study-route-head"><span class="study-kicker" data-study-t="routeLabel">ТВОЙ МАРШРУТ · 学習の道</span><strong id="studyLearnCount">0 / 20</strong></div>
+        <progress id="studyLearnMeter" value="0" max="20" aria-label="Course progress"></progress>
+        <div class="study-route-foot"><span data-study-t="nextStep">Следующий шаг</span><b id="studyLearnNext" aria-live="polite">Урок 1</b></div>
+      </section>
       <div id="lessonList" class="lesson-list"></div>
     </section>
     <section id="page-practice" class="page">
       <div class="practice-banner"><div><h2 data-i18n="practiceTitle">Тренировочный зал</h2><p data-i18n="practiceText">Выбери направление и проверь, что уже запомнил.</p></div></div>
-      <h2 class="screen-heading" data-i18n="skills">Навыки</h2>
+      <section class="study-daily-focus">
+        <div class="study-focus-copy"><span class="study-kicker" data-study-t="focusLabel">РЕКОМЕНДУЕМ СЕГОДНЯ</span><h3 id="studyFocusTitle">Продолжить обучение</h3><p id="studyFocusDetail">Выбери короткую тренировку и закрепи материал.</p></div>
+        <button type="button" class="primary" id="studyFocusAction">Продолжить →</button>
+      </section>
+      <div class="study-section-heading"><h2 class="screen-heading" data-i18n="skills">Навыки</h2><span id="studySkillCount" class="study-count" aria-live="polite">7</span></div>
       <div class="practice-grid">
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
@@ -164,7 +174,15 @@
       <div id="reviewSession" class="review-session" hidden></div>
       <div class="review-help muted" data-i18n="reviewHint">Подсказка: отвечай по памяти до того, как откроешь перевод.</div>
     </section>
-    <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
+    <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div>
+      <div class="study-progress-hero">
+        <div><span class="study-kicker" data-study-t="progressJourney">ТВОЙ ПУТЬ К N5</span><h3 id="studyProgressHeadline">Впереди новые открытия</h3><p id="studyProgressHint">Каждый урок приближает тебя к цели.</p></div>
+        <button class="primary" id="studyProgressAction" type="button">Продолжить →</button>
+      </div>
+      <div class="study-progress-trackers">
+        <section class="study-tracker"><div class="study-tracker-head"><span data-study-t="courseLabel">Уроки N5</span><strong id="studyProgressCourses">0 / 20</strong></div><progress id="studyProgressCoursesMeter" value="0" max="20" aria-label="N5 lessons"></progress><small data-study-t="courseHelp">Освоенные уроки программы</small></section>
+        <section class="study-tracker"><div class="study-tracker-head"><span data-study-t="todayLabel">Цель на сегодня</span><strong id="studyProgressDaily">0 / 20 XP</strong></div><progress id="studyProgressDailyMeter" value="0" max="20" aria-label="Daily XP"></progress><small data-study-t="todayHelp">XP, заработанные сегодня</small></section>
+      </div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" data-profile-layout="studio" aria-labelledby="profileHeading">
       <div class="profile-hero">
         <img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true">
@@ -271,4 +289,5 @@
 <script src="js/cloud-sync.js"></script>
 <script src="js/quest-next.js"></script>
 <script src="js/profile-personalize.js"></script>
+<script src="js/study-pages.js"></script>
 </body></html>
