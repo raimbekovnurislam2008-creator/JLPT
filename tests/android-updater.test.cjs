@@ -262,3 +262,32 @@ test("when manifest version is installed no repeated API requests are needed",as
  assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
  assert.equal(h.fetches,1);
 });
+
+test("network error keeps the official releases button visible for manual recovery",async()=>{
+ const h=harness({apiStatus:503});
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"offline");
+ assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+ assert.match(h.controls["#androidUpdateStatus"].textContent,/релизы/);
+ await h.controls["#androidUpdateReleases"].listeners.click();
+ assert.equal(h.opened,"https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
+});
+test("manual release button remains visible even after a successful up-to-date check",async()=>{
+ const h=harness({build:"10015",manifest:{
+  versionCode:10015,tag_name:"android-beta-10015",
+  html_url:base+"android-beta-10015",
+  downloadUrl:assetBase+"android-beta-10015/n5-quest-android.apk",
+  sha256:digest
+ }});
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
+ assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+ assert.equal(h.fetches,1,"Use verified manifest without redundant API call");
+});
+test("both update endpoints have independent bounded timeouts",()=>{
+ assert.match(script,/async function fetchBounded\(/);
+ assert.match(script,/async function getInstalledInfo\(/);
+ assert.match(script,/fetchBounded\(MANIFEST_URL/);
+ assert.match(script,/fetchBounded\(RELEASES_API/);
+ assert.doesNotMatch(script,/controller\.signal,\n\s*cache:/);
+});
