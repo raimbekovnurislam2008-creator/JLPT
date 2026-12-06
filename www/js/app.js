@@ -83,6 +83,15 @@ const stage3Grammar=[
 ["〜の前に","Перед ...","Глагол в словарной форме + 前に: 寝る前に本を読みます。"]
 ];
 extraVocab.push(...stage3Vocab); extraKanji.push(...stage3Kanji); extraGrammar.push(...stage3Grammar);
+/* Extra everyday N5 words are additive; existing lesson IDs and SRS keys remain stable. */
+const previouslyKnownWords=new Set([...lessons.flatMap(lesson=>lesson.words),...extraVocab].map(w=>w[0]));
+const n5VocabBoost=window.n5QuestVocabExpansion?.words||[];
+for(const word of n5VocabBoost){
+ if(!Array.isArray(word)||word.length<4||previouslyKnownWords.has(word[0]))continue;
+ extraVocab.push([word[0],word[1],word[2]]);
+ previouslyKnownWords.add(word[0]);
+}
+
 
 
 readingSets.push(
@@ -170,7 +179,7 @@ ja:{writeNav:'漢字を書く',writeTitle:'漢字の書き取り練習',writeDes
 function currentLang(){return document.querySelector('#language')?.value||'ru'}
 function stage4Text(key){return stage4UI[currentLang()][key]||stage4UI.ru[key]||key}
 function localizedLesson(l){const t=stage4LessonText[l.id];const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
-function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
+function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
 
 
 const grammarEnglish=[

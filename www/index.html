@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/review-refresh.css">
 <link rel="stylesheet" href="css/study-pages.css">
 <link rel="stylesheet" href="css/topbar-cleanup.css">
+<link rel="stylesheet" href="css/n5-readiness.css">
 </head>
 <body>
 <div class="app-shell">
@@ -183,7 +184,15 @@
       <div class="study-progress-trackers">
         <section class="study-tracker"><div class="study-tracker-head"><span data-study-t="courseLabel">Уроки N5</span><strong id="studyProgressCourses">0 / 20</strong></div><progress id="studyProgressCoursesMeter" value="0" max="20" aria-label="N5 lessons"></progress><small data-study-t="courseHelp">Освоенные уроки программы</small></section>
         <section class="study-tracker"><div class="study-tracker-head"><span data-study-t="todayLabel">Цель на сегодня</span><strong id="studyProgressDaily">0 / 20 XP</strong></div><progress id="studyProgressDailyMeter" value="0" max="20" aria-label="Daily XP"></progress><small data-study-t="todayHelp">XP, заработанные сегодня</small></section>
-      </div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
+      </div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><section class="card history n5-readiness-panel" aria-labelledby="n5ReadinessHeading">
+        <h3 id="n5ReadinessHeading">Диагностика подготовки N5</h3>
+        <p id="n5ReadinessIntro">Оценка навыков по твоим ответам на тренировках.</p>
+        <div class="n5-readiness-metrics"><strong id="n5ReadinessCount">0 / 5</strong><span id="n5ReadinessCountLabel">навыков достигли учебного ориентира</span></div>
+        <div id="n5ReadinessRows"></div>
+        <p id="n5ReadinessSummary" aria-live="polite"></p>
+        <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
+      </section>
+      <div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" data-profile-layout="studio" aria-labelledby="profileHeading">
       <div class="profile-hero">
         <img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true">
@@ -279,6 +288,7 @@
 <script src="js/level-system.js"></script>
 <script src="js/n5-exam-patterns.js"></script>
 <script src="js/n5-mastery-bank.js"></script>
+<script src="js/n5-vocab-expansion.js"></script>
 <script src="js/n5-lesson-guides.js"></script>
 <script src="js/n5-kanji-dictionary.js"></script>
 <script src="js/japanese-voice.js"></script>
@@ -292,4 +302,5 @@
 <script src="js/quest-next.js"></script>
 <script src="js/profile-personalize.js"></script>
 <script src="js/study-pages.js"></script>
+<script src="js/n5-readiness.js"></script>
 </body></html>
