@@ -26,7 +26,12 @@ jobs:
           build_code="${BASH_REMATCH[1]}"
           if (( 10#$build_code < 10001 || 10#$build_code > 2000000000 )); then exit 1; fi
           git fetch origin stage-6-android-mvp
-          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD || exit 1
+          # Never publish an old commit as a new beta. This caused Beta 10015
+          # to be signed without the newest code despite its newer versionCode.
+          if [[ "$GITHUB_SHA" != "$(git rev-parse FETCH_HEAD)" ]]; then
+            echo "Refusing a stale tag: tag must point to current stage-6-android-mvp HEAD" >&2
+            exit 1
+          fi
           echo "build_code=$build_code" >> "$GITHUB_OUTPUT"
       - name: Node.js 22
         uses: actions/setup-node@v4
