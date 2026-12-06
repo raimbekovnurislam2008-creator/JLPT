@@ -15,10 +15,17 @@ const section=html.split('<section id="page-profile"')[1].split('<section id="pa
 
 test("profile is a coherent dashboard, not a rearranged collection of unbound labels",()=>{
  assert.match(html,/<section id="page-profile" class="page" data-profile-layout="studio"/);
- assert.match(section,/class="profile-page-heading"/);
+ assert.doesNotMatch(section,/class="profile-page-heading"/);
  assert.match(section,/class="profile-hero"/);
  assert.match(section,/class="profile-metrics"/);
  assert.match(section,/class="profile-quick-stats profile-stats-grid"/);
+ const hero=section.indexOf('class="profile-hero"');
+ const manage=section.indexOf('class="profile-management-heading"');
+ const settings=section.indexOf('class="profile-settings-grid"');
+ const metrics=section.indexOf('class="profile-metrics"');
+ const security=section.indexOf('class="profile-settings-card profile-danger-card"');
+ assert.ok(hero>=0&&hero<manage&&manage<settings&&settings<metrics&&metrics<security,
+   "Profile first, settings next, activity below, security last");
  assert.match(section,/class="profile-management-heading"/);
  for(const id of ["profileXP","profileStreak","profileLessons","profileHeading","profileEditButton","profileAccountTitle","profileLanguageTitle","profileUpdatesTitle","profileDataTitle","profileCloudHost","profileUpdateHost","language"]){
   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
@@ -95,7 +102,7 @@ test("new design has independent readable surfaces in dark and light themes",()=
  assert.match(css,/--ps-surface:#2B2634/);
  assert.match(css,/--ps-ink:#FAF1F7/);
  assert.match(css,/--ps-muted:#DBCDDA/);
- assert.match(css,/grid-template-areas:"preferences account" "preferences updates" "security security"/);
+ assert.match(css,/grid-template-areas:"preferences account" "preferences updates"/);
  assert.match(css,/@media\(max-width:900px\)/);
  assert.match(css,/@media\(max-width:700px\)/);
  assert.match(css,/@media\(max-width:400px\)/);
@@ -105,10 +112,15 @@ test("new design has independent readable surfaces in dark and light themes",()=
 });
 test("profile styles load after the Figma system and are precached offline",()=>{
  assert.ok(html.indexOf('href="css/profile-studio.css"')>html.indexOf('href="css/figma-icon-system.css"'));
- assert.match(sw,/const CACHE = "n5quest-v39"/);
+ assert.match(sw,/const CACHE = "n5quest-v40"/);
  assert.ok(sw.includes('"./css/profile-studio.css"'));
  assert.ok(section.includes('assets/iconly/profile.svg'));
  assert.ok(section.includes('assets/iconly/progress.svg'));
  assert.ok(section.includes('assets/japan/calligraphy-brush.svg'));
- assert.ok(section.includes('assets/kamon/shippo.svg'));
+ assert.match(css,/body:has\(#page-profile\.active\) \.topbar\{display:none!important\}/);
+ assert.match(css,/#page-profile\.active\[data-profile-layout="studio"\]/);
+ assert.match(html,/<h2 id="profileHeading" tabindex="-1"/);
+ const app=read("js/app.js");
+ assert.match(app,/const focusTarget=page==="profile"\?\$\("#profileHeading"\):\$\("#pageTitle"\)/);
+ assert.match(css,/#page-profile \.profile-metrics\{margin:25px 0 0\}/);
 });
