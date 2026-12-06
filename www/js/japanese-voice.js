@@ -11,7 +11,7 @@
    ready:"Японский голос обнаружен. Пробую произнести こんにちは.",
    error:"Озвучка пока не запускается. Проверь, установлен ли японский голос и включена ли громкость мультимедиа.",
    fallback:"Если нужного пункта нет, установи или обнови «Распознавание и синтез речи от Google» в Google Play.",
-   profile:"🔊 Проверить японскую озвучку",profileHelp:"Проверка голоса и помощь с его установкой",
+   profile:"Проверить японскую озвучку",profileHelp:"Проверка голоса и помощь с его установкой",
    browser:"Браузер не обнаружил японский голос. Для Android попробуй голосовой пакет Google."
   },
   en:{
@@ -22,7 +22,7 @@
    ready:"Japanese voice found. Playing こんにちは.",
    error:"Could not play Japanese. Check that the Japanese voice is installed and media volume is enabled.",
    fallback:"If the menu is missing, install or update Speech Recognition & Synthesis from Google Play.",
-   profile:"🔊 Test Japanese pronunciation",profileHelp:"Check speech and help install Japanese voices",
+   profile:"Test Japanese pronunciation",profileHelp:"Check speech and help install Japanese voices",
    browser:"The browser cannot find a Japanese voice. On Android, try Google's voice pack."
   },
   ja:{
@@ -33,7 +33,7 @@
    ready:"日本語の音声が見つかりました。こんにちは を読み上げます。",
    error:"読み上げできません。日本語の音声データと音量を確認してください。",
    fallback:"メニューがない場合は Google の音声合成アプリを更新してください。",
-   profile:"🔊 日本語の音声テスト",profileHelp:"音声の確認と設定方法",
+   profile:"日本語の音声テスト",profileHelp:"音声の確認と設定方法",
    browser:"ブラウザーに日本語の音声が見つかりません。"
   }
  };
@@ -164,7 +164,7 @@
   button.id="n5VoiceProfileTest";
   button.className="profile-setting-action n5-voice-profile-button";
   button.type="button";
-  button.innerHTML=`<span><strong></strong><small></small></span><span aria-hidden="true">→</span>`;
+  button.innerHTML=`<span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/volume.svg" alt="" width="24" height="24"></span><span class="n5-voice-profile-copy"><strong></strong><small></small></span><span class="n5-voice-profile-arrow" aria-hidden="true">→</span>`;
   const update=()=>{button.querySelector("strong").textContent=msg().profile;
    button.querySelector("small").textContent=msg().profileHelp;};
   update();

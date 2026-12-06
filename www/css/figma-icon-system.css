@@ -1,0 +1,199 @@
+/* N5 Quest · Figma Iconly navigation (user-provided Regular/Broken SVGs).
+   Icons use their original 24px paths; colors are adapted with CSS filters,
+   never painted onto the SVG files. Works offline in Android and PWA.
+   Japanese art/kanji icons stay as contextual, non-navigation accents. */
+:root{
+  --n5-nav-surface:#FFFAF5;
+  --n5-nav-ink:#4C3B49;
+  --n5-nav-selected:#F1E7E6;
+  --n5-nav-selected-ink:#4A2F42;
+  --n5-nav-stroke:#E7D8D0;
+}
+html[data-theme="dark"]{
+  --n5-nav-surface:#252132;
+  --n5-nav-ink:#F4E7EF;
+  --n5-nav-selected:#433748;
+  --n5-nav-selected-ink:#FFF1F6;
+  --n5-nav-stroke:#5D5368;
+}
+/* Primary and secondary navigation: one visual language, preserved labels. */
+.sidebar .nav-btn,
+.rpg-mobile-nav .nav-btn{
+  border-radius:15px;
+  min-width:0;
+}
+.sidebar .nav-btn .rpg-nav-icon,
+.rpg-mobile-nav .nav-btn .rpg-nav-icon{
+  display:block;
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  object-fit:contain;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  opacity:.88;
+  transition:opacity .15s ease,transform .15s ease;
+}
+.sidebar .nav-btn .rpg-nav-icon{
+  filter:brightness(0) invert(1)!important;
+}
+.rpg-mobile-nav .nav-btn .rpg-nav-icon{
+  filter:none!important;
+}
+.rpg-mobile-nav .nav-btn{
+  font-size:12px!important;
+  line-height:1.4;
+  min-height:66px;
+}
+.rpg-mobile-nav .nav-btn .nav-label{
+  font-size:12px!important;
+  font-weight:750;
+  line-height:1.4;
+  white-space:normal;
+}
+html:not([data-theme="dark"]) .rpg-mobile-nav{
+  background:#FFFBF7F3!important;
+  border-top:1px solid var(--n5-nav-stroke)!important;
+}
+html:not([data-theme="dark"]) .rpg-mobile-nav .nav-btn{
+  color:var(--n5-nav-ink)!important;
+}
+html:not([data-theme="dark"]) .rpg-mobile-nav .nav-btn.active{
+  background:var(--n5-nav-selected)!important;
+  color:var(--n5-nav-selected-ink)!important;
+}
+html[data-theme="dark"] .rpg-mobile-nav{
+  background:#221E2DF5!important;
+  border-top:1px solid var(--n5-nav-stroke)!important;
+}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn{
+  color:var(--n5-nav-ink)!important;
+}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn.active{
+  background:var(--n5-nav-selected)!important;
+  color:var(--n5-nav-selected-ink)!important;
+}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn .rpg-nav-icon{
+  filter:brightness(0) invert(1)!important;
+}
+/* Desktop active link: calm Japanese paper/slate rather than crimson. */
+.sidebar .nav-btn.active{
+  background:#F4E6DA24!important;
+  color:#FFF5E7!important;
+  box-shadow:none!important;
+  border:1px solid #F1DFDA55!important;
+}
+html[data-theme="dark"] .sidebar .nav-btn.active{
+  background:#EEE7F01C!important;
+  border-color:#C1A6BA4F!important;
+}
+/* Iconly's black versions are used on light paper. In dark mode the same
+   untouched assets become white: no duplicate light/dark image files. */
+html:not([data-theme="dark"]) :is(
+  #page-profile .profile-setting-action,
+  #page-profile .profile-card-header,
+  .n5-icon-chip
+) img[src^="assets/iconly/"]{
+  filter:none!important;
+}
+html[data-theme="dark"] :is(
+  #page-profile .profile-setting-action,
+  #page-profile .profile-card-header,
+  .n5-icon-chip
+) img[src^="assets/iconly/"]{
+  filter:brightness(0) invert(1)!important;
+}
+/* The single, existing Kyoto pseudo-icon is replaced with original Iconly
+   Arrow Left. Do not insert a second arrow or modify any onclick handler. */
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn::before,
+.back-btn::before,
+[onclick="previousKanji()"]::before{
+  --control-icon:url("../assets/iconly/back.svg");
+}
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn{
+  background:var(--n5-nav-surface)!important;
+  color:var(--n5-nav-ink)!important;
+  border-color:var(--n5-nav-stroke)!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn::before{
+  background-color:#F4E6DB!important; /* black Iconly arrow remains visible */
+}
+/* Keep the remaining native Japanese themed glyphs in visually restrained
+   chips; only Iconly navigation is monochrome. */
+.n5-icon-chip img[src^="assets/iconly/"]{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.sidebar .nav-btn:focus-visible,
+.rpg-mobile-nav .nav-btn:focus-visible,
+body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:focus-visible{
+  outline:3px solid #E7BDA2!important;
+  outline-offset:2px;
+}
+@media (max-width:380px){
+  .rpg-mobile-nav .nav-btn .rpg-nav-icon{
+    width:22px;
+    height:22px;
+    flex-basis:22px;
+  }
+  .rpg-mobile-nav .nav-btn .nav-label{font-size:12px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar .nav-btn .rpg-nav-icon,
+  .rpg-mobile-nav .nav-btn .rpg-nav-icon{
+    transition:none;
+  }
+}
+
+
+/* A hint of authentic Japanese kamon, without obscuring lesson copy.
+   Shippō (七宝) and Tsuki (月) are original vectors from the supplied
+   Japanese Family Crests Figma Community export. */
+#page-home .quest-rank,
+#page-home .quest-rewards{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+#page-home .quest-rank > *,
+#page-home .quest-rewards > *{
+  position:relative;
+  z-index:1;
+}
+#page-home .quest-rank::after,
+#page-home .quest-rewards::after{
+  content:"";
+  position:absolute;
+  top:8px;
+  right:12px;
+  width:82px;
+  height:82px;
+  opacity:.085;
+  z-index:0;
+  pointer-events:none;
+  background:url("../assets/kamon/moon.svg") center/contain no-repeat;
+}
+#page-home .quest-rewards::after{
+  top:auto;
+  right:8px;
+  bottom:8px;
+  width:60px;
+  height:60px;
+  opacity:.07;
+  background-image:url("../assets/kamon/shippo.svg");
+}
+html[data-theme="dark"] #page-home .quest-rank::after,
+html[data-theme="dark"] #page-home .quest-rewards::after{
+  filter:brightness(0) invert(1);
+  opacity:.11;
+}
+@media(max-width:380px){
+  #page-home .quest-rank::after{
+    width:60px;
+    height:60px;
+  }
+}

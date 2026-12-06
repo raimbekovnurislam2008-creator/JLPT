@@ -224,3 +224,16 @@ Privacy note: custom images are saved as compact data URLs with the learner's pr
 
 ## UI quality fixes (web + Android)
 The incremental mobile/desktop theme and accessibility fixes are in `www/css/ui-quality.css`; they adjust icon chips, dark-mode cards, navigation, profile controls and Android update colors without changing saved progress. See [UIUX-QA.md](UIUX-QA.md) for verification scope and manual release checks. Run `npm test` before the next signed Beta release.
+
+## Profile cover without a tinted overlay
+
+The profile photo itself is now displayed unobstructed on the Profile banner and Home's mini-profile. Tap the pencil in the top-right corner of the Profile banner, upload a JPEG/PNG/WebP image (up to 5 MB), and use the **Adjust profile cover** preview:
+
+- Drag the photo with a finger or mouse; arrow keys also adjust the position when the preview is focused.
+- Choose **Fill** to cover the banner or **Fit whole photo** to show the entire image without cropping.
+- Set horizontal and vertical alignment and a zoom of 100–250%. **Reset positioning** restores the original layout.
+- Press **Save** to persist name, avatar, chosen cover and crop settings. **Cancel** discards draft cover changes.
+
+The uploaded cover is resized without cropping the source aspect ratio and compressed for offline/local storage. Previously uploaded and pre-cropped images cannot recover the already removed content; re-upload the original photo to reframe them.
+
+New optional fields in `state.personalization`: `coverFit`, `coverX`, `coverY`, `coverZoom`. Older saved profiles default to fill/center/100%, and the existing Supabase `personalization` merge continues to save the entire object. No change to account credentials, lessons, XP, or localStorage key.
