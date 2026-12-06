@@ -148,3 +148,52 @@ body :is(#page-writing,#page-lesson,#page-quiz) > .back-btn:focus-visible{
     transition:none;
   }
 }
+
+
+/* A hint of authentic Japanese kamon, without obscuring lesson copy.
+   Shippō (七宝) and Tsuki (月) are original vectors from the supplied
+   Japanese Family Crests Figma Community export. */
+#page-home .quest-rank,
+#page-home .quest-rewards{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+#page-home .quest-rank > *,
+#page-home .quest-rewards > *{
+  position:relative;
+  z-index:1;
+}
+#page-home .quest-rank::after,
+#page-home .quest-rewards::after{
+  content:"";
+  position:absolute;
+  top:8px;
+  right:12px;
+  width:82px;
+  height:82px;
+  opacity:.085;
+  z-index:0;
+  pointer-events:none;
+  background:url("../assets/kamon/moon.svg") center/contain no-repeat;
+}
+#page-home .quest-rewards::after{
+  top:auto;
+  right:8px;
+  bottom:8px;
+  width:60px;
+  height:60px;
+  opacity:.07;
+  background-image:url("../assets/kamon/shippo.svg");
+}
+html[data-theme="dark"] #page-home .quest-rank::after,
+html[data-theme="dark"] #page-home .quest-rewards::after{
+  filter:brightness(0) invert(1);
+  opacity:.11;
+}
+@media(max-width:380px){
+  #page-home .quest-rank::after{
+    width:60px;
+    height:60px;
+  }
+}
