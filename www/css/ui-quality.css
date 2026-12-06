@@ -546,3 +546,69 @@ html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-st
     transition:none!important
   }
 }
+
+
+/* Profile settings action alignment: the Japanese voice action is injected
+   at runtime and must use the SAME 3-column structure as the other rows.
+   Grid reserves the arrow's column even for very long RU/EN/JA labels. */
+#page-profile .profile-settings-card .profile-setting-action{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 24px;
+  gap:12px;
+  align-items:center;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  text-align:left;
+  padding-inline:4px;
+}
+#page-profile .profile-settings-card .profile-setting-action > .n5-icon-chip{
+  grid-column:1;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  flex:none;
+}
+#page-profile .profile-settings-card .profile-setting-action > span:nth-child(2){
+  display:flex;
+  grid-column:2;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+#page-profile .profile-settings-card .profile-setting-action > span:nth-child(2) > :is(strong,small){
+  display:block;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.4;
+}
+#page-profile .profile-settings-card .profile-setting-action > span:last-child{
+  display:block;
+  grid-column:3;
+  justify-self:end;
+  align-self:center;
+  width:24px;
+  min-width:24px;
+  flex:none;
+  margin:0;
+  padding:0;
+  font-size:21px;
+  line-height:1;
+  text-align:right;
+  white-space:nowrap;
+}
+@media(max-width:380px){
+  #page-profile .profile-settings-card .profile-setting-action{
+    grid-template-columns:40px minmax(0,1fr) 22px;
+    column-gap:9px;
+  }
+  #page-profile .profile-settings-card .profile-setting-action > span:last-child{
+    width:22px;
+    min-width:22px;
+  }
+}
