@@ -16,7 +16,7 @@ test("seven original 24px Iconly vector shapes exist and stay safe offline",()=>
   assert.match(svg,/viewBox="0 0 24 24"/,name);
   assert.match(svg,/fill="#141421"/,name);
   assert.match(svg,/<path d="M/,name);
-  assert.doesNotMatch(svg,/<script|<foreignObject|https?:\/\/|onload=|<image/i,name);
+  assert.doesNotMatch(svg,/<script|<foreignObject|(?:href|src)="https?:|onload=|<image/i,name);
   assert.ok(svg.length>600,name+" must not be a placeholder");
  }
 });
