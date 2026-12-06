@@ -16,19 +16,20 @@
 <link rel="stylesheet" href="css/stage7-learning.css">
 <link rel="stylesheet" href="css/profile-personalize.css">
 <link rel="stylesheet" href="css/icon-harmony.css">
+<link rel="stylesheet" href="css/ui-quality.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark">🌸</div><div><b>N5 QUEST</b><small>日本語を学ぼう</small></div></div>
     <nav data-nav aria-label="Разделы приложения">
-      <button class="nav-btn active" data-page="home"><img class="rpg-nav-icon" src="assets/icons/home.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="home">Главная</span></button>
-      <button class="nav-btn" data-page="learn"><img class="rpg-nav-icon" src="assets/icons/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
-      <button class="nav-btn" data-page="practice"><img class="rpg-nav-icon" src="assets/icons/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
-      <button class="nav-btn" data-page="progress"><img class="rpg-nav-icon" src="assets/icons/progress.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="progress">Прогресс</span></button>
-      <button class="nav-btn" data-page="writing"><img class="rpg-nav-icon" src="assets/icons/writing.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="writeNav">Письмо кандзи</span></button>
-      <button class="nav-btn" data-page="review"><img class="rpg-nav-icon" src="assets/icons/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span><small id="reviewDueBadge" class="nav-count">0</small></button>
-      <button class="nav-btn" data-page="profile"><img class="rpg-nav-icon" src="assets/icons/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
+      <button type="button" class="nav-btn active" data-page="home"><img class="rpg-nav-icon" src="assets/icons/home.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="home">Главная</span></button>
+      <button type="button" class="nav-btn" data-page="learn"><img class="rpg-nav-icon" src="assets/icons/learn.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="learn">Обучение</span></button>
+      <button type="button" class="nav-btn" data-page="practice"><img class="rpg-nav-icon" src="assets/icons/practice.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="practice">Практика</span></button>
+      <button type="button" class="nav-btn" data-page="progress"><img class="rpg-nav-icon" src="assets/icons/progress.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="progress">Прогресс</span></button>
+      <button type="button" class="nav-btn" data-page="writing"><img class="rpg-nav-icon" src="assets/icons/writing.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="writeNav">Письмо кандзи</span></button>
+      <button type="button" class="nav-btn" data-page="review"><img class="rpg-nav-icon" src="assets/icons/review.svg" alt="" width="24" height="24"><span class="nav-label" data-i18n="reviewNav">Повторение</span><small id="reviewDueBadge" class="nav-count">0</small></button>
+      <button type="button" class="nav-btn" data-page="profile"><img class="rpg-nav-icon" src="assets/icons/profile.svg" alt="" width="24" height="24"><span class="nav-label">Профиль</span></button>
     </nav>
     <div class="quest-side-art" aria-hidden="true"></div>
     <div class="side-bottom"><div class="level-pill">🌸 <span id="sideLevel">N5 · Ученик</span></div><small id="sideCloudStatus"></small></div>
@@ -103,13 +104,13 @@
       </div>
       <div class="section-head"><h2 data-i18n="daily">Твой учебный маршрут</h2><span class="muted" id="todayLabel"></span></div>
       <div class="card journey">
-        <div class="card-head"><h3>JLPT N5 / NAT-TEST 5Q</h3><img class="round-icon" src="assets/icons/torii.svg" alt="" width="24" height="24"></div>
+        <div class="card-head"><h3>JLPT N5 / NAT-TEST 5Q</h3><span class="n5-icon-chip" aria-hidden="true"><img class="round-icon" src="assets/icons/torii.svg" alt="" width="24" height="24"></span></div>
         <div class="progress-track" aria-hidden="true"><div id="homeProgress" class="progress-fill"></div></div>
         <div class="progress-meta"><span id="progressText"></span><span id="lessonCount"></span></div>
         <div class="journey-actions"><button class="text-btn" onclick="go('learn')" data-i18n="openPath">Открыть программу →</button><button class="secondary" onclick="go('review')"><span data-i18n="reviewNav">Повторение</span> <b id="homeReviewDue">0</b></button></div>
       </div>
       <div class="section-head"><h2 data-i18n="quick">Быстрая практика</h2></div>
-      <div class="quick-grid"><button class="quick-card" onclick="startQuiz('vocab')"><img class="quick-icon" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"><b data-i18n="vocab">Слова</b><small>Vocabulary</small></button><button class="quick-card" onclick="startQuiz('kanji')"><img class="quick-icon" src="assets/icons/kanji.svg" alt="" width="24" height="24"><b data-i18n="kanji">Кандзи</b><small>漢字</small></button><button class="quick-card" onclick="startQuiz('grammar')"><img class="quick-icon" src="assets/icons/grammar.svg" alt="" width="24" height="24"><b data-i18n="grammar">Грамматика</b><small>文法</small></button><button class="quick-card" onclick="startQuiz('mixed')"><img class="quick-icon" src="assets/icons/shuffle.svg" alt="" width="24" height="24"><b data-i18n="mock">Мини-тест</b><small>JLPT · NAT</small></button></div>
+      <div class="quick-grid"><button class="quick-card" onclick="startQuiz('vocab')"><span class="n5-icon-chip" aria-hidden="true"><img class="quick-icon" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><b data-i18n="vocab">Слова</b><small>Vocabulary</small></button><button class="quick-card" onclick="startQuiz('kanji')"><span class="n5-icon-chip" aria-hidden="true"><img class="quick-icon" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><b data-i18n="kanji">Кандзи</b><small>漢字</small></button><button class="quick-card" onclick="startQuiz('grammar')"><span class="n5-icon-chip" aria-hidden="true"><img class="quick-icon" src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><b data-i18n="grammar">Грамматика</b><small>文法</small></button><button class="quick-card" onclick="startQuiz('mixed')"><span class="n5-icon-chip" aria-hidden="true"><img class="quick-icon" src="assets/icons/shuffle.svg" alt="" width="24" height="24"></span><b data-i18n="mock">Мини-тест</b><small>JLPT · NAT</small></button></div>
     </section>
     <section id="page-learn" class="page">
       <div class="quest-learn-tabs"><span data-quest-l10n="learningPath">Путь обучения</span><span>JLPT N5 / NAT-TEST</span></div>
@@ -123,13 +124,13 @@
       <div class="practice-banner"><div><h2 data-i18n="practiceTitle">Тренировочный зал</h2><p data-i18n="practiceText">Выбери направление и проверь, что уже запомнил.</p></div></div>
       <h2 class="screen-heading" data-i18n="skills">Навыки</h2>
       <div class="practice-grid">
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/grammar.svg" alt="" width="24" height="24"><h3 data-i18n="grammar">Грамматика</h3><p data-practice-description="2"></p><button class="primary" onclick="startQuiz('grammar')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/reading.svg" alt="" width="24" height="24"><h3 data-skill="reading">Чтение</h3><p data-practice-description="3"></p><button class="primary" onclick="startQuiz('reading')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/listening.svg" alt="" width="24" height="24"><h3 data-skill="listening">Аудирование</h3><p data-practice-description="4"></p><button class="primary" onclick="startQuiz('listening')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/writing.svg" alt="" width="24" height="24"><h3 data-i18n="writeNav">Письмо кандзи</h3><p data-i18n="writeDesc">Рисуй знак пальцем или мышью и сравнивай с образцом.</p><button class="primary" onclick="go('writing')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile"><img class="tile-symbol" src="assets/icons/shuffle.svg" alt="" width="24" height="24"><h3 data-i18n="mock">Мини-тест</h3><p data-i18n="mixedDesc">Задания по нескольким навыкам N5.</p><button class="primary" onclick="startQuiz('mixed')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><h3 data-i18n="grammar">Грамматика</h3><p data-practice-description="2"></p><button class="primary" onclick="startQuiz('grammar')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/reading.svg" alt="" width="24" height="24"></span><h3 data-skill="reading">Чтение</h3><p data-practice-description="3"></p><button class="primary" onclick="startQuiz('reading')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/listening.svg" alt="" width="24" height="24"></span><h3 data-skill="listening">Аудирование</h3><p data-practice-description="4"></p><button class="primary" onclick="startQuiz('listening')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/writing.svg" alt="" width="24" height="24"></span><h3 data-i18n="writeNav">Письмо кандзи</h3><p data-i18n="writeDesc">Рисуй знак пальцем или мышью и сравнивай с образцом.</p><button class="primary" onclick="go('writing')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/shuffle.svg" alt="" width="24" height="24"></span><h3 data-i18n="mock">Мини-тест</h3><p data-i18n="mixedDesc">Задания по нескольким навыкам N5.</p><button class="primary" onclick="startQuiz('mixed')" data-i18n="start">Начать</button></article>
       </div>
       <h2 class="screen-heading" data-i18n="training">Тренировочные экзамены</h2>
       <p class="exam-disclaimer" data-i18n="examDisclaimer">Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.</p>
@@ -163,35 +164,35 @@
       </div>
       <div class="profile-settings-grid">
         <section class="profile-settings-card" aria-labelledby="profileAccountTitle">
-          <div class="profile-card-header"><img src="assets/icons/profile.svg" alt="" width="28" height="28"><h3 id="profileAccountTitle" data-profile-i18n="account">Аккаунт и облако</h3></div>
+          <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/profile.svg" alt="" width="28" height="28"></span><h3 id="profileAccountTitle" data-profile-i18n="account">Аккаунт и облако</h3></div>
           <p class="muted" data-profile-i18n="cloudHelp">Войди, чтобы сохранять прогресс между телефоном и сайтом.</p>
           <div id="profileCloudHost"></div>
         </section>
         <section class="profile-settings-card" aria-labelledby="profileLanguageTitle">
-          <div class="profile-card-header"><img src="assets/icons/settings.svg" alt="" width="28" height="28"><h3 id="profileLanguageTitle" data-profile-i18n="preferences">Настройки</h3></div>
+          <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/settings.svg" alt="" width="28" height="28"></span><h3 id="profileLanguageTitle" data-profile-i18n="preferences">Настройки</h3></div>
           <label class="profile-setting-row" for="language">
             <span class="profile-setting-copy"><strong data-profile-i18n="language">Язык приложения</strong><small data-profile-i18n="languageHelp">Язык кнопок и объяснений</small></span>
             <select id="language" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="ja">日本語</option></select>
           </label>
           <button class="profile-setting-action" type="button" onclick="go('progress')">
-            <img src="assets/icons/progress.svg" alt="" width="24" height="24">
+            <span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/progress.svg" alt="" width="24" height="24"></span>
             <span><strong data-profile-i18n="statistics">Моя статистика</strong><small data-profile-i18n="statisticsHelp">XP, история и достижения</small></span>
             <span aria-hidden="true">→</span>
           </button>
           <button class="profile-setting-action" type="button" onclick="go('writing')">
-            <img src="assets/icons/writing.svg" alt="" width="24" height="24">
+            <span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/writing.svg" alt="" width="24" height="24"></span>
             <span><strong data-profile-i18n="handwriting">Письмо кандзи</strong><small data-profile-i18n="handwritingHelp">Тренировка написания</small></span>
             <span aria-hidden="true">→</span>
           </button>
         </section>
         <section class="profile-settings-card" aria-labelledby="profileUpdatesTitle">
-          <div class="profile-card-header"><img src="assets/icons/sync.svg" alt="" width="28" height="28"><h3 id="profileUpdatesTitle" data-profile-i18n="updates">Обновления приложения</h3></div>
+          <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/sync.svg" alt="" width="28" height="28"></span><h3 id="profileUpdatesTitle" data-profile-i18n="updates">Обновления приложения</h3></div>
           <p class="muted" data-profile-i18n="updatesHelp">Новые версии N5 Quest Beta и исправления ошибок.</p>
           <div id="profileUpdateHost"><div class="profile-update-fallback" role="status"><strong data-profile-i18n="updateChecking">Проверка обновлений</strong><p class="profile-web-update-note" data-profile-i18n="webUpdates">Проверка APK доступна в Android Beta. Веб-версия обновляется через сайт.</p></div></div>
           <a class="profile-updates-manual-link" href="https://github.com/raimbekovnurislam2008-creator/JLPT/releases" target="_blank" rel="noopener noreferrer">↗ Открыть страницу выпусков GitHub</a>
         </section>
         <section class="profile-settings-card profile-danger-card" aria-labelledby="profileDataTitle">
-          <div class="profile-card-header"><img src="assets/icons/shield.svg" alt="" width="28" height="28"><h3 id="profileDataTitle" data-profile-i18n="data">Данные и безопасность</h3></div>
+          <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/shield.svg" alt="" width="28" height="28"></span><h3 id="profileDataTitle" data-profile-i18n="data">Данные и безопасность</h3></div>
           <p class="muted" data-profile-i18n="resetHelp">Сброс прогресса удаляет данные обучения. Используй только при необходимости.</p>
           <button class="reset-btn profile-reset" type="button" onclick="resetProgress()" data-i18n="reset">Сбросить прогресс</button>
         </section>
