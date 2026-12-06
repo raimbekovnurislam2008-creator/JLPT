@@ -97,7 +97,7 @@ test("CSS includes dark mode and light mode, upload dialog and responsive layout
  assert.match(css,/html\[data-theme="dark"\]/);
  assert.match(css,/\.profile-personalize-dialog/);
  assert.match(css,/\.personalize-choice\[aria-pressed="true"\]/);
- assert.match(css,/--profile-cover/);
+ assert.match(css,/#page-profile \.profile-hero > \.profile-cover-photo/);
  assert.match(css,/@media\(max-width:600px\)/);
  assert.ok(html.includes('id="homePersonalGreeting"'));
  assert.ok(html.indexOf('src="js/profile-personalize.js"')>html.indexOf('src="js/quest-next.js"'));
@@ -165,6 +165,8 @@ test("cover photo is not tinted and upload preserves original aspect ratio",()=>
  assert.match(src,/Math\.min\(1,maxDimension\/Math\.max\(image\.naturalWidth,image\.naturalHeight\)\)/);
  assert.match(src,/wireCoverEditor\(d\)/);
  for(const prop of ["coverFit","coverX","coverY","coverZoom"])
-   assert.match(src,new RegExp("draft\\."+prop+"="));
+   assert.ok(src.includes(prop),"Missing cover setting "+prop);
+ assert.match(src,/draft\[key\]=Number\(event\.target\.value\)/);
+ assert.match(src,/Object\.assign\(draft,\{coverFit:"cover",coverX:50,coverY:50,coverZoom:100\}\)/);
  assert.match(src,/state\.personalization=normalize\(\{\.\.\.draft,name,nickname,updatedAt:Date\.now\(\)\}\)/);
 });
