@@ -26,57 +26,14 @@ html[data-theme="dark"] #page-profile[data-profile-layout="studio"]{
   --ps-icon-bg:#44394C;
   --ps-shadow:0 10px 28px #07040A3D;
 }
-#page-profile .profile-page-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  margin:0 0 20px;
-  min-width:0;
-}
-#page-profile .profile-page-kicker{
-  display:block;
-  color:var(--ps-muted);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.13em;
-  line-height:1.45;
-}
-#page-profile .profile-page-heading h2{
-  font-size:clamp(25px,3.2vw,34px);
-  font-weight:850;
-  line-height:1.25;
-  margin:7px 0 7px;
-  color:var(--ps-ink)!important;
-  letter-spacing:-.035em;
-}
-#page-profile .profile-page-heading p{
-  max-width:600px;
-  margin:0;
-  font-size:15px;
-  line-height:1.65;
-  color:var(--ps-muted)!important;
-}
-#page-profile .profile-heading-seal{
-  display:grid;
-  place-items:center;
-  flex:0 0 62px;
-  width:62px;
-  height:62px;
-  border:1px solid var(--ps-border);
-  background:var(--ps-surface);
-  border-radius:20px;
-}
-#page-profile .profile-heading-seal img{
-  width:34px;
-  height:34px;
-  opacity:.63;
-  object-fit:contain;
-  filter:none;
-}
-html[data-theme="dark"] #page-profile .profile-heading-seal img{
-  filter:brightness(0) invert(1);
-  opacity:.8;
+/* On Profile, the full app title with duplicate flame/XP counters is not
+   part of the account screen. Keep it on Home, Learn, Practice etc.; the
+   same live XP/streak/lesson values are displayed in Activity further below.
+   :has() is supported by current Android WebView and desktop Chromium. */
+body:has(#page-profile.active) .topbar{display:none!important}
+#page-profile.active[data-profile-layout="studio"]{
+  margin-top:0!important;
+  padding-top:0!important;
 }
 /* Identity card — show the user's chosen cover without red tint or a
    full-bleed color overlay. A contained neutral info panel ensures contrast. */
@@ -87,9 +44,9 @@ html[data-theme="dark"] #page-profile .profile-heading-seal img{
   grid-template-columns:104px minmax(0,1fr)!important;
   align-items:end!important;
   gap:18px!important;
-  min-height:260px;
+  min-height:225px;
   box-sizing:border-box;
-  padding:24px!important;
+  padding:21px!important;
   margin:0!important;
   border:1px solid #6A647B70!important;
   border-radius:24px!important;
@@ -208,7 +165,7 @@ html[data-theme="dark"] #page-profile .profile-hero #profileEditButton{
   color:#FFF2F8!important;
 }
 /* Learning metrics are OUTSIDE the cover so the photo doesn't hide numbers. */
-#page-profile .profile-metrics{margin-top:26px}
+#page-profile .profile-metrics{margin:25px 0 0}
 #page-profile .profile-metrics-heading{
   display:flex;
   flex-wrap:wrap;
@@ -311,14 +268,14 @@ html[data-theme="dark"] #page-profile .profile-stat-symbol img{
   align-items:baseline;
   justify-content:space-between;
   gap:6px 18px;
-  margin:32px 0 15px;
+  margin:23px 0 15px;
 }
 /* Purposeful desktop bento layout. Preference card stays grouped with
    the voice and theme controls injected by the existing JS modules. */
 #page-profile .profile-settings-grid{
   display:grid!important;
   grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)!important;
-  grid-template-areas:"preferences account" "preferences updates" "security security";
+  grid-template-areas:"preferences account" "preferences updates";
   gap:16px!important;
   align-items:stretch;
   margin:0!important;
@@ -327,7 +284,7 @@ html[data-theme="dark"] #page-profile .profile-stat-symbol img{
 #page-profile .profile-card-preferences{grid-area:preferences}
 #page-profile .profile-card-account{grid-area:account}
 #page-profile .profile-card-updates{grid-area:updates}
-#page-profile .profile-card-security{grid-area:security}
+#page-profile .profile-settings-card.profile-card-security{margin-top:17px!important}
 #page-profile .profile-settings-card{
   box-sizing:border-box;
   min-width:0;
@@ -832,23 +789,14 @@ body .profile-personalize-dialog :is(input,button,select,.personalize-cover-prev
 @media(max-width:900px){
   #page-profile .profile-settings-grid{
     grid-template-columns:1fr!important;
-    grid-template-areas:"preferences" "account" "updates" "security";
+    grid-template-areas:"preferences" "account" "updates";
   }
   #page-profile .profile-card-security{align-items:flex-start}
 }
 @media(max-width:700px){
-  #page-profile .profile-page-heading{margin-bottom:16px}
-  #page-profile .profile-page-heading h2{font-size:27px}
-  #page-profile .profile-heading-seal{
-    flex-basis:50px;
-    width:50px;
-    height:50px;
-    border-radius:15px;
-  }
-  #page-profile .profile-heading-seal img{width:28px;height:28px}
   #page-profile .profile-hero{
     grid-template-columns:82px minmax(0,1fr)!important;
-    min-height:236px;
+    min-height:210px;
     padding:16px!important;
     gap:11px!important;
     border-radius:20px!important;
@@ -895,13 +843,11 @@ body .profile-personalize-dialog :is(input,button,select,.personalize-cover-prev
   #page-profile .profile-management-heading{margin-top:26px}
 }
 @media(max-width:400px){
-  #page-profile .profile-page-heading h2{font-size:24px}
-  #page-profile .profile-page-heading p{font-size:14px}
   #page-profile .profile-hero{
     grid-template-columns:65px minmax(0,1fr)!important;
     padding:12px!important;
     gap:8px!important;
-    min-height:232px;
+    min-height:205px;
   }
   #page-profile .profile-hero > .profile-avatar{
     width:65px!important;

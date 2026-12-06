@@ -234,7 +234,9 @@ function go(page){
  if(page==="review")renderReviewHome();
  if(page==="profile")window.n5QuestProfile?.render();
  updatePageTitle();
- $("#pageTitle").focus({preventScroll:true});
+ // Profile has its own visible heading; the global topbar is hidden there.
+ const focusTarget=page==="profile"?$("#profileHeading"):$("#pageTitle");
+ focusTarget?.focus({preventScroll:true});
  window.scrollTo(0,0);
 }
 document.querySelectorAll(".nav-btn").forEach(button=>button.onclick=()=>go(button.dataset.page));
