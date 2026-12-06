@@ -891,3 +891,31 @@ body .profile-personalize-dialog :is(input,button,select,.personalize-cover-prev
 @media(prefers-reduced-motion:reduce){
   #page-profile .profile-hero #profileEditButton{transition:none!important}
 }
+/* Native Beta updater: restore the clear in-app Update button after the
+   GitHub repository became public. Its action downloads a pinned APK and
+   delegates final installation to Android; no silent installation. */
+html body #page-profile #profileUpdateHost .android-update-install{
+ min-height:46px;min-width:148px;padding:11px 17px;
+ border:1px solid #514358!important;border-radius:12px;
+ background:#514358!important;color:#FFF9FF!important;
+ font-size:14px!important;font-weight:850;box-shadow:none!important;
+}
+html[data-theme="dark"] body #page-profile #profileUpdateHost .android-update-install{
+ background:#E4D5E6!important;border-color:#E4D5E6!important;color:#292432!important;
+}
+html body #page-profile #profileUpdateHost .android-update-check{
+ background:var(--ps-surface)!important;border-color:var(--ps-border)!important;
+ color:var(--ps-ink)!important;
+}
+html[data-theme="dark"] body #page-profile #profileUpdateHost .android-update-check{
+ background:var(--ps-surface)!important;border-color:var(--ps-border)!important;
+ color:var(--ps-ink)!important;
+}
+html body #page-profile #profileUpdateHost .android-update-actions button:focus-visible{
+ outline:3px solid #A35A70!important;outline-offset:3px;
+}
+#page-profile #profileUpdateHost .android-update-actions button[hidden]{display:none!important}
+@media(max-width:700px){
+ #page-profile #profileUpdateHost .android-update-actions{width:100%;justify-content:stretch}
+ #page-profile #profileUpdateHost .android-update-actions button{flex:1 1 145px}
+}

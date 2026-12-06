@@ -13,7 +13,7 @@ test("new navigation/photo rules are loaded last and shipped offline",()=>{
  const i=html.indexOf('href="css/photo-first-navigation.css"');
  assert.ok(i>html.indexOf('href="css/audio-dark-contrast.css"'));
  assert.ok(i<html.indexOf("</head>"));
- assert.match(sw,/n5quest-v44/);
+ assert.match(sw,/n5quest-v45/);
  assert.ok(sw.includes('"./css/photo-first-navigation.css"'));
 });
 test("all back buttons retain existing real destinations and a single existing icon",()=>{

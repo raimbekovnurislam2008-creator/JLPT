@@ -22,7 +22,7 @@ test("readability stylesheet is last and available offline in Android and web",(
  const pos=html.indexOf('href="css/typography-readability.css"');
  assert.ok(pos>html.indexOf('href="css/ui-quality.css"'));
  assert.ok(pos<html.indexOf("</head>"));
- assert.match(sw,/const CACHE = "n5quest-v44"/);
+ assert.match(sw,/const CACHE = "n5quest-v45"/);
  assert.ok(sw.includes('"./css/typography-readability.css"'));
  assert.match(css,/body\s*\{[^}]*font-size:16px/);
  assert.match(css,/font-family:"Manrope","Noto Sans JP",system-ui/);
