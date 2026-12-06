@@ -38,6 +38,7 @@ function harness(){
   createElement:tag=>element(tag),
   querySelector:selector=>elements.get(selector)||null,
   querySelectorAll:sel=>sel==="[data-profile-theme]"?[]:
+    sel===".profile-cover-photo"?[elements.get("coverPhoto")||elements.set("coverPhoto",element("img")).get("coverPhoto")]:
     sel===".profile-avatar,.quest-account-main img"?[elements.get("avatar")||elements.set("avatar",element("img")).get("avatar")]:[]
  };
  const win={save(){writes++;},addEventListener(){}};
@@ -96,7 +97,7 @@ test("CSS includes dark mode and light mode, upload dialog and responsive layout
  assert.match(css,/html\[data-theme="dark"\]/);
  assert.match(css,/\.profile-personalize-dialog/);
  assert.match(css,/\.personalize-choice\[aria-pressed="true"\]/);
- assert.match(css,/--profile-cover/);
+ assert.match(css,/#page-profile \.profile-hero > \.profile-cover-photo/);
  assert.match(css,/@media\(max-width:600px\)/);
  assert.ok(html.includes('id="homePersonalGreeting"'));
  assert.ok(html.indexOf('src="js/profile-personalize.js"')>html.indexOf('src="js/quest-next.js"'));
@@ -117,4 +118,55 @@ test("permanent profile pencil sits inside header and invokes editor",()=>{
  assert.match(css,/position:absolute!important/);
  assert.match(src,/editButton\.setAttribute\("aria-label",words\.edit\)/);
  assert.doesNotMatch(src,/editButton\.textContent=words\.edit/);
+});
+
+test("profile cover can be positioned, zoomed and fully contained without affecting progress",()=>{
+ const h=harness();
+ const legacy=h.api.normalize({});
+ assert.equal(legacy.coverFit,"cover");
+ assert.equal(legacy.coverX,50);
+ assert.equal(legacy.coverY,50);
+ assert.equal(legacy.coverZoom,100);
+ const p=h.api.normalize({coverFit:"contain",coverX:25,coverY:82,coverZoom:175});
+ assert.equal(p.coverFit,"contain");
+ assert.equal(p.coverX,25);
+ assert.equal(p.coverY,82);
+ assert.equal(p.coverZoom,175);
+ const img=h.elements.get("coverPhoto");
+ assert.match(img.src,/journey-fuji-sakura/);
+ assert.equal(img.style.objectFit,"cover");
+ assert.equal(img.style.objectPosition,"50% 50%");
+ assert.equal(img.style.transform,"scale(1)");
+ assert.equal(h.state.xp,875);
+ assert.deepEqual(h.state.done,[1,2]);
+ assert.equal(h.getWrites(),0);
+});
+test("malformed imported cover settings are clamped and cannot inject CSS",()=>{
+ const h=harness();
+ const p=h.api.normalize({coverFit:"url(javascript:alert(1))",coverX:-400,coverY:500,coverZoom:100000});
+ assert.equal(p.coverFit,"cover");
+ assert.equal(p.coverX,0);
+ assert.equal(p.coverY,100);
+ assert.equal(p.coverZoom,250);
+ const p2=h.api.normalize({coverFit:"contain",coverX:"not a number",coverY:null,coverZoom:NaN});
+ assert.equal(p2.coverFit,"contain");
+ assert.equal(p2.coverX,50);
+ assert.equal(p2.coverZoom,100);
+});
+test("cover photo is not tinted and upload preserves original aspect ratio",()=>{
+ assert.match(html,/<div class="quest-account-cover"><img class="profile-cover-photo"/);
+ assert.match(html,/<div class="profile-hero">\s*<img class="profile-cover-photo"/);
+ assert.match(css,/\.profile-hero\{background:#202631!important;\}/);
+ assert.match(css,/\.quest-account-cover\{background:#202631!important;\}/);
+ assert.doesNotMatch(css,/\.profile-hero\{[^}]*linear-gradient/);
+ assert.match(css,/\.personalize-cover-preview\{/);
+ assert.match(css,/touch-action:none/);
+ assert.match(src,/ctx\.drawImage\(image,0,0,canvas\.width,canvas\.height\)/);
+ assert.match(src,/Math\.min\(1,maxDimension\/Math\.max\(image\.naturalWidth,image\.naturalHeight\)\)/);
+ assert.match(src,/wireCoverEditor\(d\)/);
+ for(const prop of ["coverFit","coverX","coverY","coverZoom"])
+   assert.ok(src.includes(prop),"Missing cover setting "+prop);
+ assert.match(src,/draft\[key\]=Number\(event\.target\.value\)/);
+ assert.match(src,/Object\.assign\(draft,\{coverFit:"cover",coverX:50,coverY:50,coverZoom:100\}\)/);
+ assert.match(src,/state\.personalization=normalize\(\{\.\.\.draft,name,nickname,updatedAt:Date\.now\(\)\}\)/);
 });

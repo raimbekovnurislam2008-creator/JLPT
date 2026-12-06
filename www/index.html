@@ -61,7 +61,7 @@
             <div class="quest-rank-tiles"><div><span>🔥</span><strong id="questStreakStat">0</strong><small data-quest-l10n="days">дней подряд</small></div><div><span>🎯</span><strong><span id="questDailyDone">0</span>/20 XP</strong><small data-quest-l10n="dailyGoal">цель сегодня</small></div></div>
           </article>
           <article class="quest-overview-card quest-account-preview">
-            <div class="quest-account-cover"></div><div class="quest-account-main"><img src="assets/anime/mentor-portrait.webp" alt="" width="64" height="64"><div><strong data-quest-l10n="traveler">Японский путешественник</strong><span>N5 · JLPT / NAT-TEST</span></div></div>
+            <div class="quest-account-cover"><img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true"></div><div class="quest-account-main"><img src="assets/anime/mentor-portrait.webp" alt="" width="64" height="64"><div><strong data-quest-l10n="traveler">Японский путешественник</strong><span>N5 · JLPT / NAT-TEST</span></div></div>
             <button type="button" class="quest-inline-link" onclick="go('profile')"><span data-quest-l10n="myProfile">Мой профиль</span><span aria-hidden="true">→</span></button>
           </article>
         </div>
@@ -145,6 +145,7 @@
     <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" aria-labelledby="profileHeading">
       <div class="profile-hero">
+        <img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true">
         <button id="profileEditButton" class="profile-edit-button" type="button"
           onclick="window.n5QuestPersonalization?.edit()"
           aria-label="Редактировать профиль" title="Редактировать профиль">

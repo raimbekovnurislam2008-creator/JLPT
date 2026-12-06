@@ -222,3 +222,327 @@ html[data-theme="dark"] :is(.nav-btn,.quick-card,.quest-skills-grid button,
 @media(prefers-reduced-motion:reduce){
   :is(.n5-icon-chip,.quick-card,.practice-tile,.nav-btn){transition:none!important}
 }
+
+/* Home: quieter, unboxed labels and study shortcuts.
+   The large dashboard cards still organize information; only inner
+   decorative rectangles are removed. Buttons remain semantic and tappable. */
+#page-home .hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#FFF9F2F3 0%,#FFF9F2CF 36%,#FFF9F218 75%,transparent 100%);
+}
+#page-home .hero-copy{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  padding:5px 7px 8px 0;
+}
+#page-home .hero .tag{
+  align-self:flex-start;
+  display:inline;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0;
+  box-shadow:none!important;
+  padding:0!important;
+  color:#91434B;
+  letter-spacing:1.3px;
+}
+#page-home .quest-rank-tiles > div,
+#page-home .quest-reward-items > span{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0;
+}
+#page-home .quest-rank-tiles > div{padding:7px 0;min-width:0}
+#page-home .quest-reward-items > span{
+  padding:7px 3px;
+  min-width:0;
+  justify-content:center;
+}
+#page-home .quest-story-step{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:10px;
+  padding:10px 4px;
+  transition:background-color .16s ease;
+}
+#page-home .quest-story-step:hover{background:#EBA9871B!important}
+#page-home .quest-story-icon{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#page-home .quest-skills-grid button{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:12px;
+  min-height:96px;
+  padding:8px 5px;
+  color:#673347;
+}
+#page-home .quest-skills-grid button:hover{
+  background:#C952400C!important;
+  box-shadow:none!important;
+}
+#page-home .quest-skills-grid button:hover strong{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+body #page-home .quest-skills-grid button .quest-skill-icon{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#page-home :is(.quest-skills-grid button,.quest-story-step):focus-visible{
+  outline:3px solid #B95148;
+  outline-offset:2px;
+}
+html[data-theme="dark"] #page-home .hero::before{
+  background:linear-gradient(90deg,#211725F5 0%,#211725C7 40%,#21172518 80%,transparent 100%);
+}
+html[data-theme="dark"] #page-home .hero-copy,
+html[data-theme="dark"] #page-home .hero .tag,
+html[data-theme="dark"] #page-home :is(.quest-rank-tiles > div,.quest-reward-items > span,.quest-story-step,.quest-story-icon,.quest-skills-grid button){
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #page-home .hero .tag{color:#FFD3BA!important}
+html[data-theme="dark"] #page-home .quest-story-step:hover,
+html[data-theme="dark"] #page-home .quest-skills-grid button:hover{
+  background:#F6B98D12!important;
+}
+html[data-theme="dark"] body #page-home .quest-skills-grid button .quest-skill-icon{
+  background:transparent!important;
+  border:0!important;
+}
+html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-step):focus-visible{
+  outline-color:#FFC196;
+}
+@media(max-width:700px){
+  #page-home .hero::before{
+    background:linear-gradient(180deg,transparent 0%,#FFF9F225 18%,#FFF9F2E5 46%,#FFF9F2FC 100%);
+  }
+  #page-home .hero-copy{padding:7px 3px 5px!important}
+  #page-home .quest-skills-grid button{min-height:84px;padding:7px 2px}
+  #page-home .quest-rank-tiles small,
+  #page-home .quest-reward-items small{font-size:11px}
+  html[data-theme="dark"] #page-home .hero::before{
+    background:linear-gradient(180deg,transparent 0%,#21172520 18%,#211725E8 46%,#211725FC 100%);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .quest-story-step{transition:none!important}
+}
+
+/* Responsive QA: prevent drifting labels, controls and clipped study text.
+   Fix the 681-700px navigation gap and make UI resilient to long RU/JA/EN
+   strings and system font scaling; do not truncate important answers. */
+.app-shell,.main,.page,
+.quest-dashboard,.quest-overview,.quest-dashboard-content,
+.quest-dashboard-middle,.profile-settings-grid,
+.path-lessons,.practice-grid,.stats-grid{min-width:0}
+.topbar{min-width:0;flex-wrap:wrap}
+.topbar > div:first-child{min-width:0;flex:1 1 210px}
+.topbar h1{max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+.top-stats{min-width:0;display:flex;flex-wrap:wrap}
+.top-stats .stat{min-width:0;max-width:100%}
+.top-stats .stat small{white-space:normal}
+
+/* Dashboard: narrow cards must not force neighbors outside their grid. */
+#page-home :is(.quest-overview-card,.quest-story-panel,.quest-next-lesson,
+  .quest-study-skills,.quest-rewards,.quest-rank-top,.quest-mastery-body,
+  .quest-account-preview,.quest-account-main,.quest-continue-tile,
+  .quest-panel-heading,.quest-rank-tiles,.quest-reward-items){min-width:0}
+#page-home .quest-rank-top{flex-wrap:wrap}
+#page-home .quest-rank-top > div{flex:1 1 82px;min-width:0}
+#page-home .quest-rank-top strong{display:block;overflow-wrap:anywhere;line-height:1.35}
+#page-home .quest-rank-tiles > div{min-width:0;grid-template-columns:auto minmax(0,1fr)}
+#page-home .quest-rank-tiles > div :is(strong,small){min-width:0;overflow-wrap:anywhere;line-height:1.3}
+#page-home .quest-mastery-list > div{min-width:0;align-items:baseline}
+#page-home .quest-mastery-list strong{
+  min-width:0;max-width:54%;white-space:normal;
+  overflow-wrap:anywhere;text-align:right;line-height:1.35
+}
+#page-home .quest-account-main > div{min-width:0;overflow-wrap:anywhere}
+#page-home .quest-account-main :is(strong,span){overflow-wrap:anywhere}
+#page-home .quest-continue-copy :is(small,strong,span){
+  min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35
+}
+#page-home .quest-continue-tile > .quest-play{flex:none}
+#page-home .quest-story-step > span:nth-child(2) :is(strong,small){
+  min-width:0;overflow-wrap:anywhere;line-height:1.35
+}
+#page-home .quest-story-step > b{flex:none}
+#page-home .quest-reward-items > span{min-width:0;max-width:100%}
+#page-home .quest-reward-items small{
+  display:block;max-width:100%;min-width:0;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.4
+}
+#page-home .quest-skills-grid > button{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal
+}
+#page-home .quest-skills-grid > button :is(strong,small){
+  min-width:0;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere;text-align:center;line-height:1.35
+}
+
+/* Lessons and study exercises: no clipped kana, Japanese chips or answers. */
+#page-learn :is(.path-banner,.path-chapter,.lesson-card,.lesson-copy,.st7-path,
+  .st7-path-head,.st7-sentence,.st7-sentence-head){min-width:0}
+#page-learn :is(.lesson-card,.lesson-copy,.path-chapter,.st7-path) :is(h2,h3,strong,small,p){
+  min-width:0;overflow-wrap:anywhere
+}
+.st7-path-head,.st7-sentence-head,.st7-readiness-top{flex-wrap:wrap}
+.st7-path-head > div,.st7-sentence-head > *{min-width:0}
+.st7-count,.st7-step{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.st7-kana-group,.st7-kana-study-item,.st7-dialog-body,.st7-sentence{
+  min-width:0;max-width:100%
+}
+.st7-kana-sample{
+  white-space:normal;overflow-wrap:anywhere;
+  max-width:100%;line-height:1.4
+}
+.st7-kana-group :is(strong,small),
+.st7-kana-study-item :is(strong,span),
+.st7-dialog-header h2,.st7-quiz-prompt,.st7-feedback{
+  min-width:0;max-width:100%;overflow-wrap:anywhere
+}
+.st7-option,.st7-wide{
+  min-width:0;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.45
+}
+.st7-answer-slots,.st7-wordbank{min-width:0;max-width:100%}
+.st7-slot,.st7-chip{
+  max-width:100%;min-width:0;white-space:normal;
+  overflow-wrap:anywhere;word-break:normal;
+  height:auto;line-height:1.5;text-align:center
+}
+.st7-sentence-controls button{
+  min-width:0;flex:1 1 135px;max-width:100%;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.4
+}
+
+/* Quiz, writing and profile actions keep full labels and touch targets. */
+#page-quiz :is(.quiz-panel,.quiz-options,.quiz-option-row,.option,.quiz-q),
+#page-review :is(.review-intro,.review-session,.flash-actions),
+#page-writing :is(.writing-panel,.writing-kanji-head,.writing-tools){
+  min-width:0;max-width:100%
+}
+#page-quiz .quiz-options .option,
+#page-review .flash-actions button,
+#page-writing .writing-tools button,
+#page-profile .profile-setting-action,
+#page-profile .profile-theme-buttons button{
+  min-width:0;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.45
+}
+#page-writing .writing-tools button{height:auto;min-height:44px}
+#page-writing .writing-kanji-head{gap:10px}
+#page-writing .writing-kanji-head > div{flex:1;min-width:0;overflow-wrap:anywhere}
+#page-profile .profile-settings-card,
+#page-profile .profile-setting-row,
+#page-profile .profile-hero-copy{min-width:0}
+#page-profile .profile-hero-copy :is(h2,p,strong,span){overflow-wrap:anywhere}
+#page-profile .profile-setting-row{flex-wrap:wrap}
+#page-profile .profile-setting-copy{flex:1 1 130px;min-width:0}
+#page-profile .profile-setting-row #language{flex:0 1 145px;min-width:0;max-width:100%}
+#page-profile .profile-theme-buttons{max-width:100%}
+#page-profile .profile-theme-buttons button{min-height:44px}
+.profile-personalize-dialog .personalize-choice :is(small,span),
+.profile-personalize-dialog :is(.personalize-note,.personalize-cover-hint,#personalizeError),
+.profile-personalize-dialog .personalize-actions button{
+  min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+.profile-personalize-dialog .personalize-upload input{min-width:0;max-width:100%}
+
+/* Quest hides the sidebar at 700px, whereas legacy mobile nav starts
+   at 680px. Bridge this gap: never leave a blank navigation state. */
+@media(min-width:681px) and (max-width:700px){
+  body .main{
+    width:100%;margin-left:0;
+    padding:17px 16px calc(126px + env(safe-area-inset-bottom))
+  }
+  .sidebar{display:none!important}
+  .rpg-mobile-nav{
+    position:fixed;inset:auto 0 0;z-index:40;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:1px;padding:9px max(8px,env(safe-area-inset-left))
+      calc(9px + env(safe-area-inset-bottom))
+      max(8px,env(safe-area-inset-right));
+    background:#FFF9F2F2;border-top:1px solid #E9D0C1;
+    box-shadow:0 -9px 28px #5F339C1A;backdrop-filter:blur(13px)
+  }
+  .rpg-mobile-nav .nav-btn{
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:4px;min-width:0;min-height:58px;
+    padding:7px 3px;border:0;border-radius:11px;
+    background:transparent;color:#805267;font-size:11px;font-weight:800;
+    text-align:center
+  }
+  .rpg-mobile-nav .nav-btn.active{background:#FCE2CF!important;color:#953C41!important}
+  .rpg-mobile-nav .nav-btn .rpg-nav-icon{width:23px;height:23px}
+  .rpg-mobile-nav .nav-btn .nav-label{
+    display:block;max-width:100%;white-space:normal;
+    overflow-wrap:anywhere;line-height:1.3
+  }
+  html[data-theme="dark"] .rpg-mobile-nav{
+    background:#211829F5;border-top-color:#55415C
+  }
+  html[data-theme="dark"] .rpg-mobile-nav .nav-btn{color:#D9C5D4}
+  html[data-theme="dark"] .rpg-mobile-nav .nav-btn.active{
+    background:#58354E!important;color:#FFE5D6!important
+  }
+  html[data-theme="dark"] .rpg-mobile-nav .nav-btn .rpg-nav-icon{
+    filter:brightness(0) invert(1)
+  }
+}
+@media(max-width:700px){
+  .topbar{flex-wrap:wrap;align-items:center}
+  .topbar > div:first-child{flex:1 1 180px}
+  .topbar .top-stats{gap:6px;max-width:100%}
+  .topbar .stat{padding:6px 8px}
+  #page-home .quest-continue-art{flex:0 1 86px;min-width:48px}
+  #page-home .quest-continue-copy{min-width:0}
+  #page-profile .profile-hero{flex-direction:column;align-items:flex-start}
+  #page-profile .profile-hero > .profile-hero-copy{width:100%;min-width:0}
+  html.n5-native-android body .main{
+    padding-bottom:calc(126px + env(safe-area-inset-bottom))
+  }
+  html.n5-native-android .rpg-mobile-nav{
+    padding-bottom:max(9px,env(safe-area-inset-bottom))
+  }
+}
+@media(max-width:380px){
+  .topbar > div:first-child{flex-basis:100%}
+  .topbar .top-stats{margin-left:0}
+  #page-home .quest-mastery-body{flex-wrap:wrap;justify-content:center}
+  #page-home .quest-mastery-list{flex:1 1 100%;width:100%}
+  #page-home .quest-rank-top > div{flex-basis:75px}
+  #page-home .quest-continue-art{flex-basis:64px;min-width:42px}
+  #page-home .quest-continue-copy strong{font-size:13px}
+  #page-home .quest-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st7-kana-study{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st7-kana-study-item strong{font-size:26px}
+  .st7-kana-symbol{font-size:clamp(56px,17vw,76px)}
+  .st7-kana-options{gap:7px}
+  .st7-option{padding:10px 7px;font-size:15px}
+  .st7-sentence-controls button{flex-basis:100%}
+  #page-writing .writing-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-writing .writing-tools button{padding:10px 8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .quest-rank-top,#page-home .quest-skills-grid button{
+    transition:none!important
+  }
+}

@@ -1,8 +1,8 @@
 /* N5 Quest editable profile & themes — added after Sunset Torii and Stage 7 */
 .profile-edit-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;padding:10px 15px;min-height:42px;border-radius:12px;border:1px solid #FFE1C6;background:#FFF3E8;color:#873C49;cursor:pointer;font:700 13px Manrope,system-ui,sans-serif;box-shadow:0 3px 10px #38102225}
 .profile-edit-button:hover{background:#FFDECB}
-.profile-hero{--profile-cover:url("../assets/anime/journey-fuji-sakura.webp");background:linear-gradient(115deg,#57213AB9,#A54943A1),var(--profile-cover) center/cover!important;}
-.quest-account-cover{--profile-cover:url("../assets/anime/journey-fuji-sakura.webp");background:linear-gradient(0deg,#9E4E3659,#B5464622),var(--profile-cover) center/cover!important;}
+.profile-hero{background:#202631!important;}
+.quest-account-cover{background:#202631!important;}
 .profile-avatar,.quest-account-main img{object-fit:cover;object-position:center;}
 .profile-theme-row{margin-top:12px;padding:15px 0 3px;border-top:1px solid #E8C7B8;display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;}
 .profile-theme-row>strong{color:#673248;font-size:13px}
@@ -192,4 +192,167 @@ html[data-theme="dark"] #page-profile .profile-hero #profileEditButton{
 .profile-updates-manual-link:focus-visible{outline:3px solid #C85E43;outline-offset:3px}
 html[data-theme="dark"] .profile-updates-manual-link{
  color:#FFE2E8;background:#3C2C42;border-color:#825E79
+}
+
+/* Cover photos: no red/burgundy gradient over the uploaded image.
+   The image itself is positioned and scaled; readable copy has its own
+   small neutral panel, leaving the rest of the photo unobstructed. */
+#page-profile .profile-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#202631!important;
+}
+.quest-account-cover{
+  position:relative;
+  overflow:hidden;
+  background:#202631!important;
+}
+#page-profile .profile-hero > .profile-cover-photo,
+.quest-account-cover > .profile-cover-photo{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  border:0;
+  object-fit:cover;
+  object-position:50% 50%;
+  transform-origin:center;
+  pointer-events:none;
+  background:transparent;
+}
+#page-profile .profile-hero > .profile-avatar,
+#page-profile .profile-hero > .profile-hero-copy{
+  position:relative;
+  z-index:2;
+}
+#page-profile .profile-hero > .profile-hero-copy{
+  min-width:0;
+  max-width:100%;
+  background:#151A25A8;
+  border:1px solid #FFFFFF45;
+  border-radius:18px;
+  padding:15px 58px 15px 18px;
+  text-shadow:0 1px 7px #0008;
+}
+#page-profile .profile-hero .profile-quick-stats > span{
+  background:#131723B8;
+  border-color:#FFFFFF70;
+  color:#FFFFFF;
+}
+/* Cover framing editor: drag on preview, or adjust with accessible sliders. */
+.personalize-cover-editor{
+  margin-top:18px;
+  padding:16px;
+  border:1px solid #E7C9B8;
+  border-radius:18px;
+  background:#FFF6EE;
+  min-width:0;
+}
+.personalize-cover-editor h3{
+  margin:0 0 11px;
+}
+.personalize-cover-preview{
+  position:relative;
+  width:100%;
+  height:clamp(170px,27vw,235px);
+  overflow:hidden;
+  border:2px solid #E5BDA8;
+  border-radius:15px;
+  background:#202631;
+  touch-action:none;
+  user-select:none;
+  cursor:grab;
+}
+.personalize-cover-preview:active{cursor:grabbing}
+.personalize-cover-preview:focus-visible{
+  outline:3px solid #C95240;
+  outline-offset:3px;
+}
+.personalize-cover-preview img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 50%;
+  transform-origin:center;
+  pointer-events:none;
+  background:transparent;
+}
+.personalize-cover-hint{
+  margin:9px 0 14px;
+  color:#80596B;
+  font-size:12px;
+  line-height:1.55;
+}
+.personalize-cover-controls{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 16px;
+}
+.personalize-cover-controls label{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  font-size:12px;
+  font-weight:800;
+  color:#704154;
+}
+.personalize-cover-controls select{
+  width:100%;
+  min-height:44px;
+  font:inherit;
+  color:#562F41;
+  padding:8px;
+  border:1px solid #DBAF9D;
+  border-radius:11px;
+  background:#FFFCF9;
+}
+.personalize-cover-controls input[type="range"]{
+  width:100%;
+  height:32px;
+  margin:0;
+  accent-color:#B75148;
+  cursor:pointer;
+}
+.personalize-cover-reset{
+  min-height:44px;
+  margin-top:13px;
+  padding:9px 15px;
+  border-radius:11px;
+  cursor:pointer;
+}
+html[data-theme="dark"] .personalize-cover-editor{
+  background:#302538;
+  border-color:#745569;
+}
+html[data-theme="dark"] .personalize-cover-controls label,
+html[data-theme="dark"] .personalize-cover-hint{
+  color:#E2CAD7;
+}
+html[data-theme="dark"] .personalize-cover-controls select{
+  background:#423349;
+  color:#FFE9EF;
+  border-color:#816478;
+}
+@media(max-width:600px){
+  #page-profile .profile-hero > .profile-hero-copy{
+    width:100%;
+    padding:13px 53px 13px 13px;
+  }
+  .personalize-cover-editor{padding:12px;}
+  .personalize-cover-controls{grid-template-columns:1fr;gap:13px;}
+  .personalize-cover-preview{height:185px;}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-profile .profile-hero > .profile-cover-photo,
+  .quest-account-cover > .profile-cover-photo,
+  .personalize-cover-preview img{transition:none!important;}
 }
