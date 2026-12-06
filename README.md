@@ -237,3 +237,10 @@ The profile photo itself is now displayed unobstructed on the Profile banner and
 The uploaded cover is resized without cropping the source aspect ratio and compressed for offline/local storage. Previously uploaded and pre-cropped images cannot recover the already removed content; re-upload the original photo to reframe them.
 
 New optional fields in `state.personalization`: `coverFit`, `coverX`, `coverY`, `coverZoom`. Older saved profiles default to fill/center/100%, and the existing Supabase `personalization` merge continues to save the entire object. No change to account credentials, lessons, XP, or localStorage key.
+
+
+## Beta 10026 — профиль и повторения
+
+- Иконка кандзи заменена предоставленным SVG в практике и быстрых действиях; отдельная кисть для письма сохранена.
+- «Моя активность» находится сразу под профилем.
+- Экран повторений: реальные счётчики SRS, охват словаря, озвучивание, прогресс тренировки и начисленный XP. Сохранены интервалы, прогресс, RU/EN/JA и темы. PWA cache v41.

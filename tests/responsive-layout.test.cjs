@@ -54,7 +54,7 @@ test("dashboard badges, quiz buttons, profile copy and learning chips can wrap",
  assert.match(css,/\.st7-kana-study\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });
 test("responsive changes are presentation only and shipped to offline web and Android",()=>{
- assert.match(sw,/n5quest-v40/);
+ assert.match(sw,/n5quest-v41/);
  assert.ok(sw.includes('"./css/ui-quality.css"'));
  assert.match(html,/href="css\/ui-quality\.css"/);
  assert.match(css,/html\.n5-native-android body \.main/);

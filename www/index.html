@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/photo-first-navigation.css">
 <link rel="stylesheet" href="css/figma-icon-system.css">
 <link rel="stylesheet" href="css/profile-studio.css">
+<link rel="stylesheet" href="css/review-refresh.css">
 </head>
 <body>
 <div class="app-shell">
@@ -146,7 +147,23 @@
       <h2 class="screen-heading" data-i18n="library">Справочник по грамматике N5</h2>
       <div id="grammarGuide" class="grammar-guide"></div>
     </section>
-    <section id="page-review" class="page"><div class="section-head"><div><h2 data-i18n="reviewTitle">Умное повторение</h2><p class="muted" data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p></div><div class="review-summary"><b id="reviewDue">0</b><span data-i18n="dueToday">к повторению сегодня</span></div></div><div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div><button class="secondary" id="reviewLearn" onclick="go('learn')" data-i18n="openPath" hidden>Открыть программу →</button><div id="reviewSession" class="review-session" hidden></div><div class="review-help muted" data-i18n="reviewHint">Подсказка: отвечай по памяти до того, как откроешь перевод.</div></section>
+    <section id="page-review" class="page">
+      <div id="reviewOverview">
+        <header class="review-hero">
+          <div class="review-hero-copy"><span class="eyebrow">N5 QUEST · 復習</span><h2 data-i18n="reviewTitle">Умное повторение</h2><p data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p><div class="review-hero-count"><b id="reviewDue">0</b><span data-review-copy="sessionReady">Карточек в тренировке</span></div></div>
+        </header>
+        <div class="review-dashboard">
+          <article class="review-metric"><img src="assets/icons/clock.svg" alt="" width="24" height="24"><b id="reviewDueKnown">0</b><span data-review-copy="due">Пора повторить</span></article>
+          <article class="review-metric"><img src="assets/icons/vocabulary.svg" alt="" width="24" height="24"><b id="reviewNew">0</b><span data-review-copy="fresh">Новые сегодня</span></article>
+          <article class="review-metric"><img src="assets/icons/calendar.svg" alt="" width="24" height="24"><b id="reviewScheduled">0</b><span data-review-copy="scheduled">Запланировано</span></article>
+        </div>
+        <div class="card review-vocab-progress"><div><strong data-review-copy="vocabProgress">Охват словаря</strong><b id="reviewVocabCount">0 / 0</b></div><progress id="reviewVocabProgress" value="0" max="1" aria-label="Vocabulary progress"></progress><p data-review-copy="vocabHelp">Слова, которые ты уже повторял хотя бы один раз.</p></div>
+      </div>
+      <div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div>
+      <button class="secondary" id="reviewLearn" onclick="go('learn')" data-i18n="openPath" hidden>Открыть программу →</button>
+      <div id="reviewSession" class="review-session" hidden></div>
+      <div class="review-help muted" data-i18n="reviewHint">Подсказка: отвечай по памяти до того, как откроешь перевод.</div>
+    </section>
     <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" data-profile-layout="studio" aria-labelledby="profileHeading">
       <div class="profile-hero">
@@ -164,6 +181,26 @@
           <span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
         </div>
       </div>
+      <section class="profile-metrics" aria-labelledby="profileMetricsHeading">
+        <div class="profile-metrics-heading">
+          <h3 id="profileMetricsHeading" data-profile-i18n="metricsTitle">Моя активность</h3>
+          <p data-profile-i18n="metricsIntro">Твои результаты за всё время</p>
+        </div>
+        <div class="profile-quick-stats profile-stats-grid">
+          <span class="profile-stat">
+            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/star.svg" alt="" width="25" height="25"></span>
+            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileXP">0</b> <span>XP</span></span><small data-profile-i18n="totalXp">Получено опыта</small></span>
+          </span>
+          <span class="profile-stat">
+            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/fire.svg" alt="" width="25" height="25"></span>
+            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileStreak">0</b> <span data-profile-i18n="days">дней</span></span><small data-profile-i18n="streakLabel">Серия занятий</small></span>
+          </span>
+          <span class="profile-stat">
+            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/iconly/learn.svg" alt="" width="25" height="25"></span>
+            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileLessons">0</b> <span data-profile-i18n="lessons">уроков</span></span><small data-profile-i18n="lessonsLabel">Завершено</small></span>
+          </span>
+        </div>
+      </section>
       <div class="profile-management-heading">
         <h3 data-profile-i18n="manageTitle">Управление профилем</h3>
         <p data-profile-i18n="manageIntro">Настрой приложение под себя и управляй данными обучения.</p>
@@ -199,26 +236,6 @@
         </section>
 
       </div>
-      <section class="profile-metrics" aria-labelledby="profileMetricsHeading">
-        <div class="profile-metrics-heading">
-          <h3 id="profileMetricsHeading" data-profile-i18n="metricsTitle">Моя активность</h3>
-          <p data-profile-i18n="metricsIntro">Твои результаты за всё время</p>
-        </div>
-        <div class="profile-quick-stats profile-stats-grid">
-          <span class="profile-stat">
-            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/star.svg" alt="" width="25" height="25"></span>
-            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileXP">0</b> <span>XP</span></span><small data-profile-i18n="totalXp">Получено опыта</small></span>
-          </span>
-          <span class="profile-stat">
-            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/fire.svg" alt="" width="25" height="25"></span>
-            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileStreak">0</b> <span data-profile-i18n="days">дней</span></span><small data-profile-i18n="streakLabel">Серия занятий</small></span>
-          </span>
-          <span class="profile-stat">
-            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/iconly/learn.svg" alt="" width="25" height="25"></span>
-            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileLessons">0</b> <span data-profile-i18n="lessons">уроков</span></span><small data-profile-i18n="lessonsLabel">Завершено</small></span>
-          </span>
-        </div>
-      </section>
         <section class="profile-settings-card profile-danger-card profile-card-security" aria-labelledby="profileDataTitle">
           <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/shield.svg" alt="" width="28" height="28"></span><div class="profile-card-heading"><h3 id="profileDataTitle" data-profile-i18n="data">Данные и безопасность</h3><p data-profile-i18n="dataIntro">Управление учебными данными</p></div></div>
           <div class="profile-security-content"><p class="muted" data-profile-i18n="resetHelp">Сброс прогресса удаляет данные обучения. Используй только при необходимости.</p>

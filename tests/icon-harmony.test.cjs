@@ -13,6 +13,7 @@ test("all local functional SVG icons are clean, palette-consistent, and valid 24
  assert.equal(names.length,51);
  for(const name of names){
   const svg=fs.readFileSync(path.join(dir,name),"utf8");
+  if(name==="kanji.svg"){assert.match(svg,/viewBox="0 0 38\.427 38\.427"/);assert.match(svg,/fill="#71384B"/);assert.equal((svg.match(/<path d=/g)||[]).length,3);assert.doesNotMatch(svg,/<script|<foreignObject|onload=/i);continue;}
   assert.match(svg,/viewBox="0 0 24 24"/,name);
   assert.match(svg,/stroke="#71384B"/,name);
   assert.match(svg,/stroke-width="1\.9"/,name);
@@ -31,7 +32,7 @@ test("home skill action images share the same assets as the rest of the UI",()=>
 test("icon harmony stylesheet is last and precached by service worker",()=>{
  assert.match(html,/href="css\/icon-harmony\.css"/);
  assert.ok(html.indexOf('href="css/icon-harmony.css"')>html.indexOf('href="css/profile-personalize.css"'));
- assert.match(sw,/n5quest-v40/);
+ assert.match(sw,/n5quest-v41/);
  assert.ok(sw.includes('"./css/icon-harmony.css"'));
  assert.match(css,/html\[data-theme="dark"\]/);
  assert.match(css,/\.sidebar \.nav-btn \.rpg-nav-icon/);
