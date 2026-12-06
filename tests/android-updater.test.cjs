@@ -291,3 +291,18 @@ test("both update endpoints have independent bounded timeouts",()=>{
  assert.match(script,/fetchBounded\(RELEASES_API/);
  assert.doesNotMatch(script,/controller\.signal,\n\s*cache:/);
 });
+
+test("persistent official releases link is part of profile even when updater fails to initialize",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../www/index.html"),"utf8");
+ const style=fs.readFileSync(path.join(__dirname,"../www/css/profile-personalize.css"),"utf8");
+ assert.match(html,/class="profile-updates-manual-link"/);
+ assert.match(html,/href="https:\/\/github\.com\/raimbekovnurislam2008-creator\/JLPT\/releases"/);
+ assert.match(style,/\.profile-updates-manual-link/);
+});
+test("legacy-package status never leaves the update check stuck busy",async()=>{
+ const h=harness({appId:"com.n5quest.app"});
+ await h.window.n5QuestUpdater.checkNow();
+ await h.window.n5QuestUpdater.checkNow();
+ assert.equal(h.window.n5QuestUpdater.state().busy,false);
+ assert.equal(h.window.n5QuestUpdater.state().statusKey,"legacy");
+});
