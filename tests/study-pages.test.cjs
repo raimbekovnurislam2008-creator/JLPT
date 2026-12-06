@@ -5,7 +5,7 @@ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const root=path.join(__dirname,"..","www");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const js=read("js/study-pages.js"),html=read("index.html"),sw=read("sw.js"),css=read("css/study-pages.css");
-function harness(){
+function harness({done=[1,2],dueCount=3}={}){
  const nodes=new Map(),labels=["routeLabel","nextStep","focusLabel","progressJourney","courseLabel","todayLabel"].map(studyT=>({dataset:{studyT},textContent:""}));
  const element=()=>({value:0,max:0,textContent:"",onclick:null,handlers:{},setAttribute(k,v){this[k]=v},addEventListener(k,fn){this.handlers[k]=fn}});
  const selector=s=>{if(!nodes.has(s))nodes.set(s,element());return nodes.get(s)};
@@ -15,11 +15,12 @@ function harness(){
   querySelectorAll:s=>s==="[data-study-t]"?labels:s.includes(".practice-grid:not(.exam-grid)")?Array.from({length:7},element):[]
  };
  const window={renderStats(){},renderLessons(){},addEventListener(){}};
- const state={done:[1,2],dailyXP:12,dailyDate:"2026-12-06",xp:130,reviewCards:{}};
+ const state={done:[...done],dailyXP:12,dailyDate:"2026-12-06",xp:130,reviewCards:{}};
  const lessons=Array.from({length:20},(_,i)=>({id:i+1,title:"Lesson "+(i+1)}));
  const calls=[];
  const ctx={window,document,state,lessons,today:()=>"2026-12-06",
-  dueReviewWords:()=>["w1","w2","w3"],isLessonUnlocked:i=>i===0||state.done.includes(lessons[i-1].id),
+  dueReviewWords:()=>Array.from({length:dueCount},(_,i)=>"w"+i),
+  reviewOverviewStats:()=>({due:dueCount,fresh:10,scheduled:0}),isLessonUnlocked:i=>i===0||state.done.includes(lessons[i-1].id),
   localizedLesson:lesson=>({title:lesson.title}),
   go:page=>calls.push(["go",page]),openLesson:id=>calls.push(["lesson",id]),startQuiz:mode=>calls.push(["quiz",mode])};
  vm.runInNewContext(js,ctx,{filename:"study-pages.js"});
@@ -38,14 +39,31 @@ test("read-only stats use completed lessons and actual daily XP",()=>{
  assert.equal(h.state.xp,130);
  assert.deepEqual(h.state.done,[1,2]);
 });
-test("empty review queue recommends unlocked lesson, completed course recommends practice",()=>{
- const h=harness();
- h.state.done=[...Array(20)].map((_,i)=>i+1);
- // Global due queue stays unchanged: completed course CTA still directs to practice.
- h.window.renderStats();
+test("beginners see first unlocked lesson before any fresh SRS cards",()=>{
+ const h=harness({done:[],dueCount:0});
+ assert.equal(h.select("#studyFocusTitle").textContent,"Продолжи своё путешествие");
+ h.select("#studyFocusAction").onclick();
+ assert.deepEqual(h.calls.at(-1),["lesson",1]);
+ h.select("#studyProgressAction").onclick();
+ assert.deepEqual(h.calls.at(-1),["lesson",1]);
+});
+test("no overdue words recommends the next lesson even if fresh words exist",()=>{
+ const h=harness({done:[1,2],dueCount:0});
+ assert.equal(h.select("#studyFocusTitle").textContent,"Продолжи своё путешествие");
+ h.select("#studyFocusAction").onclick();
+ assert.deepEqual(h.calls.at(-1),["lesson",3]);
+});
+test("completed course recommends practice if no cards are due",()=>{
+ const h=harness({done:Array.from({length:20},(_,i)=>i+1),dueCount:0});
  assert.equal(h.select("#studyProgressHeadline").textContent,"Отличная работа! Все уроки N5 пройдены");
  h.select("#studyProgressAction").onclick();
  assert.deepEqual(h.calls.at(-1),["go","practice"]);
+});
+test("completed course prioritizes real due reviews, not just more mock tests",()=>{
+ const h=harness({done:Array.from({length:20},(_,i)=>i+1),dueCount:3});
+ assert.equal(h.select("#studyProgressAction").textContent,"К повторению");
+ h.select("#studyProgressAction").onclick();
+ assert.deepEqual(h.calls.at(-1),["go","review"]);
 });
 test("language changes re-render labels without altering learning data",()=>{
  const h=harness();

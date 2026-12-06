@@ -78,9 +78,13 @@
     setText("studyLearnCount",done+" / "+total);
     setText("studyLearnNext",nextTitle);
     setMeter("studyLearnMeter",done,total,t.courseProgress);
-    const due=typeof dueReviewWords==="function"?dueReviewWords().length:0;
+    // Only scheduled, previously seen cards count as due. New SRS words
+    // must not divert first-time learners away from their first unlocked lesson.
+    const srs=typeof reviewOverviewStats==="function"?reviewOverviewStats():null;
+    const due=Math.max(0,Number(srs?.due??(typeof dueReviewWords==="function"?dueReviewWords().length:0))||0);
+    const shouldReview=done>0&&due>0;
     const focus=get("#studyFocusAction");
-    if(due>0){
+    if(shouldReview){
       setText("studyFocusTitle",t.focusReview);
       setText("studyFocusDetail",t.focusReviewDesc(due));
       if(focus){focus.textContent=t.focusReviewBtn;focus.onclick=()=>go("review");}
@@ -103,14 +107,14 @@
     const action=get("#studyProgressAction");
     if(done>=total&&total>0){
       setText("studyProgressHeadline",t.progressComplete);
-      setText("studyProgressHint",t.progressHintComplete);
-      if(action){action.textContent=t.progressCompleteBtn;action.onclick=()=>go("practice");}
+      setText("studyProgressHint",shouldReview?t.progressHintDue(due):t.progressHintComplete);
+      if(action){action.textContent=shouldReview?t.progressReviewBtn:t.progressCompleteBtn;action.onclick=()=>go(shouldReview?"review":"practice");}
     } else {
       setText("studyProgressHeadline",t.progressHeading(nextTitle));
-      setText("studyProgressHint",due>0?t.progressHintDue(due):t.progressHintLesson);
+      setText("studyProgressHint",shouldReview?t.progressHintDue(due):t.progressHintLesson);
       if(action){
-        action.textContent=due>0?t.progressReviewBtn:t.progressLessonBtn;
-        action.onclick=()=>due>0?go("review"):next?openLesson(next.id):go("learn");
+        action.textContent=shouldReview?t.progressReviewBtn:t.progressLessonBtn;
+        action.onclick=()=>shouldReview?go("review"):next?openLesson(next.id):go("learn");
       }
     }
   }
