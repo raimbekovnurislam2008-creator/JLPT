@@ -23,7 +23,7 @@ test("profile is a coherent dashboard, not a rearranged collection of unbound la
  const manage=section.indexOf('class="profile-management-heading"');
  const settings=section.indexOf('class="profile-settings-grid"');
  const metrics=section.indexOf('class="profile-metrics"');
- const security=section.indexOf('class="profile-settings-card profile-danger-card"');
+ const security=section.indexOf('class="profile-settings-card profile-danger-card profile-card-security"');
  assert.ok(hero>=0&&hero<manage&&manage<settings&&settings<metrics&&metrics<security,
    "Profile first, settings next, activity below, security last");
  assert.match(section,/class="profile-management-heading"/);
