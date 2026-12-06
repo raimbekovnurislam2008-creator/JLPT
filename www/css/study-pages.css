@@ -1,0 +1,137 @@
+/* N5 Quest · Learning, Practice and Progress · readable Sunset Torii surfaces */
+#page-learn,#page-practice,#page-progress{
+ --study-surface:#FFFCF8;--study-surface-soft:#FFF0E7;--study-ink:#392739;
+ --study-muted:#795968;--study-stroke:#E8CCBE;--study-accent:#9C4655;
+ --study-track:#EBD6D0;--study-shadow:0 14px 38px #4E283010;
+}
+html[data-theme="dark"] :is(#page-learn,#page-practice,#page-progress){
+ --study-surface:#302635;--study-surface-soft:#392D40;--study-ink:#FCECF4;
+ --study-muted:#DAC7D4;--study-stroke:#70586A;--study-accent:#EF9CB0;
+ --study-track:#544359;--study-shadow:0 14px 38px #09050B30;
+}
+#page-learn :is(.study-route-card,.path-chapter),
+#page-practice :is(.study-daily-focus,.practice-tile),
+#page-progress :is(.study-progress-hero,.study-tracker){
+ min-width:0;border:1px solid var(--study-stroke);box-shadow:var(--study-shadow);
+ border-radius:22px;overflow-wrap:anywhere;
+}
+#page-learn .quest-learn-tabs{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ color:var(--study-muted);font-weight:700;letter-spacing:.02em;margin-bottom:14px;
+}
+#page-learn .path-banner{
+ background:linear-gradient(90deg,#271B34EB,#331D42A8 62%,#371C466A),url("../assets/anime/chapter-fuji.webp") center 50%/cover!important;
+ padding:clamp(18px,3.6vw,34px)!important;border-radius:24px!important;min-height:170px;
+}
+#page-learn .path-banner :is(h2,p){color:#FFFFFF!important;max-width:590px}
+#page-learn .path-banner .primary{min-height:46px}
+#page-learn .study-route-card{
+ background:var(--study-surface);padding:clamp(18px,3vw,26px);margin:16px 0 20px;color:var(--study-ink);
+}
+#page-learn .study-route-head,#page-learn .study-route-foot,
+#page-progress .study-tracker-head{
+ display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+}
+:is(#page-learn,#page-practice,#page-progress) .study-kicker{
+ font-size:12px;font-weight:850;letter-spacing:.1em;line-height:1.5;
+}
+#page-learn .study-route-head strong{font-size:22px}
+:is(#page-learn,#page-progress) progress{
+ appearance:none;border:0;display:block;width:100%;height:11px;margin:15px 0;
+ background:var(--study-track);border-radius:999px;overflow:hidden;accent-color:var(--study-accent);
+}
+:is(#page-learn,#page-progress) progress::-webkit-progress-bar{background:var(--study-track)}
+:is(#page-learn,#page-progress) progress::-webkit-progress-value{background:var(--study-accent);border-radius:999px}
+:is(#page-learn,#page-progress) progress::-moz-progress-bar{background:var(--study-accent);border-radius:999px}
+#page-learn .study-route-foot{font-size:14px;color:var(--study-muted)}
+#page-learn .study-route-foot b{color:var(--study-ink);max-width:65%;text-align:right}
+#page-learn .path-chapter{
+ background:var(--study-surface)!important;padding:clamp(14px,3vw,23px);margin-bottom:18px;
+}
+#page-learn .path-chapter>h3{color:var(--study-ink)!important;font-size:19px;margin:0 0 15px}
+#page-learn .path-lessons{gap:12px}
+#page-learn .lesson-card{
+ min-height:92px!important;border-radius:16px!important;padding:15px!important;
+ box-shadow:none!important;transition:border-color .18s ease,transform .18s ease;
+}
+#page-learn .lesson-card .lesson-copy{min-width:0}
+#page-learn .lesson-card .lesson-copy>strong{font-size:15px;line-height:1.4}
+#page-learn .lesson-card:focus-visible{outline:3px solid var(--study-accent);outline-offset:3px}
+#page-learn .lesson-card:not(.locked):hover{transform:translateY(-2px)!important}
+#page-practice .practice-banner{
+ border-radius:24px!important;
+ background:linear-gradient(90deg,#2C1B35E9,#422C48BC 67%,#55304866),url("../assets/anime/chapter-torii.webp") center/cover!important;
+ min-height:166px;
+}
+#page-practice .practice-banner :is(h2,p){color:#FFFFFF!important;max-width:570px}
+#page-practice .study-daily-focus{
+ background:var(--study-surface);color:var(--study-ink);padding:clamp(18px,3vw,25px);
+ display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 22px;
+}
+#page-practice .study-focus-copy{max-width:570px;min-width:0}
+#page-practice .study-kicker{color:var(--study-accent)}
+#page-practice .study-daily-focus h3{color:var(--study-ink)!important;font-size:clamp(18px,3vw,23px);margin:6px 0}
+#page-practice .study-daily-focus p{color:var(--study-muted)!important;margin:0;line-height:1.6}
+#page-practice .study-daily-focus .primary{min-width:155px;min-height:48px}
+#page-practice .study-section-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#page-practice .study-section-heading .screen-heading{margin:0}
+#page-practice .study-count{
+ border:1px solid var(--study-stroke);border-radius:999px;padding:5px 10px;
+ background:var(--study-surface-soft);color:var(--study-ink);font-size:12px;font-weight:750;
+}
+#page-practice .practice-grid:not(.exam-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#page-practice .practice-grid .practice-tile{
+ background:var(--study-surface)!important;color:var(--study-ink);padding:22px;min-height:214px;
+}
+#page-practice .practice-grid .practice-tile h3{color:var(--study-ink)!important;line-height:1.4}
+#page-practice .practice-grid .practice-tile p{color:var(--study-muted)!important}
+#page-practice .practice-grid .practice-tile .primary{
+ margin-top:auto;min-height:46px;width:100%;border-radius:13px;
+}
+#page-practice .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-practice .exam-disclaimer{color:var(--study-muted);line-height:1.5}
+#page-progress .study-progress-hero{
+ background:linear-gradient(110deg,#321D38EE,#4A2A48D8 66%,#3D2843A3),url("../assets/anime/chapter-sakura.webp") center/cover;
+ color:#FFF8F3!important;padding:clamp(22px,4vw,34px);margin:10px 0 16px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+#page-progress .study-progress-hero :is(h3,p,.study-kicker){color:#FFF8F3!important}
+#page-progress .study-progress-hero h3{font-size:clamp(20px,3.8vw,29px);line-height:1.3;margin:8px 0;max-width:600px}
+#page-progress .study-progress-hero p{line-height:1.5;max-width:580px}
+#page-progress .study-progress-hero .primary{min-width:160px;min-height:48px}
+#page-progress .study-progress-trackers{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px;
+}
+#page-progress .study-tracker{background:var(--study-surface);color:var(--study-ink);padding:20px}
+#page-progress .study-tracker-head span{font-weight:750}
+#page-progress .study-tracker-head strong{font-size:20px;color:var(--study-ink)}
+#page-progress .study-tracker small{color:var(--study-muted)!important;font-size:13px;line-height:1.5}
+#page-progress .stats-grid .big-stat{border-radius:19px}
+#page-progress .history{border-radius:20px}
+#page-progress :is(.activity-item,.weak-topic){overflow-wrap:anywhere}
+:is(#page-learn,#page-practice,#page-progress) button:focus-visible{
+ outline:3px solid var(--study-accent)!important;outline-offset:3px;
+}
+@media(max-width:950px){
+ #page-practice .practice-grid:not(.exam-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #page-learn .path-banner{min-height:170px}
+ #page-learn .study-route-foot b{max-width:100%;text-align:left}
+ #page-practice .study-daily-focus,#page-progress .study-progress-hero{flex-direction:column;align-items:stretch}
+ #page-practice .study-daily-focus .primary,#page-progress .study-progress-hero .primary{width:100%}
+ #page-practice .practice-grid .practice-tile{min-height:205px;padding:17px}
+ #page-progress .study-progress-trackers{gap:9px}
+ #page-progress .study-tracker{padding:14px}
+}
+@media(max-width:450px){
+ #page-practice .practice-grid:not(.exam-grid),
+ #page-practice .exam-grid{grid-template-columns:1fr}
+ #page-practice .practice-grid .practice-tile{min-height:0;padding:18px}
+ #page-progress .study-progress-trackers{grid-template-columns:1fr}
+ #page-learn .study-route-foot{display:block}
+ #page-learn .study-route-foot b{display:block;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-learn .lesson-card{transition:none!important}
+}

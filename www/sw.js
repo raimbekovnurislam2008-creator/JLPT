@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v42";
+const CACHE = "n5quest-v43";
 const ASSETS = [
   "./",
   "./index.html",
@@ -18,6 +18,7 @@ const ASSETS = [
   "./css/figma-icon-system.css",
   "./css/profile-studio.css",
   "./css/review-refresh.css",
+  "./css/study-pages.css",
   "./assets/n5-quest-hero.webp",
   "./assets/n5-quest-hero.svg",
   "./js/level-system.js",
@@ -31,6 +32,7 @@ const ASSETS = [
   "./js/android-updater.js",
   "./js/profile.js",
   "./js/quest-next.js",
+  "./js/study-pages.js",
   "./js/profile-personalize.js",
   "./css/android-native.css",
   "./js/cloud-sync.js",
