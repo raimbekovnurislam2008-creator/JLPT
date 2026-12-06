@@ -104,3 +104,17 @@ test("CSS includes dark mode and light mode, upload dialog and responsive layout
  assert.ok(sw.includes('"./js/profile-personalize.js"'));
  assert.ok(sw.includes('"./css/profile-personalize.css"'));
 });
+
+test("permanent profile pencil sits inside header and invokes editor",()=>{
+ const start=html.indexOf('<div class="profile-hero">');
+ const end=html.indexOf('<div class="profile-hero-copy">',start);
+ assert.ok(start>0&&end>start);
+ const header=html.slice(start,end);
+ assert.match(header,/id="profileEditButton"/);
+ assert.match(header,/onclick="window\.n5QuestPersonalization\?\.edit\(\)"/);
+ assert.match(header,/<svg[\s\S]*<path/);
+ assert.match(css,/#page-profile \.profile-hero #profileEditButton/);
+ assert.match(css,/position:absolute!important/);
+ assert.match(src,/editButton\.setAttribute\("aria-label",words\.edit\)/);
+ assert.doesNotMatch(src,/editButton\.textContent=words\.edit/);
+});
