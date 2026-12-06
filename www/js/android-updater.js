@@ -206,7 +206,7 @@
     latest = null;
     statusKey = "checking";
     checkError = "";
-    if (legacyPackage) { statusKey = "legacy"; render(); return; }
+    if (legacyPackage) { statusKey = "legacy"; busy = false; render(); return; }
     render();
     lastCheck = Date.now();
     try {
