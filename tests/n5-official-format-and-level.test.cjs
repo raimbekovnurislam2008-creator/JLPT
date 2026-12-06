@@ -53,7 +53,7 @@ test("20 lessons each have original four-choice grammar and short reading tasks"
 });
 test("lesson generator combines original exam-style tasks with word practice",()=>{
  assert.match(appSrc,/window\.n5QuestExamPatterns\?\.get\(lesson\.id\)/);
- assert.match(appSrc,/shuffledQuizArray\(\[\.\.\.questions,\.\.\.examStyle\]\)/);
+ assert.match(appSrc,/shuffledQuizArray\(\[\.\.\.questions,\.\.\.examStyle,\.\.\.masteryStyle\]\)/);
  assert.ok(html.indexOf('src="js/n5-exam-patterns.js"')<html.indexOf('src="js/app.js"'));
 });
 
