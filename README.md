@@ -213,3 +213,10 @@ The Profile page now includes **Edit profile** with a real name, a public-facing
 - Tests are in `tests/profile-personalize.test.cjs`. This work is committed to the development branch and will be available on Android after its next signed beta release, not simply by opening the old installed APK.
 
 Privacy note: custom images are saved as compact data URLs with the learner's progress and sync with that authenticated user's Supabase row. Never upload sensitive/private images if cloud storage is unwanted.
+
+## Sunset Torii icon harmony
+- 51 functional SVG icon assets now use consistent transparent 24×24 outline glyphs (stroke 1.9) with burgundy ink rather than the old jade/green background tile and repeated petals.
+- Home skill actions now display the same local SVG icon set as Practice; navigation, profile, and quick actions use the same visual language on desktop and mobile.
+- `www/css/icon-harmony.css` adds warm cream icon chips in light mode and readable pale icon treatment in dark mode, including active/inactive navigation states. Touch targets and existing handlers remain unchanged.
+- The 24 **preview-only** button SVG art assets have been re-toned from green to coral/cream/gold and simplified. The real action buttons remain HTML/CSS controls, not image-only buttons.
+- PWA cache updated to `n5quest-v29`. No lesson/progress storage keys or server integrations were changed.

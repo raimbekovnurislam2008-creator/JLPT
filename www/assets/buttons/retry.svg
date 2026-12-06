@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="64" viewBox="0 0 280 64">
-<defs><linearGradient id="b" x2="0.95" y2="1"><stop stop-color="#E18261"/><stop offset="1" stop-color="#B94B42"/></linearGradient></defs>
-<rect x="2" y="4" width="276" height="56" rx="16" fill="#173A32" opacity=".12"/>
-<rect x="2" y="1" width="276" height="56" rx="16" fill="url(#b)" stroke="#B94B42" stroke-opacity=".5"/>
-<g transform="translate(19 15) scale(1.15)" fill="none" stroke="#FFFDF7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a8 8 0 0 1 14-2l.5 5M4 12l.5 5a8 8 0 0 0 14 0"/></g>
-<text x="58" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFDF7">Ещё раз</text>
-<g transform="translate(253 14)" opacity=".9"><path d="M0 0Q8-17 15-5Q11 8 0 0Z" fill="#FFE2BC"/><path d="M0 0Q-8-17-15-5Q-11 8 0 0Z" fill="#FFE2BC"/><path d="M0 0Q-5 18 8 15Q13 6 0 0Z" fill="#FFB09B"/><circle r="3" fill="#E2B665"/></g></svg>
+<defs><linearGradient id="b" x2="0.95" y2="1"><stop stop-color="#DF7958"/><stop offset="1" stop-color="#A84348"/></linearGradient></defs>
+<rect x="2" y="4" width="276" height="56" rx="16" fill="#4C2635" opacity=".12"/>
+<rect x="2" y="1" width="276" height="56" rx="16" fill="url(#b)" stroke="#A84348" stroke-opacity=".5"/>
+<g transform="translate(19 15) scale(1.15)" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a8 8 0 0 1 14-2l.5 5M4 12l.5 5a8 8 0 0 0 14 0"/></g>
+<text x="58" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Ещё раз</text>
+</svg>

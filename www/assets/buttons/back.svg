@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="64" viewBox="0 0 280 64">
-<defs><linearGradient id="b" x2="0.95" y2="1"><stop stop-color="#FCF8F0"/><stop offset="1" stop-color="#EEEFE2"/></linearGradient></defs>
-<rect x="2" y="4" width="276" height="56" rx="16" fill="#173A32" opacity=".12"/>
-<rect x="2" y="1" width="276" height="56" rx="16" fill="url(#b)" stroke="#EEEFE2" stroke-opacity=".5"/>
-<g transform="translate(19 15) scale(1.15)" fill="none" stroke="#264438" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-7 7 7 7M7 12h14"/></g>
-<text x="58" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#264438">Назад</text>
-<g transform="translate(253 14)" opacity=".9"><path d="M0 0Q8-17 15-5Q11 8 0 0Z" fill="#FFE2BC"/><path d="M0 0Q-8-17-15-5Q-11 8 0 0Z" fill="#FFE2BC"/><path d="M0 0Q-5 18 8 15Q13 6 0 0Z" fill="#FFB09B"/><circle r="3" fill="#E2B665"/></g></svg>
+<defs><linearGradient id="b" x2="0.95" y2="1"><stop stop-color="#FFF9F2"/><stop offset="1" stop-color="#FFE6D6"/></linearGradient></defs>
+<rect x="2" y="4" width="276" height="56" rx="16" fill="#4C2635" opacity=".12"/>
+<rect x="2" y="1" width="276" height="56" rx="16" fill="url(#b)" stroke="#FFE6D6" stroke-opacity=".5"/>
+<g transform="translate(19 15) scale(1.15)" fill="none" stroke="#75394A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-7 7 7 7M7 12h14"/></g>
+<text x="58" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#75394A">Назад</text>
+</svg>

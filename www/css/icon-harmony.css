@@ -1,0 +1,153 @@
+/* Sunset Torii icon harmony · shared local SVG system.
+   Transparent stroke icons inherit color context via CSS filters only where
+   the background is dark. Keep interactions as real HTML buttons. */
+:root {
+  --n5-icon-ink:#71384B;
+  --n5-icon-chip:#FFF0E3;
+  --n5-icon-outline:#E8CEBD;
+  --n5-icon-chip-dark:#4B354B;
+  --n5-icon-outline-dark:#725366;
+}
+.sidebar .nav-btn .rpg-nav-icon {
+  width:23px;
+  height:23px;
+  flex:none;
+  filter:brightness(0) invert(1);
+  opacity:.86;
+  transition:opacity .18s ease,transform .18s ease;
+}
+.sidebar .nav-btn.active .rpg-nav-icon,
+.sidebar .nav-btn:hover .rpg-nav-icon { opacity:1; }
+.rpg-mobile-nav .nav-btn .rpg-nav-icon {
+  width:24px;
+  height:24px;
+  flex:none;
+  filter:none;
+  opacity:.82;
+  transition:opacity .18s ease,transform .18s ease;
+}
+.rpg-mobile-nav .nav-btn.active .rpg-nav-icon { opacity:1; }
+body .quick-grid .quick-card {
+  background:linear-gradient(148deg,#FFFCF8,#FFF2E8) !important;
+  border-color:#EBD7C9;
+}
+.quick-grid .quick-card .quick-icon,
+.practice-grid .practice-tile .tile-symbol {
+  display:block;
+  width:52px;
+  height:52px;
+  box-sizing:border-box;
+  padding:12px;
+  flex:none;
+  object-fit:contain;
+  border-radius:16px;
+  background:var(--n5-icon-chip);
+  border:1px solid var(--n5-icon-outline);
+  box-shadow:inset 0 1px 0 #FFFFFFB8;
+}
+.practice-grid .practice-tile:hover .tile-symbol,
+.quick-grid .quick-card:hover .quick-icon {
+  background:#FFE5D2;
+  border-color:#DFAE92;
+}
+body .quest-skills-grid button .quest-skill-icon {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  flex:none;
+  border-radius:14px;
+  background:var(--n5-icon-chip) !important;
+  border:1px solid var(--n5-icon-outline);
+  color:var(--n5-icon-ink);
+}
+.quest-skills-grid .quest-skill-icon > img {
+  display:block;
+  width:23px;
+  height:23px;
+  object-fit:contain;
+}
+body .quest-skills-grid button:hover .quest-skill-icon {
+  background:#FFE4D2 !important;
+  border-color:#DFAE92;
+}
+#page-profile .profile-card-header > img {
+  display:block;
+  width:42px;
+  height:42px;
+  padding:10px;
+  box-sizing:border-box;
+  border:1px solid var(--n5-icon-outline);
+  border-radius:14px;
+  background:var(--n5-icon-chip);
+}
+#page-profile .profile-setting-action > img {
+  display:block;
+  width:40px;
+  height:40px;
+  padding:9px;
+  box-sizing:border-box;
+  flex:none;
+  border-radius:12px;
+  border:1px solid var(--n5-icon-outline);
+  background:var(--n5-icon-chip);
+}
+.card-head .round-icon {
+  width:40px;
+  height:40px;
+  box-sizing:border-box;
+  padding:9px;
+  border:1px solid var(--n5-icon-outline);
+  border-radius:13px;
+  background:var(--n5-icon-chip);
+}
+.top-stats .stat img.kyoto-icon { width:19px; height:19px; object-fit:contain; }
+@media(max-width:700px){
+  .quick-grid .quick-card .quick-icon,
+  .practice-grid .practice-tile .tile-symbol {width:48px;height:48px;padding:11px;border-radius:15px}
+  body .quest-skills-grid button .quest-skill-icon {width:38px;height:38px;border-radius:12px}
+  .quest-skills-grid .quest-skill-icon > img {width:21px;height:21px}
+}
+html[data-theme="dark"] body .quick-grid .quick-card {
+  background:linear-gradient(148deg,#342637,#3D2B40) !important;
+  border-color:#694B63;
+}
+html[data-theme="dark"] :is(
+  .quick-grid .quick-card .quick-icon,
+  .practice-grid .practice-tile .tile-symbol,
+  .quest-skills-grid .quest-skill-icon > img,
+  #page-profile .profile-card-header > img,
+  #page-profile .profile-setting-action > img,
+  .card-head .round-icon,
+  .top-stats .stat img.kyoto-icon
+) { filter:brightness(0) invert(1); }
+html[data-theme="dark"] :is(
+  .quick-grid .quick-card .quick-icon,
+  .practice-grid .practice-tile .tile-symbol,
+  #page-profile .profile-card-header > img,
+  #page-profile .profile-setting-action > img,
+  .card-head .round-icon
+) {
+  /* Filters also recolor an IMG's background. Keep dark-mode IMG chips
+     transparent so only the SVG glyph is inverted, never the chip surface. */
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+/* For skill chips, preserve the colored chip even when the glyph is pale. */
+html[data-theme="dark"] body .quest-skills-grid button .quest-skill-icon {
+  background:var(--n5-icon-chip-dark) !important;
+  border-color:var(--n5-icon-outline-dark);
+}
+html[data-theme="dark"] body .quest-skills-grid button:hover .quest-skill-icon {
+  background:#594053 !important;
+}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn .rpg-nav-icon {
+  filter:brightness(0) invert(1);
+  opacity:.86;
+}
+html[data-theme="dark"] .rpg-mobile-nav .nav-btn.active .rpg-nav-icon {opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .sidebar .nav-btn .rpg-nav-icon,
+  .rpg-mobile-nav .nav-btn .rpg-nav-icon {transition:none}
+}
