@@ -43,7 +43,7 @@ function updateUI(){
  const greeting=$(".quest-mobile-greeting .quest-small-label");
  if(greeting)greeting.textContent=nickname?"🌸 "+words.welcome+", "+nickname+"!":words.welcome+"!";
  const h=$("#homePersonalGreeting");if(h)h.textContent=nickname?words.welcome+", "+nickname+"!":words.welcome+"!";
- const editButton=$("#profileEditButton");if(editButton)editButton.textContent=words.edit;
+ const editButton=$("#profileEditButton");if(editButton){editButton.setAttribute("aria-label",words.edit);editButton.setAttribute("title",words.edit);}
  for(const button of document.querySelectorAll("[data-profile-theme]")){
   button.textContent=button.dataset.profileTheme==="dark"?words.dark:words.light;
   button.setAttribute("aria-pressed",String(p.theme===button.dataset.profileTheme));
@@ -146,11 +146,8 @@ async function shrink(file,width,height,limit){
  }finally{URL.revokeObjectURL(url);}
 }
 function mount(){
- const container=$("#page-profile .profile-hero-copy");
- if(container&&!$("#profileEditButton")){
-  const btn=document.createElement("button");btn.id="profileEditButton";btn.type="button";btn.className="profile-edit-button";
-  btn.addEventListener("click",edit);container.appendChild(btn);
- }
+ // Static pencil button lives in profile hero so it is always visible.
+ // The HTML invokes window.n5QuestPersonalization.edit() on click.
  const settings=$("#profileLanguageTitle")?.closest(".profile-settings-card");
  if(settings&&!$("#profileThemeRow")){
   const row=document.createElement("div");row.id="profileThemeRow";row.className="profile-theme-row";
