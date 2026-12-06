@@ -112,7 +112,7 @@ test("new design has independent readable surfaces in dark and light themes",()=
 });
 test("profile styles load after the Figma system and are precached offline",()=>{
  assert.ok(html.indexOf('href="css/profile-studio.css"')>html.indexOf('href="css/figma-icon-system.css"'));
- assert.match(sw,/const CACHE = "n5quest-v43"/);
+ assert.match(sw,/const CACHE = "n5quest-v44"/);
  assert.ok(sw.includes('"./css/profile-studio.css"'));
  assert.ok(section.includes('assets/iconly/profile.svg'));
  assert.ok(section.includes('assets/iconly/progress.svg'));
@@ -121,6 +121,7 @@ test("profile styles load after the Figma system and are precached offline",()=>
  assert.match(css,/#page-profile\.active\[data-profile-layout="studio"\]/);
  assert.match(html,/<h2 id="profileHeading" tabindex="-1"/);
  const app=read("js/app.js");
- assert.match(app,/const focusTarget=page==="profile"\?\$\("#profileHeading"\):\$\("#pageTitle"\)/);
+ assert.match(app,/const focusTarget=page==="profile"\?\$\("#profileHeading"\)/);
+ assert.match(app,/target\.querySelector\("h1,h2"\)/);
  assert.match(css,/#page-profile \.profile-metrics\{margin:25px 0 0\}/);
 });

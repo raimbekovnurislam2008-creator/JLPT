@@ -234,8 +234,10 @@ function go(page){
  if(page==="review")renderReviewHome();
  if(page==="profile")window.n5QuestProfile?.render();
  updatePageTitle();
- // Profile has its own visible heading; the global topbar is hidden there.
- const focusTarget=page==="profile"?$("#profileHeading"):$("#pageTitle");
+ // The duplicate topbar is hidden. Focus the visible page heading instead.
+ // Profile keeps its own original heading and layout.
+ const focusTarget=page==="profile"?$("#profileHeading"):(target.querySelector("h1,h2")||target);
+ if(focusTarget&&!focusTarget.hasAttribute("tabindex"))focusTarget.setAttribute("tabindex","-1");
  focusTarget?.focus({preventScroll:true});
  window.scrollTo(0,0);
 }
