@@ -28,8 +28,14 @@ test("release remains gated on successful tests, security scan and signed APK",(
  assert.match(y,/N5_ANDROID_KEYSTORE_BASE64/);
  assert.match(y,/N5_ANDROID_STORE_PASSWORD/);
 });
-test("release request specifies a new unsigned version number only",()=>{
+test("release request has a valid non-downgrading version and contains no secrets",()=>{
  const s=read("release-requests/android-beta.txt").trim();
- assert.equal(s,"android-beta-10017");
+ const match=/^android-beta-([0-9]{4,})$/.exec(s);
+ assert.ok(match,"Release request must contain only android-beta-VERSION");
+ const version=Number(match[1]);
+ assert.ok(Number.isSafeInteger(version)&&version>=10001&&version<=2000000000);
+ const published=JSON.parse(read("www/android-update-manifest.json"));
+ assert.ok(version>=published.versionCode,
+   "Release version cannot go backwards from published Beta");
  assert.match(read("scripts/publish-android-update-manifest.cjs"),/process\.env\.N5_RELEASE_TAG\|\|process\.env\.GITHUB_REF_NAME/);
 });
