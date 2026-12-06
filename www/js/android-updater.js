@@ -26,7 +26,8 @@
       instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
       downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
       openError: "Не получилось открыть страницу обновления.",
-      rateLimited: "GitHub API отклонил запрос (403). Возможно, действует ограничение запросов. Открой официальный список обновлений.", releases: "Открыть релизы"
+      rateLimited: "GitHub API отклонил запрос (403). Возможно, действует ограничение запросов. Открой официальный список обновлений.",
+      privateRepo: "Автопроверка недоступна: GitHub возвращает HTTP 404 для закрытого репозитория. Нажми «Открыть релизы», войди в GitHub и установи новый APK поверх N5 Quest Beta. Не удаляй приложение — так сохранится локальный прогресс.", releases: "Открыть релизы"
     },
     en: {
       title: "N5 Quest updates", check: "Check updates", legacy: "This N5 Quest package cannot install Beta updates over itself. Install signed N5 Quest Beta separately; keep your old app until progress is synced.", checking: "Checking for updates…",
@@ -35,7 +36,8 @@
       instructions: "Download the update inside the app and confirm Android installation.",
       downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
       openError: "Couldn't open the update page.",
-      rateLimited: "GitHub API returned 403 (possibly rate limited). You can open the official releases.", releases: "Open releases"
+      rateLimited: "GitHub API returned 403 (possibly rate limited). You can open the official releases.",
+      privateRepo: "Automatic checks are unavailable: GitHub returns HTTP 404 for this private repository. Tap Open releases, sign in to GitHub, and install the new APK over N5 Quest Beta. Do not uninstall the app; keep your progress.", releases: "Open releases"
     },
     ja: {
       title: "N5 Quest 更新", check: "更新を確認", legacy: "この N5 Quest では Beta を上書き更新できません。進捗を同期してから別アプリの N5 Quest Beta をインストールしてください。", checking: "更新を確認中…",
@@ -44,7 +46,8 @@
       instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
       downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
       openError: "更新ページを開けませんでした。",
-      rateLimited: "GitHub API が 403 を返しました。公式リリースページを開けます。", releases: "リリースを開く"
+      rateLimited: "GitHub API が 403 を返しました。公式リリースページを開けます。",
+      privateRepo: "非公開リポジトリのため GitHub API は HTTP 404 を返し、自動確認はできません。「リリースを開く」から GitHub にログインし、新しい APK を現在の N5 Quest Beta に上書きインストールしてください。学習データを守るためアプリを削除しないでください。", releases: "リリースを開く"
     }
   };
 
@@ -188,6 +191,7 @@
       : key === "downloading" ? m.downloading + (downloadPercent === null ? "" : " " + downloadPercent + "%")
       : key === "current" ? m.current + currentBuild
       : key === "rateLimited" ? m.rateLimited
+      : key === "privateRepo" ? m.privateRepo + currentBuild
       : key === "offline" ? m.offline + (checkError ? " (" + checkError + ")" : "")
       : key === "downloadError" ? m.downloadError + (lastError ? " (" + lastError + ")" : "")
       : key ? m[key] : "";
@@ -235,6 +239,13 @@
             error.code = "GITHUB_RATE_LIMIT";
             throw error;
           }
+          if (response.status === 404) {
+            // GitHub intentionally returns 404 for unauthenticated requests to
+            // private repos. Never embed a repository access token in an APK.
+            const error = new Error("Private GitHub releases are not publicly available (HTTP 404)");
+            error.code = "GITHUB_PRIVATE_REPO";
+            throw error;
+          }
           throw new Error("Update API HTTP " + response.status);
         }
         latest = latestCompatibleRelease(await response.json(), installedBuild);
@@ -246,8 +257,11 @@
     } catch (error) {
       console.warn("[N5 Quest] Check for updates:", error);
       checkError = String(error?.message || error || "").slice(0, 160);
-      statusKey = error?.code === "GITHUB_RATE_LIMIT" ? "rateLimited" : "offline";
-      lastCheck = 0; // Retry automatically when returning to the app after a network error.
+      statusKey = error?.code === "GITHUB_PRIVATE_REPO" ? "privateRepo"
+        : error?.code === "GITHUB_RATE_LIMIT" ? "rateLimited" : "offline";
+      // A private repo will continue returning 404 on every resume. Keep the
+      // normal throttle; manual checks still work. Retry other failures promptly.
+      if (statusKey !== "privateRepo") lastCheck = 0;
     } finally {
       busy = false;
       render();
