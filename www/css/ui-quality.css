@@ -1,0 +1,224 @@
+/* N5 Quest UI/UX QA — web and Android WebView.
+   Loaded last: this layer fixes cross-theme contrast, small-screen targets
+   and icon chips without altering lesson data, navigation or persistence. */
+:root{
+  --n5-qa-paper:#FFF6EE;
+  --n5-qa-border:#E8CDBF;
+  --n5-qa-ink:#71384B;
+  --n5-qa-dark:#2C2235;
+  --n5-qa-dark-border:#715468;
+  --n5-qa-dark-muted:#D0B9C9;
+}
+/* Image filters must apply to the SVG, never its chip background. */
+.n5-icon-chip{
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  width:52px;
+  height:52px;
+  padding:0;
+  border:1px solid var(--n5-qa-border);
+  border-radius:16px;
+  background:#FFF0E3;
+  box-shadow:inset 0 1px 0 #FFFFFFA8;
+}
+body .quick-grid .quick-card .n5-icon-chip > img.quick-icon,
+body .practice-grid .practice-tile .n5-icon-chip > img.tile-symbol,
+.card-head .n5-icon-chip > img.round-icon,
+#page-profile .profile-card-header .n5-icon-chip > img,
+#page-profile .profile-setting-action .n5-icon-chip > img{
+  display:block;
+  width:25px;
+  height:25px;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  object-fit:contain;
+  filter:none;
+}
+#page-profile .profile-card-header .n5-icon-chip{width:42px;height:42px;border-radius:13px}
+#page-profile .profile-setting-action .n5-icon-chip{width:40px;height:40px;border-radius:12px}
+.card-head .n5-icon-chip{width:42px;height:42px;border-radius:13px}
+.quick-grid .quick-card:hover .n5-icon-chip,
+.practice-grid .practice-tile:hover .n5-icon-chip,
+#page-profile .profile-setting-action:hover .n5-icon-chip{
+  border-color:#DFAE92;
+  background:#FFE5D2;
+}
+html[data-theme="dark"] .n5-icon-chip{
+  background:#453248;
+  border-color:#755669;
+  box-shadow:none;
+}
+html[data-theme="dark"] :is(.quick-grid .quick-card:hover,.practice-grid .practice-tile:hover,
+  #page-profile .profile-setting-action:hover) .n5-icon-chip{
+  background:#513A54;
+  border-color:#A7798C;
+}
+html[data-theme="dark"] body .quick-grid .quick-card .n5-icon-chip > img.quick-icon,
+html[data-theme="dark"] body .practice-grid .practice-tile .n5-icon-chip > img.tile-symbol,
+html[data-theme="dark"] .card-head .n5-icon-chip > img.round-icon,
+html[data-theme="dark"] #page-profile .profile-card-header .n5-icon-chip > img,
+html[data-theme="dark"] #page-profile .profile-setting-action .n5-icon-chip > img{
+  background:transparent;
+  filter:brightness(0) invert(1);
+}
+
+/* Missing dark-mode surfaces formerly looked like bright white islands. */
+html[data-theme="dark"] :is(
+  #page-home .home-metric,
+  #page-home .card,
+  #page-learn .path-chapter,
+  #page-learn .lesson-card,
+  #page-practice .practice-tile,
+  #page-review .review-summary,
+  #page-review .review-intro,
+  #page-review .flashcard,
+  #page-progress .big-stat,
+  #page-progress .history,
+  #page-quiz .exam-analysis,
+  #page-quiz .exam-mistakes
+){
+  background:var(--n5-qa-dark)!important;
+  border-color:var(--n5-qa-dark-border)!important;
+  color:#F6E7EF!important;
+}
+html[data-theme="dark"] #page-learn .lesson-card.available{
+  background:#433043!important;
+  border-color:#D89379!important;
+}
+html[data-theme="dark"] #page-learn .lesson-card.done{
+  background:#293C37!important;
+  border-color:#578A78!important;
+}
+html[data-theme="dark"] #page-learn .lesson-card.locked{
+  background:#25212E!important;
+  border-color:#594957!important;
+}
+html[data-theme="dark"] :is(
+ #page-home .card h3,
+ #page-practice .practice-tile h3,
+ #page-progress .big-stat b,
+ #page-progress .history h3,
+ #page-learn .lesson-copy strong,
+ #page-review .flashcard .flash-meaning,
+ #page-review .flashcard .flash-jp,
+ #page-review .review-intro h3,
+ #page-review .review-summary b,
+ #page-quiz .exam-analysis h3,
+ #page-quiz .exam-mistakes h3
+){color:#F8EAF1!important}
+html[data-theme="dark"] :is(
+ #page-home .card small,
+ #page-practice .practice-tile p,
+ #page-progress .big-stat small,
+ #page-progress .activity-list,
+ #page-learn .lesson-state,
+ #page-learn .lesson-copy > span,
+ #page-review .review-help,
+ #page-review .flash-progress,
+ #page-review .flashcard .flash-reading
+){color:var(--n5-qa-dark-muted)!important}
+html[data-theme="dark"] :is(
+ .progress-track,
+ .quest-rank-track
+){background:#49364D!important;border-color:#6E5167!important}
+html[data-theme="dark"] :is(.activity-item,.mistake-item){border-color:#685065!important}
+
+/* Profile editor must not sit on top of the heading or stats. */
+#page-profile .profile-hero .profile-hero-copy{
+  min-width:0;
+  padding-right:58px;
+  overflow-wrap:anywhere;
+}
+#page-profile .profile-hero #profileEditButton{width:48px;height:48px}
+#page-profile .profile-theme-buttons button,
+.profile-personalize-dialog .personalize-head button,
+.st7-dialog .st7-close{
+  min-width:44px;
+  min-height:44px;
+}
+#page-profile .profile-card-header,
+#page-profile .profile-setting-action{min-width:0}
+#page-profile .profile-setting-action > span:not(.n5-icon-chip){min-width:0;overflow-wrap:anywhere}
+#page-profile .profile-setting-action .n5-icon-chip{flex-shrink:0}
+
+/* Android native update control: remove stray jade colors from the sunset UI. */
+html.n5-native-android #profileUpdateHost .android-update-panel{
+  border-color:#E6C6B6;
+  border-left:4px solid #C95240;
+  background:var(--n5-qa-paper);
+}
+html.n5-native-android #profileUpdateHost .android-update-text strong{color:#71384B}
+html.n5-native-android #profileUpdateHost .android-update-text small{color:#765368}
+html[data-theme="dark"].n5-native-android #profileUpdateHost .android-update-panel{
+  background:#32253D!important;
+  border-color:#72536F!important;
+  border-left-color:#E9977C!important;
+}
+html[data-theme="dark"].n5-native-android #profileUpdateHost .android-update-text :is(strong,small){
+  color:#F4DFE9!important;
+}
+/* Keyboard and reduced-motion polish across both surfaces. */
+:is(.nav-btn,.quick-card,.quest-skills-grid button,.quest-story-step,
+    .profile-setting-action,.profile-theme-buttons button,.personalize-choice,
+    .st7-option,.st7-chip,.st7-slot):focus-visible{
+  outline:3px solid #C95240;
+  outline-offset:3px;
+}
+html[data-theme="dark"] :is(.nav-btn,.quick-card,.quest-skills-grid button,
+  .profile-setting-action,.personalize-choice,.st7-option):focus-visible{
+  outline-color:#FFBA8C;
+}
+:where(.practice-tile,.lesson-card,.quest-story-step,.quest-continue-tile) {
+  overflow-wrap:anywhere;
+}
+@media(max-width:680px){
+  /* Keep content above the fixed five-tab navigation and Android gesture bar. */
+  body .main{
+    padding-bottom:calc(126px + env(safe-area-inset-bottom));
+    min-width:0;
+  }
+  .rpg-mobile-nav .nav-btn{
+    min-height:58px;
+    min-width:0;
+    padding:7px 2px;
+    font-size:clamp(10px,2.85vw,11px)!important;
+    line-height:1.24;
+    text-align:center;
+  }
+  .rpg-mobile-nav .nav-btn .nav-label{
+    display:block;
+    max-width:100%;
+    margin:0;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .rpg-mobile-nav .nav-btn .rpg-nav-icon{width:23px;height:23px}
+  .quick-grid .quick-card .n5-icon-chip,
+  .practice-grid .practice-tile .n5-icon-chip{width:48px;height:48px;border-radius:15px}
+  #page-profile .profile-hero .profile-hero-copy{padding-right:55px}
+  .profile-personalize-dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .profile-personalize-dialog .personalize-actions button{min-height:44px}
+}
+@media(max-width:360px){
+  .quest-skills-grid button strong{font-size:12px;overflow-wrap:anywhere}
+  .rpg-mobile-nav .nav-btn{font-size:10px!important}
+  .main,.page,.card,.practice-tile,.quiz-panel{min-width:0}
+}
+@media(max-width:680px){
+  html.n5-native-android body .main{
+    padding-top:max(18px,env(safe-area-inset-top));
+    padding-bottom:calc(126px + env(safe-area-inset-bottom));
+  }
+  html.n5-native-android .rpg-mobile-nav{
+    padding-bottom:max(9px,env(safe-area-inset-bottom));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.n5-icon-chip,.quick-card,.practice-tile,.nav-btn){transition:none!important}
+}
