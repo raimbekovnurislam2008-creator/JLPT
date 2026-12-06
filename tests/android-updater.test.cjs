@@ -228,6 +228,31 @@ test("GitHub API HTTP 403 shows official releases button rather than a dead end"
   await h.controls["#androidUpdateReleases"].listeners.click();
   assert.equal(h.opened,"https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
 });
+test("private GitHub repo HTTP 404 offers a signed-in manual update path without a misleading network error", async () => {
+  const h = harness({apiStatus:404,build:"10014"});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().statusKey, "privateRepo");
+  assert.equal(h.window.n5QuestUpdater.state().installedBuild, 10014);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden, true, "Never install an unverified APK");
+  assert.equal(h.controls["#androidUpdateReleases"].hidden, false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /GitHub.*HTTP 404.*закрытого репозитория/);
+  assert.match(h.controls["#androidUpdateStatus"].textContent, /не удаляй приложение/i);
+  assert.doesNotMatch(h.controls["#androidUpdateStatus"].textContent, /Update API HTTP 404/);
+  await h.controls["#androidUpdateReleases"].listeners.click();
+  assert.equal(h.opened, "https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
+  assert.equal(h.installs.length, 0);
+});
+
+test("private repo error is translated into English and Japanese", async () => {
+  for (const language of ["en","ja"]) {
+    const h=harness({apiStatus:404,language});
+    await h.window.n5QuestUpdater.checkNow();
+    assert.equal(h.window.n5QuestUpdater.state().statusKey,"privateRepo");
+    assert.match(h.controls["#androidUpdateStatus"].textContent,/404/);
+    assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+  }
+});
+
 test("verified static update manifest avoids GitHub API and securely installs APK", async () => {
   const manifest={
     versionCode:10013,tag_name:"android-beta-10013",
