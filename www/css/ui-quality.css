@@ -222,3 +222,125 @@ html[data-theme="dark"] :is(.nav-btn,.quick-card,.quest-skills-grid button,
 @media(prefers-reduced-motion:reduce){
   :is(.n5-icon-chip,.quick-card,.practice-tile,.nav-btn){transition:none!important}
 }
+
+/* Home: quieter, unboxed labels and study shortcuts.
+   The large dashboard cards still organize information; only inner
+   decorative rectangles are removed. Buttons remain semantic and tappable. */
+#page-home .hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#FFF9F2F3 0%,#FFF9F2CF 36%,#FFF9F218 75%,transparent 100%);
+}
+#page-home .hero-copy{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  padding:5px 7px 8px 0;
+}
+#page-home .hero .tag{
+  align-self:flex-start;
+  display:inline;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0;
+  box-shadow:none!important;
+  padding:0!important;
+  color:#91434B;
+  letter-spacing:1.3px;
+}
+#page-home .quest-rank-tiles > div,
+#page-home .quest-reward-items > span{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0;
+}
+#page-home .quest-rank-tiles > div{padding:7px 0;min-width:0}
+#page-home .quest-reward-items > span{
+  padding:7px 3px;
+  min-width:0;
+  justify-content:center;
+}
+#page-home .quest-story-step{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:10px;
+  padding:10px 4px;
+  transition:background-color .16s ease;
+}
+#page-home .quest-story-step:hover{background:#EBA9871B!important}
+#page-home .quest-story-icon{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#page-home .quest-skills-grid button{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:12px;
+  min-height:96px;
+  padding:8px 5px;
+  color:#673347;
+}
+#page-home .quest-skills-grid button:hover{
+  background:#C952400C!important;
+  box-shadow:none!important;
+}
+#page-home .quest-skills-grid button:hover strong{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+body #page-home .quest-skills-grid button .quest-skill-icon{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#page-home :is(.quest-skills-grid button,.quest-story-step):focus-visible{
+  outline:3px solid #B95148;
+  outline-offset:2px;
+}
+html[data-theme="dark"] #page-home .hero::before{
+  background:linear-gradient(90deg,#211725F5 0%,#211725C7 40%,#21172518 80%,transparent 100%);
+}
+html[data-theme="dark"] #page-home .hero-copy,
+html[data-theme="dark"] #page-home .hero .tag,
+html[data-theme="dark"] #page-home :is(.quest-rank-tiles > div,.quest-reward-items > span,.quest-story-step,.quest-story-icon,.quest-skills-grid button){
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #page-home .hero .tag{color:#FFD3BA!important}
+html[data-theme="dark"] #page-home .quest-story-step:hover,
+html[data-theme="dark"] #page-home .quest-skills-grid button:hover{
+  background:#F6B98D12!important;
+}
+html[data-theme="dark"] body #page-home .quest-skills-grid button .quest-skill-icon{
+  background:transparent!important;
+  border:0!important;
+}
+html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-step):focus-visible{
+  outline-color:#FFC196;
+}
+@media(max-width:700px){
+  #page-home .hero::before{
+    background:linear-gradient(180deg,transparent 0%,#FFF9F225 18%,#FFF9F2E5 46%,#FFF9F2FC 100%);
+  }
+  #page-home .hero-copy{padding:7px 3px 5px!important}
+  #page-home .quest-skills-grid button{min-height:84px;padding:7px 2px}
+  #page-home .quest-rank-tiles small,
+  #page-home .quest-reward-items small{font-size:11px}
+  html[data-theme="dark"] #page-home .hero::before{
+    background:linear-gradient(180deg,transparent 0%,#21172520 18%,#211725E8 46%,#211725FC 100%);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .quest-story-step{transition:none!important}
+}
