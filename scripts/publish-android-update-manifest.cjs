@@ -5,7 +5,7 @@
 const fs=require("node:fs");
 const crypto=require("node:crypto");
 const repo=process.env.GITHUB_REPOSITORY;
-const tag=process.env.GITHUB_REF_NAME;
+const tag=process.env.N5_RELEASE_TAG||process.env.GITHUB_REF_NAME;
 const token=process.env.GH_TOKEN;
 const branch="stage-6-android-mvp";
 const target="www/android-update-manifest.json";

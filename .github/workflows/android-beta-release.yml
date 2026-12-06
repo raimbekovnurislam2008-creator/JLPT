@@ -1,6 +1,10 @@
 name: N5 Quest Android Beta release (signed APK)
 on:
   push:
+    branches:
+      - stage-6-android-mvp
+    paths:
+      - 'release-requests/android-beta.txt'
     tags:
       - 'android-beta-*'
 permissions:
@@ -19,7 +23,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! "$GITHUB_REF_NAME" =~ ^android-beta-([0-9]{4,})$ ]]; then
+          # Branch-based release requests work with the GitHub App's supported
+          # Git file operations. No signing keys or GitHub tokens enter the APK.
+          if [[ "$GITHUB_REF_TYPE" == "branch" ]]; then
+            if [[ "$GITHUB_REF_NAME" != "stage-6-android-mvp" ]]; then
+              echo "Release requests are accepted only from the Android stage branch" >&2
+              exit 1
+            fi
+            if ! git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -Fqx 'release-requests/android-beta.txt'; then
+              echo "Refusing release: latest commit did not change the release request" >&2
+              exit 1
+            fi
+            release_tag="$(tr -d '\r\n' < release-requests/android-beta.txt)"
+          else
+            release_tag="$GITHUB_REF_NAME"
+          fi
+          if [[ ! "$release_tag" =~ ^android-beta-([0-9]{4,})$ ]]; then
             echo "Tag must be android-beta-10001 or higher" >&2
             exit 1
           fi
@@ -33,6 +52,7 @@ jobs:
             exit 1
           fi
           echo "build_code=$build_code" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$release_tag" >> "$GITHUB_OUTPUT"
       - name: Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -125,14 +145,31 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BUILD_CODE: ${{ steps.version.outputs.build_code }}
+          RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/n5-quest-android.apk \
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == "branch" ]]; then
+            # Recheck HEAD immediately before making a public release ref.
+            git fetch origin stage-6-android-mvp
+            if [[ "$GITHUB_SHA" != "$(git rev-parse FETCH_HEAD)" ]]; then
+              echo "Stage branch advanced during release build; refusing stale tag" >&2
+              exit 1
+            fi
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+              echo "Tag already exists. Refusing to reuse $RELEASE_TAG" >&2
+              exit 1
+            fi
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          gh release create "$RELEASE_TAG" dist/n5-quest-android.apk \
             --verify-tag --prerelease \
             --title "N5 Quest Android Beta $BUILD_CODE" \
             --notes "Signed beta app com.n5quest.app.beta; installs alongside old debug app. Later beta APKs update in place with same signing key. System installer confirmation is required."
       - name: Publish independent checksum-pinned update manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          N5_RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
         run: node scripts/publish-android-update-manifest.cjs
       - name: Upload backup APK
         uses: actions/upload-artifact@v4
