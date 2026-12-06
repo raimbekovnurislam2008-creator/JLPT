@@ -121,6 +121,17 @@ questions.grammar=questions.grammar.concat([
 ]);
 
 
+/* Extra, original N5 questions: counted only once and kept separate
+   from the 20 lessons and previously stored learner progress. */
+const masteryBank = window.n5QuestMastery || null;
+if(masteryBank){
+ questions.vocab.push(...masteryBank.vocab);
+ questions.kanji.push(...masteryBank.kanji);
+ questions.grammar.push(...masteryBank.grammar);
+ readingSets.push(...masteryBank.reading);
+ listeningSets.push(...masteryBank.listening);
+}
+
 /* Stage 4: localization, handwriting practice, exam tracks and diagnostics */
 const stage4LessonText={
 1:{en:['Greetings and introductions','こんにちは · はじめまして','A は B です identifies or describes A. は marks the topic.','わたしは がくせいです。\nI am a student.'],ja:['あいさつと自己紹介','こんにちは · はじめまして','A は B です は、Aについて説明する文型です。は は話題を示します。','わたしは がくせいです。']},
@@ -434,7 +445,8 @@ function lessonQuizQuestions(lesson){
  // Alongside vocabulary practice, teach the original grammar and short-reading
  // task formats modelled on the structure of the official JLPT N5 example.
  const examStyle=window.n5QuestExamPatterns?.get(lesson.id)||[];
- return shuffledQuizArray([...questions,...examStyle]);
+ const masteryStyle=window.n5QuestMastery?.lessonPractice(lesson.id)||[];
+ return shuffledQuizArray([...questions,...examStyle,...masteryStyle]);
 }
 function startLessonQuiz(id){
  const lesson=lessons.find(item=>item.id===id);
@@ -490,7 +502,7 @@ function renderQuestion(){
  }
 }
 function sectionName(k){const names={vocab:{ru:'Словарь',en:'Vocabulary',ja:'語彙'},kanji:{ru:'Кандзи',en:'Kanji',ja:'漢字'},grammar:{ru:'Грамматика',en:'Grammar',ja:'文法'},reading:{ru:'Чтение',en:'Reading',ja:'読解'},listening:{ru:'Аудирование',en:'Listening',ja:'聴解'}};return names[k]?.[currentLang()]||k}
-function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=true;let q=quiz.qs[quiz.index],buttons=[...document.querySelectorAll(".option")];buttons.forEach((b,j)=>{if(j===q[3])b.classList.add("correct");else if(j===i)b.classList.add("wrong");if(j===q[3]||j===i)b.insertAdjacentText("beforeend",j===q[3]?" ✓":" ×");b.disabled=true});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;else{const miss={question:q[0],answer:q[1],section:skill,explain:q[4],date:today()};quiz.wrong.push(miss);state.mistakes=[miss,...(state.mistakes||[])].slice(0,100)}if(ok){quiz.score++;addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept')}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;$("#nextQ").hidden=false}
+function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=true;let q=quiz.qs[quiz.index],buttons=[...document.querySelectorAll(".option")];buttons.forEach((b,j)=>{if(j===q[3])b.classList.add("correct");else if(j===i)b.classList.add("wrong");if(j===q[3]||j===i)b.insertAdjacentText("beforeend",j===q[3]?" ✓":" ×");b.disabled=true});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;else{const miss={question:q[0],answer:q[1],section:skill,explain:q[4],date:today()};quiz.wrong.push(miss);state.mistakes=[miss,...(state.mistakes||[])].slice(0,100)}if(ok){quiz.score++;addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;$("#nextQ").hidden=false}
 function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
 function finishQuiz(timedOut=false){
  if(!quiz||quiz.finished)return;
@@ -527,10 +539,31 @@ function resetProgress(){if(confirm(questText("resetPrompt"))){localStorage.remo
 
 
 let examTimer=null,examSeconds=900;
+function readingPracticeQuestions(){
+ return readingSets.map(x=>[x.passage+"\n\n"+x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
+ {passage:x.passage,translation:x.translation},{section:"reading"},x.explainI18n]);
+}
+function listeningPracticeQuestions(){
+ return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
+ {audio:x.audio},{section:"listening"},x.explainI18n]);
+}
 function makeSkillQuestions(type){
- if(type==="reading")return readingSets.map(x=>[x.passage+"\n\n"+x.q,x.opts[x.correct],x.opts,x.correct,x.explain,{passage:x.passage,translation:x.translation}]);
- if(type==="listening")return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,{audio:x.audio}]);
- return questions[type]||questions.mixed;
+ const sample=(items,count)=>shuffledQuizArray(items).slice(0,count);
+ if(type==="reading")return sample(readingPracticeQuestions(),12);
+ if(type==="listening")return sample(listeningPracticeQuestions(),12);
+ if(type==="mixed"){
+   const tagged=(items,section)=>items.map(q=>{
+     const copy=[...q];copy[6]=copy[6]||{section};return copy;
+   });
+   return shuffledQuizArray([
+     ...sample(tagged(localizeQuizBank(questions.vocab,"vocab"),"vocab"),4),
+     ...sample(tagged(localizeQuizBank(questions.kanji,"kanji"),"kanji"),4),
+     ...sample(tagged(questions.grammar,"grammar"),4),
+     ...sample(readingPracticeQuestions(),4),
+     ...sample(listeningPracticeQuestions(),4)
+   ]);
+ }
+ return sample(questions[type]||questions.mixed,type==="kanji"?15:20);
 }
 function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q],mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(hint?.[1]||opt):currentLang()==='ja'?(hint?.[2]||k[0]):opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
 function startQuiz(type){
@@ -543,8 +576,8 @@ function startMockExam(type='jlpt'){
  const vocab=localizeQuizBank(pick(questions.vocab,cfg.counts[0]),'vocab').map(q=>{q[6]={section:'vocab'};return q});
  const kanji=localizeQuizBank(pick(questions.kanji,cfg.counts[1]),'kanji').map(q=>{q[6]={section:'kanji'};return q});
  const grammar=pick(questions.grammar,cfg.counts[2]).map(q=>{const x=[...q];x[6]={section:'grammar'};return x});
- const reading=pick(readingSets,cfg.counts[3]).map(x=>[x.passage+'\n\n'+x.q,x.opts[x.correct],x.opts,x.correct,x.explain,{passage:x.passage,translation:x.translation},{section:'reading'}]);
- const listening=pick(listeningSets,cfg.counts[4]).map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,{audio:x.audio},{section:'listening'}]);
+ const reading=pick(readingSets,cfg.counts[3]).map(x=>[x.passage+'\n\n'+x.q,x.opts[x.correct],x.opts,x.correct,x.explain,{passage:x.passage,translation:x.translation},{section:'reading'},x.explainI18n]);
+ const listening=pick(listeningSets,cfg.counts[4]).map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,{audio:x.audio},{section:'listening'},x.explainI18n]);
  const shuffled=[...vocab,...kanji,...grammar,...reading,...listening].sort(()=>Math.random()-.5);
  startCustomQuiz(shuffled,cfg.name+' · '+shuffled.length,null,'exam');quiz.exam=true;quiz.examType=type;quiz.examStarted=Date.now();quiz.sectionStats={};quiz.wrong=[];examSeconds=cfg.time;renderQuestion();startExamClock();
 }
