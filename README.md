@@ -237,3 +237,10 @@ The profile photo itself is now displayed unobstructed on the Profile banner and
 The uploaded cover is resized without cropping the source aspect ratio and compressed for offline/local storage. Previously uploaded and pre-cropped images cannot recover the already removed content; re-upload the original photo to reframe them.
 
 New optional fields in `state.personalization`: `coverFit`, `coverX`, `coverY`, `coverZoom`. Older saved profiles default to fill/center/100%, and the existing Supabase `personalization` merge continues to save the entire object. No change to account credentials, lessons, XP, or localStorage key.
+
+
+## Обновление профиля и повторений
+
+- Блок «Моя активность» сразу под карточкой профиля, перед настройками.
+- Иконка кандзи в практике, быстрых действиях и навыках использует предоставленный SVG Repo (геометрия сохранена, цвет согласован с темой). Иконка письма кандзи остаётся отдельной кистью.
+- Повторения: реальные количества карточек, охват словаря, озвучивание, прогресс сессии и фактически начисленные XP. Алгоритм SRS и ключ `n5quest` не меняются. RU/EN/JA, светлая/тёмная тема, PWA v41.
