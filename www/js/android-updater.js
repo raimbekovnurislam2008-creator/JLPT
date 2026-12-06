@@ -22,7 +22,7 @@
     ru: {
       title: "Обновления N5 Quest", check: "Проверить обновления", legacy: "Эта версия N5 Quest не поддерживает обновления Beta поверх установленного приложения. Установи подписанную N5 Quest Beta, не удаляя старую до синхронизации прогресса.", checking: "Проверяем новую версию…",
       current: "Установлена актуальная версия", available: "Доступна новая версия", version: "Версия",
-      install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Попробуй позже.",
+      install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Открой релизы или попробуй позже.",
       instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
       downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
       openError: "Не получилось открыть страницу обновления.",
@@ -31,7 +31,7 @@
     en: {
       title: "N5 Quest updates", check: "Check updates", legacy: "This N5 Quest package cannot install Beta updates over itself. Install signed N5 Quest Beta separately; keep your old app until progress is synced.", checking: "Checking for updates…",
       current: "Your app is up to date", available: "A new version is available", version: "Version",
-      install: "Update", later: "Later", offline: "Unable to check for updates. Try again later.",
+      install: "Update", later: "Later", offline: "Unable to check for updates. Open releases or retry later.",
       instructions: "Download the update inside the app and confirm Android installation.",
       downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
       openError: "Couldn't open the update page.",
@@ -40,7 +40,7 @@
     ja: {
       title: "N5 Quest 更新", check: "更新を確認", legacy: "この N5 Quest では Beta を上書き更新できません。進捗を同期してから別アプリの N5 Quest Beta をインストールしてください。", checking: "更新を確認中…",
       current: "最新版を利用中です", available: "新しいバージョンがあります", version: "バージョン",
-      install: "更新する", later: "後で", offline: "更新を確認できませんでした。後でもう一度お試しください。",
+      install: "更新する", later: "後で", offline: "更新を確認できませんでした。リリースページを開くか、もう一度お試しください。",
       instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
       downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
       openError: "更新ページを開けませんでした。",
@@ -86,9 +86,35 @@
     if (manifest.html_url !== url || manifest.downloadUrl !== downloadUrl) return null;
     return { versionCode: code, url, downloadUrl, sha256: manifest.sha256 };
   }
-  async function fetchUpdateManifest(installedBuild, signal) {
+  // Keep every network request bounded. A slow raw.githubusercontent.com endpoint
+  // must not consume the entire timeout and leave the GitHub API fallback inert.
+  async function fetchBounded(url, options = {}, delayMs = 6500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), delayMs);
     try {
-      const response = await fetch(MANIFEST_URL, { signal, cache:"no-store" });
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  async function getInstalledInfo() {
+    // Native bridge calls can hang on older Android/WebView combinations.
+    let timer;
+    try {
+      return await Promise.race([
+        app.getInfo(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("Android version check timed out")), 5500);
+        })
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function fetchUpdateManifest(installedBuild) {
+    try {
+      const response = await fetchBounded(MANIFEST_URL, { cache:"no-store" }, 6000);
       if (!response.ok) return {available:false, latest:null};
       const data = await response.json();
       // A valid signed-release manifest, even for an already installed version,
@@ -165,7 +191,9 @@
       : key === "offline" ? m.offline + (checkError ? " (" + checkError + ")" : "")
       : key === "downloadError" ? m.downloadError + (lastError ? " (" + lastError + ")" : "")
       : key ? m[key] : "";
-    releases.hidden = statusKey !== "rateLimited";
+    // The official GitHub release page is always reachable from the profile,
+    // even when DNS, the API, the native version bridge or the network fails.
+    releases.hidden = statusKey === "downloading";
     install.hidden = !latest || legacyPackage;
     later.hidden = !latest || legacyPackage;
     check.disabled = busy || legacyPackage;
@@ -182,7 +210,7 @@
     render();
     lastCheck = Date.now();
     try {
-      const info = await app.getInfo();
+      const info = await getInstalledInfo();
       // Only the separately signed Beta package can install this update in-place.
       if (info.id !== "com.n5quest.app.beta") {
         legacyPackage = true;
@@ -193,30 +221,23 @@
       legacyPackage = false;
       installedBuild = Number(info.build);
       if (!Number.isSafeInteger(installedBuild)) throw new Error("Invalid native build number");
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10000);
-      try {
-        const manifest = await fetchUpdateManifest(installedBuild, controller.signal);
-        if (manifest.available) {
-          latest = manifest.latest;
-        } else {
-          const response = await fetch(RELEASES_API, {
-            headers: { Accept: "application/vnd.github+json" },
-            signal: controller.signal,
-            cache: "no-store"
-          });
-          if (!response.ok) {
-            if (response.status === 403 || response.status === 429) {
-              const error = new Error("GitHub API rate limit");
-              error.code = "GITHUB_RATE_LIMIT";
-              throw error;
-            }
-            throw new Error("Update API HTTP " + response.status);
+      const manifest = await fetchUpdateManifest(installedBuild);
+      if (manifest.available) {
+        latest = manifest.latest;
+      } else {
+        const response = await fetchBounded(RELEASES_API, {
+          headers: { Accept: "application/vnd.github+json" },
+          cache: "no-store"
+        }, 7000);
+        if (!response.ok) {
+          if (response.status === 403 || response.status === 429) {
+            const error = new Error("GitHub API returned " + response.status);
+            error.code = "GITHUB_RATE_LIMIT";
+            throw error;
           }
-          latest = latestCompatibleRelease(await response.json(), installedBuild);
+          throw new Error("Update API HTTP " + response.status);
         }
-      } finally {
-        clearTimeout(timeout);
+        latest = latestCompatibleRelease(await response.json(), installedBuild);
       }
       const skipped = localStorage.getItem("n5quest-update-dismissed") || "";
       if (latest && !forced && String(latest.versionCode) === skipped) latest = null;
