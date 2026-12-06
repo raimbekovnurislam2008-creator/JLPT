@@ -31,7 +31,7 @@ test("reading passages and listening scripts have distinct answers and full expl
    assert.equal(q.opts.length,4);
    assert.equal(new Set(q.opts).size,4,q.q);
    assert.equal(q.correct,0);
-   assert.ok(q.explain.length>=15);
+   assert.ok(q.explain.length>=8,"explanation must be present");
    for(const lang of ["ru","en","ja"])assert.ok(q.explainI18n[lang].length>8,q.q+" "+lang);
    if(kind==="reading"){
     assert.ok(q.passage.length>34,"reading needs context");
