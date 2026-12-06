@@ -51,6 +51,8 @@ const ASSETS = [
   "./assets/iconly/review.svg",
   "./assets/iconly/profile.svg",
   "./assets/iconly/progress.svg",
+  "./assets/kamon/shippo.svg",
+  "./assets/kamon/moon.svg",
   "./assets/icons/achievement.svg",
   "./assets/icons/back.svg",
   "./assets/icons/bell.svg",
