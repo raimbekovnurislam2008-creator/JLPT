@@ -239,7 +239,7 @@ test("verified static update manifest avoids GitHub API and securely installs AP
   await h.window.n5QuestUpdater.checkNow();
   assert.equal(h.window.n5QuestUpdater.state().latestBuild,10013);
   assert.equal(h.fetches,1,"API is not contacted when valid manifest is available");
-  assert.equal(h.controls["#androidUpdateReleases"].hidden,true);
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,false,"Manual recovery link is always visible");
   await h.controls["#androidUpdateInstall"].listeners.click();
   assert.equal(h.installs[0].sha256,digest);
 });
