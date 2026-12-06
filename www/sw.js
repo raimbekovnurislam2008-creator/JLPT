@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v37";
+const CACHE = "n5quest-v38";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const ASSETS = [
   "./css/typography-readability.css",
   "./css/audio-dark-contrast.css",
   "./css/photo-first-navigation.css",
+  "./css/figma-icon-system.css",
   "./assets/n5-quest-hero.webp",
   "./assets/n5-quest-hero.svg",
   "./js/level-system.js",
@@ -43,6 +44,13 @@ const ASSETS = [
   "./assets/anime/mentor-full-scene.webp",
   "./assets/anime/mentor-portrait.webp",
   "./assets/anime/sakura-emblem.png",
+  "./assets/iconly/back.svg",
+  "./assets/iconly/home.svg",
+  "./assets/iconly/learn.svg",
+  "./assets/iconly/practice.svg",
+  "./assets/iconly/review.svg",
+  "./assets/iconly/profile.svg",
+  "./assets/iconly/progress.svg",
   "./assets/icons/achievement.svg",
   "./assets/icons/back.svg",
   "./assets/icons/bell.svg",
