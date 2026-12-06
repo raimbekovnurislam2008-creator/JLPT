@@ -24,8 +24,8 @@ test("profile is a coherent dashboard, not a rearranged collection of unbound la
  const settings=section.indexOf('class="profile-settings-grid"');
  const metrics=section.indexOf('class="profile-metrics"');
  const security=section.indexOf('class="profile-settings-card profile-danger-card profile-card-security"');
- assert.ok(hero>=0&&hero<manage&&manage<settings&&settings<metrics&&metrics<security,
-   "Profile first, settings next, activity below, security last");
+ assert.ok(hero>=0&&hero<metrics&&metrics<manage&&manage<settings&&settings<security,
+   "Profile first, activity next, settings below, security last");
  assert.match(section,/class="profile-management-heading"/);
  for(const id of ["profileXP","profileStreak","profileLessons","profileHeading","profileEditButton","profileAccountTitle","profileLanguageTitle","profileUpdatesTitle","profileDataTitle","profileCloudHost","profileUpdateHost","language"]){
   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
@@ -112,7 +112,7 @@ test("new design has independent readable surfaces in dark and light themes",()=
 });
 test("profile styles load after the Figma system and are precached offline",()=>{
  assert.ok(html.indexOf('href="css/profile-studio.css"')>html.indexOf('href="css/figma-icon-system.css"'));
- assert.match(sw,/const CACHE = "n5quest-v40"/);
+ assert.match(sw,/const CACHE = "n5quest-v41"/);
  assert.ok(sw.includes('"./css/profile-studio.css"'));
  assert.ok(section.includes('assets/iconly/profile.svg'));
  assert.ok(section.includes('assets/iconly/progress.svg'));
