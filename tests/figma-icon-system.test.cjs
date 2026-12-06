@@ -48,6 +48,14 @@ test("side navigation and five bottom tabs use unified Iconly drawings",()=>{
  }
 });
 
+test("kanji writing uses the uploaded Japan Icons calligraphy brush",()=>{
+ const brush=read("assets/japan/calligraphy-brush.svg");
+ assert.match(brush,/viewBox="0 0 80 80"/);
+ assert.match(brush,/<path d="M75\.3378 10\.3079/);
+ assert.ok((html.match(/assets\/japan\/calligraphy-brush\.svg/g)||[]).length>=3);
+ assert.ok(sw.includes('"./assets/japan/calligraphy-brush.svg"'));
+});
+
 test("Japanese kamon accents use supplied original vectors and never catch clicks",()=>{
  for(const name of ["shippo","moon"]){
   const svg=read("assets/kamon/"+name+".svg");
