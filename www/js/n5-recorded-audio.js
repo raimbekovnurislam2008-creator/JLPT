@@ -9,13 +9,17 @@
   if(!word||!index)return null;
   // Never silently substitute another reading of the same spelling.
   const file=reading?own(index.pairs,word+"|"+kana(reading)):own(index.sentences,word)||own(index.plain,word);
-  return typeof file==="string"&&/^[a-f0-9]{40,64}\.mp3$/.test(file)?file:null;
+  return typeof file==="string"&&/^[a-f0-9]{64}\.(?:mp3|wav)$/.test(file)?file:null;
  }
  function stop(){
   if(active){const previous=active;active=null;previous.audio.pause();previous.finish("canceled");}
  }
- function play(text,rate=.95,reading){
-  const file=lookup(text,reading);
+ function sample(text,reading){
+  const key=normalize(text)+"|"+kana(reading),index=window.n5QuestRecordedIndex;
+  const file=own(index?.readingSamples,key),label=own(index?.readingSampleLabels,key);
+  return typeof file==="string"&&/^[a-f0-9]{64}\.(?:mp3|wav)$/.test(file)&&typeof label==="string"?{file,label}:null;
+ }
+ function playFile(file,rate=.95){
   if(!file||typeof Audio==="undefined")return null;
   stop();
   return new Promise(resolve=>{
@@ -36,5 +40,7 @@
    try{const started=audio.play();if(started?.catch)started.catch(()=>finish("error"));}catch{finish("error");}
   });
  }
- window.n5QuestRecordedAudio=Object.freeze({lookup,play,stop});
+ function play(text,rate=.95,reading){return playFile(lookup(text,reading),rate);}
+ function playReadingSample(text,rate=.95,reading){return playFile(sample(text,reading)?.file,rate);}
+ window.n5QuestRecordedAudio=Object.freeze({lookup,play,stop,sample,playReadingSample});
 })();
