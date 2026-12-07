@@ -208,7 +208,7 @@ readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 'There are four people in my family: my father, mother, younger sister and me. My father works for a company. My mother is a teacher. My sister is ten.',
 'This is my room. There are three books on the desk. A cat is under the chair. There is a flower near the window.',
 'Yesterday I went to a department store. I bought one shirt. I ate curry at a restaurant for lunch. It was very tasty.'
-][i]||'Read the Japanese passage and answer the question.');
+][i]||r.translationEn||'Read the Japanese passage and answer the question.');
 
 let state=load();
 function load(){try{return JSON.parse(localStorage.getItem("n5quest")||"{}")}catch{return {}}}
@@ -396,7 +396,7 @@ function lessonExamStudyHtml(id){
  const language=currentLang();
  const texts=language==="en"?["JLPT N5 exam formats","Grammar example","Reading practice","Explanation","Read the passage and find the answer."]:
   language==="ja"?["JLPT N5 の出題形式","文法の例","読解の練習","解説","文章を読んで答えを探しましょう。"]:
-  ["Форматы заданий JLPT N5","Пример по грамматике","Короткий текст для чтения","Объяснение","Прочитай текст и найди ответ на вопрос."];
+  ["Форматы заданий JLPT N5","Пример по грамматике","Текст для чтения","Объяснение","Прочитай текст и найди ответ на вопрос."];
  const [grammar,reading]=samples;
  const passage=reading[5]?.passage||"";
  const question=reading[0].split("\n\n").at(-1);
@@ -407,7 +407,7 @@ function lessonExamStudyHtml(id){
   <p><strong>${grammar[1]}</strong> — ${interactiveKanjiHtml(grammar[4])}</p>
   <h4>${texts[2]}</h4>
   <p class="muted">${texts[4]}</p>
-  <blockquote lang="ja" class="lesson-jlpt-passage">${interactiveKanjiHtml(passage)}</blockquote>
+  <blockquote lang="ja" class="lesson-jlpt-passage" style="white-space:pre-line">${interactiveKanjiHtml(passage)}</blockquote>
   <p lang="ja">${interactiveKanjiHtml(question)}</p>
   <details><summary>${texts[3]}</summary><p>${reading[5]?.translation||""}</p><p>${reading[4]}</p></details>
  </section>`;
@@ -505,7 +505,7 @@ function renderQuestion(){
  const total=quiz.qs.length;
  const position=quiz.index+1;
  const progress=quiz.index/total*100;
- const passage=extra.passage?`<article class="reading-passage" lang="ja">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
+ const passage=extra.passage?`<article class="reading-passage" lang="ja" style="white-space:pre-line">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
    <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
@@ -551,7 +551,7 @@ const miss={
  options:[...q[2]],correctIndex:q[3],date:today()
 };quiz.wrong.push(miss);
 // Repeating a mistake incorrectly again increases its real attempt count.
-state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button)button.hidden=false;}
+state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button)button.hidden=false;}
 $("#nextQ").hidden=false}
 function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
 function finishQuiz(timedOut=false){
@@ -613,7 +613,7 @@ function resetProgress(){if(confirm(questText("resetPrompt"))){localStorage.remo
 let examTimer=null,examSeconds=900;
 function readingPracticeQuestions(){
  return readingSets.map(x=>[x.passage+"\n\n"+x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {passage:x.passage,translation:x.translation,translationEn:x.translationEn},{section:"reading"},x.explainI18n]);
+ {passage:x.passage,translation:x.translation,translationEn:x.translationEn,format:x.format||"short"},{section:"reading"},x.explainI18n]);
 }
 function listeningPracticeQuestions(){
  return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,

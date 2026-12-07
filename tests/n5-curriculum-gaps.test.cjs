@@ -7,10 +7,10 @@ const load=name=>fs.readFileSync(path.join(root,name),"utf8");
 const context={window:{}};
 vm.runInNewContext(load("js/n5-vocab-expansion.js"),context);
 const bank=context.window.n5QuestCurriculumGaps;
-test("gap pack has 40 stable lessons and 400 distinct vocabulary entries",()=>{
- assert.equal(bank.lessons.length,40);
- assert.equal(bank.words.length,400);
- assert.equal(new Set(bank.words.map(w=>w[0])).size,400);
+test("gap pack has 50 stable lessons and 500 distinct vocabulary entries",()=>{
+ assert.equal(bank.lessons.length,50);
+ assert.equal(bank.words.length,500);
+ assert.equal(new Set(bank.words.map(w=>w[0])).size,500);
  bank.lessons.forEach((l,i)=>{
   assert.equal(l.id,21+i);
   assert.equal(l.words.length,10);
@@ -19,11 +19,11 @@ test("gap pack has 40 stable lessons and 400 distinct vocabulary entries",()=>{
  });
 });
 test("each lesson includes checked grammar and reading answer keys",()=>{
- assert.equal(bank.grammar.length,40);
- assert.equal(bank.reading.length,40);
+ assert.equal(bank.grammar.length,50);
+ assert.equal(bank.reading.length,80);
  for(const l of bank.lessons){
   const qs=bank.get(l.id);
-  assert.equal(qs.length,l.id>=51?12:2);
+  assert.equal(qs.length,l.id>=61?5:l.id>=51?12:2);
   for(const q of qs){
    assert.equal(q[2].length,4);
    assert.equal(new Set(q[2]).size,4);
@@ -43,7 +43,7 @@ test("new lessons enter course, review, grammar and reading practice and offline
  assert.match(app,/readingSets\.push\(\.\.\.gapCurriculum\.reading\)/);
  assert.match(app,/n5QuestCurriculumGaps\?\.get\(lesson\.id\)/);
  assert.match(stage,/coreLessonIds\(\)/);
- assert.match(load("sw.js"),/n5quest-v56/);
+ assert.match(load("sw.js"),/n5quest-v57/);
  assert.match(load("sw.js"),/n5-vocab-expansion\.js/);
 });
 
@@ -67,4 +67,15 @@ test("50 new kanji have unique signs, readings, two answer-safe exercises and ar
  for(let id=51;id<=60;id++)assert.equal(bank.kanjiByLesson[id].length,5);
  assert.match(app,/extraKanji\.push\(\.\.\.gapCurriculum\.kanji\)/);
  assert.match(app,/questions\.kanji\.push\(\.\.\.gapCurriculum\.kanjiQuestions\)/);
+});
+
+test("reading expansion has two original passages and four questions per lesson, with distinct questions and localized translations",()=>{
+ const questions=[];for(let id=61;id<=70;id++){
+ const qs=bank.get(id).filter(q=>q[6].section==="reading");assert.equal(qs.length,4);
+ assert.equal(new Set(qs.map(q=>q[5].passage)).size,2);
+ for(const q of qs){assert.ok(q[5].translation&&q[5].translationEn);assert.ok(["short","medium","information"].includes(q[5].format));questions.push(q);}
+ }assert.equal(new Set(questions.map(q=>q[0])).size,40);
+ assert.equal(new Set(questions.map(q=>q[5].passage)).size,20);
+ assert.ok(questions.some(q=>q[5].format==="information"&&q[5].passage.includes("\n")));
+ assert.match(load("js/app.js"),/q\[5\]\.translationEn\|\|readingTranslationsEn/);
 });
