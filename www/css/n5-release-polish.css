@@ -1,0 +1,38 @@
+/* Final theme-aware layout layer, loaded after previous themes. */
+:root{--n5-module-surface:#FFFCFA;--n5-module-ink:#372D3B;--n5-module-muted:#695665;--n5-module-border:#DFC8D1;--n5-module-accent:#8B4768;--n5-module-track:#E9DAE3}
+html[data-theme="dark"]{--n5-module-surface:#2C2235;--n5-module-ink:#F8EAF1;--n5-module-muted:#D0B9C9;--n5-module-border:#715468;--n5-module-accent:#F1B6CF;--n5-module-track:#544153}
+.n5-section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.n5-section-nav button{flex:1 1 110px;min-height:44px;min-width:0;white-space:normal;line-height:1.3}
+.n5-practice-group{margin:0 0 24px;scroll-margin-top:24px;min-width:0}
+.n5-practice-group .screen-heading{margin:0 0 12px}
+.n5-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#page-practice .n5-feature-grid .n5-prep-practice-tile{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:16px;border-radius:18px;min-width:0}
+#page-practice .n5-feature-grid .n5-prep-practice-tile>div{flex:1 1 auto;min-width:0}
+#page-practice .n5-feature-grid .n5-prep-practice-tile h3{font-size:17px;line-height:1.35}
+#page-practice .n5-feature-grid .n5-prep-practice-tile p{font-size:13px}
+#page-practice .n5-feature-grid .n5-prep-practice-tile button{width:100%;white-space:normal;min-height:44px}
+.n5-feature-grid :is(.n5-visual-section,.n5-conversation-section,.n5-dictionary-section){grid-column:1/-1;margin:0}
+.n5-feature-grid>section[hidden]{display:none!important}
+.n5-library-fold{padding:16px;border-radius:18px}
+.n5-library-fold>summary{cursor:pointer;min-height:44px;line-height:1.5;font-size:17px;font-weight:700}
+.n5-library-fold[open]>summary{margin-bottom:12px}
+:is(#page-practice,#page-progress,#page-profile,#page-home,#page-writing) :is(.n5-library-fold,.n5-visual-section,.n5-conversation-section,.n5-dictionary-section,.n5-analytics-panel,.n5-challenge-panel,.n5-challenge-home,.n5-kitsune-panel,.n5-kitsune-home){background:var(--n5-module-surface)!important;color:var(--n5-module-ink)!important;border:1px solid var(--n5-module-border)!important;border-radius:18px;overflow-wrap:anywhere;min-width:0}
+:is(.n5-visual-section,.n5-conversation-section,.n5-dictionary-section,.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel,.n5-kitsune-home,.n5-challenge-home) :is(h3,h4,strong){color:var(--n5-module-ink)}
+:is(.n5-visual-section,.n5-conversation-section,.n5-dictionary-section,.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel,.n5-kitsune-home,.n5-challenge-home) :is(small,.muted){color:var(--n5-module-muted)}
+:is(.n5-visual-section,.n5-conversation-section,.n5-dictionary-section,.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel,.n5-kitsune-home,.n5-challenge-home,.n5-intensive,.n5-section-nav,#page-writing,.n5-library-fold) :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--n5-module-accent)!important;outline-offset:2px}
+:is(.n5-visual-section,.n5-conversation-section,.n5-dictionary-section,.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel,.n5-intensive) :is(input,select,textarea){font-size:16px!important;color:var(--n5-module-ink);background:var(--n5-module-surface);border-color:var(--n5-module-border)}
+html[data-theme="dark"] :is(.n5-dictionary-section,.n5-intensive,.n5-analytics-panel) :is(input,select,textarea){color-scheme:dark}
+:is(.n5-dictionary-section,.n5-intensive,.n5-analytics-panel) option{color:var(--n5-module-ink)!important;background:var(--n5-module-surface)!important}
+:is(.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel) progress{accent-color:var(--n5-module-accent)}
+:is(.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel) progress::-webkit-progress-bar{background:var(--n5-module-track);border-radius:99px}
+:is(.n5-analytics-panel,.n5-challenge-panel,.n5-kitsune-panel) progress::-webkit-progress-value{background:var(--n5-module-accent);border-radius:99px}
+#n5AnalyticsTrend{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px}
+.n5-trend-day{display:grid;gap:4px;text-align:center;flex:1 0 34px;min-width:34px;font-variant-numeric:tabular-nums}
+.n5-trend-day small{font-size:11px}
+.n5-trend-meter{display:flex;align-items:flex-end;height:70px;background:var(--n5-module-track);border-radius:6px;overflow:hidden}
+.n5-trend-fill{display:block;width:100%;background:var(--n5-module-accent);border-radius:6px}
+#page-profile .n5-kitsune-panel{margin:18px 0 0}
+#page-writing .writing-board-wrap canvas{background-color:#fff!important}
+#page-writing #kanjiModel[hidden]{display:none!important}
+@media(max-width:480px){.n5-feature-grid{grid-template-columns:minmax(0,1fr)}.n5-section-nav button{flex:1 1 calc(50% - 8px)}.n5-dictionary-controls{grid-template-columns:minmax(0,1fr)}#page-progress .n5-intensive-form{grid-template-columns:minmax(0,1fr)}#page-progress .n5-analytics-panel,#page-progress .n5-challenge-panel,#page-profile .n5-kitsune-panel{padding:14px}#n5AnalyticsCalendar .n5-analytics-day{min-height:44px}#page-writing .writing-mode-controls button,#page-writing .writing-tools button{min-height:44px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.n5-practice-group,.n5-analytics-panel,.n5-challenge-panel{scroll-behavior:auto!important}}
