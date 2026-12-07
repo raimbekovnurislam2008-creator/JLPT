@@ -30,7 +30,8 @@ LICENSES.update({"cc by 2.0 fr": "https://creativecommons.org/licenses/by/2.0/fr
                  "cc0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
                  "https://creativecommons.org/publicdomain/zero/1.0": "https://creativecommons.org/publicdomain/zero/1.0/"})
 def license_url(s):
-    return LICENSES.get(s.strip().lower().rstrip("/"))
+    key = s.strip().lower().rstrip("/")
+    return LICENSES.get(key) or LICENSES.get(re.sub(r"[\s_-]+", "-", key))
 def norm(s):
     return unicodedata.normalize("NFC", s).strip()
 def digest(b):
@@ -61,22 +62,43 @@ def archive_rows(data, expected):
             yield from tsv_rows(io.TextIOWrapper(f, encoding="utf-8"))
 def select(sentences, voices, audio, targets):
     natives = {row[2] for row in voices if len(row)>=3 and row[0]=="jpn" and row[1]=="5"}
-    by_id = {row[0]:norm(row[2]) for row in sentences
-             if len(row)>=3 and row[1]=="jpn" and row[0].isdigit() and norm(row[2]) in targets}
+    by_id = {}
+    for row in sentences:
+        if len(row)>=3 and row[1]=="jpn":
+            sentence = norm(row[2])
+        elif len(row)==2:  # the input archive is explicitly Japanese-only
+            sentence = norm(row[1])
+        else:
+            continue
+        if row[0].isdigit() and sentence in targets:
+            by_id[row[0]] = sentence
     choices = {}
+    matched_audio = native_audio = reusable_audio = 0
+    licenses = {}
     for row in audio:
         if len(row)<5:
             continue
         sid, aid, speaker, lic, credit = row[:5]
-        if sid not in by_id or not aid.isdigit() or speaker not in natives or not license_url(lic):
+        if sid not in by_id or not aid.isdigit():
             continue
+        matched_audio += 1
+        label = lic.strip() or "(unspecified)"
+        licenses[label] = licenses.get(label, 0) + 1
+        if speaker not in natives:
+            continue
+        native_audio += 1
+        if not license_url(lic):
+            continue
+        reusable_audio += 1
         record = {"sentence":by_id[sid], "sentenceId":sid, "audioId":aid,
                   "speaker":speaker, "license":license_url(lic), "attributionUrl":credit,
                   "nativeLevel":"self-reported", "sentenceUrl":"https://tatoeba.org/en/sentences/show/"+sid}
         previous = choices.get(record["sentence"])
         if previous is None or int(aid)<int(previous["audioId"]):
             choices[record["sentence"]] = record
-    return choices
+    diagnostics = {"nativeSpeakers":len(natives),"exactSentenceIds":len(by_id),"matchingAudio":matched_audio,"nativeAudio":native_audio,"reusableNativeAudio":reusable_audio,"matchingLicenses":licenses}
+    print("Sentence selection diagnostics:", json.dumps(diagnostics, ensure_ascii=False), flush=True)
+    return choices, diagnostics
 def main():
     manifest = json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
     raw = INDEX.read_text(encoding="utf-8").strip()
@@ -88,7 +110,7 @@ def main():
     b = fetch(BASE+"user_languages.tar.bz2", 16*1024*1024)
     c = fetch(BASE+"sentences_with_audio.tar.bz2", 64*1024*1024)
     with io.TextIOWrapper(bz2.BZ2File(io.BytesIO(a)), encoding="utf-8") as text:
-        choices = select(tsv_rows(text), archive_rows(b,"user_languages.csv"),
+        choices, diagnostics = select(tsv_rows(text), archive_rows(b,"user_languages.csv"),
                          archive_rows(c,"sentences_with_audio.csv"), targets)
     selected = sorted(choices, key=lambda x:(priority.index(x) if x in priority else len(priority), x))[:250]
     records = []
@@ -108,7 +130,7 @@ def main():
         index["sentences"][sentence] = filename
         records.append(r)
     manifest["sentenceSource"] = {"source":"Tatoeba", "exportsSHA256":{"sentences":digest(a),"speakers":digest(b),"audio":digest(c)},
-                                  "records":records,"sourceMatches":len(choices),"maxPack":250}
+                                  "records":records,"sourceMatches":len(choices),"maxPack":250,"selectionDiagnostics":diagnostics}
     manifest["coverage"]["recordedSentences"] = len(records)
     manifest["coverage"]["newListeningTasks"] = sum(x in index["sentences"] for x in priority)
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n", encoding="utf-8")
