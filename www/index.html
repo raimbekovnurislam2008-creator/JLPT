@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/n5-mock-exam.css">
 <link rel="stylesheet" href="css/n5-mistake-review.css">
 <link rel="stylesheet" href="css/n5-dialogues-topics.css">
+<link rel="stylesheet" href="css/n5-prep-dashboard.css">
 </head>
 <body>
 <div class="app-shell">
@@ -144,7 +145,14 @@
         <button type="button" class="primary" id="studyFocusAction">Продолжить →</button>
       </section>
       <div class="study-section-heading"><h2 class="screen-heading" data-i18n="skills">Навыки</h2><span id="studySkillCount" class="study-count" aria-live="polite">7</span></div>
-      <div class="practice-grid">
+      <section class="card n5-prep-practice-tile" aria-labelledby="n5PrepPracticeHeading">
+  <div><h3 id="n5PrepPracticeHeading">Контрольная тренировка N5</h3>
+    <p id="n5PrepPracticeCopy">30 заданий · 45 минут · новые вопросы прежде повторных</p>
+    <small id="n5PrepPracticeNote">Учебная проверка, не официальный JLPT или NAT-TEST.</small></div>
+  <button class="primary" type="button" id="n5PrepPracticeStart" onclick="startDiagnosticN5()">Начать проверку</button>
+</section>
+
+<div class="practice-grid">
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><h3 data-i18n="grammar">Грамматика</h3><p data-practice-description="2"></p><button class="primary" onclick="startQuiz('grammar')" data-i18n="start">Начать</button></article>
@@ -209,7 +217,26 @@
         <p id="n5ReadinessSummary" aria-live="polite"></p>
         <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
       </section>
-      <section id="n5MistakeLab" class="card history n5-mistake-lab" aria-labelledby="n5MistakeHeading">
+      <section id="n5PrepDashboard" class="card n5-prep-dashboard" aria-labelledby="n5PrepTitle">
+  <div class="n5-prep-heading"><div>
+    <h3 id="n5PrepTitle">Контрольная подготовка N5</h3>
+    <p id="n5PrepIntro">30 заданий: 6 слов, 6 кандзи, 6 грамматических, 6 на чтение и 6 на аудирование.</p>
+    <p id="n5PrepNotice" class="n5-prep-muted">Учебный тест · не официальный экзамен</p>
+  </div><button type="button" class="primary" id="n5PrepStart">Начать контрольную тренировку</button></div>
+  <p id="n5PrepRecap" aria-live="polite"></p>
+  <div class="n5-prep-section-head"><h4 id="n5PrepResultsTitle">Результаты по навыкам</h4><small id="n5PrepSource"></small></div>
+  <div id="n5PrepScores" class="n5-prep-skill-grid"></div>
+  <div class="n5-prep-section-head"><h4 id="n5PrepPlanTitle">Личный план на 7 дней</h4>
+    <label class="n5-prep-minutes"><span id="n5PrepDailyLabel">Минут в день</span>
+      <select id="n5PrepDailyMinutes" aria-label="Длительность ежедневной подготовки">
+        <option value="30">30</option><option value="45">45</option><option value="60">60</option>
+        <option value="90">90</option><option value="120" selected>120</option>
+      </select></label>
+  </div>
+  <div id="n5PrepDays" class="n5-prep-days"></div>
+  <p id="n5PrepDisclaimer" class="n5-prep-muted">План помогает готовиться и не является прогнозом официального балла.</p>
+</section>
+<section id="n5MistakeLab" class="card history n5-mistake-lab" aria-labelledby="n5MistakeHeading">
   <h3 id="n5MistakeHeading">Работа над ошибками</h3>
   <p id="n5MistakeIntro">Повторяй ошибки, чтобы увереннее проходить экзаменационные задания.</p>
   <div class="n5-mistake-head"><strong id="n5MistakeCount">0</strong><span id="n5MistakeCountLabel">Ошибок для повторения</span></div>
@@ -323,6 +350,7 @@
 <script src="js/n5-exam-patterns.js"></script>
 <script src="js/n5-mastery-bank.js"></script>
 <script src="js/n5-mock-exam.js"></script>
+<script src="js/n5-exam-prep.js"></script>
 <script src="js/n5-mock-extra.js"></script>
 <script src="js/n5-vocab-expansion.js"></script>
 <script src="js/n5-lesson-guides.js"></script>
@@ -343,4 +371,5 @@
 <script src="js/n5-readiness.js"></script>
 <script src="js/n5-mistake-review.js"></script>
 <script src="js/n5-topic-insights.js"></script>
+<script src="js/n5-prep-dashboard.js"></script>
 </body></html>
