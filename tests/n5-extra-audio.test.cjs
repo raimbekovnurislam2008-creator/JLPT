@@ -34,3 +34,19 @@ test("generated extra audio pack has complete local files and verifiable provena
  const l=manifest.productionCoverage.listening;assert.equal(l.exactFullScriptRecordings+l.missingFullScripts.length,l.uniqueScripts);
  assert.match(fs.readFileSync(path.join(dir,"NOTICE.txt"),"utf8"),/Kanji alive.*TUFS/);
 });
+
+test("native coverage agrees with actual runtime lookup for every known reading",()=>{
+ const file=path.join(root,"www/assets/recorded/manifest.json");
+ if(!fs.existsSync(file))return;
+ const manifest=JSON.parse(fs.readFileSync(file,"utf8")),window={};
+ for(const name of ["n5-word-audio-index","n5-word-audio","n5-recorded-index","n5-recorded-audio"])vm.runInNewContext(read("www/js/"+name+".js"),{window});
+ const banks=JSON.parse(require("node:child_process").execFileSync(process.execPath,[path.join(root,"scripts/collect-audio-targets.cjs")],{encoding:"utf8"}));
+ for(const category of ["vocab","kanji"]){
+  const pairs=new Map(banks[category].flatMap(w=>w.readings.map(r=>[JSON.stringify([w.word,r]),[w.word,r]])));
+  const covered=[...pairs.values()].filter(([w,r])=>window.n5QuestWordAudio.find(w,r)||window.n5QuestRecordedAudio.lookup(w,r));
+  assert.equal(covered.length,manifest.productionCoverage[category].coveredReadingPairs,category);
+ }
+ const requests=JSON.parse(fs.readFileSync(path.join(root,"www/assets/recorded/recording-requests.json"),"utf8"));
+ assert.equal(new Set(requests.map(r=>r.id)).size,requests.length);
+ assert.equal(requests.length,["vocab","kanji"].reduce((n,k)=>n+manifest.productionCoverage[k].missingReadingPairs.length+manifest.productionCoverage[k].entriesWithoutKanaReading.length,0)+manifest.productionCoverage.listening.missingFullScripts.length);
+});
