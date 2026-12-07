@@ -9,7 +9,7 @@ const SOURCE="tofugu/japanese-vocabulary-pronunciation-audio",REF="9725e0e7d628a
 const normalize=s=>String(s??"").normalize("NFC").trim();
 const kana=s=>normalize(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const japanese=s=>s.length<=120&&/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s)&&/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆〇・〜～。、！？!?…「」『』（）() 0-9]+$/u.test(s);
-const splitReadings=s=>normalize(s).split(/[・/／,、]/).map(x=>kana(x.trim())).filter(x=>/^[ぁ-ゖー]+$/u.test(x));
+const splitReadings=s=>normalize(s).split(/[・·/／,、;；]/).map(x=>kana(x.trim())).filter(x=>/^[ぁ-ゖー]+$/u.test(x));
 const blobHash=b=>crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
 const sha256=b=>crypto.createHash("sha256").update(b).digest("hex");
 const pairKey=(word,reading)=>normalize(word)+"|"+kana(reading);
@@ -27,7 +27,7 @@ function extract(sources){
    }
    for(const sentence of x.match(/[^。！？!?\n：:]+[。！？!?]/gu)||[])add(sentence);
   }
-  for(const m of source.matchAll(/\[\s*"([^"\\]+)"\s*,\s*"([^"\\]+)"/gu)){
+  for(const m of source.matchAll(/\[\s*"([^"\\]+)"\s*,\s*"([^"\\]+)"\s*,\s*"[^"\\]*[А-Яа-яЁё][^"\\]*"/gu)){
    const word=normalize(m[1]),rs=splitReadings(m[2]);
    if(japanese(word)&&rs.length){if(!readings.has(word))readings.set(word,new Set());for(const r of rs)readings.get(word).add(r);}
   }
