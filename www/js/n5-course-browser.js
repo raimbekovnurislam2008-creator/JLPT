@@ -19,9 +19,8 @@ function render(){
   const key=section.dataset.courseUnit||String(total),done=cards.filter(c=>c.classList.contains("done")).length;
   let visible=0;for(const card of cards){const show=matches({text:card.textContent,available:card.classList.contains("available"),done:card.classList.contains("done")},query,filter);card.hidden=!show;visible+=Number(show);}
   total+=cards.length;count+=visible;section.hidden=visible===0;
-  if(!expanded.has(key))expanded.set(key,cards.some(c=>c.classList.contains("available")));
-  const open=filtering||expanded.get(key);
-  let toggle=heading.querySelector("button");if(!toggle){const title=heading.textContent;heading.replaceChildren();toggle=document.createElement("button");toggle.type="button";toggle.className="course-unit-toggle";const label=document.createElement("span");label.textContent=title;const meta=document.createElement("span");meta.className="course-unit-meta";toggle.append(label,meta);heading.append(toggle);toggle.addEventListener("click",()=>{if(!q("courseSearch").value.trim()&&filter==="all"){expanded.set(key,!expanded.get(key));render();}});}
+  const open=filtering||(expanded.has(key)?expanded.get(key):cards.some(c=>c.classList.contains("available")));
+  let toggle=heading.querySelector("button");if(!toggle){const title=heading.textContent;heading.replaceChildren();toggle=document.createElement("button");toggle.type="button";toggle.className="course-unit-toggle";const label=document.createElement("span");label.textContent=title;const meta=document.createElement("span");meta.className="course-unit-meta";toggle.append(label,meta);heading.append(toggle);toggle.addEventListener("click",()=>{if(!q("courseSearch").value.trim()&&filter==="all"){expanded.set(key,toggle.getAttribute("aria-expanded")!=="true");render();}});}
   body.id="course-unit-"+key;toggle.setAttribute("aria-controls",body.id);toggle.setAttribute("aria-expanded",String(open));toggle.querySelector(".course-unit-meta").textContent=done+"/"+cards.length+" "+(open?"−":"+");toggle.title=open?words.collapse:words.expand;body.hidden=!open;
  }
  q("courseResultCount").textContent=words.count(count,total);q("courseEmpty").hidden=count>0;q("courseEmpty").textContent=words.empty;

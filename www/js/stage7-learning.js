@@ -188,7 +188,8 @@
       root=document.createElement("section");
       root.id="st7Beginner";
       root.className="st7-path";
-      list.parentNode.insertBefore(root,list);
+      const browser=document.querySelector(".course-browser");
+      list.parentNode.insertBefore(root,browser?.parentNode===list.parentNode?browser:list);
     }
     const data=progress();
     root.innerHTML=`<div class="st7-path-head"><div><span class="st7-eyebrow">STARTER · JLPT N5</span><h3>${t().heading}</h3><p>${t().subtitle}</p></div><span class="st7-count">${data.kanaDone.length} / ${starterGroups.length}</span></div>
