@@ -1,5 +1,5 @@
 """Build-time import of exact, openly licensed Japanese recordings. No remote playback."""
-import csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
+import bz2, csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
@@ -555,6 +555,68 @@ def production_coverage(banks,existing,index):
     report["listening"]={"uniqueScripts":len(scripts),"exactFullScriptRecordings":sum(s in index["sentences"] for s in scripts),"missingFullScripts":sorted(scripts-set(index["sentences"]))}
     return report
 
+
+# Optional supplemental source: match full transcripts and explicitly licensed
+# recordings from self-reported native Japanese speakers, never guess readings.
+def tatoeba_candidates(targets,native_rows,sentence_rows,audio_rows):
+    native={r[2] for r in native_rows if len(r)>=3 and r[0]=="jpn" and r[1]=="5" and r[2]}
+    targets=set(targets)
+    sentences={r[0]:(r[2],r[3]) for r in sentence_rows if len(r)>=4 and r[0].isascii() and r[0].isdigit() and r[1]=="jpn" and r[2] in targets}
+    result={}
+    for r in audio_rows:
+        if len(r)<5:
+            continue
+        sid,aid,user,lic,credit=r[:5]
+        license=license_url(lic)
+        if sid not in sentences or not aid.isascii() or not aid.isdigit() or user not in native or not license:
+            continue
+        script,author=sentences[sid]
+        result.setdefault(script,[]).append((sid,aid,user,license,credit,author))
+    return result
+
+def tatoeba_table(name):
+    raw=fetch(BASE+"per_language/jpn/jpn_"+name+".tsv.bz2",32*1024*1024)
+    with bz2.BZ2File(io.BytesIO(raw)) as stream:
+        decoded=stream.read(128*1024*1024+1)
+    if len(decoded)>128*1024*1024:
+        raise ValueError("Tatoeba table exceeds unpacked limit")
+    return [line.split("\t") for line in decoded.decode("utf-8").splitlines()],digest(raw)
+
+def tatoeba_import(targets,index):
+    missing=set(targets)-set(index["sentences"])
+    if not missing:
+        return [],{"status":"no-missing-targets","candidateScripts":0}
+    try:
+        native,nsha=tatoeba_table("user_languages")
+        sentences,ssha=tatoeba_table("sentences_detailed")
+        audio,asha=tatoeba_table("sentences_with_audio")
+        candidates=tatoeba_candidates(missing,native,sentences,audio)
+    except (OSError,ValueError,EOFError) as e:
+        print("Tatoeba source unavailable:",str(e),flush=True)
+        return [],{"status":"unavailable","candidateScripts":0}
+    records=[]
+    for script,choices in sorted(candidates.items())[:100]:
+        for sid,aid,user,license,credit,author in sorted(choices,key=lambda x:int(x[1]))[:2]:
+            url="https://tatoeba.org/audio/download/"+aid
+            try:
+                clip=fetch(url,2*1024*1024)
+                if len(clip)<200 or not (clip.startswith(b"ID3") or (clip[0]==255 and clip[1]&224==224)):
+                    raise ValueError("Not MP3")
+            except (OSError,ValueError) as e:
+                print("Tatoeba clip skipped",aid,str(e),flush=True)
+                continue
+            sha=digest(clip)
+            filename=sha+".mp3"
+            (OUT/filename).write_bytes(clip)
+            index["sentences"][script]=filename
+            records.append({"source":"Tatoeba","sentence":script,"sentenceId":sid,"audioId":aid,
+                            "speaker":user,"nativeLevel":"self-reported 5","license":license,
+                            "attributionUrl":credit if credit and credit!="\\N" else "https://tatoeba.org/en/sentences/show/"+sid,
+                            "sentenceAuthor":author,"sourceUrl":url,"file":filename,"sha256":sha,"size":len(clip)})
+            break
+    return records,{"status":"ok","candidateScripts":len(candidates),"nativeTableSHA256":nsha,
+                    "sentenceTableSHA256":ssha,"audioTableSHA256":asha,"recordings":len(records)}
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     index={"plain":{},"pairs":{},"sentences":{},"readingSamples":{},"readingSampleLabels":{},"compoundExampleLabels":{},"compoundExampleReadings":{}}
@@ -571,6 +633,8 @@ def main():
     lock=json.loads((ROOT/"data/word-audio-lock.json").read_text(encoding="utf-8"))
     existing={(r["word"],kana(r["reading"])) for r in lock["records"]}
     sentence_records,tufs=tufs_import(targets,tasks,index)
+    tatoeba,tatoeba_meta=tatoeba_import(set(banks['listening'])|{r[1] for r in tasks},index)
+    sentence_records.extend(tatoeba)
     word_records,ka=kanji_alive(words,existing,index)
     first_covered=existing|{(r['word'],r['reading']) for r in word_records}
     tofugu,tf=tofugu_extra(words,first_covered,index)
@@ -588,12 +652,12 @@ def main():
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
-    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
+              "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"tatoebaSource":tatoeba_meta,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4 and Fukujinzuke: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4 and Fukujinzuke: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Tatoeba audio: individual speaker, source and redistribution license in manifest.json. Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
     # Export the remaining human recording requests; do not count synthesized audio.
     report=manifest["productionCoverage"]
     requests=[]
