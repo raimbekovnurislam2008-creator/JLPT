@@ -97,3 +97,23 @@ test("Tatoeba fallback rejects mismatched transcripts, non-native speakers and r
  if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
  assert.equal(p.status,0,p.stderr||String(p.error||""));
 });
+
+test("kanji examples expand audio search without modifying the actual curriculum denominator",()=>{
+ const child=require("node:child_process");
+ const py=process.platform==="win32"?"python":"python3";
+ const script=[
+ 'import runpy',
+ 'm=runpy.run_path("scripts/prepare-extra-audio.py")',
+ 'words={"水":{"みず"},"読":{"よむ","どく"}}',
+ 'banks={"kanji":[{"word":"読","readings":["よむ","どく"]},{"word":"近","readings":["きん","ちかい"]}]}',
+ 'out=m["supplemental_targets"](words,banks)',
+ 'assert out["読む"]=={"よむ"} and out["読書"]=={"どくしょ"}',
+ 'assert out["近い"]=={"ちかい"} and out["近所"]=={"きんじょ"}',
+ 'assert "学校" not in out and words=={"水":{"みず"},"読":{"よむ","どく"}}',
+ 'out["水"].add("すい")',
+ 'assert words["水"]=={"みず"}'
+ ].join("\n");
+ const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
+ if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
+ assert.equal(p.status,0,p.stderr||String(p.error||""));
+});
