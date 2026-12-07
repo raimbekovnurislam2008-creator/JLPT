@@ -146,3 +146,32 @@ test("ordinary listening prioritizes a complete native session, leaving the full
  assert.equal(fallback.length,12);assert.equal(fallback[0][5].audio,"clip0");
  assert.equal(bank.length,20);
 });
+
+test("native dialogue playback requires every exact sentence and preserves speaker order",async()=>{
+ const clips=new Set(["駅はどこですか。","右です。","ありがとうございます。"]),played=[];
+ const window={n5QuestRecordedAudio:{lookup:s=>clips.has(s)?"clip":null},n5QuestVoice:{speakRecorded:async s=>{played.push(s);return true;}}};
+ vm.runInNewContext(read("www/js/n5-listening-dialogue.js"),{window,setTimeout:f=>f()});
+ const d=window.n5QuestListening,script="A：駅はどこですか。B：右です。A：ありがとうございます。";
+ assert.equal(d.recordingPlan(script).kind,"assembled");
+ assert.equal(d.recordingPlan("駅はどこですか。").kind,"full");
+ clips.delete("右です。");
+ assert.equal(d.recordingPlan(script),null);
+ assert.equal(await d.playRecorded(script),false);assert.equal(played.length,0);
+ clips.add("右です。");
+ assert.equal(await d.playRecorded(script),true);
+ assert.deepEqual(played,["駅はどこですか。","右です。","ありがとうございます。"]);
+});
+test("build audit distinguishes complete recorded scripts from fully assembled dialogue and partial audio",()=>{
+ const child=require("node:child_process"),py=process.platform==="win32"?"python":"python3";
+ const script=[
+ 'import runpy',
+ 'm=runpy.run_path("scripts/prepare-extra-audio.py")',
+ 'banks={"vocab":[],"kanji":[],"listening":["full","dialogue","partial"],"listeningTurns":{"dialogue":[{"text":"a。b。","pieces":["a。","b。"]}],"partial":[{"text":"a。c。","pieces":["a。","c。"]}]}}',
+ 'index={"pairs":{},"sentences":{"full":"x","a。":"y","b。":"z"},"readingSamples":{},"compoundExampleLabels":{}}',
+ 'r=m["production_coverage"](banks,set(),index)["listening"]',
+ 'assert r["exactFullScriptRecordings"]==1 and r["assembledScriptRecordings"]==1 and r["fullyRecordedPlaybackScripts"]==2 and r["assembledScripts"]==["dialogue"]'
+ ].join("\n");
+ const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
+ if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
+ assert.equal(p.status,0,p.stderr||String(p.error||""));
+});
