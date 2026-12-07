@@ -23,4 +23,7 @@ const readings=ctx.window.n5QuestWordAudio.readings;
 const vocab=Array.from(run("reviewWords()"),w=>{const exact=Array.from(readings(w.reading));const kanaOnly=/^[ぁ-ゖァ-ヶー]+$/u.test(w.jp);return {word:w.jp,raw:String(w.reading??""),readings:exact.length?exact:(kanaOnly?Array.from(readings(w.jp)):[]),readingFromSpelling:!exact.length&&kanaOnly};});
 const kanji=Array.from(run("allKanjiForWriting"),k=>({word:k[0],raw:String(k[1]??""),readings:Array.from(readings(k[1]))}));
 const listening=Array.from(run("listeningPracticeQuestions()"),q=>q[5]?.audio).filter(Boolean);
-process.stdout.write(JSON.stringify({vocab,kanji,listening}));
+vm.runInContext(read("js/n5-listening-dialogue.js"),ctx);
+const dialogue=ctx.window.n5QuestListening;
+const listeningTurns=Object.fromEntries([...new Set(listening)].map(script=>[script,dialogue.turns(script).map(t=>({text:t.text,pieces:dialogue.sentencePieces(t.text)}))]));
+process.stdout.write(JSON.stringify({vocab,kanji,listening,listeningTurns}));
