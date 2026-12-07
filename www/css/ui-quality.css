@@ -646,3 +646,20 @@ html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-st
 .n5-visual-example button{min-height:44px;font-size:12px}
 .n5-visual-correct{outline:2px solid #3b9369}
 .n5-visual-wrong{outline:2px solid #c25f6b}
+
+.n5-conversation-section{padding:16px;margin:12px 0;scroll-margin-top:16px}
+.n5-conversation-section[hidden]{display:none!important}
+#n5ConversationBody{display:grid;gap:10px;max-width:540px;margin:auto}
+#n5ConversationBody button{min-height:44px;white-space:normal;line-height:1.5}
+.n5-conversation-scene{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.n5-conversation-scene strong,.n5-conversation-scene small{grid-column:1/-1}
+.n5-conversation-scene small{color:var(--muted)}
+#n5ConversationBody progress{width:100%;height:8px;accent-color:#b66a83}
+.n5-conversation-log{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.n5-conversation-bubble{align-self:flex-start;max-width:88%;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 12px;background:color-mix(in srgb,currentColor 5%,transparent)}
+.n5-conversation-bubble.own{align-self:flex-end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,#b66a83 15%,transparent)}
+.n5-conversation-bubble p{margin:5px 0 0;line-height:1.65;font-size:17px;overflow-wrap:anywhere}
+.n5-conversation-feedback{border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.5}
+.n5-conversation-feedback p{margin:8px 0}
+.n5-conversation-score{font-size:32px;font-weight:700;text-align:center}
+#n5ConversationNote{font-size:12px;margin-top:14px;line-height:1.5}

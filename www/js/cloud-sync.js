@@ -207,6 +207,9 @@
     const local = localData && typeof localData === "object" ? localData : {};
     const remote = cloudData && typeof cloudData === "object" ? cloudData : {};
     const merged = { ...local, ...remote };
+    if(local.dialogueBest||remote.dialogueBest){
+      merged.dialogueBest=window.n5QuestConversations?.mergeBest(local.dialogueBest,remote.dialogueBest)||{...local.dialogueBest,...remote.dialogueBest};
+    }
     merged.xp = Math.max(Number(local.xp) || 0, Number(remote.xp) || 0);
     merged.done = [...new Set([...(local.done || []), ...(remote.done || [])])];
     merged.attempts = Math.max(Number(local.attempts) || 0, Number(remote.attempts) || 0);
