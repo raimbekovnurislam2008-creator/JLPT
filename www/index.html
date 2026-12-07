@@ -55,6 +55,7 @@
     <section id="page-home" class="page active">
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
+      <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
           <article class="quest-overview-card quest-mastery">
@@ -290,6 +291,7 @@
           <span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
         </div>
       </div>
+      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices"></div><p id="n5KitsuneNote" class="muted"></p></section>
       <section class="profile-metrics" aria-labelledby="profileMetricsHeading">
         <div class="profile-metrics-heading">
           <h3 id="profileMetricsHeading" data-profile-i18n="metricsTitle">Моя активность</h3>
@@ -436,5 +438,7 @@
 <script src="js/n5-visual.js"></script>
 <script src="js/n5-conversation-data.js"></script>
 <script src="js/n5-conversation-ui.js"></script>
+<script src="js/n5-kitsune.js"></script>
+<script src="js/n5-kitsune-ui.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
 </body></html>

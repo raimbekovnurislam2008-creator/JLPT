@@ -207,6 +207,7 @@
     const local = localData && typeof localData === "object" ? localData : {};
     const remote = cloudData && typeof cloudData === "object" ? cloudData : {};
     const merged = { ...local, ...remote };
+    if(local.companion||remote.companion)merged.companion=window.n5QuestKitsune?.merge(local.companion,remote.companion)||((Number(local.companion?.updatedAt)||0)>=(Number(remote.companion?.updatedAt)||0)?local.companion:remote.companion);
     if(local.dialogueBest||remote.dialogueBest){
       merged.dialogueBest=window.n5QuestConversations?.mergeBest(local.dialogueBest,remote.dialogueBest)||{...local.dialogueBest,...remote.dialogueBest};
     }
