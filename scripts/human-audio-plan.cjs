@@ -16,6 +16,6 @@ function collect(){
  for(const s of run("listeningSets"))for(const turn of w.n5QuestListening.turns(s.audio))sentences.add(turn.text);
  for(const s of w.n5QuestConversations.scenes)for(const t of s.turns){sentences.add(t.prompt);sentences.add(t.correct);}
  for(const r of run("readingSets"))sentences.add(r.passage);
- return {pairs,allWords,kanji:kanji.map(x=>x[0]),sentences:[...sentences]};
+ return JSON.parse(JSON.stringify({pairs,allWords,kanji:kanji.map(x=>x[0]),sentences:[...sentences]}));
 }
 module.exports={collect};if(require.main===module)process.stdout.write(JSON.stringify(collect()));
