@@ -32,7 +32,8 @@ function render(){
  const w=build().find(x=>x.id===selected);if(!w){selected=null;render();return;}
  const pref=prefs[w.id]||{},card=el("article","","n5-dictionary-detail");
  card.append(btn(t.back,()=>{selected=null;render();}),el("h3",w.jp),el("p",w.reading),el("p",meaning(w)),el("small",api.roman(w.reading)));
- card.append(btn(t.listen,()=>speak(w.jp)),btn(pref.favorite?t.unfavorite:t.favorite,()=>{if(api.update(state,w.id,{favorite:!pref.favorite})){save();render();}}),btn(pref.pinned?t.unpin:t.pin,()=>{if(api.update(state,w.id,{pinned:!pref.pinned})){save();renderReviewHome();render();}}));
+ if(w.kind==="kanji"){for(const reading of spokenReadings(w.reading))card.append(btn("▶ "+reading,()=>speak(w.jp,reading)));}
+ card.append(btn(t.listen,()=>speak(w.jp,spokenReadings(w.reading)[0])),btn(pref.favorite?t.unfavorite:t.favorite,()=>{if(api.update(state,w.id,{favorite:!pref.favorite})){save();render();}}),btn(pref.pinned?t.unpin:t.pin,()=>{if(api.update(state,w.id,{pinned:!pref.pinned})){save();renderReviewHome();render();}}));
  if(w.kind==="vocab"&&window.n5QuestVisual?.get(w.jp)){const v=window.n5QuestVisual.get(w.jp);card.append(el("p",v.example),el("p",lang()==="en"?v.exampleEn:lang()==="ja"?"":v.exampleRu),btn(t.listen+" · 文",()=>speak(v.example)));}
  const note=el("textarea","");note.maxLength=300;note.rows=3;note.value=pref.note||"";note.placeholder=t.note;note.setAttribute("aria-label",t.note);
  const status=el("p","");status.setAttribute("role","status");card.append(note,btn(t.save,()=>{if(api.update(state,w.id,{note:note.value}))save();status.textContent=t.saved;}),status);

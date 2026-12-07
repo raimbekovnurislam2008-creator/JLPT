@@ -11,7 +11,7 @@ const native=fs.readFileSync(path.join(root,"native/android/N5QuestTTSPlugin.jav
 const integration=fs.readFileSync(path.join(root,"scripts/integrate-android-tts.cjs"),"utf8");
 const html=fs.readFileSync(path.join(root,"www/index.html"),"utf8");
 const cache=fs.readFileSync(path.join(root,"www/sw.js"),"utf8");
-function harness({isNative=true,voiceMissing=false,browserLanguages=[]}={}){
+function harness({isNative=true,voiceMissing=false,browserLanguages=[],recorded=null}={}){
  const calls=[],dialogs=[],nodes={};
  const nativePlugin={
   speak:async v=>{calls.push({native:v});if(voiceMissing)throw {code:"JAPANESE_VOICE_MISSING",message:"Missing Japanese data"};return {spoken:true};},
@@ -50,7 +50,8 @@ function harness({isNative=true,voiceMissing=false,browserLanguages=[]}={}){
  function SpeechSynthesisUtterance(text){this.text=text;}
  const win={
   Capacitor:isNative?{isNativePlatform:()=>true,Plugins:{N5QuestTTS:nativePlugin}}:null,
-  speechSynthesis:browser
+  speechSynthesis:browser,
+  n5QuestRecordedAudio:recorded
  };
  vm.runInNewContext(source,{window:win,document:doc,SpeechSynthesisUtterance,console});
  return {voice:win.n5QuestVoice,calls,dialogs,nativePlugin,browser};
@@ -99,9 +100,14 @@ test("Android plugin checks Japanese language support and opens voice settings",
   assert.ok(fs.readFileSync(path.join(root,file),"utf8").includes("node scripts/integrate-android-tts.cjs"),"TTS missing from "+file);
  }
 });
-test("all app speech paths use new native-first service and JS is loaded before main app",()=>{
- assert.match(app,/window\.n5QuestVoice\.speak\(text,currentVoiceRate\)/);
+test("all app speech paths use recorded-first service and JS is loaded before main app",()=>{
+ assert.match(app,/window\.n5QuestVoice\.speak\(text,currentVoiceRate,reading\)/);
  assert.ok(html.indexOf('src="js/japanese-voice.js"')<html.indexOf('src="js/app.js"'));
  assert.match(cache,/"\.\/js\/japanese-voice\.js"/);
  assert.match(source,/n5VoiceProfileTest/);
+});
+
+test("recording wins over Android TTS, with explicit reading",async()=>{
+ const calls=[];const h=harness({voiceMissing:true,recorded:{stop(){},play(...args){calls.push(args);return Promise.resolve("ended")}}});
+ assert.equal(await h.voice.speak("生",.8,"せい"),true);assert.deepEqual(calls,[["生",.8,"せい"]]);assert.equal(h.calls.length,0);assert.equal(h.dialogs.length,0);
 });

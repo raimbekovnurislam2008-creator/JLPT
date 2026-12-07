@@ -1,5 +1,4 @@
-/* N5 Quest — Japanese pronunciation with a native Android TextToSpeech
- * first choice, browser fallback, and explicit setup help for missing voices. */
+/* N5 Quest — recorded Japanese first, native and browser TTS as explicit fallbacks. */
 (()=>{
  "use strict";
  const messages={
@@ -119,7 +118,7 @@
   try{engine.speak(utterance);return true;}
   catch(error){console.warn("[N5 Quest] Browser voice failed:",error);showHelp(msg().error);return false;}
  }
- async function speak(text,speed=.95){
+ async function systemSpeak(text,speed=.95){
   const phrase=String(text??"").trim();
   if(!phrase)return false;
   const rate=Math.min(1.3,Math.max(.6,Number(speed)||.95));
@@ -143,6 +142,7 @@
   return browserSpeak(phrase,rate);
  }
  async function testVoice(){
+  if(window.n5QuestRecordedAudio?.lookup("こんにちは"))return speak("こんにちは",.88);
   const plugin=native();
   if(plugin?.checkVoice){
    try{
@@ -174,10 +174,10 @@
  // Unlike browserSpeak(), this resolves only when the utterance ends.
  // Speaker-by-speaker dialogue playback needs that boundary to avoid cutting off
  // or overlapping each turn. Android TTS already resolves on onDone.
- async function speakAndWait(text,speed=.95){
-  if(native())return speak(text,speed);
+ async function systemSpeakAndWait(text,speed=.95){
+  if(native())return systemSpeak(text,speed);
   const engine=window.speechSynthesis;
-  if(!engine||typeof SpeechSynthesisUtterance==="undefined")return speak(text,speed);
+  if(!engine||typeof SpeechSynthesisUtterance==="undefined")return systemSpeak(text,speed);
   const voices=engine.getVoices(),japanese=voices.find(v=>/^ja(?:-|$)/i.test(v.lang));
   if(voices.length&&!japanese){showHelp(msg().browser);return false;}
   return new Promise(resolve=>{
@@ -192,7 +192,30 @@
    catch(error){console.warn("[N5 Quest] Browser dialogue TTS:",error);done(false);}
   });
  }
- window.n5QuestVoice={speak,speakAndWait,testVoice,showHelp,setupProfile};
+ let requestId=0;
+ function stop(){
+  requestId++;
+  window.n5QuestRecordedAudio?.stop();
+  window.n5QuestKanaAudio?.stop();
+  try{window.speechSynthesis?.cancel();}catch{}
+  try{const p=native()?.stop?.();p?.catch?.(()=>{});}catch{}
+ }
+ async function playFirst(text,speed,reading,wait){
+  const phrase=String(text??"").trim();if(!phrase)return false;
+  stop();const id=requestId;
+  const clip=window.n5QuestRecordedAudio?.play(phrase,speed,reading);
+  if(clip){
+   const result=await clip;
+   if(result==="ended")return id===requestId;
+   if(result==="canceled"||id!==requestId)return false;
+  }
+  if(id!==requestId)return false;
+  const fallback=reading||phrase;
+  return wait?systemSpeakAndWait(fallback,speed):systemSpeak(fallback,speed);
+ }
+ function speak(text,speed=.95,reading){return playFirst(text,speed,reading,false);}
+ function speakAndWait(text,speed=.95,reading){return playFirst(text,speed,reading,true);}
+ window.n5QuestVoice={speak,speakAndWait,testVoice,showHelp,setupProfile,stop};
  // Scripts are loaded at the end of body: the profile DOM already exists.
  setupProfile();
 })();

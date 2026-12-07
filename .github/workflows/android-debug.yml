@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - stage-6-android-mvp
+      - feat/native-recorded-audio-n5
   workflow_dispatch:
 
 permissions:
@@ -49,6 +50,11 @@ jobs:
           test -f www/assets/icon-512.png
           test -f www/assets/anime/hero-anime-mentor-fuji.webp
 
+      - name: Import sentence recordings and enforce complete listening test gate
+        run: |
+          python3 scripts/prepare-sentence-audio.py
+          N5_REQUIRE_SENTENCE_AUDIO=1 npm test
+
       - name: Generate Android project from existing Capacitor config
         run: npx cap add android
 
@@ -67,6 +73,15 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
+      - name: Upload recording coverage and attribution
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: N5-recorded-audio-coverage
+          path: |
+            www/assets/recorded/manifest.json
+            www/assets/recorded/NOTICE.txt
+          if-no-files-found: error
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:
