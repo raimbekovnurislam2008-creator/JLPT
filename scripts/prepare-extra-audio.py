@@ -540,6 +540,80 @@ def compound_examples(banks,lock,records,index):
         index["compoundExampleReadings"][key]=yomi
     print("Verified compound reading examples:",len(index["compoundExampleLabels"]),flush=True)
 
+
+# Only reviewed forms of the actual character/reading pairs. Keep example
+# requests outside the curriculum denominator and never promote them to
+# exact isolated-kanji recordings.
+READING_FORMS.update({
+ ("語","かたる"):"語る",("明","あかるい"):"明るい",("帰","かえる"):"帰る",
+ ("近","ちかい"):"近い",("遠","とおい"):"遠い",("乗","のる"):"乗る",
+ ("降","おりる"):"降りる",("切","きる"):"切る",("働","はたらく"):"働く",
+ ("起","おきる"):"起きる",("寝","ねる"):"寝る",("洗","あらう"):"洗う",
+ ("使","つかう"):"使う",("待","まつ"):"待つ",("作","つくる"):"作る",
+ ("晴","はれる"):"晴れる",("曇","くもる"):"曇る",("美","うつくしい"):"美しい",
+ ("計","はかる"):"計る",("好","すき"):"好き",("短","みじかい"):"短い",
+ ("忙","いそがしい"):"忙しい",("静","しずか"):"静か",("難","むずかしい"):"難しい",
+ ("易","やさしい"):"易しい",("楽","たのしい"):"楽しい",("遅","おそい"):"遅い",
+ ("早","はやい"):"早い",("寒","さむい"):"寒い",("暑","あつい"):"暑い",
+ ("熱","あつい"):"熱い",("痛","いたい"):"痛い",("建","たてる"):"建てる",
+ ("教","おしえる"):"教える",("問","とう"):"問う",("答","こたえる"):"答える",
+ ("写","うつす"):"写す",("歌","うたう"):"歌う",("踊","おどる"):"踊る",
+ ("習","ならう"):"習う",("遊","あそぶ"):"遊ぶ",("強","つよい"):"強い",
+ ("動","うごく"):"動く",("去","さる"):"去る",("持","もつ"):"持つ",
+ ("撮","とる"):"撮る",("歩","あるく"):"歩く",("甘","あまい"):"甘い",
+ ("狭","せまい"):"狭い",("曲","まがる"):"曲がる",("飛","とぶ"):"飛ぶ",
+ ("行","ゆく"):"行く",("通","とおる"):"通る",("通","かよう"):"通う"
+})
+COMPOUND_EXAMPLES.extend([
+ ["川","せん","河川","かせん"],["金","きん","金曜日","きんようび"],
+ ["十","じゅう","十月","じゅうがつ"],["昨","さく","昨年","さくねん"],
+ ["明","めい","説明","せつめい"],["帰","き","帰国","きこく"],
+ ["会","かい","会社","かいしゃ"],["買","ばい","売買","ばいばい"],
+ ["近","きん","近所","きんじょ"],["遠","えん","遠足","えんそく"],
+ ["乗","じょう","乗車","じょうしゃ"],["降","こう","下降","かこう"],
+ ["道","どう","道路","どうろ"],["地","ち","地下鉄","ちかてつ"],
+ ["図","ず","地図","ちず"],["図","と","図書館","としょかん"],
+ ["切","せつ","親切","しんせつ"],["働","どう","労働","ろうどう"],
+ ["起","き","起立","きりつ"],["寝","しん","寝室","しんしつ"],
+ ["洗","せん","洗濯","せんたく"],["使","し","使用","しよう"],
+ ["待","たい","招待","しょうたい"],["作","さく","作文","さくぶん"],
+ ["風","ふう","台風","たいふう"],["海","かい","海外","かいがい"],
+ ["春","しゅん","春分","しゅんぶん"],["夏","か","夏季","かき"],
+ ["秋","しゅう","秋分","しゅうぶん"],["冬","とう","冬季","とうき"],
+ ["牛","ぎゅう","牛乳","ぎゅうにゅう"],["乳","にゅう","牛乳","ぎゅうにゅう"],
+ ["菜","さい","野菜","やさい"],["果","か","結果","けっか"],
+ ["物","ぶつ","動物","どうぶつ"],["味","み","意味","いみ"],
+ ["美","び","美術","びじゅつ"],["注","ちゅう","注意","ちゅうい"],
+ ["計","けい","時計","とけい"],["家","か","家族","かぞく"],
+ ["姉","し","姉妹","しまい"],
+ ["親","しん","親切","しんせつ"],
+ ["両","りょう","両親","りょうしん"],["好","こう","好物","こうぶつ"],
+ ["短","たん","短文","たんぶん"],["楽","がく","音楽","おんがく"],
+ ["楽","らく","楽園","らくえん"],["早","そう","早朝","そうちょう"],
+ ["寒","かん","寒気","かんき"],["暑","しょ","暑中","しょちゅう"],
+ ["病","びょう","病院","びょういん"],
+ ["建","けん","建築","けんちく"],
+ ["町","ちょう","町内","ちょうない"],["角","かく","三角","さんかく"],
+ ["内","ない","案内","あんない"],["教","きょう","教室","きょうしつ"],
+ ["宿","しゅく","宿題","しゅくだい"],["質","しつ","質問","しつもん"],
+ ["問","もん","問題","もんだい"],["答","とう","回答","かいとう"],
+ ["紙","し","用紙","ようし"],["写","しゃ","写真","しゃしん"],
+ ["歌","か","歌手","かしゅ"],["習","しゅう","練習","れんしゅう"],
+ ["遊","ゆう","遊園地","ゆうえんち"],["強","きょう","勉強","べんきょう"]
+])
+# A few listed examples may not contain the exact target reading (e.g.
+# irregular compounds); reject rather than silently substitute them.
+def supplemental_targets(words,banks):
+    out={w:set(rs) for w,rs in words.items()}
+    allowed={(k["word"],r) for k in banks["kanji"] for r in k["readings"]}
+    for (char,reading),form in READING_FORMS.items():
+        if (char,reading) in allowed and char in form:
+            out.setdefault(form,set()).add(reading)
+    for char,reading,word,yomi in COMPOUND_EXAMPLES:
+        if (char,reading) in allowed and char in word and reading in yomi:
+            out.setdefault(word,set()).add(yomi)
+    return out
+
 def production_coverage(banks,existing,index):
     exact=set(existing)|{tuple(k.split("|",1)) for k in index["pairs"]}
     report={}
@@ -635,12 +709,13 @@ def main():
     sentence_records,tufs=tufs_import(targets,tasks,index)
     tatoeba,tatoeba_meta=tatoeba_import(set(banks['listening'])|{r[1] for r in tasks},index)
     sentence_records.extend(tatoeba)
-    word_records,ka=kanji_alive(words,existing,index)
+    source_targets=supplemental_targets(words,banks)
+    word_records,ka=kanji_alive(source_targets,existing,index)
     first_covered=existing|{(r['word'],r['reading']) for r in word_records}
-    tofugu,tf=tofugu_extra(words,first_covered,index)
+    tofugu,tf=tofugu_extra(source_targets,first_covered,index)
     word_records.extend(tofugu)
     first_covered.update((r['word'],r['reading']) for r in tofugu)
-    additional,tv=tufs_vocab(words,first_covered,index)
+    additional,tv=tufs_vocab(source_targets,first_covered,index)
     word_records.extend(additional)
     now_covered=existing|{(r["word"],r["reading"]) for r in word_records}
     ll,ll_samples=lingua_libre(words,now_covered,banks,index)
@@ -650,7 +725,7 @@ def main():
     compound_examples(banks,lock,word_records,index)
     actual=set((w,r) for w,rs in words.items() for r in rs)
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
-    coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),
+    coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),"supplementalExampleTargets":sum(len(rs) for rs in source_targets.values())-sum(len(rs) for rs in words.values()),"supplementalExampleRecords":sum((r["word"],r["reading"]) not in actual for r in word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
               "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
     manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"tatoebaSource":tatoeba_meta,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
