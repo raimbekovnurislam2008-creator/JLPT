@@ -105,6 +105,6 @@ test("lesson quiz answer choices expose separate kanji lookup controls",()=>{
  assert.match(html,/quiz-kanji-help-btn/);
  assert.equal((html.match(/quiz-kanji-help-btn/g)||[]).length,3);
  assert.doesNotMatch(html,/onclick="answer\(/);
- assert.ok(app.includes('quiz.lessonId?quizOptionKanjiHelp(option):""'));
+ assert.ok(app.includes('quiz.lessonId&&!extra.audio?quizOptionKanjiHelp(option):""'));
  assert.ok(css.includes(".quiz-option-row>.option"));
 });
