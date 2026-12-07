@@ -30,7 +30,8 @@ jobs:
         run: |
           npm install --ignore-scripts
           npm run audio:prepare
-          npm test
+          python3 scripts/prepare-sentence-audio.py
+          N5_REQUIRE_SENTENCE_AUDIO=1 npm test
           node scripts/security-check.cjs
           npm audit --omit=dev --audit-level=high
       - name: Check signing credentials
