@@ -316,6 +316,18 @@ def main():
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    # Export the remaining human recording requests; do not count synthesized audio.
+    report=manifest["productionCoverage"]
+    requests=[]
+    for category in ("vocab","kanji"):
+        for word,reading in report[category]["missingReadingPairs"]:
+            requests.append({"kind":category,"text":word,"reading":reading,"id":digest((category+"|"+word+"|"+reading).encode())})
+        for entry in report[category]["entriesWithoutKanaReading"]:
+            requests.append({"kind":category+"-reading-review","text":entry["word"],"reading":"","id":digest((category+"|"+entry["word"]+"|review").encode())})
+    for script in report["listening"]["missingFullScripts"]:
+        requests.append({"kind":"listening","text":script,"reading":"","id":digest(("listening|"+script).encode())})
+    (OUT/"recording-requests.json").write_text(json.dumps(requests,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Remaining recording requests:",len(requests),flush=True)
     print("Expanded offline audio coverage:",json.dumps(coverage),flush=True)
     if coverage["newListeningTasks"]<19:
         raise RuntimeError("Expected at least 19 verified listening exercises")
