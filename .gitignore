@@ -28,3 +28,7 @@
 # Verified audio recovery workspace
 /.n5-commons-cache/
 /.n5-commons-seed/
+
+# Generated verified Japanese font and original licence notices
+/www/assets/fonts/sazanami-mincho.ttf
+/www/assets/fonts/SAZANAMI-LICENSE.txt

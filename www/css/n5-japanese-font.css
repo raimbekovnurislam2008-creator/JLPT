@@ -1,0 +1,15 @@
+/* Japanese glyphs only: preserve existing Latin/Cyrillic UI and icon fonts. */
+@font-face{
+ font-family:"N5 Sazanami Japanese";
+ src:url("../assets/fonts/sazanami-mincho.ttf") format("truetype");
+ font-style:normal;font-weight:400;font-display:swap;
+ unicode-range:U+2E80-2EFF,U+2F00-2FDF,U+3000-30FF,U+31F0-31FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF61-FF9F,U+20000-2FA1F;
+}
+body,body :is(button,input,textarea,select,option){
+ font-family:"N5 Sazanami Japanese","Manrope","Noto Sans JP",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Yu Gothic",Meiryo,sans-serif!important;
+}
+body :is([lang="ja"],.kanji-inline,.kanji-info-char,.writing-kanji,.kanji-model,.st7-kana-symbol,.st7-kana-sample,.st7-kana-study-item,.flash-jp,.flash-reading,.reading-passage,.lesson-jlpt-passage,.example,.word-row,.quiz-q,.quiz-prompt,.quiz-options,.st7-slot,.st7-chip,.lesson-copy,.grammar-card,.n5-reading-audio,.n5-dictionary-section,.n5-conversation-section){
+ font-family:"N5 Sazanami Japanese","Manrope","Noto Sans JP",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Yu Gothic",Meiryo,sans-serif!important;
+}
+body :is(.reading-passage,.lesson-jlpt-passage){font-size:19px!important;line-height:1.95}
+body :is(.kanji-inline,.st7-kana-sample,.st7-kana-symbol,.writing-kanji,[lang="ja"]){font-synthesis: none;}
