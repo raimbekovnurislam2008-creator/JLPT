@@ -269,7 +269,7 @@
     if(s.phase==="study"){
       body=`<p>${t().subtitle}</p><p class="st7-kana-audio-hint">${audioCopy().tap}</p><div class="st7-kana-study">${group.items.map(item=>`<button type="button" class="st7-kana-study-item st7-kana-audio-card" data-st7-action="sound" data-st7-sound="${item.glyph}" aria-label="${audioCopy().listen} ${item.glyph}">
       <strong lang="ja">${item.glyph}</strong><span>${item.reading}</span>${soundIcon()}
-      </button>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button><p class="st7-kana-audio-hint"><a href="https://funjapaneselearning.com" target="_blank" rel="noopener noreferrer">FUN Japanese Learning</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>`;
+      </button>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button>`;
     }else if(s.phase==="quiz"){
       const q=s.questions[s.index];
       body=`<div class="st7-quiz-progress">${s.index+1}/${s.questions.length} · ${t().score}: ${s.score}</div>
