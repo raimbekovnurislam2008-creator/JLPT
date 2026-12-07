@@ -63,6 +63,9 @@ jobs:
       - name: Enable native Android Japanese pronunciation
         run: node scripts/integrate-android-tts.cjs
 
+      - name: Install N5 Quest kitsune launcher icon
+        run: node scripts/integrate-android-icon.cjs
+
       - name: Build Android debug APK
         working-directory: android
         run: |
