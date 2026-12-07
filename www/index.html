@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="css/n5-readiness.css">
 <link rel="stylesheet" href="css/n5-mock-exam.css">
 <link rel="stylesheet" href="css/n5-mistake-review.css">
+<link rel="stylesheet" href="css/n5-dialogues-topics.css">
 </head>
 <body>
 <div class="app-shell">
@@ -220,6 +221,11 @@
   <small id="n5MistakeHelp">Правильно решённая ошибка исчезает из списка.</small>
   <div id="n5MistakeLegacy" class="n5-mistake-legacy"></div>
 </section>
+<section id="n5TopicInsights" class="card history n5-topic-insights" aria-labelledby="n5TopicTitle">
+ <h3 id="n5TopicTitle">Повторяющиеся ошибки по темам</h3>
+ <p id="n5TopicIntro">Здесь собраны реальные ошибки из тренировок, сгруппированные по темам.</p>
+ <div id="n5TopicList"></div>
+</section>
 <div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" data-profile-layout="studio" aria-labelledby="profileHeading">
       <div class="profile-hero">
@@ -323,6 +329,7 @@
 <script src="js/n5-kanji-dictionary.js"></script>
 <script src="js/japanese-voice.js"></script>
 <script src="js/n5-listening-dialogue.js"></script>
+<script src="js/n5-listening-scenes.js"></script>
 <script src="js/app.js"></script>
 <script src="js/stage7-learning.js"></script>
 <script src="js/android-bridge.js"></script>
@@ -335,4 +342,5 @@
 <script src="js/study-pages.js"></script>
 <script src="js/n5-readiness.js"></script>
 <script src="js/n5-mistake-review.js"></script>
+<script src="js/n5-topic-insights.js"></script>
 </body></html>

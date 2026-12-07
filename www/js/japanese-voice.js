@@ -171,7 +171,28 @@
   button.addEventListener("click",()=>{update();testVoice()});
   card.appendChild(button);
  }
- window.n5QuestVoice={speak,testVoice,showHelp,setupProfile};
+ // Unlike browserSpeak(), this resolves only when the utterance ends.
+ // Speaker-by-speaker dialogue playback needs that boundary to avoid cutting off
+ // or overlapping each turn. Android TTS already resolves on onDone.
+ async function speakAndWait(text,speed=.95){
+  if(native())return speak(text,speed);
+  const engine=window.speechSynthesis;
+  if(!engine||typeof SpeechSynthesisUtterance==="undefined")return speak(text,speed);
+  const voices=engine.getVoices(),japanese=voices.find(v=>/^ja(?:-|$)/i.test(v.lang));
+  if(voices.length&&!japanese){showHelp(msg().browser);return false;}
+  return new Promise(resolve=>{
+   const utterance=new SpeechSynthesisUtterance(String(text));
+   utterance.lang="ja-JP";utterance.rate=Math.min(1.3,Math.max(.6,Number(speed)||.95));
+   if(japanese)utterance.voice=japanese;
+   let ended=false;
+   const done=ok=>{if(!ended){ended=true;resolve(ok);}};
+   utterance.onend=()=>done(true);
+   utterance.onerror=event=>{if(!["canceled","interrupted"].includes(event.error))showHelp(msg().error);done(false);};
+   try{engine.cancel();engine.speak(utterance);}
+   catch(error){console.warn("[N5 Quest] Browser dialogue TTS:",error);done(false);}
+  });
+ }
+ window.n5QuestVoice={speak,speakAndWait,testVoice,showHelp,setupProfile};
  // Scripts are loaded at the end of body: the profile DOM already exists.
  setupProfile();
 })();

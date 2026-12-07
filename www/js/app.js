@@ -145,6 +145,8 @@ if(window.n5QuestMockExtra){
  readingSets.push(...window.n5QuestMockExtra.reading);
  listeningSets.push(...window.n5QuestMockExtra.listening);
 }
+/* Twenty original conversations, labelled by practice topic. */
+if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
 
 /* Stage 4: localization, handwriting practice, exam tracks and diagnostics */
 const stage4LessonText={
@@ -202,7 +204,7 @@ readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 
 let state=load();
 function load(){try{return JSON.parse(localStorage.getItem("n5quest")||"{}")}catch{return {}}}
-function save(){localStorage.setItem("n5quest",JSON.stringify(state));renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();window.n5QuestMistakeReview?.render()}
+function save(){localStorage.setItem("n5quest",JSON.stringify(state));renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render()}
 function defaults(){state={xp:0,done:[],attempts:0,correct:0,streak:0,lastDate:"",activity:[],dailyXP:0,dailyDate:"",reviewCards:{},examHistory:[],mistakes:[],skillStats:{},kanjiWriteStats:{}}}
 if(!state.done)defaults();
 state.reviewCards=state.reviewCards||{}; state.examHistory=state.examHistory||[]; state.mistakes=state.mistakes||[]; state.skillStats=state.skillStats||{}; state.kanjiWriteStats=state.kanjiWriteStats||{};
@@ -246,7 +248,7 @@ function go(page){
  if(!target)return;
  const previous = document.querySelector(".page.active").id.slice(5);
  if(page==="quiz"&&previous!=="quiz")quizReturnPage=previous;
- if(previous==="quiz"&&page!=="quiz")clearInterval(examTimer);
+ if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();}
  document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
  const parent={lesson:"learn",writing:"practice",quiz:quizReturnPage}[page];
  document.querySelectorAll(".nav-btn").forEach(button=>{
@@ -493,9 +495,9 @@ function renderQuestion(){
  const passage=extra.passage?`<article class="reading-passage" lang="ja">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
-   <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span>
+   <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95" selected>0.95×</option><option value="1.08">1.08×</option></select></label>
-   ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><p id="listeningScript" class="listening-script" lang="ja" hidden>${extra.audio}</p>`}
+   ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden>${window.n5QuestListening?.transcriptHtml(extra.audio)||extra.audio}</div>`}
  </div>`:"";
  const prompt=extra.passage?question[0].split("\n\n").at(-1):question[0];
  const formattedPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
@@ -524,21 +526,25 @@ function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=t
   if(j===q[3]||j===i)b.insertAdjacentText("beforeend",j===q[3]?" ✓":" ×");
  }
  b.disabled=true;
-});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;else{const miss={
+});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;else{const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
+const miss={
  question:q[0],answer:q[1],section:skill,
+ topic:window.n5QuestTopics?.classify({topic:q[5]?.topic,section:skill,question:q[0],audio:q[5]?.audio,passage:q[5]?.passage})||"",
+ attempts:Math.min(100,Math.max(0,Number(earlier?.attempts)||0)+1),
+ firstSeen:earlier?.firstSeen||earlier?.date||today(),
  explain:q[7]?.[currentLang()]||q[4],explainI18n:q[7]||null,
  audio:q[5]?.audio||"",passage:q[5]?.passage||"",
  translation:q[5]?.translation||"",
  options:[...q[2]],correctIndex:q[3],date:today()
 };quiz.wrong.push(miss);
-if(!quiz.mistakeReview){
- state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);
-}}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button)button.hidden=false;}
+// Repeating a mistake incorrectly again increases its real attempt count.
+state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button)button.hidden=false;}
 $("#nextQ").hidden=false}
-function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
+function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
 function finishQuiz(timedOut=false){
  if(!quiz||quiz.finished)return;
  quiz.finished=true;
+ if(typeof window!=="undefined")window.n5QuestListening?.stop();
  clearInterval(examTimer);const pct=Math.round(quiz.score/quiz.qs.length*100);
  const lessonPassed = Boolean(quiz.lessonId && pct >= 60);
  if(lessonPassed && !state.done.includes(quiz.lessonId)){
@@ -598,7 +604,7 @@ function readingPracticeQuestions(){
 }
 function listeningPracticeQuestions(){
  return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {audio:x.audio},{section:"listening"},x.explainI18n]);
+ {audio:x.audio,topic:x.topic||""},{section:"listening"},x.explainI18n]);
 }
 function makeSkillQuestions(type){
  const sample=(items,count)=>shuffledQuizArray(items).slice(0,count);
@@ -652,7 +658,13 @@ let currentVoiceRate=.95;function setVoiceRate(v){currentVoiceRate=Number(v)||.9
 function playQuestionAudio(){
  const text=quiz?.qs?.[quiz.index]?.[5]?.audio;
  if(!text)return;
- speak(window.n5QuestListening?.spokenText(text)||text);
+ const player=window.n5QuestListening;
+ if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
+  void player.play(text,currentVoiceRate,({speaker,index,total,done})=>{
+   const el=$("#n5DialogueSpeaker");if(!el)return;
+   el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");
+  });
+ }else speak(player?.spokenText(text)||text);
  quiz.listenPlays=quiz.listenPlays||{};
  const count=(quiz.listenPlays[quiz.index]||0)+1;
  quiz.listenPlays[quiz.index]=count;
