@@ -195,6 +195,8 @@ def kanji_alive(words,existing,index):
 # (or a kana-only lemma) is eligible; aliases and alternate readings are skipped.
 TV_REF="9f024ae108c4f9d9de785522ac3b8e436640f9af"
 TV_TSV="https://raw.githubusercontent.com/omwn/tufs/"+TV_REF+"/tufs-vocab.tsv"
+# Reviewed spelling variants of the same lexical item, not homophones.
+TUFS_SPELLING_VARIANTS=[["あさって","あさって","明後日"],["いい","いい","良い"],["かばん","かばん","鞄"],["ちゃわん","ちゃわん","茶碗"],["にぎやか","にぎやか","賑やか"]]
 def tufs_vocab_candidates(rows, wanted):
     choices={}
     for row in rows:
@@ -205,14 +207,18 @@ def tufs_vocab_candidates(rows, wanted):
             continue
         comment=row.get("comment","")
         if "【よみ】" in comment:
-            reading=kana(comment.split("【よみ】",1)[1].split("【意味】",1)[0].strip("; \t"))
+            reading=kana(re.split(r"【意味\s*】",comment.split("【よみ】",1)[1],maxsplit=1)[0].strip("; \t"))
         elif re.fullmatch(r"[ぁ-ゖァ-ヶー]+",word):
             reading=kana(word)
         else:
             continue
-        if re.fullmatch(r"[ぁ-ゖー]+",reading) and (word,reading) in wanted:
-            choices.setdefault((word,reading),set()).add(wid)
-    return {pair:sorted(ids,key=int) for pair,ids in choices.items()}
+        if not re.fullmatch(r"[ぁ-ゖー]+",reading):
+            continue
+        spellings=[word]+[alias for original,yomi,alias in TUFS_SPELLING_VARIANTS if (original,yomi)==(word,reading)]
+        for spelling in spellings:
+            if (spelling,reading) in wanted:
+                choices.setdefault((spelling,reading),set()).add((wid,word))
+    return {pair:sorted(ids,key=lambda x:int(x[0])) for pair,ids in choices.items()}
 def tufs_vocab(words, existing, index):
     wanted={(w,r) for w,rs in words.items() for r in rs}-existing
     data=fetch(TV_TSV,128*1024*1024)
@@ -221,7 +227,7 @@ def tufs_vocab(words, existing, index):
     print("TUFS exact word candidates:",len(candidates),flush=True)
     records=[]
     for (word,reading),ids in sorted(candidates.items()):
-        for wid in ids[:2]:
+        for wid,source_word in ids[:2]:
             url="https://www.coelang.tufs.ac.jp/mt/ja/vmod/sound/word/word_"+wid+".mp3"
             try:
                 audio=fetch(url,500000)
@@ -234,7 +240,7 @@ def tufs_vocab(words, existing, index):
             (OUT/filename).write_bytes(audio)
             index["pairs"][word+"|"+reading]=filename
             # Do not assume a kanji spelling alone identifies a pronunciation.
-            records.append({"source":"TUFS basic vocabulary","word":word,"reading":reading,"sourceId":wid,"sourceUrl":url,"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://malindo.aa-ken.jp/TUFSOpenLgResources.html","file":filename,"sha256":sha,"size":len(audio)})
+            records.append({"source":"TUFS basic vocabulary","word":word,"reading":reading,"sourceId":wid,"sourceSpelling":source_word,"sourceUrl":url,"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://malindo.aa-ken.jp/TUFSOpenLgResources.html","file":filename,"sha256":sha,"size":len(audio)})
             break
     return records,{"ref":TV_REF,"tsvSHA256":digest(data),"candidatePairs":len(candidates)}
 
