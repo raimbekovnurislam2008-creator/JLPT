@@ -1,0 +1,9 @@
+KanjiVG selected stroke paths
+Copyright (C) 2009/2010/2011 Ulrich Apel and contributors.
+Source: https://github.com/KanjiVG/kanjivg/tree/master/kanji
+Project: https://kanjivg.tagaini.net/
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Modifications: extracted ordered path d attributes in original 109x109
+coordinates; removed SVG metadata, grouping and numbers. Adapted data in
+js/n5-kanji-stroke-data*.js remains CC BY-SA 3.0.
