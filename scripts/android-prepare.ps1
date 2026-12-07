@@ -32,7 +32,7 @@ if (-not (Test-Path "android\app\src\main\AndroidManifest.xml")) {
 }
 
 Write-Host "[3/3] Syncing web app and plugins into Android..." -ForegroundColor Cyan
-Invoke-Checked "node" @("scripts/prepare-kana-audio.cjs")
+Invoke-Checked "npm.cmd" @("run", "audio:prepare")
 Invoke-Checked "npx.cmd" @("cap", "sync", "android")
 Invoke-Checked "node" @("scripts/integrate-android-updater.cjs")
 
