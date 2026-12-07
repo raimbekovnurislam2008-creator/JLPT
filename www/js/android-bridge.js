@@ -32,6 +32,9 @@
       const back = document.querySelector("#page-quiz .back-btn");
       if (back) back.click();
       else if (typeof go === "function") go("practice");
+    } else if (page === "kitsune") {
+      if (window.n5QuestKitsuneUI?.close) window.n5QuestKitsuneUI.close();
+      else if (typeof go === "function") go("profile");
     } else if (page === "lesson") {
       if (typeof go === "function") go("learn");
     } else if (page === "writing") {

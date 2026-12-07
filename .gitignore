@@ -20,3 +20,11 @@
 /www/assets/recorded/*.mp3
 /www/assets/recorded/manifest.json
 /www/assets/recorded/NOTICE.txt
+
+/www/assets/recorded/recording-requests.json
+
+/www/assets/recorded/*.wav
+
+# Verified audio recovery workspace
+/.n5-commons-cache/
+/.n5-commons-seed/

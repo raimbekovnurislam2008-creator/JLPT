@@ -271,7 +271,7 @@ function questText(key){return questUI[currentLang()][key]}
 function updatePageTitle(){
  const page = document.querySelector(".page.active").id.slice(5);
  const key = {home:"homeGreeting",review:"reviewNav",writing:"writeNav"}[page] || page;
- $("#pageTitle").textContent = page === "profile" && window.n5QuestProfile ? window.n5QuestProfile.title() : questText(key) || translations[currentLang()][key] || reviewTranslations[currentLang()][key] || stage4Text(key);
+ $("#pageTitle").textContent = page === "kitsune" && window.n5QuestKitsuneUI ? window.n5QuestKitsuneUI.title() : page === "profile" && window.n5QuestProfile ? window.n5QuestProfile.title() : questText(key) || translations[currentLang()][key] || reviewTranslations[currentLang()][key] || stage4Text(key);
  document.querySelectorAll("[data-nav]").forEach(nav=>nav.setAttribute("aria-label",questText("nav")));
  document.querySelectorAll("[data-label]").forEach(el=>el.setAttribute("aria-label",questText(el.dataset.label)));
  document.querySelectorAll(".nav-btn").forEach(button=>{
@@ -291,7 +291,7 @@ function go(page){
  if(previous!==page)void window.n5QuestVoice?.stop?.();
  if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();if(quiz&&!quiz.finished)quiz.finished=true;}
  document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
- const parent={lesson:"learn",writing:"practice",quiz:quizReturnPage}[page];
+ const parent={lesson:"learn",writing:"practice",kitsune:"profile",quiz:quizReturnPage}[page];
  document.querySelectorAll(".nav-btn").forEach(button=>{
    const section=page==="writing"&&button.closest(".sidebar")?"writing":parent==="lesson"?"learn":parent||page;
    const active=button.dataset.page===section;
@@ -544,6 +544,7 @@ function renderQuestion(){
  const passage=extra.passage?`<article class="reading-passage" lang="ja" style="white-space:pre-line">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
+   ${extra.recorded?`<small class="muted">${extra.recordingKind==="assembled"?(currentLang()==="ru"?"Диалог из отдельных записей":currentLang()==="en"?"Assembled recorded dialogue":"録音をつないだ会話"):(currentLang()==="ru"?"Запись носителя":currentLang()==="en"?"Native recording":"日本語の録音")}</small>`:""}
    <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95" selected>0.95×</option><option value="1.08">1.08×</option></select></label>
    ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden></div>`}
@@ -670,8 +671,8 @@ function readingPracticeQuestions(){
  {passage:x.passage,translation:x.translation,translationEn:x.translationEn,format:x.format||"short"},{section:"reading"},x.explainI18n]);
 }
 function listeningPracticeQuestions(){
- return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {audio:x.audio,topic:x.topic||""},{section:"listening",kind:x.kind||"point"},x.explainI18n]);
+ return listeningSets.map(x=>{const plan=window.n5QuestListening?.recordingPlan?.(x.audio);return [x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
+ {audio:x.audio,topic:x.topic||"",recorded:Boolean(plan||window.n5QuestRecordedAudio?.lookup(x.audio)),recordingKind:plan?.kind||""},{section:"listening",kind:x.kind||"point"},x.explainI18n];});
 }
 function makeSkillQuestions(type){
  const sample=(items,count,skill)=>{
@@ -681,7 +682,10 @@ function makeSkillQuestions(type){
    return prep?.pick(randomized,count,skill,seen).questions||randomized.slice(0,count);
  };
  if(type==="reading")return sample(readingPracticeQuestions(),12,"reading");
- if(type==="listening")return sample(listeningPracticeQuestions(),12,"listening");
+ if(type==="listening"){
+   const all=listeningPracticeQuestions(),recorded=all.filter(q=>q[5]?.recorded);
+   return sample(recorded.length>=12?recorded:all,12,"listening");
+ }
  if(type==="mixed"){
    const tagged=(items,section)=>items.map(q=>{
      const copy=[...q];copy[6]=copy[6]||{section};return copy;
@@ -782,7 +786,11 @@ function playQuestionAudio(){
  const text=quiz?.qs?.[quiz.index]?.[5]?.audio;
  if(!text)return;
  const player=window.n5QuestListening;
- if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
+ if(quiz?.qs?.[quiz.index]?.[5]?.recordingKind==="assembled"&&player?.playRecorded){
+  void player.playRecorded(text,currentVoiceRate,({speaker,index,total,done})=>{const el=$("#n5DialogueSpeaker");if(el)el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");});
+ }else if(quiz?.qs?.[quiz.index]?.[5]?.recorded&&window.n5QuestVoice?.speakRecorded){
+  void window.n5QuestVoice.speakRecorded(text,currentVoiceRate);
+ }else if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
   void player.play(text,currentVoiceRate,({speaker,index,total,done})=>{
    const el=$("#n5DialogueSpeaker");if(!el)return;
    el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");
