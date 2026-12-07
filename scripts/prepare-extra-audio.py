@@ -2,6 +2,7 @@
 import csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from urllib.error import HTTPError
 from urllib.parse import urlparse, quote, urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -282,15 +283,65 @@ LL_AUTHORS=("Fukujinzuke","Higa4")
 # adapted third-party MP3. Only matching kana transcripts from the two reviewed
 # speakers are eligible; original SHA-1 and licence must be present.
 LL_CATALOG="https://www.kitsunebi.study/audio/manifest.json"
+
+# Recovery lock from the successful run 47893886176. Only exact verified WAV
+# originals are extracted, not any executable or other file from the APK.
+LL_SEED=[["おはようございます","aa369bbd30a6dfcd300a81ce4007a8de391f4f638042c64aaf92eee2c480102e","a8c181c30378b26d63fe592a96466dac5041f588",161580,"a/a0"],["すみません","33ff0adae4db69969a9bd5d061deadd757e1b0bdb6221c0def4516bb8e151b84","19a2cbed13b616bbc180d16ee8a1ac4794418bd7",115500,"5/5e"],["あう","6ad99d949d047c0e78752eb44e69b38d63f9e2399b548df5bd2b9aa84009c43f","0fafa9ddc68df53b44d6c4feb479b9a522cd4938",81708,"2/2a"],["あがる","3bb0e61a3ea9339e209fb9a7d60099e7d77d50832b4c7f9621fb24c7873d98c3","94ef094cd5a8dd3dedab97d775d3296181a4d92c",103980,"7/71"],["あく","4bca765c35066fba08e1a266a02e8f47b7be444e6bca79233b80a252b1563823","4b1247d642c178c4f55af1fb97ed9f940f10fca5",91180,"e/e6"],["あざ","f85a7e4282a2d75cb0bdf14f39ed821db672f8ffa6b14b6d3692e396a322ac3d","9191a26e23b4f98097b670426c3706dbf51636cd",88620,"a/ae"],["あたらしい","a77934e583e162f7cfe9d09473d515606394f96cc4af9ac7581e5fb029e52dea","217fbfe0ff7970deb8e72745565d0df26806d607",127276,"e/e4"]]
+LL_SEED_DIR=ROOT/".n5-commons-cache"
+def recover_commons():
+    LL_SEED_DIR.mkdir(exist_ok=True)
+    seed=ROOT/".n5-commons-seed"/"app-debug.apk"
+    if seed.is_file():
+        with zipfile.ZipFile(seed) as apk:
+            for form,sha,sha1,size,folder in LL_SEED:
+                dest=LL_SEED_DIR/(sha+".wav")
+                if dest.exists():
+                    continue
+                name="assets/public/assets/recorded/"+sha+".wav"
+                try:
+                    entry=apk.getinfo(name)
+                except KeyError:
+                    continue
+                if entry.file_size!=size:
+                    raise RuntimeError("Incorrect seeded audio size")
+                audio=apk.read(entry)
+                if digest(audio)!=sha or hashlib.sha1(audio).hexdigest()!=sha1:
+                    raise RuntimeError("Incorrect seeded audio checksum")
+                dest.write_bytes(audio)
+    samples={}
+    for form,sha,sha1,size,folder in LL_SEED:
+        dest=LL_SEED_DIR/(sha+".wav")
+        if not dest.exists():
+            continue
+        audio=dest.read_bytes()
+        if len(audio)!=size or digest(audio)!=sha or hashlib.sha1(audio).hexdigest()!=sha1 or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE":
+            raise RuntimeError("Invalid cached Commons audio")
+        (OUT/dest.name).write_bytes(audio)
+        title="LL-Q5287 (jpn)-Fukujinzuke-"+form+".wav"
+        samples[form]={"source":"Lingua Libre","speaker":"Fukujinzuke","word":form,"reading":kana(form),
+            "sourceFile":"File:"+title,"sourceUrl":"https://upload.wikimedia.org/wikipedia/commons/"+folder+"/"+quote(title.replace(" ","_"),safe=""),
+            "sourceSHA1":sha1,"license":"https://creativecommons.org/licenses/by/4.0/",
+            "attributionUrl":"https://commons.wikimedia.org/wiki/File:"+quote(title.replace(" ","_"),safe=""),
+            "file":dest.name,"sha256":sha,"size":size}
+    print("Previously verified Commons originals recovered:",len(samples),flush=True)
+    return samples
+
 def lingua_libre(words,existing,banks,index):
     targets={(w,r) for w,rs in words.items() for r in rs
              if re.fullmatch(r"[ぁ-ゖァ-ヶー]+",w) and kana(w)==r} - existing
     # Standalone kana readings may also serve a separate phonetic practice button.
     needed={r for k in banks["kanji"] for r in k["readings"] if (k["word"],r) not in existing}
     forms=sorted({w for w,r in targets}|needed)
+    samples=recover_commons()
+    forms=[w for w in forms if w not in samples]
+    # Respect Wikimedia's prior 429. Default builds reuse verified originals
+    # only. A later reviewed import may explicitly opt in to network access.
+    network=__import__("os").environ.get("N5_COMMONS_NETWORK")=="1"
     metadata={}
     diagnostics={"pages":0,"withAudio":0,"licensed":0,"attributed":0}
-    for author in LL_AUTHORS:
+    blocked=False
+    for author in LL_AUTHORS if network else ():
+        if blocked:break
         for start in range(0,len(forms),20):
             group=forms[start:start+20]
             titles=["File:LL-Q5287 (jpn)-"+author+"-"+w+".wav" for w in group]
@@ -301,6 +352,9 @@ def lingua_libre(words,existing,banks,index):
                 if "error" in response:
                     print("Lingua Libre API error:",response["error"].get("code"),flush=True)
                     break
+            except HTTPError as e:
+                if e.code==429:blocked=True
+                print("Lingua Libre metadata unavailable:",str(e),flush=True);break
             except Exception as e:
                 print("Lingua Libre metadata unavailable:",str(e),flush=True);break
             for page in response.get("query",{}).get("pages",[]):
@@ -321,8 +375,15 @@ def lingua_libre(words,existing,banks,index):
                     continue
                 metadata.setdefault(m[1],(page,info,license,author))
     print("Lingua Libre metadata diagnostics:",json.dumps(diagnostics),flush=True)
-    records=[];samples={}
+    records=[]
+    for form,record in samples.items():
+        if (form,kana(form)) in targets:
+            index["pairs"][form+"|"+kana(form)]=record["file"];index["plain"][form]=record["file"]
+            records.append(record)
+        else:
+            records.append(dict(record,readingSampleOnly=True))
     for form,(page,info,license,author) in sorted(metadata.items()):
+        if blocked:break
         try:
             audio=fetch(info["url"],2*1024*1024)
             original_sha=info.get("sha1","")
@@ -331,6 +392,10 @@ def lingua_libre(words,existing,banks,index):
             actual=hashlib.sha1(audio).hexdigest()
             if actual!=original_sha and int(actual,16)!=int(original_sha,36):
                 raise ValueError("Original SHA-1 mismatch")
+        except HTTPError as e:
+            print("Lingua Libre clip skipped:",form,str(e),flush=True)
+            if e.code==429:blocked=True;break
+            continue
         except Exception as e:
             print("Lingua Libre clip skipped:",form,str(e),flush=True);continue
         sha=digest(audio);filename=sha+".wav"
@@ -349,8 +414,7 @@ def lingua_libre(words,existing,banks,index):
     # A second route via the public source catalogue, avoiding guesses about
     # Commons filenames or manually transcribed hashes.
     try:
-        catalogue_raw=fetch(LL_CATALOG,8*1024*1024)
-        catalogue=json.loads(catalogue_raw)
+        catalogue=json.loads(fetch(LL_CATALOG,8*1024*1024)) if network and not blocked else {"files":[]}
     except Exception as e:
         print("Commons provenance catalogue unavailable:",str(e),flush=True)
         catalogue={"files":[]}
@@ -375,6 +439,10 @@ def lingua_libre(words,existing,banks,index):
             audio=fetch(url,2*1024*1024)
             if len(audio)<100 or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE" or hashlib.sha1(audio).hexdigest()!=revision[1]:
                 raise ValueError("Original WAV checksum mismatch")
+        except HTTPError as e:
+            print("Catalogue recording skipped:",form,str(e),flush=True)
+            if e.code==429:break
+            continue
         except Exception as e:
             print("Catalogue recording skipped:",form,str(e),flush=True);continue
         sha=digest(audio);dest=sha+".wav";(OUT/dest).write_bytes(audio)
