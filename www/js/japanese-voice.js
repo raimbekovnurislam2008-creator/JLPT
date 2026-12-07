@@ -224,7 +224,17 @@
  }
  const speak=(text,speed=.95,reading="")=>preferred(text,speed,reading,false);
  const speakAndWait=(text,speed=.95,reading="")=>preferred(text,speed,reading,true);
- window.n5QuestVoice={speak,speakAndWait,stop,testVoice,showHelp,setupProfile};
+ async function speakReading(text,speed=.95,reading=""){
+  const extra=window.n5QuestRecordedAudio,original=window.n5QuestWordAudio;
+  if(original?.find(text,reading)||extra?.lookup(text,reading)||!extra?.sample?.(text,reading))return speak(text,speed,reading);
+  const pending=stop(),generation=voiceGeneration;await pending;
+  if(generation!==voiceGeneration)return false;
+  const result=await extra.playReadingSample(text,speed,reading);
+  if(result==="ended")return generation===voiceGeneration;
+  if(result==="canceled"||generation!==voiceGeneration)return false;
+  return speak(text,speed,reading);
+ }
+ window.n5QuestVoice={speak,speakAndWait,speakReading,stop,testVoice,showHelp,setupProfile};
  // Scripts are loaded at the end of body: the profile DOM already exists.
  setupProfile();
 })();
