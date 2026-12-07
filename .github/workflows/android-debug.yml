@@ -41,8 +41,7 @@ jobs:
       - name: Validate JavaScript and web assets
         run: |
           npm run audio:prepare
-          python3 scripts/prepare-sentence-audio.py
-          N5_REQUIRE_SENTENCE_AUDIO=1 npm test
+          npm test
           node --check www/js/android-updater.js
           node --check www/js/app.js
           node --check www/js/cloud-sync.js
@@ -50,6 +49,11 @@ jobs:
           test -f www/index.html
           test -f www/assets/icon-512.png
           test -f www/assets/anime/hero-anime-mentor-fuji.webp
+
+      - name: Import sentence recordings and enforce complete listening test gate
+        run: |
+          python3 scripts/prepare-sentence-audio.py
+          N5_REQUIRE_SENTENCE_AUDIO=1 npm test
 
       - name: Generate Android project from existing Capacitor config
         run: npx cap add android
@@ -70,6 +74,7 @@ jobs:
           ./gradlew --no-daemon assembleDebug
 
       - name: Upload recording coverage and attribution
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: N5-recorded-audio-coverage
