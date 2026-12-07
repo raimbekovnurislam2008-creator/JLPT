@@ -9,6 +9,13 @@ test("extra recordings require exact written form and explicit reading; cancella
  const p=a.play("学校",.8);assert.equal(clips[0].playbackRate,.8);
  const q=a.play("今日は雨です。");assert.equal(await p,"canceled");assert.equal(clips[0].paused,true);clips[1].handlers.ended();assert.equal(await q,"ended");
 });
+test("reading sample remains distinct from exact word audio",async()=>{
+ const key="読|よむ",window={n5QuestRecordedIndex:{plain:{},pairs:{},sentences:{},readingSamples:{[key]:sha+".mp3"},readingSampleLabels:{[key]:"読む"}}},clips=[];
+ class Audio{constructor(url){this.url=url;this.handlers={};clips.push(this);}addEventListener(k,f){this.handlers[k]=f;}play(){return Promise.resolve();}pause(){}}
+ vm.runInNewContext(read("www/js/n5-recorded-audio.js"),{window,Audio,setTimeout,clearTimeout});const a=window.n5QuestRecordedAudio;
+ assert.equal(a.lookup("読","よむ"),null);assert.equal(a.sample("読","よむ").label,"読む");assert.equal(a.sample("読","どく"),null);
+ const done=a.playReadingSample("読",.8,"よむ");assert.equal(clips[0].playbackRate,.8);clips[0].handlers.ended();assert.equal(await done,"ended");
+});
 test("listening bank activates only tasks with exact recorded audio",()=>{
  const window={n5QuestRecordedAudio:{lookup:()=>null}};
  vm.runInNewContext(read("www/js/n5-native-listening.js"),{window});assert.equal(window.n5QuestNativeListening.listening.length,0);
@@ -27,7 +34,7 @@ test("generated extra audio pack has complete local files and verifiable provena
   assert.equal(b.length,r.size);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256);
   if(r.source==="Lingua Libre"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(crypto.createHash("sha1").update(b).digest("hex"),r.sourceSHA1);assert.equal(r.speaker,"Higa4");}else assert.equal(r.license,r.source==="Tofugu and WaniKani"?"https://creativecommons.org/licenses/by-sa/4.0/":"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);if(r.source==="Tofugu and WaniKani")assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),r.gitBlobSHA1);
  }
- assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=19);
+ assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=43);
  assert.equal(manifest.coverage.existingWordRecords,745);
  assert.ok(manifest.coverage.coveredLegacyPairs>=773,"Audio coverage must not regress below Beta 10044");
  for(const category of ["vocab","kanji"]){const c=manifest.productionCoverage[category];assert.equal(c.coveredReadingPairs+c.missingReadingPairs.length,c.readingPairs);assert.ok(Array.isArray(c.entriesWithoutKanaReading));}
