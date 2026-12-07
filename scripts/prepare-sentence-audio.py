@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "www/assets/recorded"
 INDEX = ROOT / "www/js/n5-recorded-index.js"
 BASE = "https://downloads.tatoeba.org/exports/"
-HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org"}
+HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp"}
 LICENSES = {}
 for version in ("2.0", "2.5", "3.0", "4.0"):
     for kind in ("by", "by-sa"):
@@ -99,13 +99,74 @@ def select(sentences, voices, audio, targets):
     diagnostics = {"nativeSpeakers":len(natives),"exactSentenceIds":len(by_id),"matchingAudio":matched_audio,"nativeAudio":native_audio,"reusableNativeAudio":reusable_audio,"matchingLicenses":licenses}
     print("Sentence selection diagnostics:", json.dumps(diagnostics, ensure_ascii=False), flush=True)
     return choices, diagnostics
+
+# Official CC BY 4.0 TUFS Open Language Resources; use only rows documented
+# as coming from those resources, not the separately recorded exceptions.
+TUFS_REF = "eb4746249830e2c0a8b192a464a74616da3e0453"
+TUFS_RAW = "https://raw.githubusercontent.com/matbahasa/TALPCo/"+TUFS_REF+"/"
+def compact(s):
+    return re.sub(r"\s+", "", norm(s))
+def indexed(data):
+    return dict(row.split("\t",1) for row in data.decode("utf-8").splitlines() if "\t" in row)
+def tufs_import(targets, tasks, index):
+    texts = fetch(TUFS_RAW+"jpn/data_jpn.txt", 2*1024*1024)
+    links = fetch(TUFS_RAW+"jpn/data_jpn-sound.txt", 2*1024*1024)
+    notes = fetch(TUFS_RAW+"readme.md", 2*1024*1024)
+    match = re.search(r"Japanese: All sentences except sentences ([\d, ]+)", notes.decode("utf-8"))
+    if not match:
+        raise RuntimeError("Missing TUFS recording origin statement")
+    excluded = set(re.findall(r"\d+", match.group(1)))
+    sentences, urls = indexed(texts), indexed(links)
+    exact = {}
+    for sentence in targets:
+        exact.setdefault(compact(sentence), set()).add(sentence)
+    chosen = {}
+    for row in tasks:
+        if len(row)<=10:
+            continue
+        sid = row[10]
+        if sid in excluded or compact(sentences.get(sid,"")) != compact(row[1]):
+            raise RuntimeError("TUFS task transcript mismatch: "+sid)
+        chosen[sid] = {row[1]}
+    for sid, sentence in sentences.items():
+        if sid in excluded or sid not in urls:
+            continue
+        if compact(sentence) in exact:
+            chosen.setdefault(sid,set()).update(exact[compact(sentence)])
+    records = []
+    for sid, aliases in list(chosen.items())[:100]:
+        if sid in excluded or not sid.isdigit():
+            continue
+        old = "http://www.tufs.ac.jp/ts/personal/nomoto/TALPCo/jpn/jpn_"+sid+".mp3"
+        if urls.get(sid) not in (old,old.replace("http:","https:")):
+            continue
+        url = old.replace("http:","https:")
+        try:
+            audio = fetch(url, 2*1024*1024)
+            if len(audio)<200 or not (audio.startswith(b"ID3") or (audio[0]==255 and audio[1]&224==224)):
+                raise ValueError("Not MP3")
+        except Exception as e:
+            print("TUFS audio skipped",sid,str(e),flush=True)
+            continue
+        sha = digest(audio)
+        filename = sha+".mp3"
+        (OUT/filename).write_bytes(audio)
+        for sentence in aliases:
+            index["sentences"][sentence] = filename
+        records.append({"source":"TUFS Open Language Resources","sentence":compact(sentences[sid]),"sentenceId":sid,
+                        "aliases":sorted(aliases),"audioId":sid,"speaker":"TUFS recording","attributionUrl":"https://malindo.aa-ken.jp/TUFSOpenLgResources.html",
+                        "license":"https://creativecommons.org/licenses/by/4.0/","sourceUrl":url,
+                        "file":filename,"sha256":sha,"size":len(audio)})
+    return records, {"ref":TUFS_REF,"transcriptsSHA256":digest(texts),"linksSHA256":digest(links),"readmeSHA256":digest(notes)}
+
 def main():
     manifest = json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
     raw = INDEX.read_text(encoding="utf-8").strip()
     index = json.loads(raw.removeprefix("window.n5QuestRecordedIndex=").removesuffix(";"))
     targets = set(manifest["sentenceTargets"])
     seed = (ROOT/"www/js/n5-native-listening.js").read_text(encoding="utf-8")
-    priority = [r[1] for r in json.loads(seed.split("const rows=",1)[1].split(";\n",1)[0])]
+    tasks = json.loads(seed.split("const rows=",1)[1].split(";\n",1)[0])
+    priority = [r[1] for r in tasks]
     a = fetch(BASE+"per_language/jpn/jpn_sentences.tsv.bz2", 16*1024*1024)
     b = fetch(BASE+"user_languages.tar.bz2", 16*1024*1024)
     c = fetch(BASE+"sentences_with_audio.tar.bz2", 64*1024*1024)
@@ -129,7 +190,9 @@ def main():
         r.update(file=filename,sha256=sha,size=len(audio))
         index["sentences"][sentence] = filename
         records.append(r)
-    manifest["sentenceSource"] = {"source":"Tatoeba", "exportsSHA256":{"sentences":digest(a),"speakers":digest(b),"audio":digest(c)},
+    tufs_records, tufs_metadata = tufs_import(targets, tasks, index)
+    records.extend(tufs_records)
+    manifest["sentenceSource"] = {"source":"Tatoeba + TUFS Open Language Resources", "tufs":tufs_metadata, "exportsSHA256":{"sentences":digest(a),"speakers":digest(b),"audio":digest(c)},
                                   "records":records,"sourceMatches":len(choices),"maxPack":250,"selectionDiagnostics":diagnostics}
     manifest["coverage"]["recordedSentences"] = len(records)
     manifest["coverage"]["newListeningTasks"] = sum(x in index["sentences"] for x in priority)
@@ -137,6 +200,7 @@ def main():
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (OUT/"NOTICE.txt").open("a",encoding="utf-8") as f:
         f.write("\nTatoeba contributor audio; individual speaker, license, attribution URL, original sentence and SHA-256 in manifest.json. Source https://tatoeba.org/en/downloads. Recordings are unmodified.\n")
+        f.write("TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0. Original audio unchanged; transcript whitespace normalized. TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018), https://github.com/matbahasa/TALPCo/tree/"+TUFS_REF+". See manifest.json.\n")
     print("Sentence coverage:", manifest["coverage"])
     if not records:
         raise RuntimeError("No eligible sentence recordings; do not publish a native-listening release")
