@@ -235,6 +235,14 @@
       if (!b) merged.skillStats[key] = a;
       else merged.skillStats[key] = { total: Math.max(a.total || 0, b.total || 0), correct: Math.max(a.correct || 0, b.correct || 0) };
     }
+    // Preserve answered-question novelty across devices; the lists are bounded
+    // and contain opaque local hashes, not question text or personal details.
+    const skills=["vocab","kanji","grammar","reading","listening"];
+    merged.seenQuestions=Object.fromEntries(skills.map(skill=>{
+      const localIds=Array.isArray(local.seenQuestions?.[skill])?local.seenQuestions[skill]:[];
+      const remoteIds=Array.isArray(remote.seenQuestions?.[skill])?remote.seenQuestions[skill]:[];
+      return [skill,[...new Set([...localIds,...remoteIds].filter(x=>typeof x==="string"&&x.length<40))].slice(-1200)];
+    }));
     merged.kanjiWriteStats = { ...(local.kanjiWriteStats || {}), ...(remote.kanjiWriteStats || {}) };
     for (const key of Object.keys(local.kanjiWriteStats || {})) {
       const a = local.kanjiWriteStats[key], b = (remote.kanjiWriteStats || {})[key];

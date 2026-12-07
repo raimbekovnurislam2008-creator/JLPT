@@ -29,20 +29,27 @@ function hash(str){let n=2166136261>>>0;for(const char of String(str))n=Math.imu
 function unique(items){const seen=new Set();return(items||[]).filter(q=>{if(!Array.isArray(q)||!Array.isArray(q[2])||q[2].length!==4)return false;
  const key=String(q[0]);if(!key||seen.has(key)||new Set(q[2]).size!==4||q[2][q[3]]!==q[1])return false;
  seen.add(key);return true;});}
-function select(pool,count,variant,type,key){
+function select(pool,count,variant,type,key,seen){
  const valid=unique(pool);
  if(valid.length<count)throw Error("Not enough unique N5 "+key+" questions: "+valid.length+"/"+count);
  const ranked=valid.slice().sort((a,b)=>hash(type+":"+key+":"+a[0])-hash(type+":"+key+":"+b[0]));
  const start=((variant-1)*count)%ranked.length;
- return Array.from({length:count},(_,i)=>{const question=ranked[(start+i)%ranked.length];const copy=[...question];copy[6]={section:key};return copy;});
+ const rotated=Array.from({length:ranked.length},(_,i)=>ranked[(start+i)%ranked.length]);
+ const marked=new Set(Array.isArray(seen)?seen:[]);
+ const prep=window.n5QuestExamPrep;
+ const unseen=rotated.filter(q=>!marked.has(prep?.key(q,key)));
+ const reused=rotated.filter(q=>marked.has(prep?.key(q,key)));
+ return [...unseen,...reused].slice(0,count).map(question=>{
+  const copy=[...question];copy[6]={...(question[6]||{}),section:key};return copy;
+ });
 }
-function build(type,variant,pools){
+function build(type,variant,pools,seenQuestions={}){
  if(!CONFIG[type])throw Error("Unknown N5 exam type");
  const selected=Number(variant);
  if(!Number.isInteger(selected)||selected<1||selected>3)throw Error("Variant must be 1, 2 or 3");
  const config=CONFIG[type];const questions=[];
- for(const key of KEYS)questions.push(...select(pools[key],config.counts[key],selected,type,key));
- return {type,variant:selected,name:config.name,seconds:config.seconds,questions,counts:config.counts,total:questions.length};
+ for(const key of KEYS)questions.push(...select(pools[key],config.counts[key],selected,type,key,seenQuestions?.[key]));
+ return {type,variant:selected,name:config.name,seconds:config.seconds,questions,counts:config.counts,total:questions.length,coverage:window.n5QuestExamPrep?.coverage(questions,seenQuestions)};
 }
 function sectionStats(questions,attempts){
  const data={};

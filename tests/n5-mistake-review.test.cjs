@@ -108,7 +108,7 @@ test("new review panel is local, offline and accessible without changing the use
  for(const path of ["js/n5-listening-dialogue.js","js/n5-mistake-review.js","css/n5-mistake-review.css"]){
   assert.ok(sw.includes('"./'+path+'"'),path);
  }
- assert.match(sw,/const CACHE = "n5quest-v50"/);
+ assert.match(sw,/const CACHE = "n5quest-v51"/);
  assert.match(app,/function save\(\).*n5QuestMistakeReview\?\.render/);
  assert.doesNotMatch(mistakeSource,/localStorage|Supabase|fetch\s*\(/);
  assert.match(read("css/n5-mistake-review.css"),/focus-visible/);

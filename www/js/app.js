@@ -204,10 +204,10 @@ readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 
 let state=load();
 function load(){try{return JSON.parse(localStorage.getItem("n5quest")||"{}")}catch{return {}}}
-function save(){localStorage.setItem("n5quest",JSON.stringify(state));renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render()}
-function defaults(){state={xp:0,done:[],attempts:0,correct:0,streak:0,lastDate:"",activity:[],dailyXP:0,dailyDate:"",reviewCards:{},examHistory:[],mistakes:[],skillStats:{},kanjiWriteStats:{}}}
+function save(){localStorage.setItem("n5quest",JSON.stringify(state));renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render();window.n5QuestPrepDashboard?.render()}
+function defaults(){state={xp:0,done:[],attempts:0,correct:0,streak:0,lastDate:"",activity:[],dailyXP:0,dailyDate:"",reviewCards:{},examHistory:[],mistakes:[],skillStats:{},kanjiWriteStats:{},seenQuestions:{}}}
 if(!state.done)defaults();
-state.reviewCards=state.reviewCards||{}; state.examHistory=state.examHistory||[]; state.mistakes=state.mistakes||[]; state.skillStats=state.skillStats||{}; state.kanjiWriteStats=state.kanjiWriteStats||{};
+state.reviewCards=state.reviewCards||{}; state.examHistory=state.examHistory||[]; state.mistakes=state.mistakes||[]; state.skillStats=state.skillStats||{}; state.kanjiWriteStats=state.kanjiWriteStats||{}; state.seenQuestions=state.seenQuestions||{};
 function today(){return new Date().toISOString().slice(0,10)}
 function addXP(n,action){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyXP=0}state.xp+=n;state.dailyXP+=n;if(state.lastDate!==today()){let y=new Date();y.setDate(y.getDate()-1);state.streak=state.lastDate===y.toISOString().slice(0,10)?(state.streak||0)+1:1;state.lastDate=today()}state.activity.unshift({date:today(),action,xp:n});state.activity=state.activity.slice(0,8);save();if(!quiz?.exam||!$("#page-quiz.active"))notifyPlayer("+"+n+" XP")}
 const translations={ru:{home:"Главная",learn:"Обучение",practice:"Практика",progress:"Прогресс",welcome:"ТВОЁ ПУТЕШЕСТВИЕ В ЯПОНИЮ",heroTitle:"Каждый день —<br>шаг к свободному японскому.",heroText:"Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.",continue:"Продолжить обучение →",daily:"Твой учебный маршрут",journeyText:"Начни с основ и постепенно открой новые темы.",openPath:"Открыть программу →",dailyGoal:"ДНЕВНАЯ ЦЕЛЬ",goalText:"Немного практики каждый день — большой результат.",quick:"Быстрая практика",vocab:"Слова",kanji:"Кандзи",grammar:"Грамматика",mock:"Мини-тест",curriculum:"Учебная программа",curriculumText:"Уроки открываются по мере прохождения. Начни с первого!",practiceTitle:"Тренировочный зал",practiceText:"Выбери направление и проверь, что уже запомнил.",progressTitle:"Твой прогресс",activity:"Последняя активность",reset:"Сбросить прогресс",back:"Назад",streak:"дней"},en:{home:"Home",learn:"Learning",practice:"Practice",progress:"Progress",welcome:"YOUR JOURNEY TO JAPAN",heroTitle:"Every day —<br>one step closer to Japanese.",heroText:"Learn at your own pace: vocabulary, kanji, grammar and exam-style practice.",continue:"Continue learning →",daily:"Your learning path",journeyText:"Start with the basics and unlock new topics step by step.",openPath:"Open curriculum →",dailyGoal:"DAILY GOAL",goalText:"A little practice every day makes a big difference.",quick:"Quick practice",vocab:"Vocabulary",kanji:"Kanji",grammar:"Grammar",mock:"Mock test",curriculum:"Curriculum",curriculumText:"Lessons unlock as you progress. Start with the first one!",practiceTitle:"Practice hall",practiceText:"Choose a skill and see what you remember.",progressTitle:"Your progress",activity:"Recent activity",reset:"Reset progress",back:"Back",streak:"days"},ja:{home:"ホーム",learn:"学習",practice:"練習",progress:"進捗",welcome:"日本語の旅へようこそ",heroTitle:"毎日一歩ずつ、<br>日本語を学ぼう。",heroText:"単語、漢字、文法、試験形式の問題を自分のペースで学習しましょう。",continue:"学習を続ける →",daily:"学習ルート",journeyText:"基礎から始めて、新しいテーマを開きましょう。",openPath:"カリキュラムを見る →",dailyGoal:"毎日の目標",goalText:"毎日の少しの練習が大きな成果になります。",quick:"クイック練習",vocab:"単語",kanji:"漢字",grammar:"文法",mock:"模擬テスト",curriculum:"カリキュラム",curriculumText:"レッスンを順番に進めましょう。",practiceTitle:"練習",practiceText:"分野を選んで、覚えたことを確認しましょう。",progressTitle:"学習の進捗",activity:"最近の活動",reset:"進捗をリセット",back:"戻る",streak:"日"}};
@@ -526,7 +526,7 @@ function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=t
   if(j===q[3]||j===i)b.insertAdjacentText("beforeend",j===q[3]?" ✓":" ×");
  }
  b.disabled=true;
-});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;else{const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
+});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;if(typeof window!=="undefined")window.n5QuestExamPrep?.record(q,state,skill);if(!ok){const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
 const miss={
  question:q[0],answer:q[1],section:skill,
  topic:window.n5QuestTopics?.classify({topic:q[5]?.topic,section:skill,question:q[0],audio:q[5]?.audio,passage:q[5]?.passage})||"",
@@ -564,7 +564,7 @@ function finishQuiz(timedOut=false){
   }
   const record={
    date:today(),examType:quiz.examType||"jlpt",variant:quiz.examVariant||1,
-   title:quiz.title,score:quiz.score,total:quiz.qs.length,pct,sections,
+   title:quiz.title,score:quiz.score,total:quiz.qs.length,pct,sections,coverage:quiz.examNovelty||null,
    wrong:(quiz.wrong||[]).slice(0,80),
    duration:Math.round((Date.now()-(quiz.examStarted||Date.now()))/1000),
    timedOut:Boolean(timedOut)
@@ -593,7 +593,7 @@ function finishQuiz(timedOut=false){
  $("#quizContent").innerHTML=`<div class="quiz-panel result"><div class="result-mark ${quiz.exam&&pct>=80?"exam-ace":""}" aria-hidden="true"></div><span class="eyebrow">${quiz.exam?"MOCK EXAM COMPLETED":"QUIZ COMPLETED"}</span><h2>${timedOut?stage4Text('timeUp'):stage4Text('resultHeading')}</h2><div class="score">${quiz.score}/${quiz.qs.length}</div><p>${pct}% ${currentLang()==='ru'?'правильных ответов':currentLang()==='en'?'correct answers':'正解'}</p><p class="muted">${currentLang()==='ru'?(pct>=80?'Прекрасный результат! Продолжай в том же духе.':pct>=60?'Хорошая работа. Повтори ошибки и двигайся дальше.':'Не сдавайся! Повтори материал и попробуй ещё раз.'):(currentLang()==='en'?(pct>=80?'Excellent result! Keep it up.':pct>=60?'Good work. Review your mistakes and continue.':'Keep going. Review the material and try again.'):(pct>=80?'すばらしい結果です！この調子で続けましょう。':pct>=60?'よくできました。間違いを復習しましょう。':'あきらめずに復習して、もう一度挑戦しましょう。'))}</p>${analysis}${lessonFeedback}${nextLessonButton}${retryLessonButton}${quiz.exam?`<button class="secondary" onclick="go('progress')">${questText("examReview")}</button>`:""} ${(typeof window!=="undefined"&&window.n5QuestMistakeReview?.count())?`<button class="secondary" onclick="window.n5QuestMistakeReview.choose()">${window.n5QuestMistakeReview.label()}</button>`:""} <button class="primary" onclick="go('learn')">${stage4Text('resultGoLessons')}</button> <button class="secondary" onclick="go('practice')">${stage4Text('resultPractice')}</button></div>`;
 }
 
-function renderStats(){let n=state.done.length,p=Math.round(n/lessons.length*100);$("#xp").textContent=state.xp||0;$("#totalXP").textContent=state.xp||0;$("#streak").textContent=state.streak||0;$("#streakBig").textContent=state.streak||0;$("#doneLessons").textContent=n;$("#lessonCount").textContent=n+" / "+lessons.length;$("#homeProgress").style.width=p+"%";$("#progressText").textContent=p+"% "+questText("completed");$("#heroProgress").textContent=n===0?questText("startJourney"):n===lessons.length?questText("completedJourney"):n+" / "+lessons.length+" · "+p+"% "+questText("completed");$("#homeXP").textContent=state.xp||0;$("#homeStreak").textContent=state.streak||0;$("#todayLabel").textContent=new Intl.DateTimeFormat(currentLang(),{weekday:"long",day:"numeric",month:"long"}).format(new Date());$("#goalDone").textContent=state.dailyDate===today()?state.dailyXP||0:0;$("#goalProgress").style.width=Math.min(100,(state.dailyDate===today()?state.dailyXP||0:0)/20*100)+"%";$("#accuracy").textContent=state.attempts?Math.round(state.correct/state.attempts*100)+"%":"—";const eh=$("#examHistory");if(eh)eh.innerHTML=(state.examHistory||[]).length?state.examHistory.map(e=>`<div class="activity-item n5-mock-history-item"><div class="n5-mock-history-summary"><span>${e.date} · ${e.examType==="nat"?"NAT-TEST 5Q":"JLPT N5"} · ${window.n5QuestMock?.labels(currentLang()).variant||"Вариант"} ${Number(e.variant)||1} · ${e.score}/${e.total}</span><b>${e.pct}%</b></div>${window.n5QuestMock?.historyHtml(e,currentLang())||""}</div>`).join(""):questText("noExams");$("#activityList").innerHTML=(state.activity||[]).length?state.activity.map(a=>`<div class="activity-item"><span>${a.action} · ${a.date}</span><b>+${a.xp} XP</b></div>`).join(""):questText("noActivity");const learnerRank=window.n5QuestLevel?.get(state.xp,currentLang());$("#sideLevel").textContent=learnerRank?"N5 · "+learnerRank.label:"N5";$("#homeLevel").textContent=$("#sideLevel").textContent;window.n5QuestProfile?.render()}
+function renderStats(){let n=state.done.length,p=Math.round(n/lessons.length*100);$("#xp").textContent=state.xp||0;$("#totalXP").textContent=state.xp||0;$("#streak").textContent=state.streak||0;$("#streakBig").textContent=state.streak||0;$("#doneLessons").textContent=n;$("#lessonCount").textContent=n+" / "+lessons.length;$("#homeProgress").style.width=p+"%";$("#progressText").textContent=p+"% "+questText("completed");$("#heroProgress").textContent=n===0?questText("startJourney"):n===lessons.length?questText("completedJourney"):n+" / "+lessons.length+" · "+p+"% "+questText("completed");$("#homeXP").textContent=state.xp||0;$("#homeStreak").textContent=state.streak||0;$("#todayLabel").textContent=new Intl.DateTimeFormat(currentLang(),{weekday:"long",day:"numeric",month:"long"}).format(new Date());$("#goalDone").textContent=state.dailyDate===today()?state.dailyXP||0:0;$("#goalProgress").style.width=Math.min(100,(state.dailyDate===today()?state.dailyXP||0:0)/20*100)+"%";$("#accuracy").textContent=state.attempts?Math.round(state.correct/state.attempts*100)+"%":"—";const eh=$("#examHistory");if(eh)eh.innerHTML=(state.examHistory||[]).length?state.examHistory.map(e=>`<div class="activity-item n5-mock-history-item"><div class="n5-mock-history-summary"><span>${e.date} · ${e.examType==="diagnostic"?(currentLang()==="ru"?"Контрольная тренировка N5":currentLang()==="en"?"N5 readiness check":"N5 実力チェック"):e.examType==="nat"?"NAT-TEST 5Q":"JLPT N5"} · ${window.n5QuestMock?.labels(currentLang()).variant||"Вариант"} ${Number(e.variant)||1} · ${e.score}/${e.total}</span><b>${e.pct}%</b></div>${window.n5QuestMock?.historyHtml(e,currentLang())||""}</div>`).join(""):questText("noExams");$("#activityList").innerHTML=(state.activity||[]).length?state.activity.map(a=>`<div class="activity-item"><span>${a.action} · ${a.date}</span><b>+${a.xp} XP</b></div>`).join(""):questText("noActivity");const learnerRank=window.n5QuestLevel?.get(state.xp,currentLang());$("#sideLevel").textContent=learnerRank?"N5 · "+learnerRank.label:"N5";$("#homeLevel").textContent=$("#sideLevel").textContent;window.n5QuestProfile?.render()}
 function resetProgress(){if(confirm(questText("resetPrompt"))){localStorage.removeItem("n5quest");defaults();save();renderLessons();renderWeakTopics();renderReviewHome()}}
 
 
@@ -607,22 +607,27 @@ function listeningPracticeQuestions(){
  {audio:x.audio,topic:x.topic||""},{section:"listening"},x.explainI18n]);
 }
 function makeSkillQuestions(type){
- const sample=(items,count)=>shuffledQuizArray(items).slice(0,count);
- if(type==="reading")return sample(readingPracticeQuestions(),12);
- if(type==="listening")return sample(listeningPracticeQuestions(),12);
+ const sample=(items,count,skill)=>{
+   const randomized=shuffledQuizArray(items);
+   const prep=typeof window!=="undefined"?window.n5QuestExamPrep:null;
+   const seen=typeof state!=="undefined"?state.seenQuestions?.[skill]:[];
+   return prep?.pick(randomized,count,skill,seen).questions||randomized.slice(0,count);
+ };
+ if(type==="reading")return sample(readingPracticeQuestions(),12,"reading");
+ if(type==="listening")return sample(listeningPracticeQuestions(),12,"listening");
  if(type==="mixed"){
    const tagged=(items,section)=>items.map(q=>{
      const copy=[...q];copy[6]=copy[6]||{section};return copy;
    });
    return shuffledQuizArray([
-     ...sample(tagged(localizeQuizBank(questions.vocab,"vocab"),"vocab"),4),
-     ...sample(tagged(localizeQuizBank(questions.kanji,"kanji"),"kanji"),4),
-     ...sample(tagged(questions.grammar,"grammar"),4),
-     ...sample(readingPracticeQuestions(),4),
-     ...sample(listeningPracticeQuestions(),4)
+     ...sample(tagged(localizeQuizBank(questions.vocab,"vocab"),"vocab"),4,"vocab"),
+     ...sample(tagged(localizeQuizBank(questions.kanji,"kanji"),"kanji"),4,"kanji"),
+     ...sample(tagged(questions.grammar,"grammar"),4,"grammar"),
+     ...sample(readingPracticeQuestions(),4,"reading"),
+     ...sample(listeningPracticeQuestions(),4,"listening")
    ]);
  }
- return sample(questions[type]||questions.mixed,type==="kanji"?15:20);
+ return sample(questions[type]||questions.mixed,type==="kanji"?15:20,type);
 }
 function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q],mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(hint?.[1]||opt):currentLang()==='ja'?(hint?.[2]||k[0]):opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
 function startQuiz(type){
@@ -639,12 +644,13 @@ function startMockExam(type='jlpt',variant){
   grammar:questions.grammar,
   reading:readingPracticeQuestions(),
   listening:listeningPracticeQuestions()
- });
+ },state.seenQuestions||{});
  examSeconds=built.seconds;
  startCustomQuiz(built.questions,built.name+" · "+engine.labels(currentLang()).variant+" "+selected+" · "+built.total,null,"exam");
  quiz.exam=true;
  quiz.examType=type;
  quiz.examVariant=selected;
+ quiz.examNovelty=built.coverage||null;
  quiz.examStarted=Date.now();
  quiz.sectionStats={};
  quiz.wrong=[];
@@ -652,6 +658,28 @@ function startMockExam(type='jlpt',variant){
  renderQuestion();
  startExamClock();
 }
+function startDiagnosticN5(){
+ const prep=window.n5QuestExamPrep;
+ if(!prep)throw new Error("N5 preparation module is missing");
+ const built=prep.buildDiagnostic({
+  vocab:localizeQuizBank(questions.vocab,"vocab"),
+  kanji:localizeQuizBank(questions.kanji,"kanji"),
+  grammar:questions.grammar,
+  reading:readingPracticeQuestions(),
+  listening:listeningPracticeQuestions()
+ },state.seenQuestions||{});
+ const label=currentLang()==="ru"?"Контрольная тренировка N5":currentLang()==="en"?"N5 readiness check":"N5 実力チェック";
+ examSeconds=built.seconds;
+ startCustomQuiz(built.questions,label+" · "+built.total,null,"exam");
+ quiz.exam=true;
+ quiz.examType="diagnostic";
+ quiz.examVariant=1;
+ quiz.examNovelty=prep.coverage(built.questions,state.seenQuestions||{});
+ quiz.examStarted=Date.now();
+ quiz.sectionStats={};quiz.wrong=[];quiz.listenPlays={};
+ renderQuestion();startExamClock();
+}
+
 function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam){clearInterval(examTimer);return}examSeconds--;const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){clearInterval(examTimer);finishQuiz(true)}},1000)}
 function formatClock(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 let currentVoiceRate=.95;function setVoiceRate(v){currentVoiceRate=Number(v)||.95}function toggleListeningScript(){if(quiz?.exam&&!quiz.finished)return;const el=$("#listeningScript");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector(".script-toggle");if(b){b.textContent=el.hidden?stage4Text("listeningScript"):stage4Text("hideScript");b.setAttribute("aria-expanded",String(!el.hidden));}}
