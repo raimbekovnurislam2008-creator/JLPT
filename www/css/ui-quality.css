@@ -702,3 +702,23 @@ html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-st
 .n5-challenge-badge small{font-size:11px;color:var(--muted)}
 .n5-challenge-badge.locked span{filter:grayscale(1);opacity:.45}
 #n5ChallengeNote{font-size:12px;line-height:1.5;margin-top:14px}
+
+.n5-analytics-panel{padding:16px;margin:14px 0;min-width:0;scroll-margin-top:16px}
+.n5-analytics-range{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0}
+.n5-analytics-range select{min-height:44px;max-width:55%;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+#n5AnalyticsMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.n5-analytics-metric{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.n5-analytics-metric strong{font-size:22px}
+#n5AnalyticsCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0}
+#n5AnalyticsCalendar .n5-analytics-day{min-width:0;min-height:40px;padding:3px;border:1px solid var(--line);border-radius:8px;color:inherit;background:transparent;font-size:12px}
+.n5-analytics-day[data-intensity="unknown"]{opacity:.45;border-style:dashed!important}
+.n5-analytics-day[data-intensity="low"]{background:#f1d6e0!important;color:#63364c!important}
+.n5-analytics-day[data-intensity="medium"]{background:#dca4b9!important;color:#492236!important}
+.n5-analytics-day[data-intensity="high"]{background:#a65b79!important;color:#fff!important}
+.n5-analytics-day[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}
+.n5-analytics-skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:12px 0}
+.n5-analytics-skill progress{grid-column:1/-1;width:100%;height:8px;accent-color:#b66a83}
+.n5-analytics-bar{display:grid;grid-template-columns:50px minmax(0,1fr) 54px;gap:8px;align-items:center;margin:8px 0;font-size:12px}
+.n5-analytics-bar progress{width:100%;height:10px;accent-color:#b66a83}
+#n5AnalyticsPriority button{min-height:44px;white-space:normal}
+#n5AnalyticsNote,#n5AnalyticsLegend,#n5AnalyticsStart{font-size:12px;line-height:1.5}

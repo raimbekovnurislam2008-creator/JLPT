@@ -207,6 +207,7 @@
     const local = localData && typeof localData === "object" ? localData : {};
     const remote = cloudData && typeof cloudData === "object" ? cloudData : {};
     const merged = { ...local, ...remote };
+    if(local.studyAnalytics||remote.studyAnalytics)merged.studyAnalytics=window.n5QuestAnalytics?.merge(local.studyAnalytics,remote.studyAnalytics)||local.studyAnalytics||remote.studyAnalytics;
     if(local.challenges||remote.challenges)merged.challenges=window.n5QuestChallenges?.merge(local.challenges,remote.challenges)||local.challenges||remote.challenges;
     if(local.companion||remote.companion)merged.companion=window.n5QuestKitsune?.merge(local.companion,remote.companion)||((Number(local.companion?.updatedAt)||0)>=(Number(remote.companion?.updatedAt)||0)?local.companion:remote.companion);
     if(local.dialogueBest||remote.dialogueBest){

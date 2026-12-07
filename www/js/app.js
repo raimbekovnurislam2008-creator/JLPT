@@ -589,7 +589,7 @@ const miss={
  options:[...q[2]],correctIndex:q[3],date:today()
 };quiz.wrong.push(miss);
 // Repeating a mistake incorrectly again increases its real attempt count.
-state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ",false)}state.attempts=(state.attempts||0)+1;if(ok){state.correct=(state.correct||0)+1;if(typeof window!=="undefined"){const ch=window.n5QuestChallenges;if(ch)ch.record(state,"correct",ch.questionId(q,skill));}}save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
+state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ",false)}state.attempts=(state.attempts||0)+1;if(ok){state.correct=(state.correct||0)+1;if(typeof window!=="undefined"){const ch=window.n5QuestChallenges;if(ch)ch.record(state,"correct",ch.questionId(q,skill));}}if(typeof window!=="undefined")window.n5QuestAnalytics?.track(state,"answer",{skill,correct:ok});save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
 $("#nextQ").hidden=false}
 function advanceExamPhase(expired=false){
  const phase=quiz?.examPhases?.[quiz.examPhaseIndex];if(!phase||quiz.finished)return;
@@ -614,7 +614,7 @@ function finishQuiz(timedOut=false){
  }
  // Completion is persisted by save(), but the lesson map must also refresh.
  // Without this, the next lesson stays visually locked until a reload.
- if(lessonPassed){if(typeof window!=="undefined")window.n5QuestChallenges?.record(state,"lesson",String(quiz.lessonId));renderLessons();}
+ if(lessonPassed){if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"lesson",String(quiz.lessonId));window.n5QuestAnalytics?.track(state,"lesson");}renderLessons();}
  let analysis="";
  if(quiz.exam){
   const sections={};
@@ -865,7 +865,7 @@ function rateReview(rating){
  s.revealed=false;
  state.reviewCards[w.id]=window.n5QuestSRS.schedule(old,rating);
  s.completed++;s.earnedXP+=rating==="again"?1:2;
- if(typeof window!=="undefined")window.n5QuestChallenges?.record(state,"review",w.id);
+ if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"review",w.id);window.n5QuestAnalytics?.track(state,"review");}
  addXP(rating==="again"?1:2,"Повторение: "+w.jp);
  s.index++;
  if(s.index>=s.cards.length)finishReview();else renderReviewCard();
@@ -947,7 +947,7 @@ function markKanjiPracticed(){
  if(checkedWriting()&&writingStrokes.length!==writingReferences.length){writingFeedback(strokeText().incomplete);return;}
  const d=writingData(),old=state.kanjiWriteStats[d.char]||{};
  writingSaved=true;state.kanjiWriteStats[d.char]={...old,count:(old.count||0)+1,last:today()};
- if(typeof window!=="undefined")window.n5QuestChallenges?.record(state,"writing",d.char);
+ if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"writing",d.char);window.n5QuestAnalytics?.track(state,"writing");}
  addXP(3,"Kanji writing: "+d.char);
  writingFeedback(strokeText().saved+" · "+d.char+" ✓");$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");renderStrokeGuide();
 }
