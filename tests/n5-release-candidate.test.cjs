@@ -56,3 +56,15 @@ test("release candidate: every precached file exists and no duplicated asset ent
  assert.equal(new Set(entries).size,entries.length);
  for(const file of entries)assert.ok(fs.existsSync(path.join(root,file)),file);
 });
+
+test("native audio coverage is measured against actual production vocabulary and kanji readings",()=>{
+ const {ctx,run}=actualBanks();
+ for(const file of ["n5-word-audio-index","n5-word-audio"])vm.runInContext(read("js/"+file+".js"),ctx);
+ const a=ctx.window.n5QuestWordAudio,words=run("reviewWords()"),kanji=run("allKanjiForWriting");
+ const matched=words.filter(w=>a.readings(w.reading).some(r=>a.find(w.jp,r))||(!a.readings(w.reading).length&&a.find(w.jp))).length;
+ const readings=kanji.flatMap(k=>a.readings(k[1]).map(r=>({char:k[0],reading:r})));
+ const recorded=readings.filter(k=>a.find(k.char,k.reading)).length;
+ console.log("NATIVE_AUDIO_COVERAGE "+JSON.stringify({vocab:matched,vocabTotal:words.length,kanjiReadings:recorded,kanjiReadingsTotal:readings.length}));
+ assert.ok(matched>=300,"Native word coverage unexpectedly low");
+ assert.ok(recorded>0,"No exact kanji reading recordings");
+});

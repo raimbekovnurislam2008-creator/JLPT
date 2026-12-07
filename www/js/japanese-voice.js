@@ -177,7 +177,7 @@
  async function systemSpeakAndWait(text,speed=.95){
   if(native())return systemSpeak(text,speed);
   const engine=window.speechSynthesis;
-  if(!engine||typeof SpeechSynthesisUtterance==="undefined")return speak(text,speed);
+  if(!engine||typeof SpeechSynthesisUtterance==="undefined")return systemSpeak(text,speed);
   const voices=engine.getVoices(),japanese=voices.find(v=>/^ja(?:-|$)/i.test(v.lang));
   if(voices.length&&!japanese){showHelp(msg().browser);return false;}
   return new Promise(resolve=>{
