@@ -826,7 +826,7 @@ function reviewDeck(){
  for(const k of typeof extraKanji==="undefined"?[]:extraKanji){if(seen.has(k[0]))continue;seen.add(k[0]);kanji.push({id:window.n5QuestSRS.cardId("kanji",k[0]),jp:k[0],reading:k[1],ru:k[2],kind:"kanji"});}
  return [...words,...kanji];
 }
-function reviewQueue(mode=reviewMode){return window.n5QuestSRS.queue(reviewDeck(),state.reviewCards,mode,Date.now(),window.n5QuestIntensive?.newLimit(state)??10);}
+function reviewQueue(mode=reviewMode){return window.n5QuestSRS.queue(reviewDeck(),state.reviewCards,mode,Date.now(),window.n5QuestIntensive?.newLimit(state)??10,state.dictionaryPrefs);}
 function dueReviewWords(){return reviewQueue().cards;}
 function setReviewMode(mode){if(!["all","vocab","kanji"].includes(mode))return;reviewMode=mode;renderReviewHome();}
 const reviewCopy={
