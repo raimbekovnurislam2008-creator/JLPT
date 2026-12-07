@@ -542,7 +542,7 @@ function renderQuestion(){
  const progress=quiz.index/total*100;
  const passage=extra.passage?`<article class="reading-passage" lang="ja" style="white-space:pre-line">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
-   <button class="listen-btn" type="button">${questText("listen")}</button>
+   <button class="listen-btn" type="button">${questText("listen")}</button>${extra.humanAudio?`<small class="n5-human-audio-label">${currentLang()==="ru"?"Запись носителя":currentLang()==="en"?"Human recording":"人の録音"}</small>`:""}
    <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95" selected>0.95×</option><option value="1.08">1.08×</option></select></label>
    ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden></div>`}
@@ -680,7 +680,7 @@ function makeSkillQuestions(type){
    return prep?.pick(randomized,count,skill,seen).questions||randomized.slice(0,count);
  };
  if(type==="reading")return sample(readingPracticeQuestions(),12,"reading");
- if(type==="listening")return sample(listeningPracticeQuestions(),12,"listening");
+ if(type==="listening"){const human=window.n5QuestHumanAudio?.questions()||[];return sample(human.length>=12?human:listeningPracticeQuestions(),12,"listening");}
  if(type==="mixed"){
    const tagged=(items,section)=>items.map(q=>{
      const copy=[...q];copy[6]=copy[6]||{section};return copy;
@@ -777,11 +777,21 @@ function startDiagnosticN5(){
 function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam||quiz.finished){clearInterval(examTimer);return}examSeconds=quiz.examDeadline?window.n5QuestMock.remaining(quiz.examDeadline,Date.now()):Math.max(0,examSeconds-1);const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){if(quiz.examPhases)advanceExamPhase(true);else{clearInterval(examTimer);finishQuiz(true)}}},250)}
 function formatClock(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 let currentVoiceRate=.95;function setVoiceRate(v){currentVoiceRate=Number(v)||.95}function toggleListeningScript(){if(quiz?.exam&&!quiz.finished)return;const el=$("#listeningScript");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector(".script-toggle");if(b){b.textContent=el.hidden?stage4Text("listeningScript"):stage4Text("hideScript");b.setAttribute("aria-expanded",String(!el.hidden));}}
+let humanPlaybackRequest=0;
 function playQuestionAudio(){
- const text=quiz?.qs?.[quiz.index]?.[5]?.audio;
+ const extra=quiz?.qs?.[quiz.index]?.[5],text=extra?.audio;
  if(!text)return;
  const player=window.n5QuestListening;
- if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
+ if(extra.humanAudio&&window.n5QuestHumanAudio){
+  // A human-only exercise must never silently play a synthesized substitute.
+  const request=++humanPlaybackRequest,session=quiz,position=quiz.index;
+  const play=async()=>{
+   await window.n5QuestVoice?.stop?.();
+   if(request!==humanPlaybackRequest||quiz!==session||quiz.index!==position||quiz.finished)return;
+   const result=await window.n5QuestHumanAudio.play(extra.humanAudio,currentVoiceRate);
+   if(result===null&&request===humanPlaybackRequest&&quiz===session&&quiz.index===position&&!quiz.finished)notifyPlayer(currentLang()==="ru"?"Запись недоступна. Проверь обновление приложения.":currentLang()==="en"?"Recording unavailable. Check the app update.":"録音が利用できません。アプリの更新を確認してください。");
+  };void play();
+ }else if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
   void player.play(text,currentVoiceRate,({speaker,index,total,done})=>{
    const el=$("#n5DialogueSpeaker");if(!el)return;
    el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");

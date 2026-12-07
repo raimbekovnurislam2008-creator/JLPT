@@ -194,19 +194,28 @@
  }
  let voiceGeneration=0;
  async function stop(){
-  voiceGeneration++;window.n5QuestWordAudio?.stop();window.n5QuestKanaAudio?.stop();window.n5QuestNeuralAudio?.stop();
+  voiceGeneration++;window.n5QuestWordAudio?.stop();window.n5QuestKanaAudio?.stop();window.n5QuestNeuralAudio?.stop();window.n5QuestHumanAudio?.stop();
   window.speechSynthesis?.cancel();
   try{if(native()?.stop)await native().stop();}catch(error){console.warn("[N5 Quest] Stop TTS:",error);}
  }
  async function preferred(text,speed=.95,reading="",wait=false,speaker=""){
   const generation=++voiceGeneration,recordings=window.n5QuestWordAudio;
-  recordings?.stop();window.n5QuestKanaAudio?.stop();window.n5QuestNeuralAudio?.stop();
+  recordings?.stop();window.n5QuestKanaAudio?.stop();window.n5QuestNeuralAudio?.stop();window.n5QuestHumanAudio?.stop();
   const sha=recordings?.find(text,reading);
   if(sha){
    window.speechSynthesis?.cancel();
    try{if(native()?.stop)await native().stop();}catch{}
    if(generation!==voiceGeneration)return false;
    const result=await recordings.play(sha,speed);
+   if(result!==null)return result;
+   if(generation!==voiceGeneration)return false;
+  }
+  const human=window.n5QuestHumanAudio,humanClip=human?.find(text,reading);
+  if(humanClip){
+   window.speechSynthesis?.cancel();
+   try{if(native()?.stop)await native().stop();}catch{}
+   if(generation!==voiceGeneration)return false;
+   const result=await human.play(humanClip,speed);
    if(result!==null)return result;
    if(generation!==voiceGeneration)return false;
   }

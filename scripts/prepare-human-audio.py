@@ -92,6 +92,24 @@ def import_kanji(plan,words,examples,credits):
                 if e not in examples.setdefault(ch,[]): examples[ch].append(e)
     print("KANJI_ALIVE_WORDS",len(words),"EXAMPLE_KANJI",len(examples),flush=True)
     if len(words)<10: raise ValueError("Kanji alive import did not yield enough exact audio matches")
+def comprehension(script):
+    # Questions are authored for these exact, semantically constrained patterns.
+    rules=[
+        (r"^(水|お茶|コーヒー|牛乳)を飲みます。$","何を飲みますか。",["水","お茶","コーヒー","牛乳"]),
+        (r"^(パン|ご飯|りんご|魚)を食べます。$","何を食べますか。",["パン","ご飯","りんご","魚"]),
+        (r"^(?:毎朝|私は)?(六時|七時|八時)に起きます。$","何時に起きますか。",["六時","七時","八時","九時"]),
+        (r"^(?:私は)?(東京|大阪|日本)に住んでいます。$","どこに住んでいますか。",["東京","大阪","日本","京都"]),
+        (r"^(電車|バス|自転車|車)で行きます。$","何で行きますか。",["電車","バス","自転車","車"]),
+        (r"^(?:私は)?(犬|猫|魚|肉)が好きです。$","何が好きですか。",["犬","猫","魚","肉"]),
+        (r"^今日は(雨|雪|晴れ|曇り)です。$","今日の天気はどうですか。",["雨","雪","晴れ","曇り"]),
+        (r"^(駅|トイレ|銀行|郵便局)はどこですか。$","どこを探していますか。",["駅","トイレ","銀行","郵便局"])
+    ]
+    for pattern,question,options in rules:
+        m=re.fullmatch(pattern,script)
+        if m:
+            ans=m.group(1)
+            return question,[ans]+[v for v in options if v!=ans]
+    return None
 def import_sentences(plan,sentences,exercises,credits):
     groups=json.loads((ROOT/"data/native-listening-candidates.json").read_text("utf-8"))
     choices={}
@@ -131,7 +149,8 @@ def import_sentences(plan,sentences,exercises,credits):
             if script in choices:
                 topic,opts=choices[script]
                 if len(set(opts))==4:
-                    exercises.append({"id":"tatoeba-"+sid,"topic":topic,"audio":script,"options":opts,"sha":sha})
+                    question,answers=comprehension(script) or ("聞いた文を選んでください。",opts)
+                    exercises.append({"id":"tatoeba-"+sid,"topic":topic,"audio":script,"question":question,"options":answers,"sha":sha})
             break
     print("TATOEBA_SENTENCES",len(sentences),"NATIVE_EXERCISES",len(exercises),"SPEAKERS",len(speakers),flush=True)
     if len(exercises)<12 or len(speakers)<2:

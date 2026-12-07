@@ -14,8 +14,8 @@ function findWord(word,reading=""){
 }
 const findSentence=text=>sentences.get(norm(text))||null;
 const find=(text,reading="")=>findWord(text,reading)||(!reading?findSentence(text):null);
-function questions(){return (data.exercises||[]).filter(x=>valid(x.sha)&&findSentence(x.audio)===x.sha&&x.options?.length===4&&new Set(x.options).size===4&&x.options[0]===x.audio).map((x,i)=>[
- "聞いた文を選んでください。（"+String(i+1).padStart(2,"0")+"）",x.options[0],x.options,0,"Записанная фраза: "+x.audio,
+function questions(){return (data.exercises||[]).filter(x=>valid(x.sha)&&findSentence(x.audio)===x.sha&&x.options?.length===4&&new Set(x.options).size===4&&typeof x.question==="string").map((x,i)=>[
+ x.question+"（"+String(x.id).replace(/^tatoeba-/,"")+"）",x.options[0],x.options,0,"Записанная фраза: "+x.audio,
  {audio:x.audio,topic:x.topic,humanAudio:x.sha},{section:"listening",kind:"point"},{ru:"Записанная фраза: "+x.audio,en:"Recorded sentence: "+x.audio,ja:"録音："+x.audio}
  ]);}
 let active=null;
