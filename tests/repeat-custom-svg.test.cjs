@@ -10,7 +10,7 @@ test("supplied two-arrow repeat symbol replaces every review icon",()=>{
  const html=read("index.html");
  assert.equal((html.match(/src="assets\/iconly\/review\.svg"/g)||[]).length,2,"desktop and mobile use the new asset");
  const sw=read("sw.js");
- assert.match(sw,/const CACHE = "n5quest-v47"/);
+ assert.match(sw,/const CACHE = "n5quest-v48"/);
  for(const asset of ["assets/iconly/review.svg","assets/icons/review.svg","assets/buttons/review.svg","assets/buttons/start-review.svg"])
   assert.ok(sw.includes('"./'+asset+'"'),"precache "+asset);
 });

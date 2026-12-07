@@ -112,7 +112,7 @@ test("new design has independent readable surfaces in dark and light themes",()=
 });
 test("profile styles load after the Figma system and are precached offline",()=>{
  assert.ok(html.indexOf('href="css/profile-studio.css"')>html.indexOf('href="css/figma-icon-system.css"'));
- assert.match(sw,/const CACHE = "n5quest-v47"/);
+ assert.match(sw,/const CACHE = "n5quest-v48"/);
  assert.ok(sw.includes('"./css/profile-studio.css"'));
  assert.ok(section.includes('assets/iconly/profile.svg'));
  assert.ok(section.includes('assets/iconly/progress.svg'));
