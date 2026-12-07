@@ -21,3 +21,32 @@ test("all five original vector assets are packaged offline; UI and merge are wir
  for(const id of ["n5KitsunePanel","n5KitsuneHomeArt","n5KitsuneOpen","n5KitsuneChoices"])assert.equal((html.match(new RegExp('id="'+id+'"',"g"))||[]).length,1);
  assert.ok(sw.includes('"./js/n5-kitsune.js"'));assert.ok(sw.includes('"./js/n5-kitsune-ui.js"'));assert.match(cloud,/merged.companion/);
 });
+
+test("old companion preferences migrate without losing accessory or timestamp",()=>{
+ const p=api.normalize({accessory:"bell",updatedAt:7});
+ assert.equal(p.accessory,"bell");assert.equal(p.updatedAt,7);assert.equal(p.name,"");assert.equal(p.palette,"sakura");assert.equal(p.habitat,"garden");
+});
+test("custom look is free, validates unlocks and persists through existing merge",()=>{
+ const p={xp:500,streak:8,done:[1],companion:{accessory:"ribbon",updatedAt:10}};
+ assert.equal(api.customize(p,{name:"  雪  ",palette:"snow",habitat:"fuji",accessory:"bell"},11),true);
+ assert.equal(p.companion.name,"雪");assert.equal(p.companion.palette,"snow");assert.equal(p.companion.habitat,"fuji");
+ assert.equal(p.companion.accessory,"bell");assert.equal(p.xp,500);assert.equal(p.streak,8);
+ const before=JSON.stringify(p);
+ assert.equal(api.customize(p,{accessory:"halo",name:"not saved"},12),false);assert.equal(JSON.stringify(p),before);
+ assert.equal(api.select(p,"ribbon",13),true);assert.equal(p.companion.name,"雪");assert.equal(p.companion.habitat,"fuji");
+ assert.equal(api.merge({accessory:"plain",updatedAt:1},p.companion).palette,"snow");
+ assert.equal(api.normalize({palette:"../../bad",habitat:"bad",name:"x".repeat(30)}).name.length,24);
+ assert.equal(api.normalize({palette:"../../bad",habitat:"bad"}).palette,"sakura");
+ assert.equal(api.customize(p,{accessory:"plain",name:"",palette:"sakura",habitat:"garden"},14),true);
+ assert.equal(p.xp,500);assert.equal(p.companion.name,"");
+});
+test("dedicated companion room is reachable from home and profile, with offline styling and Android back",()=>{
+ const html=read("index.html"),ui=read("js/n5-kitsune-ui.js"),app=read("js/app.js"),sw=read("sw.js"),bridge=read("js/android-bridge.js");
+ for(const id of ["page-kitsune","kitsuneRoomName","kitsuneRoomSave","kitsuneRoomReset","kitsuneRoomArt","n5KitsuneProfileOpen","kitsunePaletteChoices","kitsuneHabitatChoices"]){
+  assert.equal((html.match(new RegExp('id="'+id+'"',"g"))||[]).length,1,id);
+ }
+ assert.ok(html.includes('css/kitsune-room.css'));assert.ok(sw.includes('"./css/kitsune-room.css"'));
+ assert.match(ui,/open\("home"\)/);assert.match(ui,/open\("profile"\)/);assert.match(ui,/api\.customize\(state,draft\)/);
+ assert.match(app,/kitsune:"profile"/);assert.match(bridge,/page === "kitsune"/);
+ assert.match(read("css/kitsune-room.css"),/prefers-reduced-motion/);
+});
