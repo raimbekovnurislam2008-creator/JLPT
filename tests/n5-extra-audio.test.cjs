@@ -80,3 +80,20 @@ test("TUFS exact matching handles spelling variants but rejects unrelated homoph
  if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
  assert.equal(p.status,0,p.stderr||String(p.error||""));
 });
+
+test("Tatoeba fallback rejects mismatched transcripts, non-native speakers and restricted licenses",()=>{
+ const child=require("node:child_process");
+ const py=process.platform==="win32"?"python":"python3";
+ const script=[
+ 'import runpy',
+ 'm=runpy.run_path("scripts/prepare-extra-audio.py")',
+ 'native=[["jpn","5","native"],["jpn","3","learner"]]',
+ 'sentences=[["1","jpn","水を飲みます。","author"],["2","jpn","水を飲みますか。","author"]]',
+ 'audio=[["1","10","native","CC BY 4.0","credit"],["1","11","learner","CC BY 4.0",""],["1","12","native","CC BY-NC 4.0",""],["2","13","native","CC BY 4.0",""],["1","14","native","",""]]',
+ 'r=m["tatoeba_candidates"]({"水を飲みます。"},native,sentences,audio)',
+ 'assert list(r)==["水を飲みます。"] and [x[1] for x in r["水を飲みます。"]]==["10"]'
+ ].join("\n");
+ const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
+ if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
+ assert.equal(p.status,0,p.stderr||String(p.error||""));
+});
