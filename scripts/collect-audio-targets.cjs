@@ -20,7 +20,7 @@ function actualBanks(){
 const {ctx,run}=actualBanks();
 for(const file of ["n5-word-audio-index","n5-word-audio"])vm.runInContext(read("js/"+file+".js"),ctx);
 const readings=ctx.window.n5QuestWordAudio.readings;
-const vocab=Array.from(run("reviewWords()"),w=>({word:w.jp,raw:String(w.reading??""),readings:Array.from(readings(w.reading))}));
+const vocab=Array.from(run("reviewWords()"),w=>{const exact=Array.from(readings(w.reading));const kanaOnly=/^[ぁ-ゖァ-ヶー]+$/u.test(w.jp);return {word:w.jp,raw:String(w.reading??""),readings:exact.length?exact:(kanaOnly?Array.from(readings(w.jp)):[]),readingFromSpelling:!exact.length&&kanaOnly};});
 const kanji=Array.from(run("allKanjiForWriting"),k=>({word:k[0],raw:String(k[1]??""),readings:Array.from(readings(k[1]))}));
 const listening=Array.from(run("listeningPracticeQuestions()"),q=>q[5]?.audio).filter(Boolean);
 process.stdout.write(JSON.stringify({vocab,kanji,listening}));
