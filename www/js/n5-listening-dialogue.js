@@ -21,7 +21,7 @@ function turns(script){
  else out.push({speaker:"",text:raw});
  return out;
 }
-function spokenText(script){return turns(script).map(t=>t.text).join(" ").trim();}
+function spokenText(script){return turns(script).map(t=>t.text).join("").trim();}
 function hasRoles(script){return turns(script).some(t=>!!t.speaker);}
 function stop(){generation++;}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}

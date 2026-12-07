@@ -34,7 +34,7 @@ test("speaker turns preserve all spoken text and escape dialogue markup",()=>{
  assert.equal(turns.length,3);
  assert.deepEqual(turns.map(t=>t.speaker),["女","男","女"]);
  assert.equal(turns.map(t=>t.text).join(""),"おはようございます。今日は何時に会いますか。九時です。");
- assert.equal(d.spokenText(original),"おはようございます。 今日は何時に会いますか。 九時です。");
+ assert.equal(d.spokenText(original),"おはようございます。今日は何時に会いますか。九時です。");
  assert.equal(d.hasRoles(original),true);
  assert.equal(d.hasRoles("わたしは学生です。"),false);
  assert.equal(d.turns("何時ですか。").length,1);
@@ -52,7 +52,7 @@ test("dialogue playback waits for each previous speaker and can cancel future tu
  assert.equal(calls[0].text,"はい。");
  assert.equal(callback[0].total,3);
  resolvers.shift()(true);
- await Promise.resolve();await Promise.resolve();await Promise.resolve();
+ await new Promise(resolve=>setImmediate(resolve));
  assert.equal(calls.length,2);
  assert.equal(calls[1].text,"わかりました。");
  d.stop();
