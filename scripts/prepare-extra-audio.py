@@ -2,13 +2,13 @@
 import csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "www/assets/recorded"
 INDEX = ROOT / "www/js/n5-recorded-index.js"
 BASE = "https://downloads.tatoeba.org/exports/"
-HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp"}
+HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp", "api.github.com"}
 LICENSES = {}
 for version in ("2.0", "2.5", "3.0", "4.0"):
     for kind in ("by", "by-sa"):
@@ -215,6 +215,7 @@ def tufs_vocab_candidates(rows, wanted):
 def tufs_vocab(words, existing, index):
     wanted={(w,r) for w,rs in words.items() for r in rs}-existing
     data=fetch(TV_TSV,128*1024*1024)
+    csv.field_size_limit(2*1024*1024)
     candidates=tufs_vocab_candidates(csv.DictReader(io.StringIO(data.decode("utf-8-sig")),delimiter="\t",quoting=csv.QUOTE_NONE),wanted)
     print("TUFS exact word candidates:",len(candidates),flush=True)
     records=[]
@@ -235,6 +236,40 @@ def tufs_vocab(words, existing, index):
             records.append({"source":"TUFS basic vocabulary","word":word,"reading":reading,"sourceId":wid,"sourceUrl":url,"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://malindo.aa-ken.jp/TUFSOpenLgResources.html","file":filename,"sha256":sha,"size":len(audio)})
             break
     return records,{"ref":TV_REF,"tsvSHA256":digest(data),"candidatePairs":len(candidates)}
+
+
+# The original beta lock includes only a subset of the upstream collection.
+# Search the complete pinned tree against the production curriculum, and
+# validate the original Git blob ID before including any additional audio.
+TF_REF="9725e0e7d628ab616e8b14e126d3daa33eba8d36"
+TF_REPO="tofugu/japanese-vocabulary-pronunciation-audio"
+def tofugu_extra(words,existing,index):
+    wanted={(w,r) for w,rs in words.items() for r in rs}-existing
+    raw=fetch("https://api.github.com/repos/"+TF_REPO+"/git/trees/"+TF_REF+"?recursive=1",16*1024*1024)
+    tree=json.loads(raw)
+    if tree.get("truncated") or not isinstance(tree.get("tree"),list):
+        raise RuntimeError("Incomplete Tofugu source tree")
+    choices={}
+    for e in tree["tree"]:
+        if e.get("type")!="blob" or not isinstance(e.get("size"),int) or not 100<=e["size"]<=500000:
+            continue
+        m=re.fullmatch(r"lib/mp3/([^/]+?)【([^】]+)】\.mp3",e.get("path",""))
+        if not m or not re.fullmatch(r"[0-9a-f]{40}",e.get("sha","")):
+            continue
+        word,reading=norm(m[1]),kana(m[2])
+        if (word,reading) in wanted:
+            choices.setdefault((word,reading),e)
+    records=[]
+    for (word,reading),e in sorted(choices.items()):
+        url="https://raw.githubusercontent.com/"+TF_REPO+"/"+TF_REF+"/"+"/".join(quote(x,safe="") for x in e["path"].split("/"))
+        audio=fetch(url,500000)
+        if len(audio)!=e["size"] or hashlib.sha1(b"blob "+str(len(audio)).encode()+b"\0"+audio).hexdigest()!=e["sha"]:
+            raise RuntimeError("Tofugu blob verification failed "+e["path"])
+        sha=digest(audio);filename=sha+".mp3"
+        (OUT/filename).write_bytes(audio)
+        index["pairs"][word+"|"+reading]=filename
+        records.append({"source":"Tofugu and WaniKani","word":word,"reading":reading,"sourceFile":e["path"],"gitBlobSHA1":e["sha"],"license":"https://creativecommons.org/licenses/by-sa/4.0/","attributionUrl":"https://github.com/"+TF_REPO+"/tree/"+TF_REF,"file":filename,"sha256":sha,"size":len(audio)})
+    return records,{"ref":TF_REF,"treeSHA256":digest(raw),"candidatePairs":len(choices)}
 
 def production_coverage(banks,existing,index):
     exact=set(existing)|{tuple(k.split("|",1)) for k in index["pairs"]}
@@ -266,18 +301,21 @@ def main():
     sentence_records,tufs=tufs_import(targets,tasks,index)
     word_records,ka=kanji_alive(words,existing,index)
     first_covered=existing|{(r['word'],r['reading']) for r in word_records}
+    tofugu,tf=tofugu_extra(words,first_covered,index)
+    word_records.extend(tofugu)
+    first_covered.update((r['word'],r['reading']) for r in tofugu)
     additional,tv=tufs_vocab(words,first_covered,index)
     word_records.extend(additional)
     actual=set((w,r) for w,rs in words.items() for r in rs)
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
-    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records,
+              "tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
     print("Expanded offline audio coverage:",json.dumps(coverage),flush=True)
     if coverage["newListeningTasks"]<19:
         raise RuntimeError("Expected at least 19 verified listening exercises")
