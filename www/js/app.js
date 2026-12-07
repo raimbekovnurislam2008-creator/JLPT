@@ -544,7 +544,14 @@ function answer(i){if(!quiz||quiz.finished||quiz.answered)return;if(quiz.exam&&q
   if(j===q[3]||j===i)b.insertAdjacentText("beforeend",j===q[3]?" ✓":" ×");
  }
  b.disabled=true;
-});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;if(typeof window!=="undefined")window.n5QuestExamPrep?.record(q,state,skill);if(!ok){const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
+});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;const wasNew=typeof window!=="undefined"?window.n5QuestExamPrep?.record(q,state,skill):undefined;
+ if(quiz.exam&&typeof wasNew==="boolean"){
+  quiz.examEvidence=quiz.examEvidence||{};
+  const evidence=quiz.examEvidence[skill]||(quiz.examEvidence[skill]={answered:0,correct:0,fresh:0,freshCorrect:0});
+  evidence.answered++;if(ok)evidence.correct++;
+  if(wasNew){evidence.fresh++;if(ok)evidence.freshCorrect++;}
+ }
+ if(!ok){const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
 const miss={
  question:q[0],answer:q[1],section:skill,
  topic:window.n5QuestTopics?.classify({topic:q[5]?.topic,section:skill,question:q[0],audio:q[5]?.audio,passage:q[5]?.passage})||"",
@@ -593,12 +600,13 @@ function finishQuiz(timedOut=false){
   const record={
    date:today(),examType:quiz.examType||"jlpt",variant:quiz.examVariant||1,
    title:quiz.title,score:quiz.score,total:quiz.qs.length,pct,sections,coverage:quiz.examNovelty||null,
+   evidence:quiz.examEvidence||null,completedAt:Date.now(),
    wrong:(quiz.wrong||[]).slice(0,80),
    duration:Math.round((Date.now()-(quiz.examStarted||Date.now()))/1000),
    timedOut:Boolean(timedOut||quiz.phaseTimedOut)
   };
   state.examHistory.unshift(record);
-  state.examHistory=state.examHistory.slice(0,10);
+  state.examHistory=state.examHistory.slice(0,30);
   // Individual misses were already saved by answer(); never duplicate them here.
   const wrongHtml=record.wrong.length
    ?'<div class="exam-mistakes"><h3>'+stage4Text("reviewMistakes")+'</h3>'+
@@ -683,6 +691,7 @@ function startMockExam(type='jlpt',variant){
  quiz.examDeadline=Date.now()+built.phases[0].seconds*1000;
  examSeconds=built.phases[0].seconds;
  quiz.examNovelty=built.coverage||null;
+ quiz.examEvidence={};
  quiz.examStarted=Date.now();
  quiz.sectionStats={};
  quiz.wrong=[];
@@ -708,6 +717,7 @@ function startDiagnosticN5(){
  quiz.examDeadline=Date.now()+built.seconds*1000;
  quiz.examVariant=1;
  quiz.examNovelty=prep.coverage(built.questions,state.seenQuestions||{});
+ quiz.examEvidence={};
  quiz.examStarted=Date.now();
  quiz.sectionStats={};quiz.wrong=[];quiz.listenPlays={};
  renderQuestion();startExamClock();
