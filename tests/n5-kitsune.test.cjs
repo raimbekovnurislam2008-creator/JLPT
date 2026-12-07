@@ -50,3 +50,19 @@ test("dedicated companion room is reachable from home and profile, with offline 
  assert.match(app,/kitsune:"profile"/);assert.match(bridge,/page === "kitsune"/);
  assert.match(read("css/kitsune-room.css"),/prefers-reduced-motion/);
 });
+
+test("every companion outfit uses the approved transparent chibi base image offline",()=>{
+ const base=fs.readFileSync(path.join(root,"assets/kitsune/chibi-base.webp"));
+ const crypto=require("node:crypto");
+ assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+base.length+"\0")).update(base).digest("hex"),"09c30d2d1a8d7cecd3061df11e32d733cc232013");
+ assert.equal(base.toString("ascii",0,4),"RIFF");
+ assert.equal(base.toString("ascii",8,12),"WEBP");
+ for(const c of api.cosmetics){
+  const svg=read("assets/kitsune/"+c.id+".svg");
+  const payload=svg.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)"/)?.[1];
+  assert.ok(payload,c.id);
+  assert.deepEqual(Buffer.from(payload,"base64"),base,c.id);
+  assert.doesNotMatch(svg,/(?:xlink:href|href)="https?:\/\//);
+ }
+ assert.ok(read("sw.js").includes('"./assets/kitsune/chibi-base.webp"'));
+});
