@@ -49,7 +49,7 @@ function render(){
   if(!correct)feedback.append(el("small",t.repair));
   host.append(feedback,btn(t.audio,()=>speak(current.correct)),btn(t.next,()=>{
    if(!api.next(session))return;hint=false;
-   if(session.index===session.items.length&&typeof state!=="undefined"&&api.record(state,session))save();
+   if(session.index===session.items.length&&typeof state!=="undefined"&&api.record(state,session)){window.n5QuestChallenges?.record(state,"dialogue",session.id);save();}
    render();
   },"primary"));
  }

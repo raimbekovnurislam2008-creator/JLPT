@@ -56,6 +56,7 @@
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
       <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
+      <section class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
           <article class="quest-overview-card quest-mastery">
@@ -226,7 +227,8 @@
         <p id="n5ReadinessSummary" aria-live="polite"></p>
         <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
       </section>
-      <section id="n5Intensive" class="card n5-prep-dashboard n5-intensive" aria-labelledby="n5IntensiveTitle">
+      <section class="card n5-challenge-panel" id="n5ChallengePanel" aria-labelledby="n5ChallengeTitle"><h3 id="n5ChallengeTitle">Ежедневные задания</h3><div id="n5ChallengeDaily"></div><p id="n5ChallengeDailyDone" role="status"></p><h4 id="n5ChallengeWeekTitle">Испытание недели</h4><small id="n5ChallengeWeekRange"></small><div id="n5ChallengeWeekly"></div><p id="n5ChallengeWeeklyDone" role="status"></p><h4 id="n5ChallengeCollection">Коллекция достижений</h4><div id="n5ChallengeBadges"></div><p id="n5ChallengeNote" class="muted"></p></section>
+<section id="n5Intensive" class="card n5-prep-dashboard n5-intensive" aria-labelledby="n5IntensiveTitle">
 <h3 id="n5IntensiveTitle">Интенсивная подготовка</h3><p id="n5IntensiveIntro"></p>
 <form id="n5IntensiveForm" class="n5-intensive-form">
 <label><span id="n5IntensiveTypeLabel">Экзамен</span><select id="n5IntensiveType"><option value="nat">NAT-TEST 5Q</option><option value="jlpt">JLPT N5</option></select></label>
@@ -440,5 +442,7 @@
 <script src="js/n5-conversation-ui.js"></script>
 <script src="js/n5-kitsune.js"></script>
 <script src="js/n5-kitsune-ui.js"></script>
+<script src="js/n5-challenges.js"></script>
+<script src="js/n5-challenges-ui.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
 </body></html>
