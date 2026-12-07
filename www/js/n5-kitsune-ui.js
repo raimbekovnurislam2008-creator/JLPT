@@ -6,34 +6,76 @@ ru:{name:"Кицунэ",title:"Твой спутник",level:"Уровень д
 en:{name:"Kitsune",title:"Your companion",level:"Friendship level",look:"Accessories",open:"Meet your companion",next:"Until next level",max:"All friendship levels unlocked",locked:"Unlocks at level",active:"Selected",welcome:"こんにちは！ Let's study when you're ready.",encourage:"いいね！ Great start. Keep going at your own pace.",celebrate:"おめでとう！ Today's goal is complete!",note:"Friendship grows with your learning XP. Accessories are free."},
 ja:{name:"キツネ",title:"学習の仲間",level:"なかよしレベル",look:"アクセサリー",open:"仲間を見る",next:"次のレベルまで",max:"すべてのレベルが解放されました",locked:"解放レベル",active:"選択中",welcome:"こんにちは！ 準備ができたら勉強しよう。",encourage:"いいね！ 自分のペースで続けよう。",celebrate:"おめでとう！ 今日の目標達成！",note:"学習XPでなかよしレベルが上がります。アクセサリーは無料です。"}
 };
+
+const roomCopy={
+ ru:{title:"Комната кицунэ",intro:"Твой маленький японский хранитель. Сделай его по-настоящему своим.",custom:"Создай свой образ",name:"Имя спутника",palette:"Цветовая палитра",habitat:"Фон комнаты",save:"Сохранить образ",reset:"Сбросить образ",back:"← Назад",open:"Настроить кицунэ",saved:"Образ сохранён!",failed:"Не удалось сохранить. Попробуй ещё раз.",unchanged:"Образ уже сохранён.",palettes:["Сакура","Золотой","Лунный","Снежный"],habitats:["Сад сакуры","Ворота тории","Лунная ночь","Гора Фудзи"]},
+ en:{title:"Kitsune room",intro:"Make your little Japanese guardian truly yours.",custom:"Create your look",name:"Companion name",palette:"Color palette",habitat:"Room background",save:"Save look",reset:"Reset look",back:"← Back",open:"Customize kitsune",saved:"Look saved!",failed:"Could not save. Try again.",unchanged:"Already saved.",palettes:["Sakura","Golden","Moonlight","Snow"],habitats:["Sakura garden","Torii gate","Moonlit night","Mount Fuji"]},
+ ja:{title:"狐の部屋",intro:"小さな守り狐を自分だけの姿に。",custom:"着せ替え",name:"仲間の名前",palette:"カラーパレット",habitat:"部屋の背景",save:"保存する",reset:"初期状態に戻す",back:"← 戻る",open:"狐をカスタマイズ",saved:"保存しました！",failed:"保存できませんでした。もう一度お試しください。",unchanged:"保存済みです。",palettes:["桜","金色","月光","雪"],habitats:["桜の庭","鳥居","月夜","富士山"]}
+};
 const q=id=>document.getElementById(id),language=()=>document.querySelector("#language")?.value||"ru";
-let last="";
+const words=()=>roomCopy[language()]||roomCopy.ru;
+let last="",draft=null,returnPage="home";
 function text(id,value){const el=q(id);if(el)el.textContent=value;}
+function day(){return typeof today==="function"?today():new Date().toISOString().slice(0,10);}
+function art(id,p,mood){const img=q(id);if(!img)return;img.src="assets/kitsune/"+p.accessory+".svg";img.dataset.palette=p.palette;img.dataset.mood=mood;}
+function current(){const p=api.normalize(state.companion),s=api.status(state,day());return {...p,accessory:s.active};}
+function option(host,id,label,selected,locked,action,kind){
+ if(!host)return;const b=document.createElement("button"),detail=document.createElement("small");
+ b.type="button";b.className="kitsune-room-option";b.disabled=Boolean(locked);b.setAttribute("aria-pressed",String(selected));
+ if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ else {const swatch=document.createElement("span");swatch.className="kitsune-swatch";swatch.dataset[kind]=id;swatch.setAttribute("aria-hidden","true");b.append(swatch);}
+ const title=document.createElement("span");title.textContent=label;b.append(title);
+ if(locked){detail.textContent=locked;b.append(detail);}
+ b.addEventListener("click",action);host.append(b);
+}
+function preview(){
+ if(!draft)return;const t=copy[language()]||copy.ru,r=words(),s=api.status(state,day());
+ art("kitsuneRoomArt",draft,s.mood);q("kitsuneRoomScene").dataset.habitat=draft.habitat;
+ text("kitsunePreviewName",draft.name.trim()||t.name);text("kitsunePreviewMood",t[s.mood]);text("kitsunePreviewLevel",t.level+" "+s.level);
+ text("kitsuneSceneTag",r.habitats[api.habitats.indexOf(draft.habitat)]);q("kitsuneRoomProgress").value=s.percent;text("kitsuneRoomNext",s.next?t.next+": "+s.remaining+" XP":t.max);
+}
+function controls(){
+ if(!draft)return;const lang=language(),t=copy[lang]||copy.ru,r=words(),s=api.status(state,day());
+ for(const [id,value] of Object.entries({kitsuneRoomTitle:r.title,kitsuneRoomIntro:r.intro,kitsuneCustomizeTitle:r.custom,kitsuneNameLabel:r.name,kitsunePaletteTitle:r.palette,kitsuneHabitatTitle:r.habitat,kitsuneRoomSave:r.save,kitsuneRoomReset:r.reset,kitsuneRoomBack:r.back,n5KitsuneAccessories:t.look,n5KitsuneNote:t.note}))text(id,value);
+ q("kitsuneRoomName").placeholder=t.name;
+ for(const [kind,ids,labels,hostId] of [["palette",api.palettes,r.palettes,"kitsunePaletteChoices"],["habitat",api.habitats,r.habitats,"kitsuneHabitatChoices"]]){
+  const host=q(hostId);host.replaceChildren();ids.forEach((id,i)=>option(host,id,labels[i],draft[kind]===id,"",()=>{draft[kind]=id;controls();preview();text("kitsuneRoomFeedback","");},kind));
+ }
+ const host=q("n5KitsuneChoices");host.replaceChildren();
+ for(const c of api.cosmetics)option(host,c.id,c[lang]||c.ru,draft.accessory===c.id,c.level>s.level?t.locked+" "+c.level:"",()=>{draft.accessory=c.id;controls();preview();text("kitsuneRoomFeedback","");},"accessory");
+}
 function render(force=false){
  if(typeof state==="undefined"||!q("n5KitsunePanel"))return;
- const lang=language(),t=copy[lang]||copy.ru,day=typeof today==="function"?today():new Date().toISOString().slice(0,10),s=api.status(state,day);
- const key=JSON.stringify([lang,s.xp,s.active,s.mood]);if(!force&&last===key)return;last=key;
- text("n5KitsuneTitle",t.title);text("n5KitsuneName",t.name);text("n5KitsuneHomeName",t.name);text("n5KitsuneLevel",t.level+" "+s.level+" · "+s.current[lang]);text("n5KitsuneHomeLevel",t.level+" "+s.level);
- text("n5KitsuneMood",t[s.mood]);text("n5KitsuneHomeMood",t[s.mood]);text("n5KitsuneOpen",t.open);text("n5KitsuneAccessories",t.look);text("n5KitsuneNote",t.note);
+ const lang=language(),t=copy[lang]||copy.ru,r=words(),s=api.status(state,day()),p=current();
+ const key=JSON.stringify([lang,s.xp,p,s.mood]);if(!force&&last===key)return;last=key;
+ text("n5KitsuneTitle",t.title);text("n5KitsuneName",p.name||t.name);text("n5KitsuneHomeName",p.name||t.name);text("n5KitsuneLevel",t.level+" "+s.level+" · "+s.current[lang]);text("n5KitsuneHomeLevel",t.level+" "+s.level);
+ text("n5KitsuneMood",t[s.mood]);text("n5KitsuneHomeMood",t[s.mood]);text("n5KitsuneOpen",r.open);text("n5KitsuneProfileOpen",r.open);
  text("n5KitsuneNext",s.next?t.next+": "+s.remaining+" XP":t.max);
  const meter=q("n5KitsuneProgress");meter.value=s.percent;meter.setAttribute("aria-label",t.level+" "+s.level);
- for(const id of ["n5KitsuneArt","n5KitsuneHomeArt"]){const img=q(id);img.src="assets/kitsune/"+s.active+".svg";img.dataset.mood=s.mood;}
- const host=q("n5KitsuneChoices");host.replaceChildren();
- for(const c of api.cosmetics){
-  const unlocked=c.level<=s.level,b=document.createElement("button"),img=document.createElement("img"),label=document.createElement("span"),detail=document.createElement("small");
-  b.type="button";b.className="secondary n5-kitsune-option";b.disabled=!unlocked;b.setAttribute("aria-pressed",String(c.id===s.active));
-  img.src="assets/kitsune/"+c.id+".svg";img.alt="";img.width=64;img.height=64;img.loading="lazy";
-  label.textContent=c[lang];detail.textContent=!unlocked?t.locked+" "+c.level:c.id===s.active?t.active:"";
-  b.append(img,label,detail);b.addEventListener("click",()=>{if(api.select(state,c.id)){save();render(true);}});host.append(b);
- }
+ for(const id of ["n5KitsuneArt","n5KitsuneHomeArt"])art(id,p,s.mood);
+ if(draft&&q("page-kitsune")?.classList.contains("active")){controls();preview();}
+}
+function open(from="home"){
+ if(typeof state==="undefined")return;
+ returnPage=from==="profile"?"profile":"home";draft=current();q("kitsuneRoomName").value=draft.name;text("kitsuneRoomFeedback","");controls();preview();go("kitsune");
+}
+function close(){draft=null;go(returnPage);}
+function commit(){
+ if(!draft)return;const old=state.companion,changed=api.customize(state,draft);
+ if(!changed){text("kitsuneRoomFeedback",words().unchanged);return;}
+ if(save()===false){if(old===undefined)delete state.companion;else state.companion=old;render(true);text("kitsuneRoomFeedback",words().failed);return;}
+ draft=current();q("kitsuneRoomName").value=draft.name;render(true);text("kitsuneRoomFeedback",words().saved);
 }
 function init(){
- q("n5KitsuneOpen")?.addEventListener("click",()=>{go("profile");q("n5KitsunePanel")?.scrollIntoView({block:"start"});});
+ q("n5KitsuneOpen")?.addEventListener("click",()=>open("home"));q("n5KitsuneProfileOpen")?.addEventListener("click",()=>open("profile"));
+ q("kitsuneRoomBack")?.addEventListener("click",close);q("kitsuneRoomSave")?.addEventListener("click",commit);
+ q("kitsuneRoomName")?.addEventListener("input",()=>{if(draft){draft.name=q("kitsuneRoomName").value;preview();text("kitsuneRoomFeedback","");}});
+ q("kitsuneRoomReset")?.addEventListener("click",()=>{draft=api.normalize({});q("kitsuneRoomName").value="";controls();preview();text("kitsuneRoomFeedback","");});
  document.querySelector("#language")?.addEventListener("change",()=>render(true));
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});
  if(typeof window.renderStats==="function"){const original=window.renderStats;window.renderStats=function(...args){const result=original.apply(this,args);render();return result;};}
  window.addEventListener("pageshow",()=>render(true));render(true);
 }
-window.n5QuestKitsuneUI={render};
+window.n5QuestKitsuneUI={render,open,close,title:()=>words().title};
 if(typeof document!=="undefined")init();
 })();
