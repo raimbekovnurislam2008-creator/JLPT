@@ -15,3 +15,6 @@
 **/N5_ANDROID_KEYSTORE_BASE64.txt
 **/N5_ANDROID_STORE_PASSWORD.txt
 **/README-SECRET.txt
+
+# Build-generated, licensed offline speech assets
+/www/assets/neural-audio/*.mp3

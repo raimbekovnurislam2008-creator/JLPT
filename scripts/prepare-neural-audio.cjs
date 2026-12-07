@@ -4,8 +4,8 @@ const fs=require("node:fs/promises"),path=require("node:path"),os=require("node:
 const root=path.join(__dirname,"../www"),out=path.join(root,"assets/neural-audio"),origin="http://127.0.0.1:50021";
 async function request(p,body){const r=await fetch(origin+p,{method:"POST",headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error("VOICEVOX "+r.status+" "+p.split("?")[0]);return r;}
 async function main(){
- const plan=collect(),smoke=process.argv.includes("--smoke"),selected=smoke?plan.files.slice(0,2):plan.files;
- if(!plan.files.length||plan.files.length>5000)throw Error("Unexpected neural audio plan");
+ const plan=collect(),smoke=process.argv.includes("--smoke"),selected=smoke?[plan.files.find(x=>x.voice===2),plan.files.find(x=>x.voice===3&&x.text.length>10)].filter(Boolean):plan.files;
+ if(!plan.files.length||plan.files.length>5000||(smoke&&selected.length!==2))throw Error("Unexpected neural audio plan");
  const speakers=await (await fetch(origin+"/speakers",{signal:AbortSignal.timeout(20000)})).json();
  for(const [id,name] of [[2,"四国めたん"],[3,"ずんだもん"]])if(!speakers.some(s=>s.name===name&&s.styles.some(t=>t.id===id)))throw Error("Unexpected voice style "+id);
  await fs.mkdir(out,{recursive:true});const tmp=await fs.mkdtemp(path.join(os.tmpdir(),"n5-speech-"));
