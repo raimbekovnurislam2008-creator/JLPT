@@ -516,6 +516,24 @@ def reading_samples(banks,lock,records,lingua,index):
         index["readingSampleLabels"][key]=form
     return samples
 
+
+# Context examples are distinct from isolated readings: never use the full
+# compound as the isolated pronunciation or count it as exact coverage.
+COMPOUND_EXAMPLES=[["上","じょう","上手","じょうず"],["下","か","地下","ちか"],["中","ちゅう","中学校","ちゅうがっこう"],["今","こん","今週","こんしゅう"],["休","きゅう","休日","きゅうじつ"],["先","せん","先生","せんせい"],["入","にゅう","入学","にゅうがく"],["人","じん","日本人","にほんじん"],["前","ぜん","午前","ごぜん"],["力","りょく","体力","たいりょく"],["北","ほく","東北","とうほく"],["午","ご","午後","ごご"],["南","なん","南口","なんぐち"],["友","ゆう","友人","ゆうじん"],["口","こう","人口","じんこう"],["古","こ","中古","ちゅうこ"],["右","ゆう","左右","さゆう"],["国","こく","外国","がいこく"],["売","ばい","売店","ばいてん"],["外","がい","外国","がいこく"],["大","だい","大学","だいがく"],["女","じょ","女性","じょせい"],["子","し","女子","じょし"],["学","がく","学生","がくせい"],["安","あん","安心","あんしん"],["小","しょう","小学校","しょうがっこう"],["少","しょう","少年","しょうねん"],["山","さん","富士山","ふじさん"],["左","さ","左右","さゆう"],["年","ねん","来年","らいねん"],["店","てん","店員","てんいん"],["後","こう","後半","こうはん"],["後","ご","午後","ごご"],["手","しゅ","選手","せんしゅ"],["文","もん","文句","もんく"],["新","しん","新聞","しんぶん"],["旅","りょ","旅行","りょこう"],["日","にち","日曜日","にちようび"],["昼","ちゅう","昼食","ちゅうしょく"],["時","じ","時間","じかん"],["書","しょ","辞書","じしょ"],["月","げつ","月曜日","げつようび"],["朝","ちょう","朝食","ちょうしょく"],["木","もく","木曜日","もくようび"],["来","らい","来週","らいしゅう"],["東","とう","東京","とうきょう"],["校","こう","学校","がっこう"],["止","し","中止","ちゅうし"],["水","すい","水曜日","すいようび"],["火","か","火曜日","かようび"],["父","ふ","祖父","そふ"],["生","せい","先生","せんせい"],["男","だん","男性","だんせい"],["目","もく","目的","もくてき"],["空","くう","空港","くうこう"],["聞","ぶん","新聞","しんぶん"],["花","か","花瓶","かびん"],["行","こう","銀行","ぎんこう"],["西","さい","関西","かんさい"],["西","せい","西洋","せいよう"],["見","けん","意見","いけん"],["言","げん","言語","げんご"],["話","わ","電話","でんわ"],["語","ご","日本語","にほんご"],["読","どく","読書","どくしょ"],["足","そく","遠足","えんそく"],["車","しゃ","電車","でんしゃ"],["週","しゅう","今週","こんしゅう"],["長","ちょう","社長","しゃちょう"],["間","かん","時間","じかん"],["電","でん","電車","でんしゃ"],["食","しょく","食事","しょくじ"],["飲","いん","飲食","いんしょく"],["高","こう","高校","こうこう"],["魚","ぎょ","金魚","きんぎょ"],["黒","こく","黒板","こくばん"],["七","しち","七時","しちじ"],["九","く","九月","くがつ"],["体","たい","体力","たいりょく"],["分","ぶん","十分","じゅうぶん"],["土","ど","土曜日","どようび"],["多","た","多数","たすう"],["金","かね","お金","おかね"],["青","せい","青年","せいねん"],["耳","じ","耳鼻科","じびか"]]
+def compound_examples(banks,lock,records,index):
+    known={(r["word"],kana(r["reading"])):r for r in lock["records"]}
+    supplemental={(r["word"],r["reading"]):r for r in records if "word" in r and not r.get("readingSampleOnly")}
+    allowed={(k["word"],r) for k in banks["kanji"] for r in k["readings"]}
+    for char,reading,word,yomi in COMPOUND_EXAMPLES:
+        if (char,reading) not in allowed or char not in word or reading not in yomi:
+            continue
+        if (word,yomi) not in known and (word,yomi) not in supplemental:
+            continue
+        key=char+"|"+reading
+        index["compoundExampleLabels"][key]=word
+        index["compoundExampleReadings"][key]=yomi
+    print("Verified compound reading examples:",len(index["compoundExampleLabels"]),flush=True)
+
 def production_coverage(banks,existing,index):
     exact=set(existing)|{tuple(k.split("|",1)) for k in index["pairs"]}
     report={}
@@ -524,6 +542,7 @@ def production_coverage(banks,existing,index):
         missing=sorted(pairs-exact)
         unknown=[w for w in banks[category] if not w["readings"]]
         report[category]={"entries":len(banks[category]),"readingPairs":len(pairs),"coveredReadingPairs":len(pairs&exact),"missingReadingPairs":missing,"entriesWithoutKanaReading":unknown}
+    report["kanji"]["compoundExamples"]=len(index["compoundExampleLabels"])
     report["kanji"]["additionalReadingSamples"]=len(index["readingSamples"])
     report["kanji"]["coveredWithReadingSamples"]=report["kanji"]["coveredReadingPairs"]+len(index["readingSamples"])
     scripts=set(banks["listening"])
@@ -532,7 +551,7 @@ def production_coverage(banks,existing,index):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    index={"plain":{},"pairs":{},"sentences":{},"readingSamples":{},"readingSampleLabels":{}}
+    index={"plain":{},"pairs":{},"sentences":{},"readingSamples":{},"readingSampleLabels":{},"compoundExampleLabels":{},"compoundExampleReadings":{}}
     words,targets=get_targets()
     legacy_pairs={(w,r) for w,rs in words.items() for r in rs}
     banks=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/collect-audio-targets.cjs')],cwd=ROOT))
@@ -558,11 +577,12 @@ def main():
     ll_exact=[r for r in ll if not r.get("readingSampleOnly")]
     word_records.extend(ll_exact)
     sample_records=reading_samples(banks,lock,word_records,ll_samples,index)
+    compound_examples(banks,lock,word_records,index)
     actual=set((w,r) for w,rs in words.items() for r in rs)
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+              "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
     manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
