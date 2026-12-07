@@ -153,6 +153,7 @@
   <button class="primary" type="button" id="n5PrepPracticeStart" onclick="startDiagnosticN5()">Начать проверку</button>
 </section>
 
+<section class="card n5-prep-practice-tile"><div><h3>Exam mode · N5</h3><p>NAT-TEST / JLPT</p></div><button type="button" class="primary" id="n5IntensiveShortcut">Открыть план</button></section>
 <div class="practice-grid">
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
@@ -220,7 +221,16 @@
         <p id="n5ReadinessSummary" aria-live="polite"></p>
         <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
       </section>
-      <section id="n5PrepDashboard" class="card n5-prep-dashboard" aria-labelledby="n5PrepTitle">
+      <section id="n5Intensive" class="card n5-prep-dashboard n5-intensive" aria-labelledby="n5IntensiveTitle">
+<h3 id="n5IntensiveTitle">Интенсивная подготовка</h3><p id="n5IntensiveIntro"></p>
+<form id="n5IntensiveForm" class="n5-intensive-form">
+<label><span id="n5IntensiveTypeLabel">Экзамен</span><select id="n5IntensiveType"><option value="nat">NAT-TEST 5Q</option><option value="jlpt">JLPT N5</option></select></label>
+<label><span id="n5IntensiveDateLabel">Дата экзамена</span><input id="n5IntensiveDate" type="date" required></label>
+<label><span id="n5IntensiveMinutesLabel">Минут в день</span><select id="n5IntensiveMinutes"><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label>
+<label><span id="n5IntensiveLimitLabel">Новых карточек в день</span><select id="n5IntensiveLimit"><option value="0">0</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="40">40</option><option value="50">50</option></select></label>
+<button class="primary" type="submit" id="n5IntensiveSave">Сохранить план</button><button class="secondary" type="button" id="n5IntensiveOff">Отключить режим</button></form>
+<p id="n5IntensiveStatus" role="status"></p><strong id="n5IntensiveCountdown" aria-live="polite"></strong><p id="n5IntensivePriority"></p><h4 id="n5IntensiveTasksTitle">Задания на сегодня</h4><div id="n5IntensiveTasks"></div><p id="n5IntensiveNote" class="n5-prep-muted"></p></section>
+<section id="n5PrepDashboard" class="card n5-prep-dashboard" aria-labelledby="n5PrepTitle">
   <div class="n5-prep-heading"><div>
     <h3 id="n5PrepTitle">Контрольная подготовка N5</h3>
     <p id="n5PrepIntro">30 заданий: 6 слов, 6 кандзи, 6 грамматических, 6 на чтение и 6 на аудирование.</p>
@@ -414,5 +424,6 @@
 <script src="js/n5-mistake-review.js"></script>
 <script src="js/n5-topic-insights.js"></script>
 <script src="js/n5-prep-dashboard.js"></script>
+<script src="js/n5-intensive.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
 </body></html>

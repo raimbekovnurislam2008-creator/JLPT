@@ -233,6 +233,8 @@
     merged.visitDays=[...new Set([...localVisits,...remoteVisits].filter(realDay))].sort().slice(-5000);
     merged.visitTrackingStart=[local.visitTrackingStart,remote.visitTrackingStart,merged.visitDays[0]]
       .filter(realDay).sort()[0]||"";
+    // Latest saved exam-plan preferences win; preserve older clients without this field.
+    if(local.examPlan||remote.examPlan)merged.examPlan=window.n5QuestIntensive?.mergeSettings(local.examPlan,remote.examPlan)||((Number(local.examPlan?.updatedAt)||0)>=(Number(remote.examPlan?.updatedAt)||0)?local.examPlan:remote.examPlan);
     merged.reviewCards = { ...(local.reviewCards || {}), ...(remote.reviewCards || {}) };
     for (const key of Object.keys(local.reviewCards || {})) {
       const a = local.reviewCards[key], b = (remote.reviewCards || {})[key];

@@ -826,7 +826,7 @@ function reviewDeck(){
  for(const k of typeof extraKanji==="undefined"?[]:extraKanji){if(seen.has(k[0]))continue;seen.add(k[0]);kanji.push({id:window.n5QuestSRS.cardId("kanji",k[0]),jp:k[0],reading:k[1],ru:k[2],kind:"kanji"});}
  return [...words,...kanji];
 }
-function reviewQueue(mode=reviewMode){return window.n5QuestSRS.queue(reviewDeck(),state.reviewCards,mode);}
+function reviewQueue(mode=reviewMode){return window.n5QuestSRS.queue(reviewDeck(),state.reviewCards,mode,Date.now(),window.n5QuestIntensive?.newLimit(state)??10);}
 function dueReviewWords(){return reviewQueue().cards;}
 function setReviewMode(mode){if(!["all","vocab","kanji"].includes(mode))return;reviewMode=mode;renderReviewHome();}
 const reviewCopy={
@@ -843,7 +843,7 @@ function renderReviewHome(){
  const queue=reviewQueue(),due=queue.cards,stats=reviewOverviewStats(reviewMode),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru;
  const allQueue=reviewQueue("all");
  const mode=$("#reviewMode");if(mode){mode.value=reviewMode;mode.setAttribute("aria-label",sc.filter);for(const option of mode.options)option.textContent=sc[option.value];}
- for(const [id,value] of Object.entries({reviewMastered:queue.mastered,reviewForgotten:queue.forgotten,reviewIntroduced:queue.introduced+" / 10",reviewSrsLimit:sc.limit})){const el=$("#"+id);if(el)el.textContent=value;}
+ for(const [id,value] of Object.entries({reviewMastered:queue.mastered,reviewForgotten:queue.forgotten,reviewIntroduced:queue.introduced+" / "+(window.n5QuestIntensive?.newLimit(state)??10),reviewSrsLimit:sc.limit.replace("10",String(window.n5QuestIntensive?.newLimit(state)??10))})){const el=$("#"+id);if(el)el.textContent=value;}
  document.querySelectorAll("[data-srs-copy]").forEach(el=>el.textContent=sc[el.dataset.srsCopy]||"");
  for(const [id,value] of Object.entries({reviewDueBadge:allQueue.cards.length,homeReviewDue:allQueue.cards.length,reviewDue:due.length,reviewDueKnown:stats.due,reviewNew:stats.fresh,reviewScheduled:stats.scheduled,reviewVocabCount:stats.seen+" / "+stats.total})){const el=$("#"+id);if(el)el.textContent=value}
  const meter=$("#reviewVocabProgress");if(meter){meter.max=Math.max(1,stats.total);meter.value=stats.seen;meter.setAttribute("aria-label",copy.vocabProgress)}
