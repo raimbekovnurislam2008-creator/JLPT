@@ -166,6 +166,7 @@ if(window.n5QuestMockExtra){
 }
 /* Twenty original conversations, labelled by practice topic. */
 if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
+if(window.n5QuestNativeListening){listeningSets.push(...window.n5QuestNativeListening.listening);}
 
 if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);listeningSets.push(...gapCurriculum.listening);}
 if(window.n5QuestExamTypes){

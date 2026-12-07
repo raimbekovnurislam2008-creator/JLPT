@@ -1,0 +1,33 @@
+"use strict";
+const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
+const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),sha="a".repeat(64);
+test("extra recordings require exact written form and explicit reading; cancellation is safe",async()=>{
+ const window={n5QuestRecordedIndex:{plain:{"学校":sha+".mp3"},pairs:{"生|せい":sha+".mp3"},sentences:{"今日は雨です。":sha+".mp3"}}},clips=[];
+ class Audio{constructor(url){this.url=url;this.handlers={};clips.push(this);}addEventListener(k,f){this.handlers[k]=f;}play(){return Promise.resolve();}pause(){this.paused=true;}}
+ vm.runInNewContext(read("www/js/n5-recorded-audio.js"),{window,Audio,setTimeout,clearTimeout});const a=window.n5QuestRecordedAudio;
+ assert.equal(a.lookup("生"),null);assert.equal(a.lookup("生","セイ"),sha+".mp3");assert.equal(a.lookup("生","なま"),null);
+ const p=a.play("学校",.8);assert.equal(clips[0].playbackRate,.8);
+ const q=a.play("今日は雨です。");assert.equal(await p,"canceled");assert.equal(clips[0].paused,true);clips[1].handlers.ended();assert.equal(await q,"ended");
+});
+test("listening bank activates only tasks with exact recorded audio",()=>{
+ const window={n5QuestRecordedAudio:{lookup:()=>null}};
+ vm.runInNewContext(read("www/js/n5-native-listening.js"),{window});assert.equal(window.n5QuestNativeListening.listening.length,0);
+ window.n5QuestRecordedAudio.lookup=t=>t==="郵便局は駅のそばにあります。"?sha+".mp3":null;
+ vm.runInNewContext(read("www/js/n5-native-listening.js"),{window});const rows=window.n5QuestNativeListening.listening;
+ assert.equal(rows.length,1);assert.equal(rows[0].opts[rows[0].correct],"駅のそば");assert.equal(rows[0].recorded,true);
+});
+test("generated extra audio pack has complete local files and verifiable provenance",()=>{
+ const dir=path.join(root,"www/assets/recorded"),file=path.join(dir,"manifest.json");
+ if(!fs.existsSync(file)){assert.notEqual(process.env.N5_REQUIRE_EXTRA_AUDIO,"1","Build must include the additional audio pack");return;}
+ const manifest=JSON.parse(fs.readFileSync(file,"utf8")),window={};vm.runInNewContext(read("www/js/n5-recorded-index.js"),{window});
+ const records=new Map(manifest.records.map(r=>[r.file,r]));
+ for(const group of Object.values(window.n5QuestRecordedIndex))for(const name of Object.values(group))assert.ok(records.has(name),name);
+ for(const r of records.values()){
+  assert.match(r.file,/^[a-f0-9]{64}\.mp3$/);const b=fs.readFileSync(path.join(dir,r.file));
+  assert.equal(b.length,r.size);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256);
+  assert.equal(r.license,"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);
+ }
+ assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=19);
+ assert.equal(manifest.coverage.existingWordRecords,745);
+ assert.match(fs.readFileSync(path.join(dir,"NOTICE.txt"),"utf8"),/Kanji alive.*TUFS/);
+});

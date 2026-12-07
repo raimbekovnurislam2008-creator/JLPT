@@ -70,7 +70,8 @@ jobs:
         run: |
           npm install
           npm run audio:prepare
-          npm test
+          python3 scripts/prepare-extra-audio.py
+          N5_REQUIRE_EXTRA_AUDIO=1 npm test
           node --check www/js/android-updater.js
           node --check www/js/cloud-sync.js
       - name: Security policy and production dependency audit (release gate)
@@ -110,6 +111,7 @@ jobs:
           npx cap sync android
           node scripts/integrate-android-updater.cjs
           node scripts/integrate-android-tts.cjs
+          node scripts/integrate-android-icon.cjs
           sed -i -E "s/versionCode [0-9]+/versionCode $BUILD_CODE/" android/app/build.gradle
           sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.5.$BUILD_CODE\"/" android/app/build.gradle
           grep -F "versionCode $BUILD_CODE" android/app/build.gradle
