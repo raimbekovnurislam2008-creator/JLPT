@@ -20,6 +20,13 @@ jobs:
           node-version: '22'
       - name: Plan audio from real production banks
         run: node scripts/neural-audio-plan.cjs
+      - name: Install FFmpeg for offline speech encoding
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
       - name: Verify two different VOICEVOX styles and MP3 generation
         run: bash scripts/prepare-neural-audio.sh --smoke
       - name: Validate playback and lesson coverage

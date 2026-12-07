@@ -78,6 +78,13 @@ jobs:
         with:
           path: www/assets/neural-audio/*.mp3
           key: n5-neural-0.26.2-v1-${{ hashFiles('www/js/*.js', 'scripts/neural-audio-plan.cjs', 'scripts/prepare-neural-audio.cjs') }}
+      - name: Install FFmpeg for offline speech encoding
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
       - name: Prepare offline neural speech (missing vocabulary and listening scripts)
         run: bash scripts/prepare-neural-audio.sh
       - name: Verify packaged neural audio
