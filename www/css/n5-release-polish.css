@@ -36,3 +36,15 @@ html[data-theme="dark"] :is(.n5-dictionary-section,.n5-intensive,.n5-analytics-p
 #page-writing #kanjiModel[hidden]{display:none!important}
 @media(max-width:480px){.n5-feature-grid{grid-template-columns:minmax(0,1fr)}.n5-section-nav button{flex:1 1 calc(50% - 8px)}.n5-dictionary-controls{grid-template-columns:minmax(0,1fr)}#page-progress .n5-intensive-form{grid-template-columns:minmax(0,1fr)}#page-progress .n5-analytics-panel,#page-progress .n5-challenge-panel,#page-profile .n5-kitsune-panel{padding:14px}#n5AnalyticsCalendar .n5-analytics-day{min-height:44px}#page-writing .writing-mode-controls button,#page-writing .writing-tools button{min-height:44px;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.n5-practice-group,.n5-analytics-panel,.n5-challenge-panel{scroll-behavior:auto!important}}
+
+/* Kana pronunciation: entire card is a touch target. */
+#st7KanaDialog .st7-kana-audio-card{appearance:none;cursor:pointer;width:100%;min-width:0;min-height:96px;padding:9px 4px;line-height:1.3;gap:5px}
+#st7KanaDialog .st7-kana-audio-card strong{color:inherit}
+#st7KanaDialog .st7-kana-speaker{width:22px;height:22px;display:inline-block;vertical-align:middle;flex:none}
+#st7KanaDialog .st7-kana-audio-card:active{transform:scale(.97)}
+#st7KanaDialog .st7-kana-replay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:10px 0}
+#st7KanaDialog .st7-kana-audio-hint{font-size:13px;line-height:1.5}
+html[data-theme="dark"] #st7KanaDialog .st7-kana-audio-card{background:var(--n5-module-surface)!important;color:var(--n5-module-ink)!important;border:1px solid var(--n5-module-border)!important}
+html[data-theme="dark"] #st7KanaDialog .st7-kana-audio-card span{color:var(--n5-module-muted)!important}
+html[data-theme="dark"] #st7KanaDialog .st7-kana-speaker{filter:brightness(0) invert(1)}
+@media(prefers-reduced-motion:reduce){#st7KanaDialog .st7-kana-audio-card:active{transform:none}}

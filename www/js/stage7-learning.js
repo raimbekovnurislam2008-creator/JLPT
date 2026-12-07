@@ -212,6 +212,23 @@
     root.querySelectorAll("[data-st7-group]").forEach(button=>button.addEventListener("click",()=>openKana(Number(button.dataset.st7Group))));
     mountHomeBeginner();
   }
+  // Speak the standard modern Japanese mora, not the romaji spelling.
+  const kanaSoundAliases=Object.freeze({"を":"お","ヲ":"オ","ぢ":"じ","ヂ":"ジ","づ":"ず","ヅ":"ズ"});
+  const kanaSoundText=glyph=>kanaSoundAliases[glyph]||glyph;
+  const knownKana=new Set(letters.map(item=>item.glyph));
+  function playKana(glyph){
+    if(!knownKana.has(glyph))return false;
+    const fallback=()=>{if(typeof speak==="function")speak(kanaSoundText(glyph));};
+    if(window.n5QuestKanaAudio){window.n5QuestKanaAudio.play(glyph,fallback);return true;}
+    fallback();return true;
+  }
+  const kanaAudioCopy={
+    ru:{tap:"Нажми на любую карточку, чтобы услышать произношение.",listen:"Послушать",replay:"Послушать ещё раз",close:"Закрыть"},
+    en:{tap:"Tap any card to hear its pronunciation.",listen:"Listen",replay:"Listen again",close:"Close"},
+    ja:{tap:"カードをタップして発音を聞きましょう。",listen:"発音を聞く",replay:"もう一度聞く",close:"閉じる"}
+  };
+  const audioCopy=()=>kanaAudioCopy[lang()]||kanaAudioCopy.ru;
+  function soundIcon(){return '<img class="st7-kana-speaker" src="assets/icons/volume.svg" alt="" width="22" height="22">';}
   function ensureKanaDialog(){
     let dialog=document.querySelector("#st7KanaDialog");
     if(dialog)return dialog;
@@ -224,13 +241,14 @@
       const btn=event.target.closest("button[data-st7-action]");
       if(!btn)return;
       const action=btn.dataset.st7Action;
-      if(action==="close"){dialog.close();return}
+      if(action==="close"){window.n5QuestKanaAudio?.stop();dialog.close();return}
       if(action==="start"){kanaSession.phase="quiz";renderKana();return}
       if(action==="choose"){answerKana(Number(btn.dataset.st7Choice));return}
       if(action==="next"){nextKana();return}
       if(action==="repeat"){openKana(starterGroups.indexOf(kanaSession.group));return}
-      if(action==="sound"){if(typeof speak==="function")speak(btn.dataset.st7-sound);return}
+      if(action==="sound"){playKana(btn.dataset.st7Sound);return}
     });
+    dialog.addEventListener("close",()=>window.n5QuestKanaAudio?.stop());
     document.body.appendChild(dialog);
     return dialog;
   }
@@ -245,13 +263,13 @@
   function renderKana(){
     if(!kanaSession)return;
     const s=kanaSession,dlg=ensureKanaDialog(),group=s.group;
-    const close='<button class="st7-close" type="button" data-st7-action="close" aria-label="Close">×</button>';
+    const close=`<button class="st7-close" type="button" data-st7-action="close" aria-label="${audioCopy().close}">×</button>`;
     const heading=`<header class="st7-dialog-header">${close}<span class="st7-eyebrow">STARTER · ${group.script==="hiragana"?t().hiragana:t().katakana}</span><h2>${t().level} ${group.number}</h2></header>`;
     let body="";
     if(s.phase==="study"){
-      body=`<p>${t().subtitle}</p><div class="st7-kana-study">${group.items.map(item=>`<div class="st7-kana-study-item">
-      <strong lang="ja">${item.glyph}</strong><span>${item.reading}</span><button type="button" data-st7-action="sound" data-st7-sound="${item.glyph}" aria-label="Listen ${item.glyph}">▶</button>
-      </div>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button>`;
+      body=`<p>${t().subtitle}</p><p class="st7-kana-audio-hint">${audioCopy().tap}</p><div class="st7-kana-study">${group.items.map(item=>`<button type="button" class="st7-kana-study-item st7-kana-audio-card" data-st7-action="sound" data-st7-sound="${item.glyph}" aria-label="${audioCopy().listen} ${item.glyph}">
+      <strong lang="ja">${item.glyph}</strong><span>${item.reading}</span>${soundIcon()}
+      </button>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button><p class="st7-kana-audio-hint"><a href="https://funjapaneselearning.com" target="_blank" rel="noopener noreferrer">FUN Japanese Learning</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>`;
     }else if(s.phase==="quiz"){
       const q=s.questions[s.index];
       body=`<div class="st7-quiz-progress">${s.index+1}/${s.questions.length} · ${t().score}: ${s.score}</div>
@@ -259,7 +277,7 @@
       <div class="st7-kana-options">${q.options.map((value,i)=>`<button type="button" class="st7-option ${s.answered?(value===q.correct?"is-correct":s.choice===i?"is-wrong":""):""}"
         data-st7-action="choose" data-st7-choice="${i}" ${s.answered?"disabled":""}>${value}</button>`).join("")}</div>
       <div role="status" aria-live="polite" class="st7-feedback">${s.answered?(s.choice>=0&&q.options[s.choice]===q.correct?t().correct:t().incorrect+" "+q.correct):""}</div>
-      ${s.answered?`<button class="primary st7-wide" data-st7-action="next">${s.index+1===s.questions.length?t().finish:t().next}</button>`:""}`;
+      ${s.answered?`<button type="button" class="secondary st7-kana-replay" data-st7-action="sound" data-st7-sound="${q.symbol}">${soundIcon()} ${audioCopy().replay}</button><button class="primary st7-wide" data-st7-action="next">${s.index+1===s.questions.length?t().finish:t().next}</button>`:""}`;
     }else{
       const passed=s.score/s.questions.length>=.7;
       body=`<div class="st7-result-emoji">${passed?"🌸":"📖"}</div><h3>${passed?t().groupDone:t().groupRepeat}</h3>
@@ -276,6 +294,7 @@
     s.choice=index;s.answered=true;
     if(q.options[index]===q.correct)s.score++;
     renderKana();
+    playKana(q.symbol);
   }
   function nextKana(){
     const s=kanaSession;
@@ -416,7 +435,7 @@
   mountCourse();
   window.n5QuestStage7={
     letters,starterGroups,sentenceSets,kanaChoices,makeSentenceSession,validSentence,
-    mountCourse,mountLesson,mountHomeBeginner,openKana,progress,milestones,
+    mountCourse,mountLesson,mountHomeBeginner,openKana,progress,milestones,playKana,kanaSoundText,
     getCurrentSentence:()=>wordSession
   };
 })();

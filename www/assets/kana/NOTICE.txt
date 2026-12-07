@@ -1,0 +1,4 @@
+Kana pronunciation recordings: FUN Japanese Learning (https://funjapaneselearning.com), distributed by Arsalan Anwari as Kana Sounds under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/arsalan-anwari/kana-trainer/tree/88cbdb0ae60b3bb821d4f0cd4961199990998521/data/audio
+Dataset: https://huggingface.co/datasets/arsalan-anwari/kana-sounds
+Recordings are unmodified. 104 clips selected; corresponding hiragana and katakana share the same recording.

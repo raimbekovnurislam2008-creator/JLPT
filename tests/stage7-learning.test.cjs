@@ -179,3 +179,25 @@ test("readiness checks kana, 20 lessons and repeated practice exams without prom
  assert.match(h.dom.course.innerHTML,/JLPT N5/);
  assert.match(src,/не официальный прогноз балла/);
 });
+
+test("all 208 kana cards play Japanese sounds; quiz replays only after answering",()=>{
+ const h=harness(),heard=[];h.ctx.speak=text=>heard.push(text);
+ for(let i=0;i<h.api.starterGroups.length;i++){
+  h.api.openKana(i);const group=h.api.starterGroups[i];
+  for(const item of group.items){
+   assert.ok(h.dom.dialogBody.innerHTML.includes('data-st7-sound="'+item.glyph+'"'));
+   click(h.dom.dialog,{st7Action:"sound",st7Sound:item.glyph});
+   assert.equal(heard.at(-1),h.api.kanaSoundText(item.glyph));
+  }
+ }
+ assert.equal(heard.length,208);
+ assert.equal(h.api.kanaSoundText("を"),"お");assert.equal(h.api.kanaSoundText("ヅ"),"ズ");
+ assert.equal(h.api.playKana("invalid"),false);assert.equal(heard.length,208);
+ h.api.openKana(0);click(h.dom.dialog,{st7Action:"start"});
+ assert.doesNotMatch(h.dom.dialogBody.innerHTML,/st7-kana-replay/);
+ const glyph=h.dom.dialogBody.innerHTML.match(/class="st7-kana-symbol" lang="ja">([^<]+)/)[1];
+ click(h.dom.dialog,{st7Action:"choose",st7Choice:"0"});
+ assert.equal(heard.at(-1),h.api.kanaSoundText(glyph));assert.match(h.dom.dialogBody.innerHTML,/st7-kana-replay/);
+ click(h.dom.dialog,{st7Action:"sound",st7Sound:glyph});assert.equal(heard.length,210);
+ assert.equal(h.data.xp,0);
+});
