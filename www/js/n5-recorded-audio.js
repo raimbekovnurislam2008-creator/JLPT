@@ -19,6 +19,11 @@
   const file=own(index?.readingSamples,key),label=own(index?.readingSampleLabels,key);
   return typeof file==="string"&&/^[a-f0-9]{64}\.(?:mp3|wav)$/.test(file)&&typeof label==="string"?{file,label}:null;
  }
+ function compound(text,reading){
+  const key=normalize(text)+"|"+kana(reading),index=window.n5QuestRecordedIndex;
+  const word=own(index?.compoundExampleLabels,key),yomi=own(index?.compoundExampleReadings,key);
+  return typeof word==="string"&&typeof yomi==="string"&&(window.n5QuestWordAudio?.find(word,yomi)||lookup(word,yomi))?{word,reading:yomi}:null;
+ }
  function playFile(file,rate=.95){
   if(!file||typeof Audio==="undefined")return null;
   stop();
@@ -42,5 +47,5 @@
  }
  function play(text,rate=.95,reading){return playFile(lookup(text,reading),rate);}
  function playReadingSample(text,rate=.95,reading){return playFile(sample(text,reading)?.file,rate);}
- window.n5QuestRecordedAudio=Object.freeze({lookup,play,stop,sample,playReadingSample});
+ window.n5QuestRecordedAudio=Object.freeze({lookup,play,stop,sample,playReadingSample,compound});
 })();
