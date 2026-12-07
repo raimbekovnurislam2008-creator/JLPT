@@ -483,6 +483,76 @@ READING_FORMS={
  ("聞","きく"):"聞く",("行","いく"):"行く",("見","みる"):"見る",("言","いう"):"言う",("話","はなす"):"話す",("読","よむ"):"読む",
  ("買","かう"):"買う",("走","はしる"):"走る",("長","ながい"):"長い",("食","たべる"):"食べる",("飲","のむ"):"飲む",("高","たかい"):"高い",("黒","くろい"):"黒い"
 }
+
+# The publisher explicitly permits redistribution of these adaptations under
+# the original CC terms. This is a separate provenance class: the upstream
+# WAV checksum is NOT the checksum of the processed MP3.
+def adapted_lingua_candidates(catalogue,forms):
+    accepted={}
+    for item in catalogue.get("files",[]):
+        if item.get("source")!="lingualibre" or item.get("speaker") not in LL_AUTHORS:
+            continue
+        form=norm(item.get("text",""))
+        if form not in forms or not re.fullmatch(r"[ぁ-ゖァ-ヶー]+",form) or kana(form)!=kana(item.get("reading","")):
+            continue
+        author=item["speaker"]
+        title=item.get("sourceFile","")
+        if title!="LL-Q5287 (jpn)-"+author+"-"+form+".wav":
+            continue
+        rev=re.search(r"SHA-1 ([a-f0-9]{40}), page revision ([0-9]+)",item.get("revision",""))
+        lic=license_url(item.get("licence","")) or ("https://creativecommons.org/publicdomain/zero/1.0/" if item.get("licence")=="CC0-1.0" else None)
+        filename=item.get("file","")
+        if not rev or not lic or not re.fullmatch(r"[a-f0-9]{12}\.mp3",filename):
+            continue
+        accepted.setdefault(form,(item,rev[1],rev[2],lic))
+    return accepted
+
+def adapted_lingua(words,existing,banks,index,samples):
+    missing={(w,r) for w,rs in words.items() for r in rs if re.fullmatch(r"[ぁ-ゖァ-ヶー]+",w) and kana(w)==r}-existing
+    readings={r for k in banks["kanji"] for r in k["readings"] if (k["word"],r) not in existing}
+    forms=({w for w,r in missing}|readings)-set(samples)
+    if not forms:
+        return [],{"status":"no-targets","recordings":0}
+    try:
+        raw=fetch(LL_CATALOG,8*1024*1024)
+        catalogue=json.loads(raw)
+        choices=adapted_lingua_candidates(catalogue,forms)
+    except (OSError,ValueError) as e:
+        print("Adapted Lingua Libre catalogue unavailable:",str(e),flush=True)
+        return [],{"status":"unavailable","recordings":0}
+    records=[]
+    for form,(item,original_sha,revision,license) in sorted(choices.items())[:80]:
+        url="https://www.kitsunebi.study/audio/"+item["file"]
+        try:
+            audio=fetch(url,500000)
+            if len(audio)<200 or not (audio.startswith(b"ID3") or (audio[0]==255 and audio[1]&224==224)):
+                raise ValueError("Not MP3")
+        except HTTPError as e:
+            print("Adapted recording skipped",form,str(e),flush=True)
+            if e.code==429:break
+            continue
+        except (OSError,ValueError) as e:
+            print("Adapted recording skipped",form,str(e),flush=True)
+            continue
+        sha=digest(audio);filename=sha+".mp3"
+        (OUT/filename).write_bytes(audio)
+        record={"source":"Lingua Libre adaptation","speaker":item["speaker"],"word":form,"reading":kana(form),
+                "sourceFile":item["sourceFile"],"sourceUrl":url,"originalSourceSHA1":original_sha,
+                "reviewedPageRevision":int(revision),"license":license,
+                "attributionUrl":"https://commons.wikimedia.org/w/index.php?oldid="+revision,
+                "adaptationBy":"Kitsunebi","adaptation":"Silence trimmed, loudness normalized, converted to mono MP3",
+                "adaptationCredits":"https://www.kitsunebi.study/licenses/","catalogueSHA256":digest(raw),
+                "file":filename,"sha256":sha,"size":len(audio)}
+        samples[form]=record
+        if (form,kana(form)) in missing:
+            index["pairs"][form+"|"+kana(form)]=filename
+            index["plain"][form]=filename
+            records.append(record)
+        else:
+            records.append(dict(record,readingSampleOnly=True))
+    print("Adapted Lingua Libre candidates:",len(choices),"recordings:",len(records),flush=True)
+    return records,{"status":"ok","catalogueSHA256":digest(raw),"candidates":len(choices),"recordings":len(records)}
+
 def reading_samples(banks,lock,records,lingua,index):
     known={(r["word"],kana(r["reading"])):r for r in lock["records"]}
     exact=set(known)|{tuple(k.split("|",1)) for k in index["pairs"]}
@@ -728,6 +798,8 @@ def main():
     word_records.extend(additional)
     now_covered=existing|{(r["word"],r["reading"]) for r in word_records}
     ll,ll_samples=lingua_libre(words,now_covered,banks,index)
+    adapted,adapted_meta=adapted_lingua(words,now_covered|{(r['word'],r['reading']) for r in ll if not r.get('readingSampleOnly')},banks,index,ll_samples)
+    ll.extend(adapted)
     ll_exact=[r for r in ll if not r.get("readingSampleOnly")]
     word_records.extend(ll_exact)
     sample_records=reading_samples(banks,lock,word_records,ll_samples,index)
@@ -736,12 +808,12 @@ def main():
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),"supplementalExampleTargets":sum(len(rs) for rs in source_targets.values())-sum(len(rs) for rs in words.values()),"supplementalExampleRecords":sum((r["word"],r["reading"]) not in actual for r in word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
-    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"tatoebaSource":tatoeba_meta,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
+              "linguaLibrePairs":len(ll_exact),"adaptedLinguaLibreRecordings":len(adapted),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"tatoebaSource":tatoeba_meta,"adaptedLinguaLibre":adapted_meta,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4 and Fukujinzuke: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Tatoeba audio: individual speaker, source and redistribution license in manifest.json. Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4 and Fukujinzuke: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Tatoeba audio: individual speaker, source and redistribution license in manifest.json. Original recordings are unmodified except local filenames. Lingua Libre adaptations by Kitsunebi are trimmed, normalized and converted to MP3; original speaker, license, source revision and adaptation credits are in manifest.json. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
     # Export the remaining human recording requests; do not count synthesized audio.
     report=manifest["productionCoverage"]
     requests=[]
