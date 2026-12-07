@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/topbar-cleanup.css">
 <link rel="stylesheet" href="css/n5-readiness.css">
 <link rel="stylesheet" href="css/n5-mock-exam.css">
+<link rel="stylesheet" href="css/n5-mistake-review.css">
 </head>
 <body>
 <div class="app-shell">
@@ -207,7 +208,19 @@
         <p id="n5ReadinessSummary" aria-live="polite"></p>
         <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
       </section>
-      <div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
+      <section id="n5MistakeLab" class="card history n5-mistake-lab" aria-labelledby="n5MistakeHeading">
+  <h3 id="n5MistakeHeading">Работа над ошибками</h3>
+  <p id="n5MistakeIntro">Повторяй ошибки, чтобы увереннее проходить экзаменационные задания.</p>
+  <div class="n5-mistake-head"><strong id="n5MistakeCount">0</strong><span id="n5MistakeCountLabel">Ошибок для повторения</span></div>
+  <div class="n5-mistake-controls">
+   <label><span id="n5MistakeSkillLabel">Навык</span><select id="n5MistakeSkill" aria-label="Навык для повторения"></select></label>
+   <button class="primary" id="n5MistakeStart" type="button">Повторить до 10 ошибок</button>
+  </div>
+  <p id="n5MistakeEmpty" hidden>Ошибок для повторения пока нет.</p>
+  <small id="n5MistakeHelp">Правильно решённая ошибка исчезает из списка.</small>
+  <div id="n5MistakeLegacy" class="n5-mistake-legacy"></div>
+</section>
+<div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" data-profile-layout="studio" aria-labelledby="profileHeading">
       <div class="profile-hero">
         <img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true">
@@ -309,6 +322,7 @@
 <script src="js/n5-lesson-guides.js"></script>
 <script src="js/n5-kanji-dictionary.js"></script>
 <script src="js/japanese-voice.js"></script>
+<script src="js/n5-listening-dialogue.js"></script>
 <script src="js/app.js"></script>
 <script src="js/stage7-learning.js"></script>
 <script src="js/android-bridge.js"></script>
@@ -320,4 +334,5 @@
 <script src="js/profile-personalize.js"></script>
 <script src="js/study-pages.js"></script>
 <script src="js/n5-readiness.js"></script>
+<script src="js/n5-mistake-review.js"></script>
 </body></html>
