@@ -62,3 +62,4 @@ fs.writeFileSync(path.join(xmlDir, "n5quest_update_paths.xml"),
   '<paths xmlns:android="http://schemas.android.com/apk/res/android">\n' +
   '    <cache-path name="updates" path="updates/" />\n</paths>\n');
 console.log("N5 Quest in-app updater integrated into:", pkg[1]);
+require("./integrate-android-launcher.cjs");
