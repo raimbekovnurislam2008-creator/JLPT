@@ -36,7 +36,7 @@ function render(){
  const visible=session.mode==="read"||hint||answered;
  log.append(bubble(scene.role,visible?current.prompt:"♪"));
  if(answered)log.append(bubble(t.you,current.correct,true));
- host.append(log,btn(t.hear,()=>speak(current.prompt)));
+ host.append(log,btn(t.hear,()=>{if(window.n5QuestVoice?.speak)void window.n5QuestVoice.speak(current.prompt,typeof currentVoiceRate==="number"?currentVoiceRate:.95,"","partner");else speak(current.prompt);}));
  if(!visible)host.append(btn(t.hint,()=>{hint=true;render();}));
  host.append(el("p",t.choose,"muted"));
  for(const option of current.options){
@@ -47,7 +47,7 @@ function render(){
   const correct=session.answers[session.index].correct,feedback=el("div","","n5-conversation-feedback");feedback.setAttribute("role","status");
   feedback.append(el("strong",correct?t.correct:t.wrong+": "+current.correct),el("p",current.explain[locale()]||current.explain.ru));
   if(!correct)feedback.append(el("small",t.repair));
-  host.append(feedback,btn(t.audio,()=>speak(current.correct)),btn(t.next,()=>{
+  host.append(feedback,btn(t.audio,()=>{if(window.n5QuestVoice?.speak)void window.n5QuestVoice.speak(current.correct,typeof currentVoiceRate==="number"?currentVoiceRate:.95,"","learner");else speak(current.correct);}),btn(t.next,()=>{
    if(!api.next(session))return;hint=false;
    if(session.index===session.items.length&&typeof state!=="undefined"&&api.record(state,session)){window.n5QuestChallenges?.record(state,"dialogue",session.id);window.n5QuestAnalytics?.track(state,"dialogue");save();}
    render();

@@ -12,7 +12,7 @@ permissions:
 jobs:
   signed-android-beta:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100
     steps:
       - name: Checkout tagged code
         uses: actions/checkout@v4
@@ -73,6 +73,26 @@ jobs:
           npm test
           node --check www/js/android-updater.js
           node --check www/js/cloud-sync.js
+      - name: Prepare verified human recordings and native listening exercises
+        run: python3 scripts/prepare-human-audio.py
+      - name: Verify human audio package
+        run: N5_VERIFY_HUMAN=1 node --test tests/n5-human-audio.test.cjs
+      - name: Restore generated neural audio cache
+        uses: actions/cache@v4
+        with:
+          path: www/assets/neural-audio/*.mp3
+          key: n5-neural-0.26.2-v1-${{ hashFiles('www/js/*.js', 'scripts/neural-audio-plan.cjs', 'scripts/prepare-neural-audio.cjs') }}
+      - name: Install FFmpeg for offline speech encoding
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Prepare offline neural speech (missing vocabulary and listening scripts)
+        run: bash scripts/prepare-neural-audio.sh
+      - name: Verify packaged neural audio
+        run: N5_VERIFY_NEURAL=1 node --test tests/n5-neural-audio.test.cjs
       - name: Security policy and production dependency audit (release gate)
         run: |
           node scripts/security-check.cjs

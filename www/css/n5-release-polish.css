@@ -57,3 +57,5 @@ html[data-theme="dark"] .n5-reading-sound img{filter:brightness(0) invert(1)}
 #n5AudioCredits{margin:12px 0;font-size:13px;line-height:1.5}
 #n5AudioCredits summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 #n5AudioCredits p{font-size:12px;overflow-wrap:anywhere}
+
+.n5-human-audio-label{display:block;color:var(--n5-module-accent);font-weight:600;text-align:center;margin:8px 0}.n5-human-examples-title{flex-basis:100%;font-size:12px;font-weight:600;color:var(--n5-module-muted);margin:8px 0 2px}.n5-audio-contributors p{overflow-wrap:anywhere;line-height:1.5}

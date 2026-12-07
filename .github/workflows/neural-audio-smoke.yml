@@ -1,0 +1,33 @@
+name: N5 Quest neural audio smoke test
+on:
+  pull_request:
+    branches: [stage-6-android-mvp]
+    paths:
+      - 'scripts/*neural-audio*'
+      - 'www/js/n5-neural-audio*'
+      - 'www/js/japanese-voice.js'
+      - '.github/workflows/neural-audio-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  neural-audio-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Plan audio from real production banks
+        run: node scripts/neural-audio-plan.cjs
+      - name: Install FFmpeg for offline speech encoding
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Verify two different VOICEVOX styles and MP3 generation
+        run: bash scripts/prepare-neural-audio.sh --smoke
+      - name: Validate playback and lesson coverage
+        run: node --test tests/n5-neural-audio.test.cjs
