@@ -1,5 +1,5 @@
 """Build-time import of exact, openly licensed Japanese recordings. No remote playback."""
-import csv, hashlib, io, json, re, unicodedata, zipfile
+import csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.parse import urlparse
@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "www/assets/recorded"
 INDEX = ROOT / "www/js/n5-recorded-index.js"
 BASE = "https://downloads.tatoeba.org/exports/"
-HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com"}
+HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp"}
 LICENSES = {}
 for version in ("2.0", "2.5", "3.0", "4.0"):
     for kind in ("by", "by-sa"):
@@ -188,10 +188,76 @@ def kanji_alive(words,existing,index):
                 index["plain"][word]=filename
             records.append({"source":"Kanji alive","word":word,"reading":r,"sourceFile":found.filename,"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://kanjialive.com/credits/","file":filename,"sha256":sha,"size":len(audio)})
     return records,{"ref":KA_REF,"csvSHA256":digest(data),"archiveSHA256":digest(archive),"candidatePairs":len(candidates)}
+
+# Additional TUFS basic vocabulary: pinned open wordnet mapping to original
+# university recordings. Only the original single lemma with explicit yomi
+# (or a kana-only lemma) is eligible; aliases and alternate readings are skipped.
+TV_REF="9f024ae108c4f9d9de785522ac3b8e436640f9af"
+TV_TSV="https://raw.githubusercontent.com/omwn/tufs/"+TV_REF+"/tufs-vocab.tsv"
+def tufs_vocab_candidates(rows, wanted):
+    choices={}
+    for row in rows:
+        if row.get("lang")!="ja":
+            continue
+        wid,word=row.get("wid",""),norm(row.get("lemma",""))
+        if not wid.isascii() or not wid.isdigit() or not re.fullmatch(r"[ぁ-ゖァ-ヶ一-龯々ー]+",word):
+            continue
+        comment=row.get("comment","")
+        if "【よみ】" in comment:
+            reading=kana(comment.split("【よみ】",1)[1].split("【意味】",1)[0].strip("; \t"))
+        elif re.fullmatch(r"[ぁ-ゖァ-ヶー]+",word):
+            reading=kana(word)
+        else:
+            continue
+        if re.fullmatch(r"[ぁ-ゖー]+",reading) and (word,reading) in wanted:
+            choices.setdefault((word,reading),set()).add(wid)
+    return {pair:sorted(ids,key=int) for pair,ids in choices.items()}
+def tufs_vocab(words, existing, index):
+    wanted={(w,r) for w,rs in words.items() for r in rs}-existing
+    data=fetch(TV_TSV,128*1024*1024)
+    candidates=tufs_vocab_candidates(csv.DictReader(io.StringIO(data.decode("utf-8-sig")),delimiter="\t",quoting=csv.QUOTE_NONE),wanted)
+    print("TUFS exact word candidates:",len(candidates),flush=True)
+    records=[]
+    for (word,reading),ids in sorted(candidates.items()):
+        for wid in ids[:2]:
+            url="https://www.coelang.tufs.ac.jp/mt/ja/vmod/sound/word/word_"+wid+".mp3"
+            try:
+                audio=fetch(url,500000)
+                if len(audio)<200 or not (audio.startswith(b"ID3") or (audio[0]==255 and audio[1]&224==224)):
+                    raise ValueError("Not MP3")
+            except Exception as e:
+                print("TUFS vocabulary skipped",wid,str(e),flush=True)
+                continue
+            sha=digest(audio);filename=sha+".mp3"
+            (OUT/filename).write_bytes(audio)
+            index["pairs"][word+"|"+reading]=filename
+            # Do not assume a kanji spelling alone identifies a pronunciation.
+            records.append({"source":"TUFS basic vocabulary","word":word,"reading":reading,"sourceId":wid,"sourceUrl":url,"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://malindo.aa-ken.jp/TUFSOpenLgResources.html","file":filename,"sha256":sha,"size":len(audio)})
+            break
+    return records,{"ref":TV_REF,"tsvSHA256":digest(data),"candidatePairs":len(candidates)}
+
+def production_coverage(banks,existing,index):
+    exact=set(existing)|{tuple(k.split("|",1)) for k in index["pairs"]}
+    report={}
+    for category in ("vocab","kanji"):
+        pairs={(w["word"],r) for w in banks[category] for r in w["readings"]}
+        missing=sorted(pairs-exact)
+        unknown=[w for w in banks[category] if not w["readings"]]
+        report[category]={"entries":len(banks[category]),"readingPairs":len(pairs),"coveredReadingPairs":len(pairs&exact),"missingReadingPairs":missing,"entriesWithoutKanaReading":unknown}
+    scripts=set(banks["listening"])
+    report["listening"]={"uniqueScripts":len(scripts),"exactFullScriptRecordings":sum(s in index["sentences"] for s in scripts),"missingFullScripts":sorted(scripts-set(index["sentences"]))}
+    return report
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     index={"plain":{},"pairs":{},"sentences":{}}
     words,targets=get_targets()
+    legacy_pairs={(w,r) for w,rs in words.items() for r in rs}
+    banks=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/collect-audio-targets.cjs')],cwd=ROOT))
+    for entry in banks['vocab']+banks['kanji']:
+        if entry['readings']:
+            words.setdefault(entry['word'],set()).update(entry['readings'])
+    targets.update(banks['listening'])
     seed=(ROOT/"www/js/n5-native-listening.js").read_text(encoding="utf-8")
     tasks=json.loads(seed.split("const rows=",1)[1].split(";\n",1)[0])
     targets.update(r[1] for r in tasks)
@@ -199,19 +265,23 @@ def main():
     existing={(r["word"],kana(r["reading"])) for r in lock["records"]}
     sentence_records,tufs=tufs_import(targets,tasks,index)
     word_records,ka=kanji_alive(words,existing,index)
+    first_covered=existing|{(r['word'],r['reading']) for r in word_records}
+    additional,tv=tufs_vocab(words,first_covered,index)
+    word_records.extend(additional)
     actual=set((w,r) for w,rs in words.items() for r in rs)
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
-    manifest={"coverage":coverage,"wordSource":ka,"sentenceSource":tufs,"records":word_records+sentence_records,
+              "tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
     print("Expanded offline audio coverage:",json.dumps(coverage),flush=True)
     if coverage["newListeningTasks"]<19:
         raise RuntimeError("Expected at least 19 verified listening exercises")
+    print("Production coverage summary:",json.dumps({k:{a:b for a,b in v.items() if not isinstance(b,list)} for k,v in manifest["productionCoverage"].items()}),flush=True)
     if not word_records:
         raise RuntimeError("No additional Kanji alive clips imported")
 if __name__=="__main__":
