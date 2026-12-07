@@ -84,8 +84,14 @@ const stage3Grammar=[
 ];
 extraVocab.push(...stage3Vocab); extraKanji.push(...stage3Kanji); extraGrammar.push(...stage3Grammar);
 /* Extra everyday N5 words are additive; existing lesson IDs and SRS keys remain stable. */
+const gapCurriculum=window.n5QuestCurriculumGaps;
+if(gapCurriculum){
+ lessons.push(...gapCurriculum.lessons);
+ extraVocab.push(...gapCurriculum.words);
+ extraKanji.push(...gapCurriculum.kanji);
+}
 const previouslyKnownWords=new Set([...lessons.flatMap(lesson=>lesson.words),...extraVocab].map(w=>w[0]));
-const n5VocabBoost=window.n5QuestVocabExpansion?.words||[];
+const n5VocabBoost=[...(window.n5QuestVocabExpansion?.words||[]),...(window.n5QuestCoreAudit?.words||[])];
 for(const word of n5VocabBoost){
  if(!Array.isArray(word)||word.length<4||previouslyKnownWords.has(word[0]))continue;
  extraVocab.push([word[0],word[1],word[2]]);
@@ -109,9 +115,22 @@ listeningSets.push(
 {audio:"この近くに郵便局がありますか。はい、あの銀行の隣にあります。",q:"郵便局はどこにありますか。",opts:["学校の前","銀行の隣","駅の中","公園の後ろ"],correct:1,explain:"あの銀行の隣にあります — рядом с тем банком."}
 );
 
-function makeMeaningQuestions(items){return items.map((w,i)=>{let choices=[w[2]];for(let j=1;choices.length<4;j++){let candidate=items[(i+j*7)%items.length][2];if(!choices.includes(candidate))choices.push(candidate)}let opts=choices.slice();const shift=i%4;for(let n=0;n<shift;n++)opts.push(opts.shift());return [w[0],w[2],opts,opts.indexOf(w[2]),`${w[0]}（${w[1]}）— ${w[2]}.`]})}
+function makeMeaningQuestions(items){
+ const meanings=[...new Set(items.map(w=>w[2]).filter(Boolean))];
+ if(meanings.length<4)return [];
+ return items.filter(w=>w[2]).map((w,i)=>{
+  const choices=[w[2]];
+  // Bounded traversal: stride 7 may revisit the same indices for small banks.
+  for(let j=1;j<=items.length&&choices.length<4;j++){const candidate=items[(i+j*7)%items.length][2];if(candidate&&!choices.includes(candidate))choices.push(candidate);}
+  for(const candidate of meanings){if(choices.length===4)break;if(!choices.includes(candidate))choices.push(candidate);}
+  const shift=i%4,opts=choices.slice(shift).concat(choices.slice(0,shift));
+  return [w[0],w[2],opts,opts.indexOf(w[2]),`${w[0]}（${w[1]}）— ${w[2]}.`];
+ });
+}
 questions.vocab=questions.vocab.concat(makeMeaningQuestions(extraVocab));
+if(window.n5QuestCoreAudit)questions.vocab.push(...window.n5QuestCoreAudit.vocab);
 questions.kanji=questions.kanji.concat(makeMeaningQuestions(extraKanji));
+if(gapCurriculum)questions.kanji.push(...gapCurriculum.kanjiQuestions);
 questions.grammar=questions.grammar.concat([
 ["昨日、学校へ ___。","行きました",["行きます","行きました","行きません","行きたい"],1,"昨日 указывает на прошедшее время; 行きました — ходил."],
 ["ここで写真を撮って ___ ですか。","もいい",["はいけない","もいい","います","あります"],1,"てもいいですか — можно ли?"],
@@ -148,6 +167,12 @@ if(window.n5QuestMockExtra){
 /* Twenty original conversations, labelled by practice topic. */
 if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
 
+if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);listeningSets.push(...gapCurriculum.listening);}
+if(window.n5QuestExamTypes){
+ questions.grammar.push(...window.n5QuestExamTypes.grammar);
+ questions.kanji.push(...window.n5QuestExamTypes.kanji);
+ listeningSets.push(...window.n5QuestExamTypes.listening);
+}
 /* Stage 4: localization, handwriting practice, exam tracks and diagnostics */
 const stage4LessonText={
 1:{en:['Greetings and introductions','こんにちは · はじめまして','A は B です identifies or describes A. は marks the topic.','わたしは がくせいです。\nI am a student.'],ja:['あいさつと自己紹介','こんにちは · はじめまして','A は B です は、Aについて説明する文型です。は は話題を示します。','わたしは がくせいです。']},
@@ -185,14 +210,16 @@ ja:{writeNav:'漢字を書く',writeTitle:'漢字の書き取り練習',writeDes
 };
 function currentLang(){return document.querySelector('#language')?.value||'ru'}
 function stage4Text(key){return stage4UI[currentLang()][key]||stage4UI.ru[key]||key}
-function localizedLesson(l){const t=stage4LessonText[l.id];const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
-function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
+function localizedLesson(l){const t=stage4LessonText[l.id]||l.localized;const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
+function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp]||window.n5QuestCurriculumGaps?.gloss?.[jp]||window.n5QuestCoreAudit?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
 
 
 const grammarEnglish=[
 ['This is a book.','これ is used for something near the speaker.'],['This book is interesting.','この comes before a noun: この + noun.'],['There is a bank over there.','に marks the place where something exists; あります is used for things.'],['I rest on Sunday.','に can mark a specific time.'],['I go to school by bus.','で marks a means of transport or a way of doing something.'],['I talk with a friend.','と marks a companion or a joint action.'],['I like coffee.','好きです is commonly used with が.'],['I understand a little Japanese.','少し means “a little”; わかります means “understand”.'],['I studied yesterday.','ました is the polite past-tense form.'],['I am not going to school today.','ません forms the polite negative.'],['I want to drink water.','たいです expresses the speaker’s desire to do something.'],['You may take photos here.','てもいいです expresses permission.'],['You must not eat here.','てはいけません expresses prohibition.'],['I get up at six every morning.','毎朝 means every morning; 起きます means get up.'],['I am reading a book.','ています can describe an action happening now.']
 ];
 const grammarJapanese=extraGrammar.map(g=>[g[0],g[2]]);
+const auditGuide=window.n5QuestCoreAudit?.guide||[];
+for(const g of auditGuide){extraGrammar.push([g.example,g.ru,g.ruleRu]);grammarEnglish[extraGrammar.length-1]=[g.en,g.ruleEn];grammarJapanese.push([g.example,g.ruleJa]);}
 const readingTranslationsEn={};
 readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 'My name is Maria. I get up at seven every morning. I eat bread and an egg, then go to school at eight. I study Japanese.',
@@ -200,16 +227,28 @@ readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 'There are four people in my family: my father, mother, younger sister and me. My father works for a company. My mother is a teacher. My sister is ten.',
 'This is my room. There are three books on the desk. A cat is under the chair. There is a flower near the window.',
 'Yesterday I went to a department store. I bought one shirt. I ate curry at a restaurant for lunch. It was very tasty.'
-][i]||'Read the Japanese passage and answer the question.');
+][i]||r.translationEn||'Read the Japanese passage and answer the question.');
 
 let state=load();
-function load(){try{return JSON.parse(localStorage.getItem("n5quest")||"{}")}catch{return {}}}
-function save(){localStorage.setItem("n5quest",JSON.stringify(state));renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render();window.n5QuestPrepDashboard?.render()}
+function load(){try{const value=JSON.parse(localStorage.getItem("n5quest")||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{}}catch{return {}}}
+function save(){
+ let stored=true;
+ try{localStorage.setItem("n5quest",JSON.stringify(state));}catch(error){stored=false;console.warn("N5 Quest: local progress save failed",error?.name);}
+ renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();
+ window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render();window.n5QuestPrepDashboard?.render();
+ const warning=document.querySelector("#localSaveWarning");
+ if(warning){
+  warning.hidden=stored;
+  const lang=currentLang();
+  warning.textContent=stored?"":lang==="en"?"Progress could not be saved on this device. Free up storage and try again.":lang==="ja"?"端末に進捗を保存できません。空き容量を確認してください。":"Не удалось сохранить прогресс на устройстве. Освободи память и повтори попытку.";
+ }
+ return stored;
+}
 function defaults(){state={xp:0,done:[],attempts:0,correct:0,streak:0,lastDate:"",activity:[],dailyXP:0,dailyDate:"",reviewCards:{},examHistory:[],mistakes:[],skillStats:{},kanjiWriteStats:{},seenQuestions:{},visitDays:[],visitTrackingStart:""}}
-if(!state.done)defaults();
+if(!Array.isArray(state.done))defaults();
 state.reviewCards=state.reviewCards||{}; state.examHistory=state.examHistory||[]; state.mistakes=state.mistakes||[]; state.skillStats=state.skillStats||{}; state.kanjiWriteStats=state.kanjiWriteStats||{}; state.seenQuestions=state.seenQuestions||{}; state.visitDays=Array.isArray(state.visitDays)?state.visitDays:[]; state.visitTrackingStart=state.visitTrackingStart||"";
 function today(){return new Date().toISOString().slice(0,10)}
-function addXP(n,action){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyXP=0}state.xp+=n;state.dailyXP+=n;if(state.lastDate!==today()){let y=new Date();y.setDate(y.getDate()-1);state.streak=state.lastDate===y.toISOString().slice(0,10)?(state.streak||0)+1:1;state.lastDate=today()}state.activity.unshift({date:today(),action,xp:n});state.activity=state.activity.slice(0,8);save();if(!quiz?.exam||!$("#page-quiz.active"))notifyPlayer("+"+n+" XP")}
+function addXP(n,action,persist=true){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyXP=0}state.xp+=n;state.dailyXP+=n;if(state.lastDate!==today()){let y=new Date();y.setDate(y.getDate()-1);state.streak=state.lastDate===y.toISOString().slice(0,10)?(state.streak||0)+1:1;state.lastDate=today()}state.activity.unshift({date:today(),action,xp:n});state.activity=state.activity.slice(0,8);if(persist)save();if(!quiz?.exam||!$("#page-quiz.active"))notifyPlayer("+"+n+" XP")}
 const translations={ru:{home:"Главная",learn:"Обучение",practice:"Практика",progress:"Прогресс",welcome:"ТВОЁ ПУТЕШЕСТВИЕ В ЯПОНИЮ",heroTitle:"Каждый день —<br>шаг к свободному японскому.",heroText:"Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.",continue:"Продолжить обучение →",daily:"Твой учебный маршрут",journeyText:"Начни с основ и постепенно открой новые темы.",openPath:"Открыть программу →",dailyGoal:"ДНЕВНАЯ ЦЕЛЬ",goalText:"Немного практики каждый день — большой результат.",quick:"Быстрая практика",vocab:"Слова",kanji:"Кандзи",grammar:"Грамматика",mock:"Мини-тест",curriculum:"Учебная программа",curriculumText:"Уроки открываются по мере прохождения. Начни с первого!",practiceTitle:"Тренировочный зал",practiceText:"Выбери направление и проверь, что уже запомнил.",progressTitle:"Твой прогресс",activity:"Последняя активность",reset:"Сбросить прогресс",back:"Назад",streak:"дней"},en:{home:"Home",learn:"Learning",practice:"Practice",progress:"Progress",welcome:"YOUR JOURNEY TO JAPAN",heroTitle:"Every day —<br>one step closer to Japanese.",heroText:"Learn at your own pace: vocabulary, kanji, grammar and exam-style practice.",continue:"Continue learning →",daily:"Your learning path",journeyText:"Start with the basics and unlock new topics step by step.",openPath:"Open curriculum →",dailyGoal:"DAILY GOAL",goalText:"A little practice every day makes a big difference.",quick:"Quick practice",vocab:"Vocabulary",kanji:"Kanji",grammar:"Grammar",mock:"Mock test",curriculum:"Curriculum",curriculumText:"Lessons unlock as you progress. Start with the first one!",practiceTitle:"Practice hall",practiceText:"Choose a skill and see what you remember.",progressTitle:"Your progress",activity:"Recent activity",reset:"Reset progress",back:"Back",streak:"days"},ja:{home:"ホーム",learn:"学習",practice:"練習",progress:"進捗",welcome:"日本語の旅へようこそ",heroTitle:"毎日一歩ずつ、<br>日本語を学ぼう。",heroText:"単語、漢字、文法、試験形式の問題を自分のペースで学習しましょう。",continue:"学習を続ける →",daily:"学習ルート",journeyText:"基礎から始めて、新しいテーマを開きましょう。",openPath:"カリキュラムを見る →",dailyGoal:"毎日の目標",goalText:"毎日の少しの練習が大きな成果になります。",quick:"クイック練習",vocab:"単語",kanji:"漢字",grammar:"文法",mock:"模擬テスト",curriculum:"カリキュラム",curriculumText:"レッスンを順番に進めましょう。",practiceTitle:"練習",practiceText:"分野を選んで、覚えたことを確認しましょう。",progressTitle:"学習の進捗",activity:"最近の活動",reset:"進捗をリセット",back:"戻る",streak:"日"}};
 
 const reviewTranslations={
@@ -248,7 +287,7 @@ function go(page){
  if(!target)return;
  const previous = document.querySelector(".page.active").id.slice(5);
  if(page==="quiz"&&previous!=="quiz")quizReturnPage=previous;
- if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();}
+ if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();if(quiz&&!quiz.finished)quiz.finished=true;}
  document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
  const parent={lesson:"learn",writing:"practice",quiz:quizReturnPage}[page];
  document.querySelectorAll(".nav-btn").forEach(button=>{
@@ -363,7 +402,12 @@ function showKanjiInfo(char,contextWord=""){
 }
 function lessonGuideHtml(id){
  const guide=window.n5QuestLessonGuides?.get(id);
- if(!guide)return "";
+ if(!guide){
+ const chars=window.n5QuestCurriculumGaps?.kanjiByLesson?.[id]||[];
+ if(!chars.length)return "";
+ const locale=currentLang(),labels=locale==="en"?["Kanji of this lesson","On reading","Kun reading"]:locale==="ja"?["このレッスンの漢字","音読み","訓読み"]:["Кандзи этого урока","Онъёми","Кунъёми"];
+ return `<section class="lesson-section lesson-guide"><h3>${labels[0]}</h3>${chars.map(k=>`<div class="lesson-guide-step"><h4 lang="ja">${interactiveKanjiText(k[0])} — ${locale==="en"?k[4]:locale==="ja"?k[0]:k[3]}</h4><p>${labels[1]}: ${k[1]} · ${labels[2]}: ${k[2]}</p><p lang="ja">${interactiveKanjiText(k[5])}（${k[6]}）</p></div>`).join("")}</section>`;
+ }
  const isRu=currentLang()==="ru",isEn=currentLang()==="en";
  const title=isRu?"Подробное объяснение":isEn?"Step-by-step explanation":"くわしい説明";
  const intro=isRu?"Разбираем правило, применение и типичные ошибки перед тестом.":
@@ -378,12 +422,12 @@ function lessonGuideHtml(id){
  </section>`;
 }
 function lessonExamStudyHtml(id){
- const samples=window.n5QuestExamPatterns?.get(id)||[];
+ const samples=window.n5QuestCurriculumGaps?.get(id)?.length?window.n5QuestCurriculumGaps.get(id):window.n5QuestExamPatterns?.get(id)||[];
  if(samples.length<2)return "";
  const language=currentLang();
  const texts=language==="en"?["JLPT N5 exam formats","Grammar example","Reading practice","Explanation","Read the passage and find the answer."]:
   language==="ja"?["JLPT N5 の出題形式","文法の例","読解の練習","解説","文章を読んで答えを探しましょう。"]:
-  ["Форматы заданий JLPT N5","Пример по грамматике","Короткий текст для чтения","Объяснение","Прочитай текст и найди ответ на вопрос."];
+  ["Форматы заданий JLPT N5","Пример по грамматике","Текст для чтения","Объяснение","Прочитай текст и найди ответ на вопрос."];
  const [grammar,reading]=samples;
  const passage=reading[5]?.passage||"";
  const question=reading[0].split("\n\n").at(-1);
@@ -394,12 +438,12 @@ function lessonExamStudyHtml(id){
   <p><strong>${grammar[1]}</strong> — ${interactiveKanjiHtml(grammar[4])}</p>
   <h4>${texts[2]}</h4>
   <p class="muted">${texts[4]}</p>
-  <blockquote lang="ja" class="lesson-jlpt-passage">${interactiveKanjiHtml(passage)}</blockquote>
+  <blockquote lang="ja" class="lesson-jlpt-passage" style="white-space:pre-line">${interactiveKanjiHtml(passage)}</blockquote>
   <p lang="ja">${interactiveKanjiHtml(question)}</p>
   <details><summary>${texts[3]}</summary><p>${reading[5]?.translation||""}</p><p>${reading[4]}</p></details>
  </section>`;
 }
-let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonGuideHtml(id)}${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson");window.n5QuestStage7?.mountLesson(id)}
+let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonGuideHtml(id)}${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson");window.n5QuestStage7?.mountLesson(id);window.n5QuestVisual?.mountLesson(id)}
 let quiz=null;
 // One reusable shuffle for lesson tests, mini-tests and mock exams.
 // Each question is copied before its option order changes; shared question banks stay unchanged.
@@ -460,7 +504,7 @@ function lessonQuizQuestions(lesson){
  }
  // Alongside vocabulary practice, teach the original grammar and short-reading
  // task formats modelled on the structure of the official JLPT N5 example.
- const examStyle=window.n5QuestExamPatterns?.get(lesson.id)||[];
+ const examStyle=window.n5QuestCurriculumGaps?.get(lesson.id)?.length?window.n5QuestCurriculumGaps.get(lesson.id):window.n5QuestExamPatterns?.get(lesson.id)||[];
  const masteryStyle=window.n5QuestMastery?.lessonPractice(lesson.id)||[];
  return shuffledQuizArray([...questions,...examStyle,...masteryStyle]);
 }
@@ -492,22 +536,22 @@ function renderQuestion(){
  const total=quiz.qs.length;
  const position=quiz.index+1;
  const progress=quiz.index/total*100;
- const passage=extra.passage?`<article class="reading-passage" lang="ja">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
+ const passage=extra.passage?`<article class="reading-passage" lang="ja" style="white-space:pre-line">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
    <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95" selected>0.95×</option><option value="1.08">1.08×</option></select></label>
-   ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden>${window.n5QuestListening?.transcriptHtml(extra.audio)||extra.audio}</div>`}
+   ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden></div>`}
  </div>`:"";
  const prompt=extra.passage?question[0].split("\n\n").at(-1):question[0];
  const formattedPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
  const displayPrompt=quiz.lessonId?interactiveKanjiHtml(formattedPrompt):formattedPrompt;
  $("#quizContent").innerHTML=`<div class="quiz-panel quiz-${mode}${quiz.exam?" quiz-exam":""}">
-   <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p>${quiz.exam?`<span class="n5-mock-section-label">${window.n5QuestMock.labels(currentLang()).names[question[6]?.section]||""}</span>`:""}</div>${quiz.exam?`<div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div>`:""}</header>
+   <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p>${quiz.exam?`<span class="n5-mock-section-label">${window.n5QuestMock.labels(currentLang()).names[question[6]?.section]||""}</span>`:""}</div>${quiz.exam?`<div><small class="muted">${quiz.examPhases?window.n5QuestMock.phaseName(quiz.examPhases[quiz.examPhaseIndex],currentLang()):""}</small><div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div></div>`:""}</header>
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
    <div class="quiz-layout">${passage}<div class="quiz-task">${player}
-     <div class="quiz-q"><span class="quiz-prompt">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
-     <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
+     <div class="quiz-q"><span class="quiz-prompt" style="white-space:pre-line">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
+     <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId&&!extra.audio?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
      <div id="feedback" role="status" aria-live="polite"></div>
      <div class="quiz-footer"><span class="muted">+5 XP</span><button id="nextQ" class="primary" hidden onclick="nextQuestion()">${position===total?stage4Text("quizFinish"):stage4Text("quizNext")}</button></div>
    </div></div>
@@ -518,7 +562,7 @@ function renderQuestion(){
  }
 }
 function sectionName(k){const names={vocab:{ru:'Словарь',en:'Vocabulary',ja:'語彙'},kanji:{ru:'Кандзи',en:'Kanji',ja:'漢字'},grammar:{ru:'Грамматика',en:'Grammar',ja:'文法'},reading:{ru:'Чтение',en:'Reading',ja:'読解'},listening:{ru:'Аудирование',en:'Listening',ja:'聴解'}};return names[k]?.[currentLang()]||k}
-function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=true;let q=quiz.qs[quiz.index],buttons=[...document.querySelectorAll(".option")];buttons.forEach((b,j)=>{
+function answer(i){if(!quiz||quiz.finished||quiz.answered)return;if(quiz.exam&&quiz.examDeadline&&Date.now()>=quiz.examDeadline){if(quiz.examPhases)advanceExamPhase(true);else finishQuiz(true);return;}quiz.answered=true;let q=quiz.qs[quiz.index],buttons=[...document.querySelectorAll(".option")];buttons.forEach((b,j)=>{
  if(quiz.exam){
   if(j===i){b.classList.add("selected");b.setAttribute("aria-pressed","true");}
  }else{
@@ -526,7 +570,14 @@ function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=t
   if(j===q[3]||j===i)b.insertAdjacentText("beforeend",j===q[3]?" ✓":" ×");
  }
  b.disabled=true;
-});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;if(typeof window!=="undefined")window.n5QuestExamPrep?.record(q,state,skill);if(!ok){const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
+});let ok=i===q[3];if(quiz.exam){let section=(q[6]&&q[6].section)||"Другое";quiz.sectionStats[section]=quiz.sectionStats[section]||{total:0,correct:0};quiz.sectionStats[section].total++;if(ok)quiz.sectionStats[section].correct++;}const skill=(q[6]&&q[6].section)||quiz.skill||'mixed';state.skillStats=state.skillStats||{};state.skillStats[skill]=state.skillStats[skill]||{total:0,correct:0};state.skillStats[skill].total++;if(ok)state.skillStats[skill].correct++;const wasNew=typeof window!=="undefined"?window.n5QuestExamPrep?.record(q,state,skill):undefined;
+ if(quiz.exam&&typeof wasNew==="boolean"){
+  quiz.examEvidence=quiz.examEvidence||{};
+  const evidence=quiz.examEvidence[skill]||(quiz.examEvidence[skill]={answered:0,correct:0,fresh:0,freshCorrect:0});
+  evidence.answered++;if(ok)evidence.correct++;
+  if(wasNew){evidence.fresh++;if(ok)evidence.freshCorrect++;}
+ }
+ if(!ok){const earlier=(state.mistakes||[]).find(m=>m.section===skill&&m.question===q[0]);
 const miss={
  question:q[0],answer:q[1],section:skill,
  topic:window.n5QuestTopics?.classify({topic:q[5]?.topic,section:skill,question:q[0],audio:q[5]?.audio,passage:q[5]?.passage})||"",
@@ -538,9 +589,19 @@ const miss={
  options:[...q[2]],correctIndex:q[3],date:today()
 };quiz.wrong.push(miss);
 // Repeating a mistake incorrectly again increases its real attempt count.
-state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button)button.hidden=false;}
+state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ",false)}state.attempts=(state.attempts||0)+1;if(ok){state.correct=(state.correct||0)+1;if(typeof window!=="undefined"){const ch=window.n5QuestChallenges;if(ch)ch.record(state,"correct",ch.questionId(q,skill));}}if(typeof window!=="undefined")window.n5QuestAnalytics?.track(state,"answer",{skill,correct:ok});save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
 $("#nextQ").hidden=false}
-function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
+function advanceExamPhase(expired=false){
+ const phase=quiz?.examPhases?.[quiz.examPhaseIndex];if(!phase||quiz.finished)return;
+ if(expired)quiz.phaseTimedOut=true;
+ window.n5QuestListening?.stop();
+ const next=quiz.examPhases[quiz.examPhaseIndex+1];
+ if(!next){finishQuiz(Boolean(quiz.phaseTimedOut));return;}
+ quiz.examPhaseIndex++;quiz.index=next.start;quiz.answered=false;
+ examSeconds=next.seconds;quiz.examDeadline=Date.now()+next.seconds*1000;
+ renderQuestion();
+}
+function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();const phase=quiz.examPhases?.[quiz.examPhaseIndex];if(phase&&quiz.index+1>=phase.end){advanceExamPhase();return;}if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
 function finishQuiz(timedOut=false){
  if(!quiz||quiz.finished)return;
  quiz.finished=true;
@@ -553,7 +614,7 @@ function finishQuiz(timedOut=false){
  }
  // Completion is persisted by save(), but the lesson map must also refresh.
  // Without this, the next lesson stays visually locked until a reload.
- if(lessonPassed) renderLessons();
+ if(lessonPassed){if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"lesson",String(quiz.lessonId));window.n5QuestAnalytics?.track(state,"lesson");}renderLessons();}
  let analysis="";
  if(quiz.exam){
   const sections={};
@@ -565,12 +626,13 @@ function finishQuiz(timedOut=false){
   const record={
    date:today(),examType:quiz.examType||"jlpt",variant:quiz.examVariant||1,
    title:quiz.title,score:quiz.score,total:quiz.qs.length,pct,sections,coverage:quiz.examNovelty||null,
+   evidence:quiz.examEvidence||null,completedAt:Date.now(),
    wrong:(quiz.wrong||[]).slice(0,80),
    duration:Math.round((Date.now()-(quiz.examStarted||Date.now()))/1000),
-   timedOut:Boolean(timedOut)
+   timedOut:Boolean(timedOut||quiz.phaseTimedOut)
   };
   state.examHistory.unshift(record);
-  state.examHistory=state.examHistory.slice(0,10);
+  state.examHistory=state.examHistory.slice(0,30);
   // Individual misses were already saved by answer(); never duplicate them here.
   const wrongHtml=record.wrong.length
    ?'<div class="exam-mistakes"><h3>'+stage4Text("reviewMistakes")+'</h3>'+
@@ -600,11 +662,11 @@ function resetProgress(){if(confirm(questText("resetPrompt"))){localStorage.remo
 let examTimer=null,examSeconds=900;
 function readingPracticeQuestions(){
  return readingSets.map(x=>[x.passage+"\n\n"+x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {passage:x.passage,translation:x.translation,translationEn:x.translationEn},{section:"reading"},x.explainI18n]);
+ {passage:x.passage,translation:x.translation,translationEn:x.translationEn,format:x.format||"short"},{section:"reading"},x.explainI18n]);
 }
 function listeningPracticeQuestions(){
  return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {audio:x.audio,topic:x.topic||""},{section:"listening"},x.explainI18n]);
+ {audio:x.audio,topic:x.topic||""},{section:"listening",kind:x.kind||"point"},x.explainI18n]);
 }
 function makeSkillQuestions(type){
  const sample=(items,count,skill)=>{
@@ -629,7 +691,28 @@ function makeSkillQuestions(type){
  }
  return sample(questions[type]||questions.mixed,type==="kanji"?15:20,type);
 }
-function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q],mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(hint?.[1]||opt):currentLang()==='ja'?(hint?.[2]||k[0]):opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
+function localizeQuizBank(bank,type){
+ const lang=currentLang();
+ if(lang==="ru"||(type!=="vocab"&&type!=="kanji"))return bank.map(q=>[...q]);
+ // Build the lookup once per bank rather than reconstructing the deck per option.
+ const index=new Map();
+ for(const w of reviewWords())if(!index.has(w.ru))index.set(w.ru,localizedMeaning(w.jp,w.ru));
+ if(type==="kanji")for(const k of allKanjiForWriting){
+  const hint=stage4KanjiHints[k[0]];
+  const translated=lang==="en"?(window.n5QuestCurriculumGaps?.gloss?.[k[0]]?.[0]||hint?.[1]||k[2]):k[0];
+  index.set(k[2],translated);
+ }
+ return bank.map(q=>{
+  const copy=[...q];
+  if(["reading","writtenForm","context","paraphrase"].includes(q[6]?.kind))return copy;
+  const opts=q[2].map(opt=>index.get(opt)||opt);
+  // Two different original meanings can map to the same localized answer.
+  // Keep the original options in that case rather than create ambiguous keys.
+  if(new Set(opts).size!==opts.length)return copy;
+  copy[2]=opts;copy[1]=opts[q[3]];copy[4]=`${q[0]} — ${copy[1]}.`;
+  return copy;
+ });
+}
 function startQuiz(type){
  const titles={vocab:{ru:'Слова N5',en:'N5 Vocabulary',ja:'N5 単語'},kanji:{ru:'Кандзи N5',en:'N5 Kanji',ja:'N5 漢字'},grammar:{ru:'Грамматика N5',en:'N5 Grammar',ja:'N5 文法'},mixed:{ru:'Мини-тест JLPT / NAT-TEST',en:'JLPT / NAT-TEST mini test',ja:'JLPT / NAT-TEST ミニテスト'},reading:{ru:'Чтение N5',en:'N5 Reading',ja:'N5 読解'},listening:{ru:'Аудирование N5',en:'N5 Listening',ja:'N5 聴解'}};
  startCustomQuiz(localizeQuizBank(makeSkillQuestions(type),type),titles[type]?.[currentLang()]||titles[type]?.ru||'N5 Practice',null,type);
@@ -650,7 +733,12 @@ function startMockExam(type='jlpt',variant){
  quiz.exam=true;
  quiz.examType=type;
  quiz.examVariant=selected;
+ quiz.examPhases=built.phases;
+ quiz.examPhaseIndex=0;
+ quiz.examDeadline=Date.now()+built.phases[0].seconds*1000;
+ examSeconds=built.phases[0].seconds;
  quiz.examNovelty=built.coverage||null;
+ quiz.examEvidence={};
  quiz.examStarted=Date.now();
  quiz.sectionStats={};
  quiz.wrong=[];
@@ -673,14 +761,16 @@ function startDiagnosticN5(){
  startCustomQuiz(built.questions,label+" · "+built.total,null,"exam");
  quiz.exam=true;
  quiz.examType="diagnostic";
+ quiz.examDeadline=Date.now()+built.seconds*1000;
  quiz.examVariant=1;
  quiz.examNovelty=prep.coverage(built.questions,state.seenQuestions||{});
+ quiz.examEvidence={};
  quiz.examStarted=Date.now();
  quiz.sectionStats={};quiz.wrong=[];quiz.listenPlays={};
  renderQuestion();startExamClock();
 }
 
-function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam){clearInterval(examTimer);return}examSeconds--;const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){clearInterval(examTimer);finishQuiz(true)}},1000)}
+function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam||quiz.finished){clearInterval(examTimer);return}examSeconds=quiz.examDeadline?window.n5QuestMock.remaining(quiz.examDeadline,Date.now()):Math.max(0,examSeconds-1);const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){if(quiz.examPhases)advanceExamPhase(true);else{clearInterval(examTimer);finishQuiz(true)}}},250)}
 function formatClock(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 let currentVoiceRate=.95;function setVoiceRate(v){currentVoiceRate=Number(v)||.95}function toggleListeningScript(){if(quiz?.exam&&!quiz.finished)return;const el=$("#listeningScript");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector(".script-toggle");if(b){b.textContent=el.hidden?stage4Text("listeningScript"):stage4Text("hideScript");b.setAttribute("aria-expanded",String(!el.hidden));}}
 function playQuestionAudio(){
@@ -728,34 +818,59 @@ function speak(text){
 // Stage 2: persistent spaced-repetition vocabulary trainer
 function reviewLang(){return $("#language").value||"ru"}
 function reviewWords(){const all=[...lessons.flatMap(l=>l.words),...extraVocab];const seen=new Set();return all.filter(w=>{if(seen.has(w[0]))return false;seen.add(w[0]);return true}).map(w=>({id:w[0],jp:w[0],reading:w[1],ru:w[2]}))}
-function reviewMeaning(word){return localizedMeaning(word.jp,word.ru)}
-function dueReviewWords(){const words=reviewWords(),now=Date.now(),known=[],fresh=[];words.forEach(w=>{const c=state.reviewCards[w.id];if(!c)fresh.push(w);else if((c.dueAt||0)<=now)known.push(w)});return [...known,...fresh.slice(0,10)]}
+function reviewMeaning(word){return word.kind==="kanji"&&reviewLang()==="ja"?word.ru:localizedMeaning(word.jp,word.ru)}
+let reviewMode="all";
+function reviewDeck(){
+ const words=reviewWords().map(w=>({...w,kind:"vocab"}));
+ const seen=new Set(),kanji=[];
+ for(const k of typeof extraKanji==="undefined"?[]:extraKanji){if(seen.has(k[0]))continue;seen.add(k[0]);kanji.push({id:window.n5QuestSRS.cardId("kanji",k[0]),jp:k[0],reading:k[1],ru:k[2],kind:"kanji"});}
+ return [...words,...kanji];
+}
+function reviewQueue(mode=reviewMode){return window.n5QuestSRS.queue(reviewDeck(),state.reviewCards,mode,Date.now(),window.n5QuestIntensive?.newLimit(state)??10,state.dictionaryPrefs);}
+function dueReviewWords(){return reviewQueue().cards;}
+function setReviewMode(mode){if(!["all","vocab","kanji"].includes(mode))return;reviewMode=mode;renderReviewHome();}
 const reviewCopy={
  ru:{sessionReady:"Карточек в тренировке",due:"Пора повторить",fresh:"Новые сегодня",scheduled:"Запланировано",vocabProgress:"Охват словаря",vocabHelp:"Слова, которые ты уже повторял хотя бы один раз.",listen:"Озвучить слово",leave:"Выйти",recall:"Вспомни значение слова",rate:"Насколько хорошо ты помнишь слово?",earned:"Заработано XP",later:"Интервал зависит от предыдущих повторений",progress:"Прогресс тренировки"},
  en:{sessionReady:"Cards in this session",due:"Due for review",fresh:"New today",scheduled:"Scheduled",vocabProgress:"Vocabulary coverage",vocabHelp:"Words you have reviewed at least once.",listen:"Listen to word",leave:"Exit",recall:"Recall the word’s meaning",rate:"How well did you remember?",earned:"XP earned",later:"Interval depends on previous reviews",progress:"Session progress"},
  ja:{sessionReady:"今回のカード",due:"復習が必要",fresh:"今日の新しい単語",scheduled:"復習予定",vocabProgress:"単語の学習範囲",vocabHelp:"一度以上復習した単語の数です。",listen:"単語を聞く",leave:"終了",recall:"単語の意味を思い出しましょう",rate:"どのくらい覚えていましたか？",earned:"獲得XP",later:"間隔はこれまでの復習によって変わります",progress:"復習の進捗"}
 };
-function reviewOverviewStats(){
- const words=reviewWords(),now=Date.now();let due=0,fresh=0,scheduled=0,seen=0;
- for(const w of words){const c=state.reviewCards[w.id];if(!c){fresh++;continue}seen++;if((c.dueAt||0)<=now)due++;else scheduled++}
- return {due,fresh:Math.min(10,fresh),scheduled,seen,total:words.length};
+const srsCopy={"ru":{"all":"Все карточки","vocab":"Слова","kanji":"Кандзи · 漢字","filter":"Тип карточек","mastered":"Закреплено","forgotten":"Забытые","daily":"Новых за день","coverage":"Охват карточек","help":"Карточки, которые ты уже повторял.","recall":"Вспомни чтение и значение","word":"Слова · 単語","again":"Снова","later":"Следующее повторение","limit":"До 30 карточек за подход; 10 новых за местный календарный день."},"en":{"all":"All cards","vocab":"Words","kanji":"Kanji · 漢字","filter":"Card type","mastered":"Consolidated","forgotten":"Forgotten","daily":"New today","coverage":"Card coverage","help":"Cards you have reviewed.","recall":"Recall the reading and meaning","word":"Vocabulary · 単語","again":"Again","later":"Next review","limit":"Up to 30 cards per session; 10 new per local calendar day."},"ja":{"all":"すべて","vocab":"単語","kanji":"漢字","filter":"カードの種類","mastered":"定着","forgotten":"忘れたカード","daily":"今日の新規","coverage":"学習範囲","help":"復習したカードの数です。","recall":"読み方と意味を思い出しましょう","word":"単語","again":"もう一度","later":"次の復習","limit":"1回30枚まで、1日新規10枚まで（現地の日付）。"}};
+function reviewOverviewStats(mode="all"){
+ const {due,fresh,scheduled,seen,total}=reviewQueue(mode);
+ return {due,fresh,scheduled,seen,total};
 }
 function renderReviewHome(){
- const due=dueReviewWords(),stats=reviewOverviewStats(),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru;
- for(const [id,value] of Object.entries({reviewDueBadge:due.length,homeReviewDue:due.length,reviewDue:due.length,reviewDueKnown:stats.due,reviewNew:stats.fresh,reviewScheduled:stats.scheduled,reviewVocabCount:stats.seen+" / "+stats.total})){const el=$("#"+id);if(el)el.textContent=value}
+ const queue=reviewQueue(),due=queue.cards,stats=reviewOverviewStats(reviewMode),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru;
+ const allQueue=reviewQueue("all");
+ const mode=$("#reviewMode");if(mode){mode.value=reviewMode;mode.setAttribute("aria-label",sc.filter);for(const option of mode.options)option.textContent=sc[option.value];}
+ for(const [id,value] of Object.entries({reviewMastered:queue.mastered,reviewForgotten:queue.forgotten,reviewIntroduced:queue.introduced+" / "+(window.n5QuestIntensive?.newLimit(state)??10),reviewSrsLimit:sc.limit.replace("10",String(window.n5QuestIntensive?.newLimit(state)??10))})){const el=$("#"+id);if(el)el.textContent=value;}
+ document.querySelectorAll("[data-srs-copy]").forEach(el=>el.textContent=sc[el.dataset.srsCopy]||"");
+ for(const [id,value] of Object.entries({reviewDueBadge:allQueue.cards.length,homeReviewDue:allQueue.cards.length,reviewDue:due.length,reviewDueKnown:stats.due,reviewNew:stats.fresh,reviewScheduled:stats.scheduled,reviewVocabCount:stats.seen+" / "+stats.total})){const el=$("#"+id);if(el)el.textContent=value}
  const meter=$("#reviewVocabProgress");if(meter){meter.max=Math.max(1,stats.total);meter.value=stats.seen;meter.setAttribute("aria-label",copy.vocabProgress)}
- document.querySelectorAll("[data-review-copy]").forEach(el=>{el.textContent=copy[el.dataset.reviewCopy]||""});
+ document.querySelectorAll("[data-review-copy]").forEach(el=>{el.textContent=el.dataset.reviewCopy==="vocabProgress"?sc.coverage:el.dataset.reviewCopy==="vocabHelp"?sc.help:copy[el.dataset.reviewCopy]||""});
  const intro=$("#reviewIntro");if(intro){$("#reviewLearn").hidden=due.length>0||intro.hidden;intro.querySelector("h3").textContent=due.length?t.reviewReady:t.reviewEmpty;intro.querySelector("p").textContent=t.reviewExplain;$("#startReviewBtn").textContent=due.length?t.startReview:t.reviewEmpty;$("#startReviewBtn").disabled=!due.length}
 }
 let reviewSession=null;
 function startReview(){const due=dueReviewWords();if(!due.length){renderReviewHome();return}reviewSession={cards:due,index:0,completed:0,revealed:false,earnedXP:0};$("#reviewOverview").hidden=true;$("#reviewIntro").hidden=true;$("#reviewLearn").hidden=true;$("#reviewSession").hidden=false;renderReviewCard()}
 function speakReviewWord(){const w=reviewSession?.cards[reviewSession.index];if(w)speak(w.jp)}
 function renderReviewCard(){
- const s=reviewSession;if(!s)return;const w=s.cards[s.index],l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,el=$("#reviewSession");
- el.innerHTML=`<div class="review-session-head"><button type="button" class="secondary review-exit" onclick="closeReview()">← ${copy.leave}</button><div class="flash-progress"><span>${t.reviewOf} ${s.index+1} / ${s.cards.length}</span><span>+${s.earnedXP} XP</span></div><progress class="review-session-progress" max="${s.cards.length}" value="${s.completed}" aria-label="${copy.progress}"></progress></div><div class="flashcard"><span class="eyebrow">N5 VOCABULARY · 単語</span><div class="flash-jp">${w.jp}</div><div class="flash-reading">${w.reading}</div><button type="button" class="secondary review-audio" onclick="speakReviewWord()"><img src="assets/icons/volume.svg" alt="" width="22" height="22"> ${copy.listen}</button>${s.revealed?`<div class="flash-meaning" aria-live="polite">${reviewMeaning(w)}</div><small class="muted">${t.reviewMeaning}</small>`:`<p class="review-recall">${copy.recall}</p><button class="primary" onclick="revealReviewAnswer()">${t.showAnswer}</button>`}</div>${s.revealed?`<p class="review-rate-heading">${copy.rate}</p><div class="flash-actions"><button class="again" onclick="rateReview('again')">${t.again}<br><small>${t.reviewAgain}</small></button><button class="hard" onclick="rateReview('hard')">${t.hard}</button><button class="good" onclick="rateReview('good')">${t.good}</button><button class="easy" onclick="rateReview('easy')">${t.easy}</button></div><p class="review-help">${copy.later}</p>`:""}`;
+ const s=reviewSession;if(!s)return;const w=s.cards[s.index],l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru,el=$("#reviewSession");
+ const preview=rating=>window.n5QuestSRS.label(window.n5QuestSRS.schedule(state.reviewCards[w.id],rating).interval,l);
+ el.innerHTML=`<div class="review-session-head"><button type="button" class="secondary review-exit" onclick="closeReview()">← ${copy.leave}</button><div class="flash-progress"><span>${t.reviewOf} ${s.index+1} / ${s.cards.length}</span><span>+${s.earnedXP} XP</span></div><progress class="review-session-progress" max="${s.cards.length}" value="${s.completed}" aria-label="${copy.progress}"></progress></div><div class="flashcard"><span class="eyebrow">N5 · ${w.kind==="kanji"?sc.kanji:sc.word}</span><div class="flash-jp">${w.jp}</div>${s.revealed?`<div class="flash-reading">${w.reading}</div><button type="button" class="secondary review-audio" onclick="speakReviewWord()"><img src="assets/icons/volume.svg" alt="" width="22" height="22"> ${copy.listen}</button>`:""}${s.revealed?`<div class="flash-meaning" aria-live="polite">${reviewMeaning(w)}</div><small class="muted">${t.reviewMeaning}</small>${w.kind!=="kanji"?(window.n5QuestVisual?.exampleHtml(w.jp,l)||""):""}`:`<p class="review-recall">${sc.recall}</p><button class="primary" onclick="revealReviewAnswer()">${t.showAnswer}</button>`}</div>${s.revealed?`<p class="review-rate-heading">${copy.rate}</p><div class="flash-actions"><button class="again" onclick="rateReview('again')">${t.again}<br><small>${preview("again")}</small></button><button class="hard" onclick="rateReview('hard')">${t.hard}<br><small>${preview("hard")}</small></button><button class="good" onclick="rateReview('good')">${t.good}<br><small>${preview("good")}</small></button><button class="easy" onclick="rateReview('easy')">${t.easy}<br><small>${preview("easy")}</small></button></div><p class="review-help">${copy.later}</p>`:""}`;
 }
 function revealReviewAnswer(){if(!reviewSession)return;reviewSession.revealed=true;renderReviewCard()}
-function rateReview(rating){if(!reviewSession||!reviewSession.revealed||!["again","hard","good","easy"].includes(rating))return;const w=reviewSession.cards[reviewSession.index],old=state.reviewCards[w.id]||{interval:0,repetitions:0};let interval=old.interval||0,days=0;if(rating==="again"){days=1/144;interval=0}else if(rating==="hard"){days=Math.max(1,interval?interval*1.2:1);interval=days}else if(rating==="good"){days=interval?Math.max(3,interval*2):3;interval=days}else{days=interval?Math.max(7,interval*2.5):7;interval=days}state.reviewCards[w.id]={interval,repetitions:(old.repetitions||0)+1,dueAt:Date.now()+days*86400000,lastReviewed:Date.now()};reviewSession.completed++;reviewSession.earnedXP+=rating==="again"?1:2;addXP(rating==="again"?1:2,"Повторение: "+w.jp);reviewSession.index++;reviewSession.revealed=false;if(reviewSession.index>=reviewSession.cards.length)finishReview();else renderReviewCard();renderReviewHome()}
+function rateReview(rating){
+ if(!reviewSession||!reviewSession.revealed||!["again","hard","good","easy"].includes(rating))return;
+ const s=reviewSession,w=s.cards[s.index],old=state.reviewCards[w.id];
+ s.revealed=false;
+ state.reviewCards[w.id]=window.n5QuestSRS.schedule(old,rating);
+ s.completed++;s.earnedXP+=rating==="again"?1:2;
+ if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"review",w.id);window.n5QuestAnalytics?.track(state,"review");}
+ addXP(rating==="again"?1:2,"Повторение: "+w.jp);
+ s.index++;
+ if(s.index>=s.cards.length)finishReview();else renderReviewCard();
+ renderReviewHome();
+}
 function finishReview(){const s=reviewSession,l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru;$("#reviewSession").innerHTML=`<div class="card review-intro review-result"><img src="assets/badges/xp.svg" alt="" width="64" height="72"><h2>${t.reviewDone}</h2><div class="review-result-stats"><span>${t.reviewCount}<b>${s.completed}</b></span><span>${copy.earned}<b>+${s.earnedXP} XP</b></span></div><button class="primary" onclick="closeReview()">${t.reviewFinish}</button></div>`;reviewSession=null;renderReviewHome()}
 function closeReview(){reviewSession=null;$("#reviewSession").hidden=true;$("#reviewOverview").hidden=false;$("#reviewIntro").hidden=false;renderReviewHome()}
 
@@ -763,19 +878,82 @@ function closeReview(){reviewSession=null;$("#reviewSession").hidden=true;$("#re
 /* Stage 4 handwriting and personal weak-topic planner */
 const allKanjiForWriting=(()=>{const m=new Map();[...extraKanji,...stage3Kanji].forEach(k=>{if(!m.has(k[0]))m.set(k[0],k)});Object.keys(stage4KanjiHints).forEach(k=>{if(!m.has(k))m.set(k,[k,stage4KanjiHints[k][0],stage4KanjiHints[k][1]])});return [...m.values()]})();
 let writingIndex=0,writingCanvas=null,writingCtx=null,writingDrawing=false,writingStrokes=[],activeStroke=[];
+let writingPointer=null,writingMode="trace",writingReferences=[],writingSaved=false,writingHint=false,writingAnimating=false;
 function writingData(){const k=allKanjiForWriting[writingIndex]||allKanjiForWriting[0],hint=stage4KanjiHints[k[0]];return {char:k[0],reading:hint?.[0]||k[1],meaning:localizedMeaning(k[0],k[2]),en:hint?.[1]||k[2]}}
-function renderKanjiWriter(){const d=writingData();$('#writingKanji').textContent=d.char;$('#writingReading').textContent=d.reading;$('#writingMeaning').textContent=d.meaning;$('#writingCount').textContent=(writingIndex+1)+' / '+allKanjiForWriting.length;$('#writingStreak').textContent=Object.keys(state.kanjiWriteStats||{}).length+" "+questText("practiced");const model=$('#kanjiModel');if(model)model.textContent=d.char;writingCanvas=$('#writingCanvas');if(writingCanvas){writingCtx=writingCanvas.getContext('2d');writingCtx.lineCap='round';writingCtx.lineJoin='round';writingCtx.lineWidth=13;writingCtx.strokeStyle='#3b315c';writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;writingCanvas.onpointercancel=endStroke;writingCanvas.onpointerleave=endStroke;redrawWriting();}const fb=$('#writingFeedback');if(fb)fb.textContent='';}
-function canvasPoint(e){const r=writingCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*writingCanvas.width/r.width,y:(e.clientY-r.top)*writingCanvas.height/r.height}}
-function beginStroke(e){if(!writingCanvas)return;e.preventDefault();writingDrawing=true;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId)}
-function moveStroke(e){if(!writingDrawing)return;e.preventDefault();const p=canvasPoint(e),last=activeStroke[activeStroke.length-1];activeStroke.push(p);writingCtx.beginPath();writingCtx.moveTo(last.x,last.y);writingCtx.lineTo(p.x,p.y);writingCtx.stroke()}
-function endStroke(){if(!writingDrawing)return;writingDrawing=false;if(activeStroke.length)writingStrokes.push(activeStroke);activeStroke=[]}
-function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);writingStrokes.forEach(st=>{if(!st.length)return;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));writingCtx.stroke()})}
-function clearWriting(){writingStrokes=[];activeStroke=[];redrawWriting();$('#writingFeedback').textContent=''}
-function undoStroke(){writingStrokes.pop();redrawWriting()}
-function toggleKanjiModel(){const el=$('#kanjiModel');if(!el)return;el.hidden=!el.hidden;const b=[...document.querySelectorAll('[data-i18n="showModel"]')][0];if(b){b.textContent=el.hidden?stage4Text('showModel'):stage4Text('hideModel');b.setAttribute('aria-pressed',String(!el.hidden))}}
-function markKanjiPracticed(){const d=writingData();state.kanjiWriteStats[d.char]={count:(state.kanjiWriteStats[d.char]?.count||0)+1,last:today()};save();$('#writingFeedback').textContent=stage4Text('writingDone')+' · '+d.char+' ✓';$('#writingStreak').textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");addXP(3,'Kanji writing: '+d.char);}
-function nextKanji(){writingIndex=(writingIndex+1)%allKanjiForWriting.length;writingStrokes=[];renderKanjiWriter()}
-function previousKanji(){writingIndex=(writingIndex-1+allKanjiForWriting.length)%allKanjiForWriting.length;writingStrokes=[];renderKanjiWriter()}
+function strokeText(){return window.n5QuestStroke.messages(currentLang());}
+function writingFeedback(message){const el=$("#writingFeedback");if(el)el.textContent=message;}
+function checkedWriting(){return writingReferences.length>0&&writingReferences.every(r=>r.length>0);}
+function renderStrokeGuide(rebuild=false){
+ const svg=$("#writingStrokeGuide"),t=strokeText(),paths=window.n5QuestStroke.paths(writingData().char);if(!svg)return;
+ if(rebuild){
+  svg.replaceChildren();
+  for(const d of paths){const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("pathLength","1");svg.append(p);}
+  writingReferences=Array.from(svg.children,p=>window.n5QuestStroke.reference(p));
+ }
+ const checked=checkedWriting();
+ svg.classList.toggle("is-animating",writingAnimating&&checked);
+ for(const [i,p] of Array.from(svg.children).entries()){
+  p.style.setProperty("--stroke-index",i);
+  p.classList.toggle("is-visible",checked&&(writingMode==="trace"||writingHint&&i===writingStrokes.length));
+  p.classList.toggle("is-next",checked&&i===writingStrokes.length&&(writingMode==="trace"||writingHint));
+ }
+ for(const [id,label] of Object.entries({writingTrace:t.trace,writingMemory:t.memory,writingAnimate:t.animate,writingHint:t.hint,writingCheck:checked?t.check:t.self,writingCheckedJump:t.next})){const el=$("#"+id);if(el)el.textContent=label;}
+ for(const id of ["writingTrace","writingMemory","writingAnimate","writingHint"]){const el=$("#"+id);if(el)el.disabled=!checked||writingSaved;}
+ $("#writingTrace")?.setAttribute("aria-pressed",String(writingMode==="trace"));
+ $("#writingMemory")?.setAttribute("aria-pressed",String(writingMode==="memory"));
+ const status=$("#writingStrokeStatus");if(status)status.textContent=checked?t.verified+": "+writingStrokes.length+" / "+paths.length+" · "+t.instruction:paths.length?t.unavailable:t.manual;
+ const check=$("#writingCheck");if(check)check.disabled=writingSaved||(checked?writingStrokes.length!==paths.length:writingStrokes.length===0);
+}
+function renderKanjiWriter(){
+ const d=writingData();$("#writingKanji").textContent=d.char;$("#writingReading").textContent=d.reading;$("#writingMeaning").textContent=d.meaning;$("#writingCount").textContent=(writingIndex+1)+" / "+allKanjiForWriting.length;$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats||{}).length+" "+questText("practiced");
+ const model=$("#kanjiModel");if(model){model.textContent=d.char;model.hidden=true;}
+ writingCanvas=$("#writingCanvas");if(writingCanvas){
+  writingCtx=writingCanvas.getContext("2d");writingCtx.lineCap="round";writingCtx.lineJoin="round";writingCtx.lineWidth=13;writingCtx.strokeStyle="#3b315c";
+  writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;
+  writingCanvas.onpointercancel=cancelWritingStroke;writingCanvas.onlostpointercapture=cancelWritingStroke;redrawWriting();
+ }
+ writingAnimating=false;writingHint=false;renderStrokeGuide(true);writingFeedback("");
+}
+function canvasPoint(e){const r=writingCanvas.getBoundingClientRect();return {x:Math.max(0,Math.min(writingCanvas.width,(e.clientX-r.left)*writingCanvas.width/r.width)),y:Math.max(0,Math.min(writingCanvas.height,(e.clientY-r.top)*writingCanvas.height/r.height))};}
+function stopWritingAnimation(){writingAnimating=false;$("#writingStrokeGuide")?.classList.remove("is-animating");}
+function beginStroke(e){
+ if(!writingCanvas||writingSaved||writingDrawing||e.button>0||checkedWriting()&&writingStrokes.length>=writingReferences.length)return;
+ e.preventDefault();stopWritingAnimation();writingDrawing=true;writingPointer=e.pointerId;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId);
+}
+function moveStroke(e){if(!writingDrawing||e.pointerId!==writingPointer)return;e.preventDefault();const p=canvasPoint(e),last=activeStroke.at(-1);activeStroke.push(p);writingCtx.beginPath();writingCtx.moveTo(last.x,last.y);writingCtx.lineTo(p.x,p.y);writingCtx.stroke();}
+function endStroke(e){
+ if(!writingDrawing||e.pointerId!==writingPointer)return;
+ activeStroke.push(canvasPoint(e));const stroke=activeStroke;writingDrawing=false;writingPointer=null;activeStroke=[];
+ const normalized=stroke.map(p=>({x:p.x*109/writingCanvas.width,y:p.y*109/writingCanvas.height}));
+ if(checkedWriting()){
+  const ref=writingReferences[writingStrokes.length],result=window.n5QuestStroke.assess(normalized,ref);
+  if(!result.ok){redrawWriting();writingFeedback(strokeText().wrong);renderStrokeGuide();return;}
+ }else if(window.n5QuestStroke.length(normalized)<2){redrawWriting();writingFeedback(strokeText().empty);return;}
+ writingStrokes.push(stroke);writingHint=false;redrawWriting();renderStrokeGuide();
+ writingFeedback(checkedWriting()&&writingStrokes.length===writingReferences.length?strokeText().done:"");
+}
+function cancelWritingStroke(){if(!writingDrawing)return;writingDrawing=false;writingPointer=null;activeStroke=[];redrawWriting();}
+function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);writingStrokes.forEach(st=>{if(!st.length)return;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));writingCtx.stroke();});}
+function resetWritingAttempt(){writingDrawing=false;writingPointer=null;writingStrokes=[];activeStroke=[];writingSaved=false;writingHint=false;stopWritingAnimation();}
+function clearWriting(){resetWritingAttempt();redrawWriting();renderStrokeGuide();writingFeedback("");}
+function undoStroke(){if(writingSaved)return;cancelWritingStroke();writingStrokes.pop();writingHint=false;redrawWriting();renderStrokeGuide();writingFeedback("");}
+function setWritingMode(mode){if(!["trace","memory"].includes(mode)||!checkedWriting())return;writingMode=mode;clearWriting();}
+function animateKanjiStrokes(){if(!checkedWriting())return;const svg=$("#writingStrokeGuide");stopWritingAnimation();void svg.getBoundingClientRect();writingAnimating=true;renderStrokeGuide();}
+function showNextWritingStroke(){if(!checkedWriting()||writingStrokes.length>=writingReferences.length)return;stopWritingAnimation();writingHint=true;renderStrokeGuide();}
+function toggleKanjiModel(){const el=$("#kanjiModel");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector('[data-i18n="showModel"]');if(b){b.textContent=el.hidden?stage4Text("showModel"):stage4Text("hideModel");b.setAttribute("aria-pressed",String(!el.hidden));}}
+function markKanjiPracticed(){
+ if(writingSaved)return;
+ if(!writingStrokes.length){writingFeedback(strokeText().empty);return;}
+ if(checkedWriting()&&writingStrokes.length!==writingReferences.length){writingFeedback(strokeText().incomplete);return;}
+ const d=writingData(),old=state.kanjiWriteStats[d.char]||{};
+ writingSaved=true;state.kanjiWriteStats[d.char]={...old,count:(old.count||0)+1,last:today()};
+ if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"writing",d.char);window.n5QuestAnalytics?.track(state,"writing");}
+ addXP(3,"Kanji writing: "+d.char);
+ writingFeedback(strokeText().saved+" · "+d.char+" ✓");$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");renderStrokeGuide();
+}
+function nextKanji(){resetWritingAttempt();writingIndex=(writingIndex+1)%allKanjiForWriting.length;renderKanjiWriter();}
+function previousKanji(){resetWritingAttempt();writingIndex=(writingIndex-1+allKanjiForWriting.length)%allKanjiForWriting.length;renderKanjiWriter();}
+function nextCheckedKanji(){resetWritingAttempt();let i=allKanjiForWriting.findIndex((k,i)=>i>writingIndex&&window.n5QuestStroke.paths(k[0]).length);if(i<0)i=allKanjiForWriting.findIndex(k=>window.n5QuestStroke.paths(k[0]).length);if(i>=0)writingIndex=i;renderKanjiWriter();}
 function renderWeakTopics(){const el=$('#weakTopics');if(!el)return;const stats=state.skillStats||{},items=Object.entries(stats).filter(([,v])=>v.total>=1).map(([k,v])=>({key:k,total:v.total,correct:v.correct||0,pct:Math.round((v.correct||0)/v.total*100)})).sort((a,b)=>a.pct-b.pct);if(!items.length){el.innerHTML=`<p class="muted">${stage4Text('weakEmpty')}</p>`;return}const plan=items.slice(0,3);el.innerHTML=plan.map(x=>`<div class="weak-topic"><span>${sectionName(x.key)}</span><b>${stage4Text('weakAccuracy')}: ${x.pct}% · ${x.total} ${stage4Text('weakAttempts')}</b><div class="progress-track"><div class="progress-fill" style="width:${x.pct}%"></div></div><button onclick="startQuiz('${x.key==='exam'?'mixed':x.key}')">${stage4Text('weakAction')} →</button></div>`).join('')+`<p class="muted">${stage4Text('studyPlan')}: ${plan.map(x=>sectionName(x.key)).join(' · ')}</p>`}
 
 setLang(currentLang());renderReviewHome();go("home");

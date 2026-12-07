@@ -29,6 +29,7 @@ jobs:
       - name: Validate source and security
         run: |
           npm install --ignore-scripts
+          npm run audio:prepare
           npm test
           node scripts/security-check.cjs
           npm audit --omit=dev --audit-level=high

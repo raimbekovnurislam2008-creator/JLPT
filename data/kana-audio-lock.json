@@ -1,0 +1,736 @@
+{
+  "source": "arsalan-anwari/kana-trainer",
+  "ref": "88cbdb0ae60b3bb821d4f0cd4961199990998521",
+  "license": "CC BY 4.0",
+  "recordings": "FUN Japanese Learning",
+  "records": [
+    {
+      "hiragana": "あ",
+      "katakana": "ア",
+      "path": "seion/a.mp3",
+      "sha": "94716a04aa1c4835a99f25199da262e2b6efac5f",
+      "size": 9421
+    },
+    {
+      "hiragana": "い",
+      "katakana": "イ",
+      "path": "seion/i.mp3",
+      "sha": "d0de008e3ddfbc11f2e05e9e6cbb70d0a997bd2c",
+      "size": 10257
+    },
+    {
+      "hiragana": "う",
+      "katakana": "ウ",
+      "path": "seion/u.mp3",
+      "sha": "2212b97b6add33244c730984b83bc1491c486740",
+      "size": 10257
+    },
+    {
+      "hiragana": "え",
+      "katakana": "エ",
+      "path": "seion/e.mp3",
+      "sha": "51b0398dda2b8be08dfaa8a2ff757409cd41b6b4",
+      "size": 10257
+    },
+    {
+      "hiragana": "お",
+      "katakana": "オ",
+      "path": "seion/o.mp3",
+      "sha": "84d0d4a0cc55a635ab1332426a0afc927fe1eefd",
+      "size": 9003
+    },
+    {
+      "hiragana": "か",
+      "katakana": "カ",
+      "path": "seion/ka.mp3",
+      "sha": "0c837945738545b9a62499a58782fbf429df88a2",
+      "size": 10218
+    },
+    {
+      "hiragana": "き",
+      "katakana": "キ",
+      "path": "seion/ki.mp3",
+      "sha": "ca39d67cee9571c35dc76eb9fa02f7188f8aa064",
+      "size": 11054
+    },
+    {
+      "hiragana": "く",
+      "katakana": "ク",
+      "path": "seion/ku.mp3",
+      "sha": "4e4ec3dae4c70f9aa43e13f4a187329f42c6d53e",
+      "size": 11054
+    },
+    {
+      "hiragana": "け",
+      "katakana": "ケ",
+      "path": "seion/ke.mp3",
+      "sha": "5da7155204f4a67853023c65db65d9878a19781f",
+      "size": 10218
+    },
+    {
+      "hiragana": "こ",
+      "katakana": "コ",
+      "path": "seion/ko.mp3",
+      "sha": "49d8b34862940cd92c3a2850134126aafa447506",
+      "size": 9800
+    },
+    {
+      "hiragana": "さ",
+      "katakana": "サ",
+      "path": "seion/sa.mp3",
+      "sha": "00051bf154503ad5dcbbf21afab7450af0f4ce0c",
+      "size": 11055
+    },
+    {
+      "hiragana": "し",
+      "katakana": "シ",
+      "path": "seion/shi.mp3",
+      "sha": "c0166419482eb02c453f709347e323724893e431",
+      "size": 11890
+    },
+    {
+      "hiragana": "す",
+      "katakana": "ス",
+      "path": "seion/su.mp3",
+      "sha": "771947322a5464300fc468a7a279c55a7c195115",
+      "size": 11472
+    },
+    {
+      "hiragana": "せ",
+      "katakana": "セ",
+      "path": "seion/se.mp3",
+      "sha": "82ffc296f8c267f380f29df3933c54e795302f39",
+      "size": 11055
+    },
+    {
+      "hiragana": "そ",
+      "katakana": "ソ",
+      "path": "seion/so.mp3",
+      "sha": "5b1e25a1051b3af0d79b3d458d4411c1b8f6e7e3",
+      "size": 10219
+    },
+    {
+      "hiragana": "た",
+      "katakana": "タ",
+      "path": "seion/ta.mp3",
+      "sha": "2d6e1440a1927379cf3eb4262e38b4c9c50d511b",
+      "size": 11100
+    },
+    {
+      "hiragana": "ち",
+      "katakana": "チ",
+      "path": "seion/chi.mp3",
+      "sha": "7e569f4ad45161e17a3e440f1a5fff6207a40368",
+      "size": 10682
+    },
+    {
+      "hiragana": "つ",
+      "katakana": "ツ",
+      "path": "seion/tsu.mp3",
+      "sha": "75981f55240f67b181e5658bb08c63bb79e3a556",
+      "size": 11935
+    },
+    {
+      "hiragana": "て",
+      "katakana": "テ",
+      "path": "seion/te.mp3",
+      "sha": "23ab3c7882579e0998a569886491d77b1ff8fde4",
+      "size": 10682
+    },
+    {
+      "hiragana": "と",
+      "katakana": "ト",
+      "path": "seion/to.mp3",
+      "sha": "40bfbdcc9bfd2f474838bc2ae35fcddcabfaf8ba",
+      "size": 10264
+    },
+    {
+      "hiragana": "な",
+      "katakana": "ナ",
+      "path": "seion/na.mp3",
+      "sha": "841af3d9da945fbe624452de5fecc1c64564312e",
+      "size": 11515
+    },
+    {
+      "hiragana": "に",
+      "katakana": "ニ",
+      "path": "seion/ni.mp3",
+      "sha": "90cb13dff128448867c7778a3e77f94206fd4f28",
+      "size": 11515
+    },
+    {
+      "hiragana": "ぬ",
+      "katakana": "ヌ",
+      "path": "seion/nu.mp3",
+      "sha": "fb53df9e722139a46e0b3f2617f09a64ffe7aff9",
+      "size": 11098
+    },
+    {
+      "hiragana": "ね",
+      "katakana": "ネ",
+      "path": "seion/ne.mp3",
+      "sha": "1b76f1a959bf8bcd031313379ee5cfc8ec693b36",
+      "size": 11933
+    },
+    {
+      "hiragana": "の",
+      "katakana": "ノ",
+      "path": "seion/no.mp3",
+      "sha": "3137f5e0dbe0dc9168462a93ac34655fee3f8459",
+      "size": 10262
+    },
+    {
+      "hiragana": "は",
+      "katakana": "ハ",
+      "path": "seion/ha.mp3",
+      "sha": "a371caa840b063bacfdc2c9aa674395ef5e461be",
+      "size": 11098
+    },
+    {
+      "hiragana": "ひ",
+      "katakana": "ヒ",
+      "path": "seion/hi.mp3",
+      "sha": "b4e7f2376625de0160a837e2574462e7c97beee9",
+      "size": 11098
+    },
+    {
+      "hiragana": "ふ",
+      "katakana": "フ",
+      "path": "seion/fu.mp3",
+      "sha": "c84852873ba8ae0dd0c8b2115accf8c8b6bdd087",
+      "size": 10262
+    },
+    {
+      "hiragana": "へ",
+      "katakana": "ヘ",
+      "path": "seion/he.mp3",
+      "sha": "6687d7ac6bdd7e62acf06c1861c68861289cb889",
+      "size": 10262
+    },
+    {
+      "hiragana": "ほ",
+      "katakana": "ホ",
+      "path": "seion/ho.mp3",
+      "sha": "6749e34e3aec10eb27243ea68dc52b4278faeb96",
+      "size": 9426
+    },
+    {
+      "hiragana": "ま",
+      "katakana": "マ",
+      "path": "seion/ma.mp3",
+      "sha": "bc9d26765ccb22818f2e5d8e9d33a2b83fa16f2c",
+      "size": 11889
+    },
+    {
+      "hiragana": "み",
+      "katakana": "ミ",
+      "path": "seion/mi.mp3",
+      "sha": "57d28dee69e23e31e6e8f19fc24fa490f3b96324",
+      "size": 11889
+    },
+    {
+      "hiragana": "む",
+      "katakana": "ム",
+      "path": "seion/mu.mp3",
+      "sha": "2b56729a745589b68f408d093d08c0dd89fe2047",
+      "size": 11889
+    },
+    {
+      "hiragana": "め",
+      "katakana": "メ",
+      "path": "seion/me.mp3",
+      "sha": "b422d8cbbfb97c8b6ae0f268fda5aa53873876ce",
+      "size": 11471
+    },
+    {
+      "hiragana": "も",
+      "katakana": "モ",
+      "path": "seion/mo.mp3",
+      "sha": "6afd285b057668d271e74145c38b72d75d7330cb",
+      "size": 10636
+    },
+    {
+      "hiragana": "や",
+      "katakana": "ヤ",
+      "path": "seion/ya.mp3",
+      "sha": "de3d14bb9cc645d3ac72c818fdcebe2d037aaf33",
+      "size": 11885
+    },
+    {
+      "hiragana": "ゆ",
+      "katakana": "ユ",
+      "path": "seion/yu.mp3",
+      "sha": "f3a4d87d68f47e3d4b9cfe00c2411233a2768747",
+      "size": 12303
+    },
+    {
+      "hiragana": "よ",
+      "katakana": "ヨ",
+      "path": "seion/yo.mp3",
+      "sha": "8948e417aa3a90c3c4154bf61e99ab878fac5fac",
+      "size": 11050
+    },
+    {
+      "hiragana": "ら",
+      "katakana": "ラ",
+      "path": "seion/ra.mp3",
+      "sha": "0d3d2e99de69a8dc83c3934dfc6b17c31433aab8",
+      "size": 11889
+    },
+    {
+      "hiragana": "り",
+      "katakana": "リ",
+      "path": "seion/ri.mp3",
+      "sha": "d40142110fa257eba7065d8b4fd3d5da8a49222f",
+      "size": 11054
+    },
+    {
+      "hiragana": "る",
+      "katakana": "ル",
+      "path": "seion/ru.mp3",
+      "sha": "56d2944885964e717bdd1b7e7f17f96dcaf58041",
+      "size": 11471
+    },
+    {
+      "hiragana": "れ",
+      "katakana": "レ",
+      "path": "seion/re.mp3",
+      "sha": "f3f1fee0aab24e1c4224d414b86aa97d0f0700b3",
+      "size": 11889
+    },
+    {
+      "hiragana": "ろ",
+      "katakana": "ロ",
+      "path": "seion/ro.mp3",
+      "sha": "061cce0a7be452fa9987e198eb0c6a5509c60e00",
+      "size": 10636
+    },
+    {
+      "hiragana": "わ",
+      "katakana": "ワ",
+      "path": "seion/wa.mp3",
+      "sha": "b5462083da9335dcc1415416300a1ace674d9bfe",
+      "size": 11050
+    },
+    {
+      "hiragana": "を",
+      "katakana": "ヲ",
+      "path": "seion/wo.mp3",
+      "sha": "5a0df1f44c632ab7dcc40e6ab44b2fa37a11574f",
+      "size": 11050
+    },
+    {
+      "hiragana": "ん",
+      "katakana": "ン",
+      "path": "seion/n.mp3",
+      "sha": "fea9df6db2c745f33cdcd9da8ee77ed426d29f41",
+      "size": 9378
+    },
+    {
+      "hiragana": "が",
+      "katakana": "ガ",
+      "path": "dakuon/ga.mp3",
+      "sha": "b727079bf16f9b86a6a7d3d8bb48ea3bf3365d7e",
+      "size": 9815
+    },
+    {
+      "hiragana": "ぎ",
+      "katakana": "ギ",
+      "path": "dakuon/gi.mp3",
+      "sha": "387da1594e00764f1a3922b174f248b4b5581a30",
+      "size": 11069
+    },
+    {
+      "hiragana": "ぐ",
+      "katakana": "グ",
+      "path": "dakuon/gu.mp3",
+      "sha": "7b9230b2ed3b0b014c7f150cd5225f315dc1f538",
+      "size": 11486
+    },
+    {
+      "hiragana": "げ",
+      "katakana": "ゲ",
+      "path": "dakuon/ge.mp3",
+      "sha": "a6f346f931ce27c3ce7f6b89363520bd9a235e64",
+      "size": 10233
+    },
+    {
+      "hiragana": "ご",
+      "katakana": "ゴ",
+      "path": "dakuon/go.mp3",
+      "sha": "945ae111f1c429efe12fcd345b09d108ba2c724e",
+      "size": 9397
+    },
+    {
+      "hiragana": "ざ",
+      "katakana": "ザ",
+      "path": "dakuon/za.mp3",
+      "sha": "48e8a57fe849385f0d23042c55721e277b223c82",
+      "size": 11069
+    },
+    {
+      "hiragana": "じ",
+      "katakana": "ジ",
+      "path": "dakuon/ji.mp3",
+      "sha": "c30d04f137ea156336de879b753697000f5f6c5f",
+      "size": 11486
+    },
+    {
+      "hiragana": "ず",
+      "katakana": "ズ",
+      "path": "dakuon/zu.mp3",
+      "sha": "496e88949be1ce411ccd5c89479d824273c01649",
+      "size": 12322
+    },
+    {
+      "hiragana": "ぜ",
+      "katakana": "ゼ",
+      "path": "dakuon/ze.mp3",
+      "sha": "e53fe2f0aeb49b51990e85cd83e3836fe51638e5",
+      "size": 11069
+    },
+    {
+      "hiragana": "ぞ",
+      "katakana": "ゾ",
+      "path": "dakuon/zo.mp3",
+      "sha": "539dfe82a750c0e4fe6d56b5310f219f83444256",
+      "size": 11486
+    },
+    {
+      "hiragana": "だ",
+      "katakana": "ダ",
+      "path": "dakuon/da.mp3",
+      "sha": "32f8ce2f319c681ae185f9bda74a7680081b5b62",
+      "size": 9815
+    },
+    {
+      "hiragana": "ぢ",
+      "katakana": "ヂ",
+      "path": "dakuon/di.mp3",
+      "sha": "d74f2ea88429080e6f45470dca7266cf01dac6f4",
+      "size": 13158
+    },
+    {
+      "hiragana": "づ",
+      "katakana": "ヅ",
+      "path": "dakuon/du.mp3",
+      "sha": "99b4281a6f25367bfd7bd2ea6b6d5a5dcbbfea05",
+      "size": 13576
+    },
+    {
+      "hiragana": "で",
+      "katakana": "デ",
+      "path": "dakuon/de.mp3",
+      "sha": "495f21e580ca54ed53961fbb2cf3c1b8612b47f5",
+      "size": 12740
+    },
+    {
+      "hiragana": "ど",
+      "katakana": "ド",
+      "path": "dakuon/do.mp3",
+      "sha": "9d7572a6a9e7e4241e69ee8a68f8b830db2bc4bf",
+      "size": 10233
+    },
+    {
+      "hiragana": "ば",
+      "katakana": "バ",
+      "path": "dakuon/ba.mp3",
+      "sha": "c9d3ee5ba397097a98a015a924fe9ac897aed478",
+      "size": 11069
+    },
+    {
+      "hiragana": "び",
+      "katakana": "ビ",
+      "path": "dakuon/bi.mp3",
+      "sha": "f565f1802bea927f42c5d4c5498ca3ec7a9c83e5",
+      "size": 11069
+    },
+    {
+      "hiragana": "ぶ",
+      "katakana": "ブ",
+      "path": "dakuon/bu.mp3",
+      "sha": "527c198f2120bcb453732fda7587ccd34f8c3f1b",
+      "size": 11904
+    },
+    {
+      "hiragana": "べ",
+      "katakana": "ベ",
+      "path": "dakuon/be.mp3",
+      "sha": "073ab0e76fac63f341e400386c8514b9aac433b5",
+      "size": 11904
+    },
+    {
+      "hiragana": "ぼ",
+      "katakana": "ボ",
+      "path": "dakuon/bo.mp3",
+      "sha": "85407dc3c0b92c14361e95942a230c233cbb0fb3",
+      "size": 9815
+    },
+    {
+      "hiragana": "ぱ",
+      "katakana": "パ",
+      "path": "handakuon/pa.mp3",
+      "sha": "7b1500d9027b8eb344d9b8092d22c6f9dd28c354",
+      "size": 10233
+    },
+    {
+      "hiragana": "ぴ",
+      "katakana": "ピ",
+      "path": "handakuon/pi.mp3",
+      "sha": "715b9f6ae7667d610fcc84eb0f89f11752bf80d4",
+      "size": 10651
+    },
+    {
+      "hiragana": "ぷ",
+      "katakana": "プ",
+      "path": "handakuon/pu.mp3",
+      "sha": "d60110974cb6079b86cbe044dca5a1e461db8a20",
+      "size": 10233
+    },
+    {
+      "hiragana": "ぺ",
+      "katakana": "ペ",
+      "path": "handakuon/pe.mp3",
+      "sha": "4dfd1296fa1a6a795ac2a5034766f73a57a22dd3",
+      "size": 10651
+    },
+    {
+      "hiragana": "ぽ",
+      "katakana": "ポ",
+      "path": "handakuon/po.mp3",
+      "sha": "db4496ba6e9a29e0fcf96493e4f51e2ed3de908b",
+      "size": 8561
+    },
+    {
+      "hiragana": "きゃ",
+      "katakana": "キャ",
+      "path": "yoon/kya.mp3",
+      "sha": "39698220531d1544a09933860e50332e458c3def",
+      "size": 9814
+    },
+    {
+      "hiragana": "きゅ",
+      "katakana": "キュ",
+      "path": "yoon/kyu.mp3",
+      "sha": "34c9ffbcf9c9c9019753404d75cd95dd3fccc714",
+      "size": 9814
+    },
+    {
+      "hiragana": "きょ",
+      "katakana": "キョ",
+      "path": "yoon/kyo.mp3",
+      "sha": "d8db46f24be05b9e25919c2de79d0234888dc54e",
+      "size": 8560
+    },
+    {
+      "hiragana": "しゃ",
+      "katakana": "シャ",
+      "path": "yoon/sya.mp3",
+      "sha": "1effcd303010a250f846a9efcb5f60317d4ebb6a",
+      "size": 11903
+    },
+    {
+      "hiragana": "しゅ",
+      "katakana": "シュ",
+      "path": "yoon/syu.mp3",
+      "sha": "373e08a68cb8e0d7e0b23fa28443a9e50e0afb46",
+      "size": 12321
+    },
+    {
+      "hiragana": "しょ",
+      "katakana": "ショ",
+      "path": "yoon/syo.mp3",
+      "sha": "7234854efa7c5c78ecfee9f84e202440e65d6025",
+      "size": 10650
+    },
+    {
+      "hiragana": "ちゃ",
+      "katakana": "チャ",
+      "path": "yoon/cya.mp3",
+      "sha": "9208fb2a220f2c4b12af87009e8d444b2483342b",
+      "size": 9814
+    },
+    {
+      "hiragana": "ちゅ",
+      "katakana": "チュ",
+      "path": "yoon/cyu.mp3",
+      "sha": "e190470f96597a323b83f05813f2901ba901d65f",
+      "size": 10232
+    },
+    {
+      "hiragana": "ちょ",
+      "katakana": "チョ",
+      "path": "yoon/cyo.mp3",
+      "sha": "4be4dbe6aded6d3d27596d60d2e000a7dfdb4641",
+      "size": 9396
+    },
+    {
+      "hiragana": "にゃ",
+      "katakana": "ニャ",
+      "path": "yoon/nya.mp3",
+      "sha": "c1bd4457ce36ccac62e3a411359812ee40fd5c8d",
+      "size": 11068
+    },
+    {
+      "hiragana": "にゅ",
+      "katakana": "ニュ",
+      "path": "yoon/nyu.mp3",
+      "sha": "6f3ebb96a3c4f4cdedd56624a9c28b577e657e30",
+      "size": 11068
+    },
+    {
+      "hiragana": "にょ",
+      "katakana": "ニョ",
+      "path": "yoon/nyo.mp3",
+      "sha": "eecfef4d8b4eb6691f597f32273a02d71bdc638c",
+      "size": 9814
+    },
+    {
+      "hiragana": "ひゃ",
+      "katakana": "ヒャ",
+      "path": "yoon/hya.mp3",
+      "sha": "ca73205e9c78767adc17129fea4e6c3e1e0acb3b",
+      "size": 9396
+    },
+    {
+      "hiragana": "ひゅ",
+      "katakana": "ヒュ",
+      "path": "yoon/hyu.mp3",
+      "sha": "cab126c8ccbd3a9fdc714e524dd94412dbd92d44",
+      "size": 10650
+    },
+    {
+      "hiragana": "ひょ",
+      "katakana": "ヒョ",
+      "path": "yoon/hyo.mp3",
+      "sha": "144480e4efc8c75f7c7a8db7118179f84e0697fa",
+      "size": 9396
+    },
+    {
+      "hiragana": "みゃ",
+      "katakana": "ミャ",
+      "path": "yoon/mya.mp3",
+      "sha": "db38351db0016f9dc9700fe290212d4de41dcb9e",
+      "size": 11485
+    },
+    {
+      "hiragana": "みゅ",
+      "katakana": "ミュ",
+      "path": "yoon/myu.mp3",
+      "sha": "80bff2df72eca461cb284ba051ff1ed5663b1506",
+      "size": 10650
+    },
+    {
+      "hiragana": "みょ",
+      "katakana": "ミョ",
+      "path": "yoon/myo.mp3",
+      "sha": "5166b352cbb774f045e9e0c2552c7e35c9a21bca",
+      "size": 9814
+    },
+    {
+      "hiragana": "りゃ",
+      "katakana": "リャ",
+      "path": "yoon/rya.mp3",
+      "sha": "9a16b42f19c35c961bb81911270c3014eeb31e7b",
+      "size": 11485
+    },
+    {
+      "hiragana": "りゅ",
+      "katakana": "リュ",
+      "path": "yoon/ryu.mp3",
+      "sha": "81fb951bdee082554b017d55d4b0635badc06f0a",
+      "size": 10650
+    },
+    {
+      "hiragana": "りょ",
+      "katakana": "リョ",
+      "path": "yoon/ryo.mp3",
+      "sha": "f938b640bc49a96993dca35ffedb06b561a63cf9",
+      "size": 10232
+    },
+    {
+      "hiragana": "ぎゃ",
+      "katakana": "ギャ",
+      "path": "yoon/gya.mp3",
+      "sha": "bd45dc07395fc37d229a8d2e110d3d8d5c357ee0",
+      "size": 10232
+    },
+    {
+      "hiragana": "ぎゅ",
+      "katakana": "ギュ",
+      "path": "yoon/gyu.mp3",
+      "sha": "44f5ea6ee5c510620789fc6e50653890a4dd1fe5",
+      "size": 11485
+    },
+    {
+      "hiragana": "ぎょ",
+      "katakana": "ギョ",
+      "path": "yoon/gyo.mp3",
+      "sha": "98fbc47c212fc2000802a4f28873659ccf1c5295",
+      "size": 9814
+    },
+    {
+      "hiragana": "じゃ",
+      "katakana": "ジャ",
+      "path": "yoon/zya.mp3",
+      "sha": "4f4e1b3d3cdb6af9ab17f0c6435dbe8714eec4f4",
+      "size": 11900
+    },
+    {
+      "hiragana": "じゅ",
+      "katakana": "ジュ",
+      "path": "yoon/zyu.mp3",
+      "sha": "49ef4a087733239fc7a3c254e4f26853e275d373",
+      "size": 11065
+    },
+    {
+      "hiragana": "じょ",
+      "katakana": "ジョ",
+      "path": "yoon/zyo.mp3",
+      "sha": "15ffeeb182f799d9d5514bb7f0778b8771b6bf32",
+      "size": 9811
+    },
+    {
+      "hiragana": "びゃ",
+      "katakana": "ビャ",
+      "path": "yoon/bya.mp3",
+      "sha": "0a8aabeba2ba1ca0ad1a0cf408ce9bbeeb1cb041",
+      "size": 11485
+    },
+    {
+      "hiragana": "びゅ",
+      "katakana": "ビュ",
+      "path": "yoon/byu.mp3",
+      "sha": "69756116fcb77e388efcfdccd86cea047d85191f",
+      "size": 10650
+    },
+    {
+      "hiragana": "びょ",
+      "katakana": "ビョ",
+      "path": "yoon/byo.mp3",
+      "sha": "cac97e53599d291f6ad50fdc8c906fb2695da980",
+      "size": 10650
+    },
+    {
+      "hiragana": "ぴゃ",
+      "katakana": "ピャ",
+      "path": "yoon/pya.mp3",
+      "sha": "93da8dadf255108c1c32d3879bae6635fd72fc18",
+      "size": 10232
+    },
+    {
+      "hiragana": "ぴゅ",
+      "katakana": "ピュ",
+      "path": "yoon/pyu.mp3",
+      "sha": "63b4a6983d4113b46646460202a377790afc73cf",
+      "size": 10232
+    },
+    {
+      "hiragana": "ぴょ",
+      "katakana": "ピョ",
+      "path": "yoon/pyo.mp3",
+      "sha": "661b070c47d8c137b6a44f86e7019b84b7526d97",
+      "size": 9396
+    }
+  ]
+}

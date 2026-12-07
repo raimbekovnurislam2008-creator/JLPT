@@ -79,7 +79,7 @@ test("three screens, offline cache and responsive theme are connected",()=>{
  assert.ok(html.includes('href="css/study-pages.css"'));
  assert.ok(html.includes('src="js/study-pages.js"'));
  assert.ok(sw.includes('"./css/study-pages.css"')&&sw.includes('"./js/study-pages.js"'));
- assert.match(sw,/n5quest-v52/);
+ assert.match(sw,/n5quest-v(?:5[2-9]|[6-9][0-9]|[1-9][0-9]{2,})/);
  assert.match(css,/html\[data-theme="dark"\]/);
  assert.match(css,/@media\(max-width:450px\)/);
  assert.match(css,/:focus-visible/);

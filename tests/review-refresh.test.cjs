@@ -12,7 +12,7 @@ test("review overview counts only real words and caps today's new cards",()=>{
  const state={reviewCards:{word0:{dueAt:0},word1:{dueAt:Date.now()+86400000}}};
  const context={lessons:[{words}],extraVocab:[],state,localizedMeaning:(_,m)=>m,reviewTranslations:{ru:{}},document:{querySelectorAll:()=>[]},$:id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)}};
  context.$("#language").value="ru";
- vm.createContext(context);vm.runInContext(code,context);
+ vm.createContext(context);context.window={};vm.runInContext(read("js/n5-srs.js"),context);vm.runInContext(code,context);
  const stats=vm.runInContext("reviewOverviewStats()",context);
  assert.deepEqual({...stats},{due:1,fresh:10,scheduled:1,seen:2,total:15});
  assert.equal(vm.runInContext("dueReviewWords().length",context),11);

@@ -207,6 +207,13 @@
     const local = localData && typeof localData === "object" ? localData : {};
     const remote = cloudData && typeof cloudData === "object" ? cloudData : {};
     const merged = { ...local, ...remote };
+    if(local.dictionaryPrefs||remote.dictionaryPrefs)merged.dictionaryPrefs=window.n5QuestDictionary?.merge(local.dictionaryPrefs,remote.dictionaryPrefs)||local.dictionaryPrefs||remote.dictionaryPrefs;
+    if(local.studyAnalytics||remote.studyAnalytics)merged.studyAnalytics=window.n5QuestAnalytics?.merge(local.studyAnalytics,remote.studyAnalytics)||local.studyAnalytics||remote.studyAnalytics;
+    if(local.challenges||remote.challenges)merged.challenges=window.n5QuestChallenges?.merge(local.challenges,remote.challenges)||local.challenges||remote.challenges;
+    if(local.companion||remote.companion)merged.companion=window.n5QuestKitsune?.merge(local.companion,remote.companion)||((Number(local.companion?.updatedAt)||0)>=(Number(remote.companion?.updatedAt)||0)?local.companion:remote.companion);
+    if(local.dialogueBest||remote.dialogueBest){
+      merged.dialogueBest=window.n5QuestConversations?.mergeBest(local.dialogueBest,remote.dialogueBest)||{...local.dialogueBest,...remote.dialogueBest};
+    }
     merged.xp = Math.max(Number(local.xp) || 0, Number(remote.xp) || 0);
     merged.done = [...new Set([...(local.done || []), ...(remote.done || [])])];
     merged.attempts = Math.max(Number(local.attempts) || 0, Number(remote.attempts) || 0);
@@ -233,6 +240,8 @@
     merged.visitDays=[...new Set([...localVisits,...remoteVisits].filter(realDay))].sort().slice(-5000);
     merged.visitTrackingStart=[local.visitTrackingStart,remote.visitTrackingStart,merged.visitDays[0]]
       .filter(realDay).sort()[0]||"";
+    // Latest saved exam-plan preferences win; preserve older clients without this field.
+    if(local.examPlan||remote.examPlan)merged.examPlan=window.n5QuestIntensive?.mergeSettings(local.examPlan,remote.examPlan)||((Number(local.examPlan?.updatedAt)||0)>=(Number(remote.examPlan?.updatedAt)||0)?local.examPlan:remote.examPlan);
     merged.reviewCards = { ...(local.reviewCards || {}), ...(remote.reviewCards || {}) };
     for (const key of Object.keys(local.reviewCards || {})) {
       const a = local.reviewCards[key], b = (remote.reviewCards || {})[key];

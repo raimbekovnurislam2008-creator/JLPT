@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/n5-dialogues-topics.css">
 <link rel="stylesheet" href="css/n5-prep-dashboard.css">
 <link rel="stylesheet" href="css/profile-visit-calendar.css">
+<link rel="stylesheet" href="css/n5-release-polish.css">
 </head>
 <body>
 <div class="app-shell">
@@ -55,6 +56,8 @@
     <section id="page-home" class="page active">
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
+      <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
+      <section class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
           <article class="quest-overview-card quest-mastery">
@@ -145,15 +148,9 @@
         <div class="study-focus-copy"><span class="study-kicker" data-study-t="focusLabel">РЕКОМЕНДУЕМ СЕГОДНЯ</span><h3 id="studyFocusTitle">Продолжить обучение</h3><p id="studyFocusDetail">Выбери короткую тренировку и закрепи материал.</p></div>
         <button type="button" class="primary" id="studyFocusAction">Продолжить →</button>
       </section>
-      <div class="study-section-heading"><h2 class="screen-heading" data-i18n="skills">Навыки</h2><span id="studySkillCount" class="study-count" aria-live="polite">7</span></div>
-      <section class="card n5-prep-practice-tile" aria-labelledby="n5PrepPracticeHeading">
-  <div><h3 id="n5PrepPracticeHeading">Контрольная тренировка N5</h3>
-    <p id="n5PrepPracticeCopy">30 заданий · 45 минут · новые вопросы прежде повторных</p>
-    <small id="n5PrepPracticeNote">Учебная проверка, не официальный JLPT или NAT-TEST.</small></div>
-  <button class="primary" type="button" id="n5PrepPracticeStart" onclick="startDiagnosticN5()">Начать проверку</button>
-</section>
-
-<div class="practice-grid">
+<nav class="n5-section-nav" aria-label="practice" data-polish-nav="practice"><button type="button" class="secondary" data-n5-jump="n5PracticeSkills" data-polish-text="skills">Навыки</button><button type="button" class="secondary" data-n5-jump="n5PracticeExams" data-polish-text="exams">Экзамены</button><button type="button" class="secondary" data-n5-jump="n5PracticeTools" data-polish-text="tools">Инструменты</button><button type="button" class="secondary" data-n5-jump="n5PracticeLibrary" data-polish-text="library">Грамматика</button></nav>
+<section class="n5-practice-group" id="n5PracticeSkills" aria-labelledby="studySkillHeading">      <div class="study-section-heading"><h2 class="screen-heading" id="studySkillHeading" data-i18n="skills">Навыки</h2><span id="studySkillCount" class="study-count" aria-live="polite">7</span></div>
+      <div class="practice-grid">
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><h3 data-i18n="grammar">Грамматика</h3><p data-practice-description="2"></p><button class="primary" onclick="startQuiz('grammar')" data-i18n="start">Начать</button></article>
@@ -162,39 +159,57 @@
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/japan/calligraphy-brush.svg" alt="" width="24" height="24"></span><h3 data-i18n="writeNav">Письмо кандзи</h3><p data-i18n="writeDesc">Рисуй знак пальцем или мышью и сравнивай с образцом.</p><button class="primary" onclick="go('writing')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/shuffle.svg" alt="" width="24" height="24"></span><h3 data-i18n="mock">Мини-тест</h3><p data-i18n="mixedDesc">Задания по нескольким навыкам N5.</p><button class="primary" onclick="startQuiz('mixed')" data-i18n="start">Начать</button></article>
       </div>
-      <h2 class="screen-heading" data-i18n="training">Тренировочные экзамены</h2>
+</section>
+<section class="n5-practice-group" id="n5PracticeExams">      <h2 class="screen-heading" data-i18n="training">Тренировочные экзамены</h2>
       <p class="exam-disclaimer" data-i18n="examDisclaimer">Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.</p>
-      <div class="practice-grid exam-grid">
+      <div class="n5-feature-grid n5-exam-tools"><section class="card n5-prep-practice-tile" aria-labelledby="n5PrepPracticeHeading">
+  <div><h3 id="n5PrepPracticeHeading">Контрольная тренировка N5</h3>
+    <p id="n5PrepPracticeCopy">30 заданий · 45 минут · новые вопросы прежде повторных</p>
+    <small id="n5PrepPracticeNote">Учебная проверка, не официальный JLPT или NAT-TEST.</small></div>
+  <button class="primary" type="button" id="n5PrepPracticeStart" onclick="startDiagnosticN5()">Начать проверку</button>
+</section>
+
+<section class="card n5-prep-practice-tile"><div><h3 data-polish-text="intensive">Интенсивная подготовка</h3><p>NAT-TEST / JLPT</p></div><button type="button" class="primary" id="n5IntensiveShortcut">Открыть план</button></section>
+</div><div class="practice-grid exam-grid">
         <article class="card practice-tile exam-tile"><h3>JLPT N5</h3>
-  <p data-mock-description="jlpt">68 заданий · 90 минут · учебная симуляция</p>
+  <p data-mock-description="jlpt">67 заданий · 90 минут · учебная симуляция</p>
   <div class="n5-mock-picker"><label for="jlptVariant" data-mock-label="jlpt">Вариант</label>
     <select id="jlptVariant" aria-label="Practice JLPT N5 variant">
-      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
     </select></div>
   <button class="primary" onclick="startMockExam('jlpt')" data-i18n="start">Начать</button>
   </article>
         <article class="card practice-tile exam-tile"><h3>NAT-TEST 5Q</h3>
-  <p data-mock-description="nat">76 заданий · 105 минут · учебная симуляция</p>
+  <p data-mock-description="nat">67 заданий · 90 минут · учебная симуляция</p>
   <div class="n5-mock-picker"><label for="natVariant" data-mock-label="nat">Вариант</label>
     <select id="natVariant" aria-label="Practice NAT-TEST 5Q variant">
-      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
     </select></div>
   <button class="primary" onclick="startMockExam('nat')" data-i18n="start">Начать</button>
   </article>
       </div>
-      <h2 class="screen-heading" data-i18n="library">Справочник по грамматике N5</h2>
-      <div id="grammarGuide" class="grammar-guide"></div>
+</section>
+<section class="n5-practice-group" id="n5PracticeTools"><h2 class="screen-heading" data-polish-text="tools">Инструменты обучения</h2><div class="n5-feature-grid"><section class="card n5-prep-practice-tile" aria-labelledby="n5VisualTitle"><div><h3 id="n5VisualTitle">Визуальный словарь</h3><p id="n5VisualIntro">40 карточек · 4 темы</p></div><button class="primary" type="button" id="n5VisualOpen" aria-expanded="false" aria-controls="n5VisualSection">Изучать с картинками</button></section>
+<section class="card n5-visual-section" id="n5VisualSection" hidden><div id="n5VisualBody"></div></section>
+<section class="card n5-prep-practice-tile" aria-labelledby="n5ConversationTitle"><div><h3 id="n5ConversationTitle">Японские диалоги</h3><p id="n5ConversationIntro">8 ситуаций · 24 реплики</p></div><button type="button" class="primary" id="n5ConversationOpen" aria-expanded="false" aria-controls="n5ConversationSection">Начать разговор</button></section>
+<section class="card n5-conversation-section" id="n5ConversationSection" hidden><div id="n5ConversationBody"></div><p id="n5ConversationNote" class="muted"></p></section>
+<section class="card n5-prep-practice-tile" aria-labelledby="n5DictionaryTitle"><div><h3 id="n5DictionaryTitle">Японский словарь N5</h3><p id="n5DictionaryIntro"></p></div><button type="button" class="primary" id="n5DictionaryOpen" aria-expanded="false" aria-controls="n5DictionarySection">Открыть словарь</button></section>
+<section class="card n5-dictionary-section" id="n5DictionarySection" hidden><div class="n5-dictionary-controls"><input type="search" id="n5DictionarySearch" placeholder="ねこ, neko, кошка"><select id="n5DictionaryKind" aria-label="Word type"><option id="n5DictionaryAll" value="all">Все</option><option id="n5DictionaryVocab" value="vocab">Слова</option><option id="n5DictionaryKanji" value="kanji">Кандзи</option></select><label><input type="checkbox" id="n5DictionaryFavorites"> <span id="n5DictionaryFavoritesLabel">Только избранное</span></label></div><p id="n5DictionaryCount" aria-live="polite"></p><div id="n5DictionaryResults"></div><p id="n5DictionaryExplain" class="muted"></p><button type="button" class="secondary" id="n5DictionaryReview">Открыть повторение</button></section>
+</div></section>
+<section id="n5PracticeLibrary" class="n5-practice-group"><details class="card n5-library-fold"><summary data-polish-text="library">Справочник по грамматике</summary><div id="grammarGuide" class="grammar-guide"></div></details></section>
     </section>
     <section id="page-review" class="page">
       <div id="reviewOverview">
         <header class="review-hero">
           <div class="review-hero-copy"><span class="eyebrow">N5 QUEST · 復習</span><h2 data-i18n="reviewTitle">Умное повторение</h2><p data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p><div class="review-hero-count"><b id="reviewDue">0</b><span data-review-copy="sessionReady">Карточек в тренировке</span></div></div>
         </header>
+        <div class="card review-srs-controls"><label><span data-srs-copy="filter">Тип карточек</span><select id="reviewMode" onchange="setReviewMode(this.value)"><option value="all">Все карточки</option><option value="vocab">Слова</option><option value="kanji">Кандзи</option></select></label><p id="reviewSrsLimit" class="muted"></p></div>
         <div class="review-dashboard">
           <article class="review-metric"><img src="assets/icons/clock.svg" alt="" width="24" height="24"><b id="reviewDueKnown">0</b><span data-review-copy="due">Пора повторить</span></article>
           <article class="review-metric"><img src="assets/icons/vocabulary.svg" alt="" width="24" height="24"><b id="reviewNew">0</b><span data-review-copy="fresh">Новые сегодня</span></article>
           <article class="review-metric"><img src="assets/icons/calendar.svg" alt="" width="24" height="24"><b id="reviewScheduled">0</b><span data-review-copy="scheduled">Запланировано</span></article>
         </div>
+        <div class="review-dashboard review-srs-summary"><article class="review-metric"><b id="reviewMastered">0</b><span data-srs-copy="mastered">Закреплено</span></article><article class="review-metric"><b id="reviewForgotten">0</b><span data-srs-copy="forgotten">Забытые</span></article><article class="review-metric"><b id="reviewIntroduced">0 / 10</b><span data-srs-copy="daily">Новых за день</span></article></div>
         <div class="card review-vocab-progress"><div><strong data-review-copy="vocabProgress">Охват словаря</strong><b id="reviewVocabCount">0 / 0</b></div><progress id="reviewVocabProgress" value="0" max="1" aria-label="Vocabulary progress"></progress><p data-review-copy="vocabHelp">Слова, которые ты уже повторял хотя бы один раз.</p></div>
       </div>
       <div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div>
@@ -218,7 +233,19 @@
         <p id="n5ReadinessSummary" aria-live="polite"></p>
         <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
       </section>
-      <section id="n5PrepDashboard" class="card n5-prep-dashboard" aria-labelledby="n5PrepTitle">
+      <nav class="n5-section-nav" aria-label="progress" data-polish-nav="progress"><button type="button" class="secondary" data-n5-jump="n5AnalyticsPanel" data-polish-text="stats">Статистика</button><button type="button" class="secondary" data-n5-jump="n5ChallengePanel" data-polish-text="quests">Задания</button><button type="button" class="secondary" data-n5-jump="n5Intensive" data-polish-text="intensive">План</button><button type="button" class="secondary" data-n5-jump="n5PrepDashboard" data-polish-text="readiness">Готовность</button></nav>
+<section class="card n5-analytics-panel" id="n5AnalyticsPanel" aria-labelledby="n5AnalyticsTitle"><h3 id="n5AnalyticsTitle">Учебная статистика</h3><p id="n5AnalyticsIntro"></p><label class="n5-analytics-range"><span id="n5AnalyticsPeriod">Период</span><select id="n5AnalyticsRange"><option id="n5AnalyticsOption7" value="7">7 дней</option><option id="n5AnalyticsOption28" value="28">28 дней</option></select></label><small id="n5AnalyticsStart"></small><div id="n5AnalyticsMetrics"></div><p id="n5AnalyticsCompare" class="muted"></p><h4 id="n5AnalyticsCalendarTitle">Календарь занятий</h4><div id="n5AnalyticsCalendar"></div><small id="n5AnalyticsLegend"></small><p id="n5AnalyticsDayDetail" aria-live="polite"></p><h4 id="n5AnalyticsTrendTitle" data-polish-text="trend">Точность по дням</h4><div id="n5AnalyticsTrend"></div><h4 id="n5AnalyticsSkillsTitle">Навыки за период</h4><div id="n5AnalyticsSkills"></div><div id="n5AnalyticsPriority"></div><h4 id="n5AnalyticsMemoryTitle">Карточки SRS</h4><p id="n5AnalyticsMemory"></p><h4 id="n5AnalyticsExamTitle">Динамика пробников</h4><div id="n5AnalyticsExams"></div><p id="n5AnalyticsNote" class="muted"></p></section>
+      <section class="card n5-challenge-panel" id="n5ChallengePanel" aria-labelledby="n5ChallengeTitle"><h3 id="n5ChallengeTitle">Ежедневные задания</h3><div id="n5ChallengeDaily"></div><p id="n5ChallengeDailyDone" role="status"></p><h4 id="n5ChallengeWeekTitle">Испытание недели</h4><small id="n5ChallengeWeekRange"></small><div id="n5ChallengeWeekly"></div><p id="n5ChallengeWeeklyDone" role="status"></p><h4 id="n5ChallengeCollection">Коллекция достижений</h4><div id="n5ChallengeBadges"></div><p id="n5ChallengeNote" class="muted"></p></section>
+<section id="n5Intensive" class="card n5-prep-dashboard n5-intensive" aria-labelledby="n5IntensiveTitle">
+<h3 id="n5IntensiveTitle">Интенсивная подготовка</h3><p id="n5IntensiveIntro"></p>
+<form id="n5IntensiveForm" class="n5-intensive-form">
+<label><span id="n5IntensiveTypeLabel">Экзамен</span><select id="n5IntensiveType"><option value="nat">NAT-TEST 5Q</option><option value="jlpt">JLPT N5</option></select></label>
+<label><span id="n5IntensiveDateLabel">Дата экзамена</span><input id="n5IntensiveDate" type="date" required></label>
+<label><span id="n5IntensiveMinutesLabel">Минут в день</span><select id="n5IntensiveMinutes"><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label>
+<label><span id="n5IntensiveLimitLabel">Новых карточек в день</span><select id="n5IntensiveLimit"><option value="0">0</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="40">40</option><option value="50">50</option></select></label>
+<button class="primary" type="submit" id="n5IntensiveSave">Сохранить план</button><button class="secondary" type="button" id="n5IntensiveOff">Отключить режим</button></form>
+<p id="n5IntensiveStatus" role="status"></p><strong id="n5IntensiveCountdown" aria-live="polite"></strong><p id="n5IntensivePriority"></p><h4 id="n5IntensiveTasksTitle">Задания на сегодня</h4><div id="n5IntensiveTasks"></div><p id="n5IntensiveNote" class="n5-prep-muted"></p></section>
+<section id="n5PrepDashboard" class="card n5-prep-dashboard" aria-labelledby="n5PrepTitle">
   <div class="n5-prep-heading"><div>
     <h3 id="n5PrepTitle">Контрольная подготовка N5</h3>
     <p id="n5PrepIntro">30 заданий: 6 слов, 6 кандзи, 6 грамматических, 6 на чтение и 6 на аудирование.</p>
@@ -227,6 +254,9 @@
   <p id="n5PrepRecap" aria-live="polite"></p>
   <div class="n5-prep-section-head"><h4 id="n5PrepResultsTitle">Результаты по навыкам</h4><small id="n5PrepSource"></small></div>
   <div id="n5PrepScores" class="n5-prep-skill-grid"></div>
+  <div class="n5-prep-section-head"><h4 id="n5PrepEvidenceTitle">Готовность по новым экзаменам</h4></div>
+  <div id="n5PrepEvidence" class="n5-prep-skill-grid" aria-live="polite"></div>
+  <p id="n5PrepEvidenceNote" class="n5-prep-muted"></p>
   <div class="n5-prep-section-head"><h4 id="n5PrepPlanTitle">Личный план на 7 дней</h4>
     <label class="n5-prep-minutes"><span id="n5PrepDailyLabel">Минут в день</span>
       <select id="n5PrepDailyMinutes" aria-label="Длительность ежедневной подготовки">
@@ -271,6 +301,7 @@
           <span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
         </div>
       </div>
+      
       <section class="profile-metrics" aria-labelledby="profileMetricsHeading">
         <div class="profile-metrics-heading">
           <h3 id="profileMetricsHeading" data-profile-i18n="metricsTitle">Моя активность</h3>
@@ -291,6 +322,7 @@
           </span>
         </div>
       </section>
+      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices"></div><p id="n5KitsuneNote" class="muted"></p></section>
       <section id="profileVisitCalendar" class="profile-visit-calendar" aria-labelledby="profileVisitTitle">
         <header class="profile-visit-header">
           <div><h3 id="profileVisitTitle">Календарь активности</h3>
@@ -366,7 +398,7 @@
           <button class="reset-btn profile-reset" type="button" onclick="resetProgress()" data-i18n="reset">Сбросить прогресс</button></div>
         </section>
     </section>
-    <section id="page-writing" class="page"><button class="back-btn" onclick="go('practice')"><span data-i18n="back">Назад</span></button><div class="writing-panel"><span class="eyebrow">KANJI WRITING · 書き取り</span><h2 data-i18n="writeTitle">Тренировка написания кандзи</h2><p class="muted" data-i18n="writeDesc">Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.</p><p class="muted" data-i18n="writingSelf">Сравни написание с образцом и оцени себя самостоятельно.</p><div class="writing-kanji-head"><button class="secondary" onclick="previousKanji()" data-label="previous">←</button><div><div id="writingKanji" class="writing-kanji">日</div><div id="writingReading" class="muted">にち · ひ</div><b id="writingMeaning">sun / day</b></div><button class="secondary" onclick="nextKanji()" data-label="next">→</button></div><div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Kanji handwriting area"></canvas><div id="kanjiModel" class="kanji-model" hidden></div></div><div class="writing-tools"><button class="secondary" onclick="clearWriting()" data-i18n="clear">Очистить</button><button class="secondary" onclick="undoStroke()" data-i18n="undo">Отменить штрих</button><button class="secondary" onclick="toggleKanjiModel()" aria-pressed="false" data-i18n="showModel">Показать образец</button><button class="primary" onclick="markKanjiPracticed()" data-i18n="selfCheck">Я написал правильно</button></div><p id="writingFeedback" class="muted" aria-live="polite"></p><div class="writing-progress"><span id="writingCount">0 / 0</span><span id="writingStreak">0 practiced</span></div></div></section>
+    <section id="page-writing" class="page"><button class="back-btn" onclick="go('practice')"><span data-i18n="back">Назад</span></button><div class="writing-panel"><span class="eyebrow">KANJI WRITING · 書き取り</span><h2 data-i18n="writeTitle">Тренировка написания кандзи</h2><p class="muted" data-i18n="writeDesc">Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.</p><p class="muted" id="writingStrokeStatus" aria-live="polite"></p><div class="writing-kanji-head"><button class="secondary" onclick="previousKanji()" data-label="previous">←</button><div><div id="writingKanji" class="writing-kanji">日</div><div id="writingReading" class="muted">にち · ひ</div><b id="writingMeaning">sun / day</b></div><button class="secondary" onclick="nextKanji()" data-label="next">→</button></div><div class="writing-mode-controls"><button type="button" class="secondary" id="writingTrace" onclick="setWritingMode('trace')">С подсказкой</button><button type="button" class="secondary" id="writingMemory" onclick="setWritingMode('memory')">По памяти</button><button type="button" class="secondary" id="writingCheckedJump" onclick="nextCheckedKanji()">К проверенным знакам</button></div><div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Kanji handwriting area"></canvas><svg id="writingStrokeGuide" viewBox="0 0 109 109" aria-hidden="true"></svg><div id="kanjiModel" class="kanji-model" hidden></div></div><div class="writing-tools"><button class="secondary" onclick="clearWriting()" data-i18n="clear">Очистить</button><button class="secondary" onclick="undoStroke()" data-i18n="undo">Отменить штрих</button><button class="secondary" onclick="toggleKanjiModel()" aria-pressed="false" data-i18n="showModel">Показать образец</button><button class="secondary" id="writingAnimate" onclick="animateKanjiStrokes()">Показать порядок черт</button><button class="secondary" id="writingHint" onclick="showNextWritingStroke()">Следующая черта</button><button class="primary" id="writingCheck" onclick="markKanjiPracticed()">Сохранить результат</button></div><p class="muted writing-credit"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG · CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">License</a></p><p id="writingFeedback" class="muted" aria-live="polite"></p><div class="writing-progress"><span id="writingCount">0 / 0</span><span id="writingStreak">0 practiced</span></div></div></section>
     <section id="page-lesson" class="page"><button class="back-btn" onclick="go('learn')"><span data-i18n="back">К программе</span></button><div id="lessonContent"></div></section>
     <section id="page-quiz" class="page"><button class="back-btn" onclick="go(quizReturnPage)"><span data-i18n="back">Назад</span></button><div id="quizContent"></div></section>
     <footer>© 2026 N5 Quest <span>日本語を学ぶ · Learn Japanese · Учим японский</span></footer>
@@ -381,6 +413,7 @@
   </nav>
 </div>
 <div id="appNotice" role="status" aria-live="polite"></div>
+<div id="localSaveWarning" role="alert" hidden></div>
 <script src="js/level-system.js"></script>
 <script src="js/n5-exam-patterns.js"></script>
 <script src="js/n5-mastery-bank.js"></script>
@@ -393,7 +426,13 @@
 <script src="js/japanese-voice.js"></script>
 <script src="js/n5-listening-dialogue.js"></script>
 <script src="js/n5-listening-scenes.js"></script>
+<script src="js/n5-srs.js"></script>
+<script src="js/n5-kanji-stroke-data.js"></script>
+<script src="js/n5-kanji-stroke-data-2.js"></script>
+<script src="js/n5-kanji-stroke-data-3.js"></script>
+<script src="js/n5-kanji-stroke.js"></script>
 <script src="js/app.js"></script>
+<script src="js/n5-kana-audio.js"></script>
 <script src="js/stage7-learning.js"></script>
 <script src="js/android-bridge.js"></script>
 <script src="js/profile.js"></script>
@@ -407,5 +446,18 @@
 <script src="js/n5-mistake-review.js"></script>
 <script src="js/n5-topic-insights.js"></script>
 <script src="js/n5-prep-dashboard.js"></script>
+<script src="js/n5-intensive.js"></script>
+<script src="js/n5-visual.js"></script>
+<script src="js/n5-conversation-data.js"></script>
+<script src="js/n5-conversation-ui.js"></script>
+<script src="js/n5-kitsune.js"></script>
+<script src="js/n5-kitsune-ui.js"></script>
+<script src="js/n5-challenges.js"></script>
+<script src="js/n5-challenges-ui.js"></script>
+<script src="js/n5-analytics.js"></script>
+<script src="js/n5-analytics-ui.js"></script>
+<script src="js/n5-dictionary.js"></script>
+<script src="js/n5-dictionary-ui.js"></script>
+<script src="js/n5-release-polish.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
 </body></html>

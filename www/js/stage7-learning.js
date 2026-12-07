@@ -26,6 +26,16 @@
       starterGroups.push({id:script+"-"+(group+1),script,number:group+1,items:chunk});
     }
   }
+  // Supplemental voiced and contracted kana (old group IDs remain stable).
+  const supplementalKana=[["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"],["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"],["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"],["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"],["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"],["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"],["しゃ","sha"],["しゅ","shu"],["しょ","sho"],["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"],["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"],["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"],["みゃ","mya"],["みゅ","myu"],["みょ","myo"],["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"],["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"],["じゃ","ja"],["じゅ","ju"],["じょ","jo"],["びゃ","bya"],["びゅ","byu"],["びょ","byo"],["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]];
+  for(const script of ["hiragana","katakana"]){
+    const items=supplementalKana.map(([glyph,reading])=>({glyph:script==="hiragana"?glyph:[...glyph].map(c=>String.fromCodePoint(c.codePointAt(0)+0x60)).join(""),reading,script}));
+    letters.push(...items);
+    for(let i=0;i<items.length;i+=11){
+      const number=6+Math.floor(i/11);
+      starterGroups.push({id:script+"-"+number,script,number,items:items.slice(i,i+11)});
+    }
+  }
   // Original, instructional example sentences: two exercises for each of the 20 existing N5 lessons.
   // No lines are copied from the official JLPT exercise book.
   const rawSentences=[
@@ -119,14 +129,15 @@
     return indices.length===sentence.tokens.length && indices.every((item,i)=>Number.isInteger(item)&&item===i);
   }
   let kanaSession=null,wordSession=null;
+  const coreLessonIds=()=>typeof lessons!=="undefined"?lessons.map(l=>l.id):Array.from({length:20},(_,i)=>i+1);
   function milestones(snapshot){
   const completed=new Set(snapshot?.stage7?.kanaDone||[]);
   const finishedLessons=new Set(snapshot?.done||[]);
   const goodMocks=(snapshot?.examHistory||[]).filter(exam=>exam?.examType==="jlpt" && Number(exam.total)>=20 && Number(exam.pct)>=80).length;
   const kanaDone=starterGroups.filter(g=>completed.has(g.id)).length;
-  const lessonsDone=[...Array(20)].filter((_,i)=>finishedLessons.has(i+1)).length;
-  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<10?"kana":lessonsDone<20?"lesson":goodMocks<2?"mock":"review",
-    ready:kanaDone===10&&lessonsDone===20&&goodMocks>=2};
+  const ids=coreLessonIds(),lessonsDone=ids.filter(id=>finishedLessons.has(id)).length,lessonTotal=ids.length;
+  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<starterGroups.length?"kana":lessonsDone<lessonTotal?"lesson":goodMocks<2?"mock":"review",
+    ready:kanaDone===starterGroups.length&&lessonsDone===lessonTotal&&goodMocks>=2,lessonTotal};
 }
   function stage7ReadinessHTML(info){
   const isRu=lang()==="ru",isEn=lang()==="en";
@@ -140,9 +151,9 @@
   const note=isRu?"Это учебные ориентиры, а не официальный прогноз балла или гарантия сдачи JLPT.":
     isEn?"Study milestones, not a predicted official JLPT score or a pass guarantee.":
     "学習の目安であり、公式の得点予測や合格保証ではありません。";
-  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===10)+Number(info.lessonsDone===20)+Number(info.goodMocks>=2)}/3</span></div>
-   <div class="st7-readiness-metrics"><span>${info.kanaDone===10?"✓":"○"} ${labelKana}: ${info.kanaDone}/10</span>
-    <span>${info.lessonsDone===20?"✓":"○"} ${labelLesson}: ${info.lessonsDone}/20</span>
+  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===starterGroups.length)+Number(info.lessonsDone===info.lessonTotal)+Number(info.goodMocks>=2)}/3</span></div>
+   <div class="st7-readiness-metrics"><span>${info.kanaDone===starterGroups.length?"✓":"○"} ${labelKana}: ${info.kanaDone}/${starterGroups.length}</span>
+    <span>${info.lessonsDone===info.lessonTotal?"✓":"○"} ${labelLesson}: ${info.lessonsDone}/${info.lessonTotal}</span>
     <span>${info.goodMocks>=2?"✓":"○"} ${labelMock}: ${Math.min(info.goodMocks,2)}/2</span></div>
    <p>${note}</p><button id="st7NextAction" class="primary" type="button">${next[info.next]} →</button></section>`;
 }
@@ -193,7 +204,7 @@
         const next=starterGroups.findIndex(group=>!data.kanaDone.includes(group.id));
         openKana(next<0?0:next);
       }else if(info.next==="lesson"){
-        const nextId=[...Array(20)].findIndex((_,i)=>!(state.done||[]).includes(i+1))+1;
+        const nextId=coreLessonIds().find(id=>!(state.done||[]).includes(id))||1;
         openLesson(Math.max(1,nextId));
       }else if(info.next==="mock")startMockExam("jlpt");
       else go("review");
@@ -201,6 +212,23 @@
     root.querySelectorAll("[data-st7-group]").forEach(button=>button.addEventListener("click",()=>openKana(Number(button.dataset.st7Group))));
     mountHomeBeginner();
   }
+  // Speak the standard modern Japanese mora, not the romaji spelling.
+  const kanaSoundAliases=Object.freeze({"を":"お","ヲ":"オ","ぢ":"じ","ヂ":"ジ","づ":"ず","ヅ":"ズ"});
+  const kanaSoundText=glyph=>kanaSoundAliases[glyph]||glyph;
+  const knownKana=new Set(letters.map(item=>item.glyph));
+  function playKana(glyph){
+    if(!knownKana.has(glyph))return false;
+    const fallback=()=>{if(typeof speak==="function")speak(kanaSoundText(glyph));};
+    if(window.n5QuestKanaAudio){window.n5QuestKanaAudio.play(glyph,fallback);return true;}
+    fallback();return true;
+  }
+  const kanaAudioCopy={
+    ru:{tap:"Нажми на любую карточку, чтобы услышать произношение.",listen:"Послушать",replay:"Послушать ещё раз",close:"Закрыть"},
+    en:{tap:"Tap any card to hear its pronunciation.",listen:"Listen",replay:"Listen again",close:"Close"},
+    ja:{tap:"カードをタップして発音を聞きましょう。",listen:"発音を聞く",replay:"もう一度聞く",close:"閉じる"}
+  };
+  const audioCopy=()=>kanaAudioCopy[lang()]||kanaAudioCopy.ru;
+  function soundIcon(){return '<img class="st7-kana-speaker" src="assets/icons/volume.svg" alt="" width="22" height="22">';}
   function ensureKanaDialog(){
     let dialog=document.querySelector("#st7KanaDialog");
     if(dialog)return dialog;
@@ -213,13 +241,14 @@
       const btn=event.target.closest("button[data-st7-action]");
       if(!btn)return;
       const action=btn.dataset.st7Action;
-      if(action==="close"){dialog.close();return}
+      if(action==="close"){window.n5QuestKanaAudio?.stop();dialog.close();return}
       if(action==="start"){kanaSession.phase="quiz";renderKana();return}
       if(action==="choose"){answerKana(Number(btn.dataset.st7Choice));return}
       if(action==="next"){nextKana();return}
       if(action==="repeat"){openKana(starterGroups.indexOf(kanaSession.group));return}
-      if(action==="sound"){if(typeof speak==="function")speak(btn.dataset.st7-sound);return}
+      if(action==="sound"){playKana(btn.dataset.st7Sound);return}
     });
+    dialog.addEventListener("close",()=>window.n5QuestKanaAudio?.stop());
     document.body.appendChild(dialog);
     return dialog;
   }
@@ -234,13 +263,13 @@
   function renderKana(){
     if(!kanaSession)return;
     const s=kanaSession,dlg=ensureKanaDialog(),group=s.group;
-    const close='<button class="st7-close" type="button" data-st7-action="close" aria-label="Close">×</button>';
+    const close=`<button class="st7-close" type="button" data-st7-action="close" aria-label="${audioCopy().close}">×</button>`;
     const heading=`<header class="st7-dialog-header">${close}<span class="st7-eyebrow">STARTER · ${group.script==="hiragana"?t().hiragana:t().katakana}</span><h2>${t().level} ${group.number}</h2></header>`;
     let body="";
     if(s.phase==="study"){
-      body=`<p>${t().subtitle}</p><div class="st7-kana-study">${group.items.map(item=>`<div class="st7-kana-study-item">
-      <strong lang="ja">${item.glyph}</strong><span>${item.reading}</span><button type="button" data-st7-action="sound" data-st7-sound="${item.glyph}" aria-label="Listen ${item.glyph}">▶</button>
-      </div>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button>`;
+      body=`<p>${t().subtitle}</p><p class="st7-kana-audio-hint">${audioCopy().tap}</p><div class="st7-kana-study">${group.items.map(item=>`<button type="button" class="st7-kana-study-item st7-kana-audio-card" data-st7-action="sound" data-st7-sound="${item.glyph}" aria-label="${audioCopy().listen} ${item.glyph}">
+      <strong lang="ja">${item.glyph}</strong><span>${item.reading}</span>${soundIcon()}
+      </button>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button><p class="st7-kana-audio-hint"><a href="https://funjapaneselearning.com" target="_blank" rel="noopener noreferrer">FUN Japanese Learning</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>`;
     }else if(s.phase==="quiz"){
       const q=s.questions[s.index];
       body=`<div class="st7-quiz-progress">${s.index+1}/${s.questions.length} · ${t().score}: ${s.score}</div>
@@ -248,7 +277,7 @@
       <div class="st7-kana-options">${q.options.map((value,i)=>`<button type="button" class="st7-option ${s.answered?(value===q.correct?"is-correct":s.choice===i?"is-wrong":""):""}"
         data-st7-action="choose" data-st7-choice="${i}" ${s.answered?"disabled":""}>${value}</button>`).join("")}</div>
       <div role="status" aria-live="polite" class="st7-feedback">${s.answered?(s.choice>=0&&q.options[s.choice]===q.correct?t().correct:t().incorrect+" "+q.correct):""}</div>
-      ${s.answered?`<button class="primary st7-wide" data-st7-action="next">${s.index+1===s.questions.length?t().finish:t().next}</button>`:""}`;
+      ${s.answered?`<button type="button" class="secondary st7-kana-replay" data-st7-action="sound" data-st7-sound="${q.symbol}">${soundIcon()} ${audioCopy().replay}</button><button class="primary st7-wide" data-st7-action="next">${s.index+1===s.questions.length?t().finish:t().next}</button>`:""}`;
     }else{
       const passed=s.score/s.questions.length>=.7;
       body=`<div class="st7-result-emoji">${passed?"🌸":"📖"}</div><h3>${passed?t().groupDone:t().groupRepeat}</h3>
@@ -265,6 +294,7 @@
     s.choice=index;s.answered=true;
     if(q.options[index]===q.correct)s.score++;
     renderKana();
+    playKana(q.symbol);
   }
   function nextKana(){
     const s=kanaSession;
@@ -405,7 +435,7 @@
   mountCourse();
   window.n5QuestStage7={
     letters,starterGroups,sentenceSets,kanaChoices,makeSentenceSession,validSentence,
-    mountCourse,mountLesson,mountHomeBeginner,openKana,progress,milestones,
+    mountCourse,mountLesson,mountHomeBeginner,openKana,progress,milestones,playKana,kanaSoundText,
     getCurrentSentence:()=>wordSession
   };
 })();
