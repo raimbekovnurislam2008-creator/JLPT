@@ -23,7 +23,7 @@ function schedule(card,rating,now=Date.now()){
  return {...c,version:2,interval,ease:clamp(ease,1.3,3),lapses,streak,repetitions:c.repetitions+1,dueAt:now+Math.round(interval*DAY),lastReviewed:now,firstReviewedDay:card?(c.firstReviewedDay||null):localDay(now),lastRating:rating};
 }
 function cardId(kind,jp){return kind==="kanji"?"kanji:"+jp:jp;}
-function queue(words,cards,mode="all",now=Date.now(),limit=NEW_LIMIT){
+function queue(words,cards,mode="all",now=Date.now(),limit=NEW_LIMIT,prefs={}){
  const source=cards||{},day=localDay(now),seenIds=new Set();
  const selected=(Array.isArray(words)?words:[]).filter(w=>w&&typeof w.id==="string"&&!seenIds.has(w.id)&&(mode==="all"||(w.kind||"vocab")===mode)&&(seenIds.add(w.id),true));
  const introduced=Object.values(source).filter(c=>c?.firstReviewedDay===day).length;
@@ -39,7 +39,8 @@ function queue(words,cards,mode="all",now=Date.now(),limit=NEW_LIMIT){
  due.sort((a,b)=>{const x=normal(source[a.id]),y=normal(source[b.id]);return Number(y.lastRating==="again")-Number(x.lastRating==="again")||x.dueAt-y.dueAt||y.lapses-x.lapses||a.id.localeCompare(b.id);});
  const next=due.slice(0,SESSION_LIMIT),freshCount=Math.min(fresh.length,remaining,SESSION_LIMIT-next.length);
  // Mix vocabulary and kanji among new cards, avoiding a words-only prefix.
- const v=fresh.filter(w=>w.kind!=="kanji"),k=fresh.filter(w=>w.kind==="kanji"),ordered=[];
+ const pinned=fresh.filter(w=>prefs?.[w.id]?.pinned===true),ordinary=fresh.filter(w=>prefs?.[w.id]?.pinned!==true);
+ const v=ordinary.filter(w=>w.kind!=="kanji"),k=ordinary.filter(w=>w.kind==="kanji"),ordered=[...pinned];
  for(let i=0;i<Math.max(v.length,k.length);i++){if(v[i])ordered.push(v[i]);if(k[i])ordered.push(k[i]);}
  return {cards:[...next,...ordered.slice(0,freshCount)],due:due.length,fresh:freshCount,scheduled,seen,total:selected.length,mastered,forgotten,introduced,remaining};
 }

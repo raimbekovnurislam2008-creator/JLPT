@@ -67,3 +67,15 @@ html[data-theme="dark"] #page-progress .n5-prep-dashboard{
 #page-progress .n5-prep-evidence h4{margin:0;font-size:16px;color:var(--n5-prep-text)}
 #page-progress .n5-prep-evidence strong{font-size:15px;line-height:1.5}
 #page-progress .n5-prep-evidence button{margin-top:auto;min-height:44px;white-space:normal}
+
+#page-progress .n5-intensive{scroll-margin-top:20px}
+#page-progress .n5-intensive-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+#page-progress .n5-intensive-form label{display:grid;gap:6px;font-size:13px;min-width:0}
+#page-progress .n5-intensive-form input,#page-progress .n5-intensive-form select{width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:9px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit}
+#page-progress .n5-intensive-form option{background:#FFFDFB;color:#302636}
+html[data-theme="dark"] #page-progress .n5-intensive-form input{color-scheme:dark}
+#page-progress #n5IntensiveCountdown{display:block;font-size:20px;margin:10px 0}
+#page-progress .n5-intensive-task{display:flex;align-items:center;gap:10px;margin:8px 0}
+#page-progress .n5-intensive-task button{flex:1;min-width:0;min-height:44px;text-align:left;white-space:normal}
+#page-progress .n5-intensive-task span{flex:0 0 auto;font-size:13px}
+@media(max-width:380px){#page-progress .n5-intensive-form{grid-template-columns:1fr}}
