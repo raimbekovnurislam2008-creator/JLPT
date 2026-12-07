@@ -117,3 +117,32 @@ test("kanji examples expand audio search without modifying the actual curriculum
  if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
  assert.equal(p.status,0,p.stderr||String(p.error||""));
 });
+
+test("strict recorded listening never substitutes system speech on missing or broken clips",async()=>{
+ const banner={textContent:""},document={querySelector:s=>s==="#appNotice"?banner:null};
+ let synthetic=0,played=0,available=true,status="error";
+ const window={speechSynthesis:{cancel(){},speak(){synthetic++;}},n5QuestRecordedAudio:{stop(){},lookup(){return available?"clip":null;},async play(){played++;return status;}}};
+ vm.runInNewContext(read("www/js/japanese-voice.js"),{window,document,console});
+ assert.equal(await window.n5QuestVoice.speakRecorded("水を飲みます。"),false);
+ assert.match(banner.textContent,/Запись недоступна/);
+ available=false;
+ assert.equal(await window.n5QuestVoice.speakRecorded("水を飲みます。"),false);
+ assert.equal(played,1);
+ available=true;status="ended";
+ assert.equal(await window.n5QuestVoice.speakRecorded("水を飲みます。"),true);
+ assert.equal(played,2);assert.equal(synthetic,0);
+});
+test("ordinary listening prioritizes a complete native session, leaving the full bank available",()=>{
+ const app=read("www/js/app.js");
+ const start=app.indexOf("function makeSkillQuestions("),end=app.indexOf("function localizeQuizBank(",start);
+ assert.ok(start>=0&&end>start);
+ let bank=Array.from({length:20},(_,i)=>["question","","",0,"",{audio:"clip"+i,recorded:i>=5}]);
+ const ctx={window:{},shuffledQuizArray:x=>x,listeningPracticeQuestions:()=>bank};
+ vm.createContext(ctx);vm.runInContext(app.slice(start,end),ctx);
+ const native=vm.runInContext('makeSkillQuestions("listening")',ctx);
+ assert.equal(native.length,12);assert.ok(native.every(q=>q[5].recorded));
+ bank=bank.map((q,i)=>[...q.slice(0,5),{...q[5],recorded:i>=15}]);
+ const fallback=vm.runInContext('makeSkillQuestions("listening")',ctx);
+ assert.equal(fallback.length,12);assert.equal(fallback[0][5].audio,"clip0");
+ assert.equal(bank.length,20);
+});
