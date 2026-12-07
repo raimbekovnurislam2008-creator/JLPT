@@ -237,3 +237,78 @@ The profile photo itself is now displayed unobstructed on the Profile banner and
 The uploaded cover is resized without cropping the source aspect ratio and compressed for offline/local storage. Previously uploaded and pre-cropped images cannot recover the already removed content; re-upload the original photo to reframe them.
 
 New optional fields in `state.personalization`: `coverFit`, `coverX`, `coverY`, `coverZoom`. Older saved profiles default to fill/center/100%, and the existing Supabase `personalization` merge continues to save the entire object. No change to account credentials, lessons, XP, or localStorage key.
+
+
+## Beta 10026 — профиль и повторения
+
+- Иконка кандзи заменена предоставленным SVG в практике и быстрых действиях; отдельная кисть для письма сохранена.
+- «Моя активность» находится сразу под профилем.
+- Экран повторений: реальные счётчики SRS, охват словаря, озвучивание, прогресс тренировки и начисленный XP. Сохранены интервалы, прогресс, RU/EN/JA и темы. PWA cache v41.
+
+
+## Повторение — SVG из файла repeat-svgrepo-com.svg
+
+Иконка повторения заменена в боковой и нижней навигации, общем наборе иконок и предпросмотре кнопок на загруженный SVG с двумя круговыми стрелками. Оригинальная геометрия двух контуров сохранена, но цвет адаптирован для светлой и тёмной темы. Логика повторения, прогресс пользователей и SRS не меняются. Обновлён PWA cache v42.
+
+
+## Экран обучения, практики и прогресса — UX/UI refresh
+
+- Learning Path: реальный счётчик пройденных уроков, шкала из количества уроков и название следующего разблокированного урока.
+- Практика: блок рекомендуемого действия на основе текущих карточек SRS или следующего доступного урока; прежние 7 навыков, экзаменационные симуляции и справочник сохранены.
+- Прогресс: обзор пути N5, выполненных уроков и текущей дневной цели из 20 XP; быстрый переход к следующему актуальному действию.
+- Все подписи переведены на RU/EN/JA, данные только из существующего state/localStorage, светлая/тёмная темы, адаптивные макеты и доступные элементы управления.
+- Реальные handlers уроков/квизов и Supabase не менялись. Новые файлы www/js/study-pages.js и www/css/study-pages.css кешируются PWA (v43).
+
+
+## Минималистичная верхняя часть страниц (Beta 10029)
+
+Глобальная шапка с названием текущей страницы, огоньком серии и XP визуально скрыта на всех экранах, чтобы убрать дублирование с основными карточками. Профиль и его верхний баннер остались неизменными. Технические ID `pageTitle`, `streak` и `xp` сохранены, поэтому статистика, локализация и совместимость с существующим кодом не нарушены. При навигации фокус переводится на видимый заголовок активного экрана. Новый финальный стиль `css/topbar-cleanup.css` добавлен в офлайн-кэш PWA v44.
+
+
+## Android Beta 10030 — автоматическая проверка обновлений
+
+Репозиторий GitHub теперь публичный. N5 Quest Beta получает проверенные метаданные обновлений по публичному HTTPS-манифесту с SHA-256, а при недоступности манифеста обращается к публичному GitHub Releases API. После запуска приложения, возврата из фона (не чаще раза в 10 минут) и восстановления сети выполняется проверка версии. В профиле доступны «Проверить обновления» и, только когда найдена новая проверенная сборка, «Обновить · Beta N»; «Открыть релизы» остаётся резервным вариантом при ошибках. После нажатия «Обновить» встроенный native installer скачивает APK, проверяет SHA-256, пакет и версию. Android потребует разрешение на установку из этого источника (при необходимости) и явное подтверждение установки; тихой установки нет. Прогресс `n5quest`, Supabase и ключ подписи не меняются. Веб-сайт не устанавливает APK. PWA cache v45.
+
+
+## N5 Mastery — дополнительные оригинальные задания (подготовка к JLPT / NAT-TEST 5Q)
+
+Добавлен `www/js/n5-mastery-bank.js`: 40 заданий по грамматике (по 2 дополнительные задачи для каждого из 20 уроков), 20 коротких текстов и объявлений на чтение, 20 аудиосценариев с вопросами, 10 задач на лексику в контексте и 10 на чтение кандзи — **100 новых тренировочных заданий**, не взятых из официального сборника. Все новые задания имеют четыре уникальных варианта, правильный ответ и объяснения на RU/EN/JA. В разделах навыков появляются случайные, ограниченные по длине попытки (слова и грамматика по 20, кандзи 15, чтение и аудирование по 12), смешанная тренировка — 20 по 4 задания из каждого навыка. Пробные JLPT 25/20 мин и NAT 30/30 мин остаются **учебными симуляциями** и получают более широкий случайный банк; их нельзя выдавать за полные официальные экзамены. Данные профиля, Supabase, сохранение SRS и разблокировка уроков не меняются. Новые упражнения доступны офлайн после загрузки PWA v46. Ни один курс или тренажёр не может гарантировать сдачу экзамена: рекомендуется отдельно решать официальные образцы.
+
+
+## N5 Vocabulary Expansion + Skill Diagnostics
+
+- Additional 146 hand-curated vocabulary entries in 12 themed groups with kana readings and Russian/English meanings, with duplicates of the existing 20 lessons and previous vocabulary removed at runtime. No lesson IDs or SRS keys change; the *unique* words are automatically used in vocabulary practice and spaced repetition.
+- Five-skill practice indicators on the Progress page: vocabulary, kanji, grammar, reading and listening. Indicators use existing `state.skillStats` correctly answered/attempted counts; target is **20 answers and at least 80% accuracy** per skill. This is a self-study threshold, **not** an official JLPT/NAT pass score prediction or a guarantee.
+- Each indicator has a working action to start its own training, and the copy is available in RU/EN/JA with light/dark responsive layouts. No new persisted fields, database or external services.
+- PWA precache v47 includes new local JS and CSS assets.
+
+
+## Extended mock exams (Beta 10034)
+
+Added **three repeatable extended practice variants** for JLPT N5 (68 questions / 90 min each) and NAT-TEST 5Q (76 questions / 105 min each), with balanced vocabulary, kanji, grammar, reading and listening and deterministic variant question selection. Added 12 original reading passages and 12 original listening situations to the shared banks. These modes are **practice simulations, not official test forms**, and raw percentages must never be interpreted as scaled JLPT/NAT scores or pass guarantees. During timed mock exams correct answers and listening transcripts are hidden; the result screen later displays both scoring groups (language knowledge + reading, listening), five skill results, answered/skipped counts, mistakes with audio transcripts, and a practice button for the weakest section. Training audio can be replayed with speed controls; its transcript unlocks only after answering. The existing SRS, XP, cloud sync, lesson progression, signed updater and history schema remain compatible. PWA cache updated to v48.
+
+
+## Beta 10035 — mistake review lab + naturaler listening speech
+
+Mistakes now save the original four answer options, correct index, skill and explanatory feedback along with any audio/passage context. The Progress page offers an accessible RU/EN/JA mistake lab with a working 10-question retry session and subject filter. Correct retries remove those mistakes from the saved review queue while preserving XP, lessons, existing exam history and all cloud sync fields. Existing older mistakes lacking answer options remain visible in disclosure cards; the app does not invent their original choices. Exam completion no longer duplicates mistakes in the queue. New audio playback strips the written 男：/女：/店員： etc. role headers from TTS while retaining them in the hidden transcript, so the device synthesizes the spoken dialogue rather than reading speaker labels. Japanese TTS still requires compatible installed voices. PWA offline precache v49.\n
+
+## Beta 10036 — multi-speaker listening and mistake topics
+
+Adds 20 original N5 daily-life listening conversations across time, shopping, directions, transport, school, food, weather, health and routine situations. Native Japanese TTS now voices the separate speaker turns **sequentially**, with a 230ms pause between turns; browser playback also awaits utterance completion. Only the speaker/turn indicator appears during listening, never the answer text. During training, the complete labelled transcript becomes available **after answering**; in mock exams, subtitles stay hidden until results. A replay cancels queued future turns and leaving the quiz stops the sequence (the currently speaking native Android utterance may complete). The actual voice still depends on installed Japanese TTS data; this does not synthesize separate actor voices.
+
+The Progress page adds topic-based insight cards from **actual saved unresolved mistakes**. The repeated-mistake count increments only after the same question is answered incorrectly again; no historical attempts are fabricated. Each card links to a working targeted 10-question review. Categories and labels support RU/EN/JA. Existing SRS, lesson unlocks, XP, profile, cloud sync and Android signed updater stay compatible. Updated PWA precache to v50.
+
+
+## Beta 10037 — unseen-first N5 readiness check & 7-day adaptive plan
+
+Introduces a **30-question / 45-minute N5 practice diagnostic** (6 each: vocabulary, kanji, grammar, reading, listening). Like the previous mock exams, answers and audio transcripts are not shown during a timed diagnostic. Session questions are unique, and previously **answered** questions are recorded as opaque per-skill hashes in an optional `state.seenQuestions` field. Practice, mixed quizzes, existing JLPT/NAT mock variants, and the diagnostic prioritize unseen questions; after a skill bank is exhausted, reuse is disclosed. This does **not** pretend old questions the app cannot identify were unseen. Hashes are capped and synced by union across devices using the existing progress JSON; lessons, SRS and XP are unchanged.
+
+Progress now shows five skill scores from the most recent diagnostic when available, or accumulated practice stats before the first test; a customized 7-day plan prioritizes weak skills and authentic unresolved mistakes, with working skill practice, mistake review, and retest actions. Daily duration adjustable (30, 45, 60, 90 or 120 minutes, 120 default). These are **raw practice results and planning recommendations**, not official JLPT/NAT scaled scores or a pass guarantee. PWA cache bumped to v51. Existing Android updater is retained.
+
+
+## Beta 10038 — Reversible profile visit calendar
+
+- Adds a real **app-open day** calendar below the existing profile stats, with month navigation, active/idle/untracked dates, the exact selected date, total visit days, visits in the current month and last 30 days, and a separate visit streak. Logging begins at the first foreground launch with this version; **past app opens cannot be reconstructed** from XP or study history. Calendar day keys use the device's *local* date, not UTC.
+- Dates are deduplicated per day and retained in the existing `localStorage["n5quest"]` as `visitDays` and `visitTrackingStart`; page reopening and resume record visits, while navigation does not create extra days. Signed-in Supabase accounts union unique dates during progress merge without changing the database schema or exposing private activity publicly.
+- **Built-in reversible classic-profile switch:** `Restore classic profile` hides the calendar and `Show calendar` re-enables it instantly. This device-local display preference is stored separately in `n5quest-activity-calendar-visible`; the visit dates and other learning progress are never cleared by hiding the calendar. Code was developed in an isolated feature PR so Git rollback is also possible. Do **not** uninstall or downgrade Android APKs merely to revert this UI; Android may block downgrade and uninstalling can lose local data.
+- Accessible RU/EN/JA copy, dark/light themes, mobile horizontal scroll constrained *inside* the calendar, focus and reduced-motion styling. PWA cache v52 includes the new local JS/CSS assets.

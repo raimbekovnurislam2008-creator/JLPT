@@ -11,7 +11,7 @@
   const ASSET_NAME = "n5-quest-android.apk";
   const MANIFEST_URL = "https://raw.githubusercontent.com/" + REPO + "/stage-6-android-mvp/www/android-update-manifest.json";
   const RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
-  const CHECK_INTERVAL_MS = 60 * 60 * 1000;
+  const CHECK_INTERVAL_MS = 10 * 60 * 1000;
   const capacitor = window.Capacitor;
   if (!capacitor || typeof capacitor.isNativePlatform !== "function" || !capacitor.isNativePlatform()) return;
   const app = capacitor.Plugins?.App;
@@ -21,8 +21,8 @@
   const messages = {
     ru: {
       title: "Обновления N5 Quest", check: "Проверить обновления", legacy: "Эта версия N5 Quest не поддерживает обновления Beta поверх установленного приложения. Установи подписанную N5 Quest Beta, не удаляя старую до синхронизации прогресса.", checking: "Проверяем новую версию…",
-      current: "Установлена актуальная версия", available: "Доступна новая версия", version: "Версия",
-      install: "Обновить", later: "Позже", offline: "Не удалось проверить обновления. Открой релизы или попробуй позже.",
+      current: "Установлена актуальная версия · автопроверка включена", available: "Доступна новая версия", version: "Версия",
+      install: "Обновить", nativeMissing: "Автоматическая установка недоступна в этой сборке. Открой релизы и установи подписанный APK поверх приложения.", later: "Позже", offline: "Не удалось проверить обновления. Открой релизы или попробуй позже.",
       instructions: "Скачай обновление внутри приложения и подтверди установку Android.",
       downloading: "Загружаем APK…", permission: "Разреши установку обновлений для N5 Quest Beta в настройках Android, затем нажми «Обновить» снова.", installed: "Файл проверен. Подтверди установку в окне Android.", downloadError: "Не удалось скачать и проверить APK. Проверь интернет и попробуй снова.",
       openError: "Не получилось открыть страницу обновления.",
@@ -31,8 +31,8 @@
     },
     en: {
       title: "N5 Quest updates", check: "Check updates", legacy: "This N5 Quest package cannot install Beta updates over itself. Install signed N5 Quest Beta separately; keep your old app until progress is synced.", checking: "Checking for updates…",
-      current: "Your app is up to date", available: "A new version is available", version: "Version",
-      install: "Update", later: "Later", offline: "Unable to check for updates. Open releases or retry later.",
+      current: "Your app is up to date · automatic checks enabled", available: "A new version is available", version: "Version",
+      install: "Update", nativeMissing: "In-app installation is unavailable in this build. Open releases and install the signed APK over this app.", later: "Later", offline: "Unable to check for updates. Open releases or retry later.",
       instructions: "Download the update inside the app and confirm Android installation.",
       downloading: "Downloading APK…", permission: "Allow N5 Quest Beta to install updates in Android settings, then tap Update again.", installed: "Download verified. Confirm installation in Android.", downloadError: "Unable to download and verify APK. Check your connection and retry.",
       openError: "Couldn't open the update page.",
@@ -41,8 +41,8 @@
     },
     ja: {
       title: "N5 Quest 更新", check: "更新を確認", legacy: "この N5 Quest では Beta を上書き更新できません。進捗を同期してから別アプリの N5 Quest Beta をインストールしてください。", checking: "更新を確認中…",
-      current: "最新版を利用中です", available: "新しいバージョンがあります", version: "バージョン",
-      install: "更新する", later: "後で", offline: "更新を確認できませんでした。リリースページを開くか、もう一度お試しください。",
+      current: "最新版を利用中です · 自動確認は有効", available: "新しいバージョンがあります", version: "バージョン",
+      install: "更新する", nativeMissing: "このビルドではアプリ内更新を使用できません。リリースから署名済み APK を上書きインストールしてください。", later: "後で", offline: "更新を確認できませんでした。リリースページを開くか、もう一度お試しください。",
       instructions: "アプリ内で更新をダウンロードし、Android でインストールを確認してください。",
       downloading: "APK をダウンロード中…", permission: "Android の設定で N5 Quest Beta からのインストールを許可し、更新をもう一度押してください。", installed: "ダウンロードの確認が完了しました。Android でインストールを承認してください。", downloadError: "APK の取得または検証に失敗しました。接続を確認してください。",
       openError: "更新ページを開けませんでした。",
@@ -117,16 +117,16 @@
 
   async function fetchUpdateManifest(installedBuild) {
     try {
-      const response = await fetchBounded(MANIFEST_URL, { cache:"no-store" }, 6000);
+      const response = await fetchBounded(MANIFEST_URL + "?check=" + Date.now(), { cache:"no-store" }, 6000);
       if (!response.ok) return {available:false, latest:null};
       const data = await response.json();
       // A valid signed-release manifest, even for an already installed version,
       // prevents unnecessary API requests.
-      const valid = compatibleManifest(data, installedBuild);
-      const code = Number(data?.versionCode);
-      if (valid || (Number.isSafeInteger(code) && code >= 10001 && code <= installedBuild &&
-          data.tag_name === "android-beta-" + code && /^[0-9a-f]{64}$/i.test(String(data.sha256 || "")))) {
-        return { available:true, latest:valid };
+      // Validate the entire origin, release tag, URL, APK name and digest
+      // for both newer and already-installed versions.
+      const verified = compatibleManifest(data, 0);
+      if (verified) {
+        return { available:true, latest:verified.versionCode > installedBuild ? verified : null };
       }
     } catch (error) {
       console.warn("[N5 Quest] Update manifest unavailable:", error);
@@ -165,7 +165,7 @@
   let latest = null;
   let busy = false;
   let lastCheck = 0;
-  let statusKey = "";
+  let statusKey = "checking";
   let installedBuild = null;
   let downloadPercent = null;
   let lastError = "";
@@ -181,10 +181,11 @@
     check.textContent = m.check;
     releases.textContent = m.releases;
     later.textContent = m.later;
-    install.textContent = m.install;
+    install.textContent = latest ? m.install + " · Beta " + latest.versionCode : m.install;
+    const nativeReady = !!(installer && typeof installer.installUpdate === "function");
     const key = legacyPackage ? "legacy"
       : ["downloading", "installed", "permission", "downloadError"].includes(statusKey)
-      ? statusKey : latest ? "available" : statusKey;
+      ? statusKey : latest && !nativeReady ? "nativeMissing" : latest ? "available" : statusKey;
     const currentBuild = Number.isSafeInteger(installedBuild) ? " · " + m.version + " " + installedBuild : "";
     status.textContent = key === "available"
       ? m.available + " (" + latest.versionCode + ")" + currentBuild + ". " + m.instructions
@@ -192,14 +193,17 @@
       : key === "current" ? m.current + currentBuild
       : key === "rateLimited" ? m.rateLimited
       : key === "privateRepo" ? m.privateRepo + currentBuild
+      : key === "nativeMissing" ? m.nativeMissing + currentBuild
       : key === "offline" ? m.offline + (checkError ? " (" + checkError + ")" : "")
       : key === "downloadError" ? m.downloadError + (lastError ? " (" + lastError + ")" : "")
       : key ? m[key] : "";
-    // The official GitHub release page is always reachable from the profile,
-    // even when DNS, the API, the native version bridge or the network fails.
-    releases.hidden = statusKey === "downloading";
-    install.hidden = !latest || legacyPackage;
-    later.hidden = !latest || legacyPackage;
+    // Keep the secondary GitHub releases action only for genuine fallback.
+    // The profile also retains its independent static release link.
+    const needsManualHelp = legacyPackage || !nativeReady ||
+      ["rateLimited", "privateRepo", "offline", "downloadError"].includes(statusKey);
+    releases.hidden = !needsManualHelp || statusKey === "downloading";
+    install.hidden = !latest || legacyPackage || !nativeReady;
+    later.hidden = !latest || legacyPackage || !nativeReady;
     check.disabled = busy || legacyPackage;
     install.disabled = busy;
     later.disabled = busy;
@@ -332,6 +336,9 @@
     render();
   });
   document.querySelector("#language")?.addEventListener("change", render);
+  // Reconnects can happen while the app remains open in Android WebView.
+  // Automatic checks detect a new release; Android still confirms installation.
+  window.addEventListener?.("online", () => void checkForUpdates(true));
   if (typeof app.addListener === "function") {
     Promise.resolve(app.addListener("appStateChange", event => {
       if (event.isActive) void checkForUpdates();

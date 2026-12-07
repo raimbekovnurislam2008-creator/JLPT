@@ -1,0 +1,18 @@
+/* Mistake lab – compact, accessible N5 revision, integrated into Progress */
+#page-progress .n5-mistake-lab{border-radius:20px;padding:clamp(18px,3vw,24px);min-width:0}
+#page-progress .n5-mistake-lab h3{margin:0 0 7px}
+#page-progress .n5-mistake-lab p{line-height:1.55}
+#page-progress .n5-mistake-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:13px 0}
+#page-progress #n5MistakeCount{font-size:27px;font-weight:850;font-variant-numeric:tabular-nums}
+#page-progress .n5-mistake-controls{display:flex;align-items:end;gap:13px;flex-wrap:wrap;margin:14px 0}
+#page-progress .n5-mistake-controls label{display:grid;gap:7px;font-size:13px;font-weight:750}
+#page-progress #n5MistakeSkill{min-width:155px;min-height:44px;padding:8px 12px;border:1px solid #A08D9C;border-radius:12px;background:var(--ps-surface,#FFFDFB);color:var(--ps-ink,#332A37);font:inherit}
+html[data-theme="dark"] #page-progress #n5MistakeSkill{background:#382F40;color:#FAEDF6;border-color:#9E899D}
+#page-progress #n5MistakeStart{min-height:44px;padding:11px 17px;font-weight:800}
+#page-progress #n5MistakeStart:disabled{opacity:.48;cursor:not-allowed}
+#page-progress .n5-mistake-controls :focus-visible,#page-progress .n5-mistake-legacy summary:focus-visible{outline:3px solid #AE7596;outline-offset:3px}
+#page-progress .n5-mistake-muted,#page-progress #n5MistakeHelp{font-size:12px;opacity:.83}
+#page-progress .n5-mistake-legacy details{border-top:1px solid #CAB8C8;padding:10px 3px}
+#page-progress .n5-mistake-legacy summary{cursor:pointer;font-weight:750;min-height:40px;line-height:1.5}
+#page-progress .n5-mistake-legacy details p{margin:9px 0}
+@media(max-width:520px){#page-progress .n5-mistake-controls{flex-direction:column;align-items:stretch}#page-progress #n5MistakeStart,#page-progress #n5MistakeSkill{width:100%}}

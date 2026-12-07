@@ -1,0 +1,6 @@
+/* N5 Quest: remove the redundant global title/streak/XP strip.
+   Leave the profile's own banner and all data/DOM hooks untouched.
+   This stylesheet loads last in both the web app and Android WebView. */
+body .app-shell > main.main > header.topbar{
+  display:none!important;
+}

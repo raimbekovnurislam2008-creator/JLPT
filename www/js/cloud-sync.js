@@ -221,6 +221,18 @@
     if (localDaily > remoteDaily) { merged.dailyDate = local.dailyDate; merged.dailyXP = local.dailyXP || 0; }
     else if (remoteDaily > localDaily) { merged.dailyDate = remote.dailyDate; merged.dailyXP = remote.dailyXP || 0; }
     else { merged.dailyDate = localDaily; merged.dailyXP = Math.max(local.dailyXP || 0, remote.dailyXP || 0); }
+    // App-open dates are distinct from study/Xp dates. Merge by calendar day;
+    // never infer missing historical visits from lesson or activity events.
+    const realDay=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&
+      (()=>{const [y,m,d]=s.split("-").map(Number);
+        const day=new Date(y,m-1,d,12);
+        return y>=2000&&y<=9999&&day.getFullYear()===y&&day.getMonth()===m-1&&day.getDate()===d;
+      })();
+    const localVisits=Array.isArray(local.visitDays)?local.visitDays:[];
+    const remoteVisits=Array.isArray(remote.visitDays)?remote.visitDays:[];
+    merged.visitDays=[...new Set([...localVisits,...remoteVisits].filter(realDay))].sort().slice(-5000);
+    merged.visitTrackingStart=[local.visitTrackingStart,remote.visitTrackingStart,merged.visitDays[0]]
+      .filter(realDay).sort()[0]||"";
     merged.reviewCards = { ...(local.reviewCards || {}), ...(remote.reviewCards || {}) };
     for (const key of Object.keys(local.reviewCards || {})) {
       const a = local.reviewCards[key], b = (remote.reviewCards || {})[key];
@@ -235,6 +247,14 @@
       if (!b) merged.skillStats[key] = a;
       else merged.skillStats[key] = { total: Math.max(a.total || 0, b.total || 0), correct: Math.max(a.correct || 0, b.correct || 0) };
     }
+    // Preserve answered-question novelty across devices; the lists are bounded
+    // and contain opaque local hashes, not question text or personal details.
+    const skills=["vocab","kanji","grammar","reading","listening"];
+    merged.seenQuestions=Object.fromEntries(skills.map(skill=>{
+      const localIds=Array.isArray(local.seenQuestions?.[skill])?local.seenQuestions[skill]:[];
+      const remoteIds=Array.isArray(remote.seenQuestions?.[skill])?remote.seenQuestions[skill]:[];
+      return [skill,[...new Set([...localIds,...remoteIds].filter(x=>typeof x==="string"&&x.length<40))].slice(-1200)];
+    }));
     merged.kanjiWriteStats = { ...(local.kanjiWriteStats || {}), ...(remote.kanjiWriteStats || {}) };
     for (const key of Object.keys(local.kanjiWriteStats || {})) {
       const a = local.kanjiWriteStats[key], b = (remote.kanjiWriteStats || {})[key];

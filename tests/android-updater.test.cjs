@@ -101,6 +101,8 @@ test("newer APK is offered, not automatically installed or opened", async () => 
   assert.equal(h.installs[0].url, assetBase + "android-beta-10002/n5-quest-android.apk");
   assert.equal(h.installs[0].sha256, digest);
   assert.equal(h.installs[0].versionCode, 10002);
+  assert.match(h.controls["#androidUpdateInstall"].textContent,/Beta 10002/);
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,true);
 });
 
 test("older or same version not offered", async () => {
@@ -207,16 +209,16 @@ test("current signed Beta always has a visible manual check control", async () =
   assert.equal(h.controls["#androidUpdateInstall"].hidden,true);
 });
 
-test("missing native installer does not leave the Profile update panel empty", async () => {
+test("missing native installer shows safe manual release fallback, not broken update", async () => {
   const h = harness({ installerAvailable:false, data:[release(10006)] });
   assert.equal(h.parentTouched,true);
   assert.match(h.controls["#androidUpdateTitle"].textContent,/Обновления N5 Quest/);
   assert.match(h.controls["#androidUpdateCheck"].textContent,/Проверить обновления/);
   await h.window.n5QuestUpdater.checkNow();
-  assert.equal(h.controls["#androidUpdateInstall"].hidden,false);
-  await h.controls["#androidUpdateInstall"].listeners.click();
-  assert.equal(h.controls["#androidUpdateInstall"].disabled,false);
-  assert.match(h.controls["#androidUpdateStatus"].textContent,/Native updater not available/);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden,true);
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+  assert.match(h.controls["#androidUpdateStatus"].textContent,/Автоматическая установка недоступна/);
+  assert.equal(h.installs.length,0);
 });
 
 test("GitHub API HTTP 403 shows official releases button rather than a dead end", async () => {
@@ -264,7 +266,7 @@ test("verified static update manifest avoids GitHub API and securely installs AP
   await h.window.n5QuestUpdater.checkNow();
   assert.equal(h.window.n5QuestUpdater.state().latestBuild,10013);
   assert.equal(h.fetches,1,"API is not contacted when valid manifest is available");
-  assert.equal(h.controls["#androidUpdateReleases"].hidden,false,"Manual recovery link is always visible");
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,true,"Use in-app update rather than duplicate Releases button");
   await h.controls["#androidUpdateInstall"].listeners.click();
   assert.equal(h.installs[0].sha256,digest);
 });
@@ -297,7 +299,7 @@ test("network error keeps the official releases button visible for manual recove
  await h.controls["#androidUpdateReleases"].listeners.click();
  assert.equal(h.opened,"https://github.com/raimbekovnurislam2008-creator/JLPT/releases");
 });
-test("manual release button remains visible even after a successful up-to-date check",async()=>{
+test("in-app update view keeps redundant Releases action hidden when up to date",async()=>{
  const h=harness({build:"10015",manifest:{
   versionCode:10015,tag_name:"android-beta-10015",
   html_url:base+"android-beta-10015",
@@ -306,7 +308,7 @@ test("manual release button remains visible even after a successful up-to-date c
  }});
  await h.window.n5QuestUpdater.checkNow();
  assert.equal(h.window.n5QuestUpdater.state().statusKey,"current");
- assert.equal(h.controls["#androidUpdateReleases"].hidden,false);
+ assert.equal(h.controls["#androidUpdateReleases"].hidden,true);
  assert.equal(h.fetches,1,"Use verified manifest without redundant API call");
 });
 test("both update endpoints have independent bounded timeouts",()=>{
@@ -330,4 +332,44 @@ test("legacy-package status never leaves the update check stuck busy",async()=>{
  await h.window.n5QuestUpdater.checkNow();
  assert.equal(h.window.n5QuestUpdater.state().busy,false);
  assert.equal(h.window.n5QuestUpdater.state().statusKey,"legacy");
+});
+
+test("a public Beta 10029 detects Beta 10030 and updates inside Android", async () => {
+  const manifest={
+    versionCode:10030,tag_name:"android-beta-10030",
+    html_url:base+"android-beta-10030",
+    downloadUrl:assetBase+"android-beta-10030/n5-quest-android.apk",
+    sha256:digest
+  };
+  const h=harness({build:"10029",manifest,apiStatus:403});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.window.n5QuestUpdater.state().installedBuild,10029);
+  assert.equal(h.window.n5QuestUpdater.state().latestBuild,10030);
+  assert.equal(h.controls["#androidUpdateInstall"].hidden,false);
+  assert.equal(h.controls["#androidUpdateReleases"].hidden,true);
+  assert.match(h.controls["#androidUpdateInstall"].textContent,/Обновить · Beta 10030/);
+  await h.controls["#androidUpdateInstall"].listeners.click();
+  assert.equal(h.installs.length,1);
+  assert.equal(h.installs[0].url,manifest.downloadUrl);
+  assert.equal(h.installs[0].sha256,digest);
+  assert.equal(h.opened,null,"APK must be downloaded by the native plugin, not GitHub browser");
+});
+test("a forged current-version manifest cannot suppress the public Releases fallback", async () => {
+  const forged={
+    versionCode:10029,tag_name:"android-beta-10029",
+    html_url:"https://attacker.example/10029",
+    downloadUrl:assetBase+"android-beta-10029/n5-quest-android.apk",
+    sha256:digest
+  };
+  const h=harness({build:"10029",manifest:forged,data:[release(10030)]});
+  await h.window.n5QuestUpdater.checkNow();
+  assert.equal(h.fetches,2,"Invalid manifest must trigger verified GitHub API lookup");
+  assert.equal(h.window.n5QuestUpdater.state().latestBuild,10030);
+});
+test("automatic release checks are scheduled, bounded and recover on reconnect",()=>{
+ assert.match(script,/const CHECK_INTERVAL_MS = 10 \* 60 \* 1000/);
+ assert.match(script,/setTimeout\(\(\) => void checkForUpdates\(\), 600\)/);
+ assert.match(script,/addListener\("appStateChange"/);
+ assert.match(script,/addEventListener\?\.\("online"/);
+ assert.match(script,/MANIFEST_URL \+ "\?check=" \+ Date\.now\(\)/);
 });

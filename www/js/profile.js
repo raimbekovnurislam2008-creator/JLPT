@@ -76,6 +76,7 @@
       if (title) title.textContent = copy.title;
     }
     window.n5QuestPersonalization?.render();
+    window.n5QuestVisitCalendar?.render();
     // Read only existing progress state. Never write localStorage from the profile.
     if (typeof state !== "undefined" && state) {
       const fields = [

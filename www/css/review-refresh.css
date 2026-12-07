@@ -1,0 +1,48 @@
+/* N5 review refresh: existing SRS, light/dark palettes, responsive cards. */
+#page-review{--rv-surface:#fffaf5;--rv-ink:#382735;--rv-muted:#745666;--rv-line:#e5cec3;--rv-accent:#a34a55;--rv-track:#efdcd5}
+html[data-theme="dark"] #page-review{--rv-surface:#302638;--rv-ink:#faeaf2;--rv-muted:#d9c2d1;--rv-line:#6d526a;--rv-accent:#f1a6b6;--rv-track:#524052}
+#page-review [hidden]{display:none!important}
+#page-review #reviewOverview{display:grid;gap:16px;margin-bottom:16px}
+#page-review .review-hero{overflow:hidden;border-radius:24px;padding:clamp(20px,4vw,38px);background:linear-gradient(90deg,#271e35f2 0%,#271e35dc 50%,#271e3570 100%),url("../assets/anime/journey-fuji-sakura.webp") center 48%/cover;color:#fff6ed;min-height:180px}
+#page-review .review-hero-copy{max-width:540px}
+#page-review .review-hero :is(h2,p,.eyebrow){color:#fff6ed!important}
+#page-review .review-hero h2{margin:8px 0;font-size:clamp(24px,4vw,36px)}
+#page-review .review-hero p{line-height:1.5}
+#page-review .review-hero-count{display:flex;align-items:center;gap:12px;margin-top:18px}
+#page-review .review-hero-count b{font-size:36px;line-height:1;color:#ffd1b7}
+#page-review .review-dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#page-review :is(.review-metric,.review-vocab-progress,.review-intro,.flashcard){background:var(--rv-surface)!important;color:var(--rv-ink)!important;border:1px solid var(--rv-line)!important;border-radius:20px}
+#page-review .review-metric{padding:16px;display:grid;gap:8px;min-width:0}
+#page-review .review-metric img{display:block}
+#page-review .review-metric b{font-size:28px;line-height:1.1}
+#page-review :is(.review-metric span,.review-vocab-progress p,.review-recall,.review-rate-heading,.review-help){color:var(--rv-muted)!important;font-size:14px;line-height:1.5}
+#page-review .review-vocab-progress{padding:18px}
+#page-review .review-vocab-progress>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#page-review progress{display:block;width:100%;height:9px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:var(--rv-track);accent-color:var(--rv-accent);margin:12px 0}
+#page-review progress::-webkit-progress-bar{background:var(--rv-track)}
+#page-review progress::-webkit-progress-value{background:var(--rv-accent);border-radius:999px}
+#page-review progress::-moz-progress-bar{background:var(--rv-accent);border-radius:999px}
+#page-review .review-vocab-progress p{margin:0}
+#page-review .review-intro{padding:clamp(20px,4vw,32px)}
+#page-review .review-intro h3{color:var(--rv-ink)!important}
+#page-review .review-session{max-width:760px;margin:0 auto;min-width:0}
+#page-review .review-session-head{display:grid;gap:10px;margin-bottom:14px}
+#page-review .review-exit{justify-self:start}
+#page-review .flash-progress{display:flex;justify-content:space-between;gap:12px;color:var(--rv-muted)!important}
+#page-review .flashcard{padding:clamp(22px,5vw,48px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;overflow-wrap:anywhere}
+#page-review .flash-jp{font-size:clamp(40px,8vw,64px)!important;line-height:1.3;color:var(--rv-ink)!important}
+#page-review :is(.flash-reading,.flash-meaning){color:var(--rv-ink)!important}
+#page-review .review-audio{display:inline-flex;align-items:center;gap:8px}
+#page-review .review-rate-heading{text-align:center;margin:18px 0 10px;font-weight:700}
+#page-review .flash-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-review .flash-actions button{min-height:64px;white-space:normal;overflow-wrap:anywhere}
+#page-review :is(.primary,.secondary){min-height:44px}
+#page-review button:focus-visible{outline:3px solid var(--rv-accent);outline-offset:3px}
+#page-review .review-result{text-align:center}
+#page-review .review-result>img{margin:auto}
+#page-review .review-result-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+#page-review .review-result-stats span{padding:15px;border:1px solid var(--rv-line);border-radius:14px;color:var(--rv-muted)}
+#page-review .review-result-stats b{display:block;margin-top:6px;font-size:24px;color:var(--rv-ink)}
+html[data-theme="dark"] #page-review :is(.review-metric,.review-audio) img{filter:brightness(0) invert(1)}
+@media(max-width:600px){#page-review .review-dashboard{gap:8px}#page-review .review-metric{padding:10px}#page-review .review-metric b{font-size:23px}#page-review .review-metric span{font-size:12px;overflow-wrap:anywhere}#page-review .flash-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#page-review *{transition:none!important;animation:none!important}}

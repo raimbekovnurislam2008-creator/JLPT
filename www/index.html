@@ -22,6 +22,15 @@
 <link rel="stylesheet" href="css/photo-first-navigation.css">
 <link rel="stylesheet" href="css/figma-icon-system.css">
 <link rel="stylesheet" href="css/profile-studio.css">
+<link rel="stylesheet" href="css/review-refresh.css">
+<link rel="stylesheet" href="css/study-pages.css">
+<link rel="stylesheet" href="css/topbar-cleanup.css">
+<link rel="stylesheet" href="css/n5-readiness.css">
+<link rel="stylesheet" href="css/n5-mock-exam.css">
+<link rel="stylesheet" href="css/n5-mistake-review.css">
+<link rel="stylesheet" href="css/n5-dialogues-topics.css">
+<link rel="stylesheet" href="css/n5-prep-dashboard.css">
+<link rel="stylesheet" href="css/profile-visit-calendar.css">
 </head>
 <body>
 <div class="app-shell">
@@ -123,12 +132,28 @@
         <div><h2 data-i18n="path">Карта путешествия</h2><p data-i18n="curriculumText">Уроки открываются по мере прохождения. Начни с первого!</p><button class="primary" id="nextLesson" data-i18n="continue">Продолжить обучение →</button></div>
         <label><span class="sr-only" data-i18n="curriculum">Учебная программа</span><select id="levelSelect"><option>N5</option><option disabled id="levelN4">N4</option><option disabled id="levelN3">N3</option></select></label>
       </div>
+      <section class="study-route-card" aria-label="N5 course progress">
+        <div class="study-route-head"><span class="study-kicker" data-study-t="routeLabel">ТВОЙ МАРШРУТ · 学習の道</span><strong id="studyLearnCount">0 / 20</strong></div>
+        <progress id="studyLearnMeter" value="0" max="20" aria-label="Course progress"></progress>
+        <div class="study-route-foot"><span data-study-t="nextStep">Следующий шаг</span><b id="studyLearnNext" aria-live="polite">Урок 1</b></div>
+      </section>
       <div id="lessonList" class="lesson-list"></div>
     </section>
     <section id="page-practice" class="page">
       <div class="practice-banner"><div><h2 data-i18n="practiceTitle">Тренировочный зал</h2><p data-i18n="practiceText">Выбери направление и проверь, что уже запомнил.</p></div></div>
-      <h2 class="screen-heading" data-i18n="skills">Навыки</h2>
-      <div class="practice-grid">
+      <section class="study-daily-focus">
+        <div class="study-focus-copy"><span class="study-kicker" data-study-t="focusLabel">РЕКОМЕНДУЕМ СЕГОДНЯ</span><h3 id="studyFocusTitle">Продолжить обучение</h3><p id="studyFocusDetail">Выбери короткую тренировку и закрепи материал.</p></div>
+        <button type="button" class="primary" id="studyFocusAction">Продолжить →</button>
+      </section>
+      <div class="study-section-heading"><h2 class="screen-heading" data-i18n="skills">Навыки</h2><span id="studySkillCount" class="study-count" aria-live="polite">7</span></div>
+      <section class="card n5-prep-practice-tile" aria-labelledby="n5PrepPracticeHeading">
+  <div><h3 id="n5PrepPracticeHeading">Контрольная тренировка N5</h3>
+    <p id="n5PrepPracticeCopy">30 заданий · 45 минут · новые вопросы прежде повторных</p>
+    <small id="n5PrepPracticeNote">Учебная проверка, не официальный JLPT или NAT-TEST.</small></div>
+  <button class="primary" type="button" id="n5PrepPracticeStart" onclick="startDiagnosticN5()">Начать проверку</button>
+</section>
+
+<div class="practice-grid">
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><h3 data-i18n="grammar">Грамматика</h3><p data-practice-description="2"></p><button class="primary" onclick="startQuiz('grammar')" data-i18n="start">Начать</button></article>
@@ -140,14 +165,96 @@
       <h2 class="screen-heading" data-i18n="training">Тренировочные экзамены</h2>
       <p class="exam-disclaimer" data-i18n="examDisclaimer">Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.</p>
       <div class="practice-grid exam-grid">
-        <article class="card practice-tile exam-tile"><h3>JLPT N5</h3><p data-i18n="jlptDesc">25 заданий · 20 минут · тренировочный формат</p><button class="primary" onclick="startMockExam('jlpt')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile exam-tile"><h3>NAT-TEST 5Q</h3><p data-i18n="natDesc">30 заданий · 30 минут · тренировочный формат</p><button class="primary" onclick="startMockExam('nat')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile exam-tile"><h3>JLPT N5</h3>
+  <p data-mock-description="jlpt">68 заданий · 90 минут · учебная симуляция</p>
+  <div class="n5-mock-picker"><label for="jlptVariant" data-mock-label="jlpt">Вариант</label>
+    <select id="jlptVariant" aria-label="Practice JLPT N5 variant">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+    </select></div>
+  <button class="primary" onclick="startMockExam('jlpt')" data-i18n="start">Начать</button>
+  </article>
+        <article class="card practice-tile exam-tile"><h3>NAT-TEST 5Q</h3>
+  <p data-mock-description="nat">76 заданий · 105 минут · учебная симуляция</p>
+  <div class="n5-mock-picker"><label for="natVariant" data-mock-label="nat">Вариант</label>
+    <select id="natVariant" aria-label="Practice NAT-TEST 5Q variant">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+    </select></div>
+  <button class="primary" onclick="startMockExam('nat')" data-i18n="start">Начать</button>
+  </article>
       </div>
       <h2 class="screen-heading" data-i18n="library">Справочник по грамматике N5</h2>
       <div id="grammarGuide" class="grammar-guide"></div>
     </section>
-    <section id="page-review" class="page"><div class="section-head"><div><h2 data-i18n="reviewTitle">Умное повторение</h2><p class="muted" data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p></div><div class="review-summary"><b id="reviewDue">0</b><span data-i18n="dueToday">к повторению сегодня</span></div></div><div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div><button class="secondary" id="reviewLearn" onclick="go('learn')" data-i18n="openPath" hidden>Открыть программу →</button><div id="reviewSession" class="review-session" hidden></div><div class="review-help muted" data-i18n="reviewHint">Подсказка: отвечай по памяти до того, как откроешь перевод.</div></section>
-    <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
+    <section id="page-review" class="page">
+      <div id="reviewOverview">
+        <header class="review-hero">
+          <div class="review-hero-copy"><span class="eyebrow">N5 QUEST · 復習</span><h2 data-i18n="reviewTitle">Умное повторение</h2><p data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p><div class="review-hero-count"><b id="reviewDue">0</b><span data-review-copy="sessionReady">Карточек в тренировке</span></div></div>
+        </header>
+        <div class="review-dashboard">
+          <article class="review-metric"><img src="assets/icons/clock.svg" alt="" width="24" height="24"><b id="reviewDueKnown">0</b><span data-review-copy="due">Пора повторить</span></article>
+          <article class="review-metric"><img src="assets/icons/vocabulary.svg" alt="" width="24" height="24"><b id="reviewNew">0</b><span data-review-copy="fresh">Новые сегодня</span></article>
+          <article class="review-metric"><img src="assets/icons/calendar.svg" alt="" width="24" height="24"><b id="reviewScheduled">0</b><span data-review-copy="scheduled">Запланировано</span></article>
+        </div>
+        <div class="card review-vocab-progress"><div><strong data-review-copy="vocabProgress">Охват словаря</strong><b id="reviewVocabCount">0 / 0</b></div><progress id="reviewVocabProgress" value="0" max="1" aria-label="Vocabulary progress"></progress><p data-review-copy="vocabHelp">Слова, которые ты уже повторял хотя бы один раз.</p></div>
+      </div>
+      <div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div>
+      <button class="secondary" id="reviewLearn" onclick="go('learn')" data-i18n="openPath" hidden>Открыть программу →</button>
+      <div id="reviewSession" class="review-session" hidden></div>
+      <div class="review-help muted" data-i18n="reviewHint">Подсказка: отвечай по памяти до того, как откроешь перевод.</div>
+    </section>
+    <section id="page-progress" class="page"><div class="section-head"><div><h2 data-i18n="progressTitle">Твой прогресс</h2></div></div>
+      <div class="study-progress-hero">
+        <div><span class="study-kicker" data-study-t="progressJourney">ТВОЙ ПУТЬ К N5</span><h3 id="studyProgressHeadline">Впереди новые открытия</h3><p id="studyProgressHint">Каждый урок приближает тебя к цели.</p></div>
+        <button class="primary" id="studyProgressAction" type="button">Продолжить →</button>
+      </div>
+      <div class="study-progress-trackers">
+        <section class="study-tracker"><div class="study-tracker-head"><span data-study-t="courseLabel">Уроки N5</span><strong id="studyProgressCourses">0 / 20</strong></div><progress id="studyProgressCoursesMeter" value="0" max="20" aria-label="N5 lessons"></progress><small data-study-t="courseHelp">Освоенные уроки программы</small></section>
+        <section class="study-tracker"><div class="study-tracker-head"><span data-study-t="todayLabel">Цель на сегодня</span><strong id="studyProgressDaily">0 / 20 XP</strong></div><progress id="studyProgressDailyMeter" value="0" max="20" aria-label="Daily XP"></progress><small data-study-t="todayHelp">XP, заработанные сегодня</small></section>
+      </div><div class="stats-grid"><div class="card big-stat"><small data-stat-label="0">TOTAL XP</small><b id="totalXP">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/xp.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="1">LESSONS DONE</small><b id="doneLessons">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/novice.svg" alt="" width="48" height="56"></span></div><div class="card big-stat"><small data-stat-label="2">QUIZ ACCURACY</small><b id="accuracy">—</b><span><img class="kyoto-icon" src="assets/icons/target.svg" alt="" width="24" height="24"></span></div><div class="card big-stat"><small data-stat-label="3">DAY STREAK</small><b id="streakBig">0</b><span class="kyoto-badge" aria-hidden="true"><img src="assets/badges/streak.svg" alt="" width="48" height="56"></span></div></div><section class="card history n5-readiness-panel" aria-labelledby="n5ReadinessHeading">
+        <h3 id="n5ReadinessHeading">Диагностика подготовки N5</h3>
+        <p id="n5ReadinessIntro">Оценка навыков по твоим ответам на тренировках.</p>
+        <div class="n5-readiness-metrics"><strong id="n5ReadinessCount">0 / 5</strong><span id="n5ReadinessCountLabel">навыков достигли учебного ориентира</span></div>
+        <div id="n5ReadinessRows"></div>
+        <p id="n5ReadinessSummary" aria-live="polite"></p>
+        <p id="n5ReadinessNote">Это тренировочная диагностика, не прогноз официального экзамена.</p>
+      </section>
+      <section id="n5PrepDashboard" class="card n5-prep-dashboard" aria-labelledby="n5PrepTitle">
+  <div class="n5-prep-heading"><div>
+    <h3 id="n5PrepTitle">Контрольная подготовка N5</h3>
+    <p id="n5PrepIntro">30 заданий: 6 слов, 6 кандзи, 6 грамматических, 6 на чтение и 6 на аудирование.</p>
+    <p id="n5PrepNotice" class="n5-prep-muted">Учебный тест · не официальный экзамен</p>
+  </div><button type="button" class="primary" id="n5PrepStart">Начать контрольную тренировку</button></div>
+  <p id="n5PrepRecap" aria-live="polite"></p>
+  <div class="n5-prep-section-head"><h4 id="n5PrepResultsTitle">Результаты по навыкам</h4><small id="n5PrepSource"></small></div>
+  <div id="n5PrepScores" class="n5-prep-skill-grid"></div>
+  <div class="n5-prep-section-head"><h4 id="n5PrepPlanTitle">Личный план на 7 дней</h4>
+    <label class="n5-prep-minutes"><span id="n5PrepDailyLabel">Минут в день</span>
+      <select id="n5PrepDailyMinutes" aria-label="Длительность ежедневной подготовки">
+        <option value="30">30</option><option value="45">45</option><option value="60">60</option>
+        <option value="90">90</option><option value="120" selected>120</option>
+      </select></label>
+  </div>
+  <div id="n5PrepDays" class="n5-prep-days"></div>
+  <p id="n5PrepDisclaimer" class="n5-prep-muted">План помогает готовиться и не является прогнозом официального балла.</p>
+</section>
+<section id="n5MistakeLab" class="card history n5-mistake-lab" aria-labelledby="n5MistakeHeading">
+  <h3 id="n5MistakeHeading">Работа над ошибками</h3>
+  <p id="n5MistakeIntro">Повторяй ошибки, чтобы увереннее проходить экзаменационные задания.</p>
+  <div class="n5-mistake-head"><strong id="n5MistakeCount">0</strong><span id="n5MistakeCountLabel">Ошибок для повторения</span></div>
+  <div class="n5-mistake-controls">
+   <label><span id="n5MistakeSkillLabel">Навык</span><select id="n5MistakeSkill" aria-label="Навык для повторения"></select></label>
+   <button class="primary" id="n5MistakeStart" type="button">Повторить до 10 ошибок</button>
+  </div>
+  <p id="n5MistakeEmpty" hidden>Ошибок для повторения пока нет.</p>
+  <small id="n5MistakeHelp">Правильно решённая ошибка исчезает из списка.</small>
+  <div id="n5MistakeLegacy" class="n5-mistake-legacy"></div>
+</section>
+<section id="n5TopicInsights" class="card history n5-topic-insights" aria-labelledby="n5TopicTitle">
+ <h3 id="n5TopicTitle">Повторяющиеся ошибки по темам</h3>
+ <p id="n5TopicIntro">Здесь собраны реальные ошибки из тренировок, сгруппированные по темам.</p>
+ <div id="n5TopicList"></div>
+</section>
+<div class="card history weak-card"><h3 data-i18n="weakTitle">Слабые темы и план повторения</h3><div id="weakTopics" class="weak-topics"></div></div><div class="card history"><h3 data-stat-label="4">История пробных экзаменов</h3><div id="examHistory" class="activity-list"></div></div><div class="card history"><h3 data-i18n="activity">Последняя активность</h3><div id="activityList" class="activity-list"></div></div></section>
     <section id="page-profile" class="page" data-profile-layout="studio" aria-labelledby="profileHeading">
       <div class="profile-hero">
         <img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true">
@@ -164,6 +271,60 @@
           <span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
         </div>
       </div>
+      <section class="profile-metrics" aria-labelledby="profileMetricsHeading">
+        <div class="profile-metrics-heading">
+          <h3 id="profileMetricsHeading" data-profile-i18n="metricsTitle">Моя активность</h3>
+          <p data-profile-i18n="metricsIntro">Твои результаты за всё время</p>
+        </div>
+        <div class="profile-quick-stats profile-stats-grid">
+          <span class="profile-stat">
+            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/star.svg" alt="" width="25" height="25"></span>
+            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileXP">0</b> <span>XP</span></span><small data-profile-i18n="totalXp">Получено опыта</small></span>
+          </span>
+          <span class="profile-stat">
+            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/fire.svg" alt="" width="25" height="25"></span>
+            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileStreak">0</b> <span data-profile-i18n="days">дней</span></span><small data-profile-i18n="streakLabel">Серия занятий</small></span>
+          </span>
+          <span class="profile-stat">
+            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/iconly/learn.svg" alt="" width="25" height="25"></span>
+            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileLessons">0</b> <span data-profile-i18n="lessons">уроков</span></span><small data-profile-i18n="lessonsLabel">Завершено</small></span>
+          </span>
+        </div>
+      </section>
+      <section id="profileVisitCalendar" class="profile-visit-calendar" aria-labelledby="profileVisitTitle">
+        <header class="profile-visit-header">
+          <div><h3 id="profileVisitTitle">Календарь активности</h3>
+            <p id="profileVisitIntro">Сколько дней ты открывал приложение и когда именно.</p></div>
+          <button id="profileVisitToggle" type="button" aria-controls="profileVisitBody" aria-expanded="true">Вернуть прежний вид</button>
+        </header>
+        <p id="profileVisitHidden" hidden>Календарь скрыт. История посещений сохранена.</p>
+        <div id="profileVisitBody" class="profile-visit-body">
+          <div class="profile-visit-stats" aria-label="Статистика посещений">
+            <div class="profile-visit-stat"><b id="profileVisitTotal">0</b><small id="profileVisitTotalLabel">Всего дней</small></div>
+            <div class="profile-visit-stat"><b id="profileVisitMonth">0</b><small id="profileVisitMonthLabel">В этом месяце</small></div>
+            <div class="profile-visit-stat"><b id="profileVisitRecent">0</b><small id="profileVisitRecentLabel">За 30 дней</small></div>
+            <div class="profile-visit-stat"><b id="profileVisitStreak">0</b><small id="profileVisitStreakLabel">Дней подряд</small></div>
+          </div>
+          <div class="profile-visit-month-bar">
+            <strong id="profileVisitMonthTitle">Декабрь 2026</strong>
+            <div class="profile-visit-arrows">
+              <button id="profileVisitPrev" type="button" aria-label="Предыдущий месяц">‹</button>
+              <button id="profileVisitNext" type="button" aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+          <div class="profile-visit-scroll" tabindex="0" role="region" aria-label="Календарь посещений">
+            <div id="profileVisitWeekdays" class="profile-visit-weekdays" aria-hidden="true"></div>
+            <div id="profileVisitGrid" class="profile-visit-grid" role="group" aria-label="Дни месяца"></div>
+          </div>
+          <p id="profileVisitSelected" class="profile-visit-selected" aria-live="polite"></p>
+          <div class="profile-visit-legend" aria-label="Обозначения календаря">
+            <span><i class="profile-visit-dot is-active" aria-hidden="true"></i><span id="profileVisitLegendActive">Был активен</span></span>
+            <span><i class="profile-visit-dot is-idle" aria-hidden="true"></i><span id="profileVisitLegendIdle">Не заходил</span></span>
+            <span><i class="profile-visit-dot is-unknown" aria-hidden="true"></i><span id="profileVisitLegendUnknown">Нет данных</span></span>
+          </div>
+          <p id="profileVisitTrackingNote" class="profile-visit-tracking-note">Учёт начинается с установки календаря, без выдуманных прошлых посещений.</p>
+        </div>
+      </section>
       <div class="profile-management-heading">
         <h3 data-profile-i18n="manageTitle">Управление профилем</h3>
         <p data-profile-i18n="manageIntro">Настрой приложение под себя и управляй данными обучения.</p>
@@ -199,26 +360,6 @@
         </section>
 
       </div>
-      <section class="profile-metrics" aria-labelledby="profileMetricsHeading">
-        <div class="profile-metrics-heading">
-          <h3 id="profileMetricsHeading" data-profile-i18n="metricsTitle">Моя активность</h3>
-          <p data-profile-i18n="metricsIntro">Твои результаты за всё время</p>
-        </div>
-        <div class="profile-quick-stats profile-stats-grid">
-          <span class="profile-stat">
-            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/star.svg" alt="" width="25" height="25"></span>
-            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileXP">0</b> <span>XP</span></span><small data-profile-i18n="totalXp">Получено опыта</small></span>
-          </span>
-          <span class="profile-stat">
-            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/icons/fire.svg" alt="" width="25" height="25"></span>
-            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileStreak">0</b> <span data-profile-i18n="days">дней</span></span><small data-profile-i18n="streakLabel">Серия занятий</small></span>
-          </span>
-          <span class="profile-stat">
-            <span class="profile-stat-symbol" aria-hidden="true"><img src="assets/iconly/learn.svg" alt="" width="25" height="25"></span>
-            <span class="profile-stat-details"><span class="profile-stat-number"><b id="profileLessons">0</b> <span data-profile-i18n="lessons">уроков</span></span><small data-profile-i18n="lessonsLabel">Завершено</small></span>
-          </span>
-        </div>
-      </section>
         <section class="profile-settings-card profile-danger-card profile-card-security" aria-labelledby="profileDataTitle">
           <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/shield.svg" alt="" width="28" height="28"></span><div class="profile-card-heading"><h3 id="profileDataTitle" data-profile-i18n="data">Данные и безопасность</h3><p data-profile-i18n="dataIntro">Управление учебными данными</p></div></div>
           <div class="profile-security-content"><p class="muted" data-profile-i18n="resetHelp">Сброс прогресса удаляет данные обучения. Используй только при необходимости.</p>
@@ -242,9 +383,16 @@
 <div id="appNotice" role="status" aria-live="polite"></div>
 <script src="js/level-system.js"></script>
 <script src="js/n5-exam-patterns.js"></script>
+<script src="js/n5-mastery-bank.js"></script>
+<script src="js/n5-mock-exam.js"></script>
+<script src="js/n5-exam-prep.js"></script>
+<script src="js/n5-mock-extra.js"></script>
+<script src="js/n5-vocab-expansion.js"></script>
 <script src="js/n5-lesson-guides.js"></script>
 <script src="js/n5-kanji-dictionary.js"></script>
 <script src="js/japanese-voice.js"></script>
+<script src="js/n5-listening-dialogue.js"></script>
+<script src="js/n5-listening-scenes.js"></script>
 <script src="js/app.js"></script>
 <script src="js/stage7-learning.js"></script>
 <script src="js/android-bridge.js"></script>
@@ -254,4 +402,10 @@
 <script src="js/cloud-sync.js"></script>
 <script src="js/quest-next.js"></script>
 <script src="js/profile-personalize.js"></script>
+<script src="js/study-pages.js"></script>
+<script src="js/n5-readiness.js"></script>
+<script src="js/n5-mistake-review.js"></script>
+<script src="js/n5-topic-insights.js"></script>
+<script src="js/n5-prep-dashboard.js"></script>
+<script src="js/profile-visit-calendar.js"></script>
 </body></html>

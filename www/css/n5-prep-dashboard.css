@@ -1,0 +1,64 @@
+/* N5 Quest – contextual exam readiness and 7-day revision plan */
+#page-practice .n5-prep-practice-tile{
+ display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ padding:clamp(17px,2.6vw,24px);border-radius:20px;margin:0 0 23px;
+ background:linear-gradient(110deg,#FCF7F3,#F6ECEE);
+ border:1px solid #DFC5C9;color:#3B2C3A
+}
+#page-practice .n5-prep-practice-tile>div{flex:1 1 290px}
+#page-practice .n5-prep-practice-tile h3{font-size:20px;margin:0 0 6px}
+#page-practice .n5-prep-practice-tile p{line-height:1.5;margin:5px 0}
+#page-practice .n5-prep-practice-tile small{font-size:12px}
+#page-practice .n5-prep-practice-tile button{min-height:44px;flex:0 0 auto}
+html[data-theme="dark"] #page-practice .n5-prep-practice-tile{
+ background:linear-gradient(110deg,#302534,#44323F);border-color:#765A6B;color:#FDEEF7}
+#page-progress .n5-prep-dashboard{
+ --n5-prep-text:#382D3D;--n5-prep-muted:#675566;--n5-prep-stroke:#DBC8D3;
+ --n5-prep-track:#E8DEE6;--n5-prep-fill:#925C7F;
+ padding:clamp(18px,2.7vw,27px);border-radius:22px;overflow-wrap:anywhere;
+ color:var(--n5-prep-text);background:#FFFCFB
+}
+html[data-theme="dark"] #page-progress .n5-prep-dashboard{
+ --n5-prep-text:#F9ECF4;--n5-prep-muted:#D0C0D0;--n5-prep-stroke:#7C647D;
+ --n5-prep-track:#59465A;--n5-prep-fill:#DEADCD;background:#302635
+}
+#page-progress .n5-prep-dashboard h3{margin:0 0 8px;font-size:20px;color:var(--n5-prep-text)}
+#page-progress .n5-prep-dashboard p{line-height:1.6;margin:5px 0;color:var(--n5-prep-muted)}
+#page-progress .n5-prep-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#page-progress .n5-prep-heading>div{flex:1 1 300px}
+#page-progress #n5PrepStart{min-height:45px;flex:0 0 auto}
+#page-progress .n5-prep-muted{font-size:12px;color:var(--n5-prep-muted)}
+#page-progress #n5PrepRecap{margin:17px 0;padding:13px 15px;border:1px solid var(--n5-prep-stroke);border-radius:14px}
+#page-progress .n5-prep-section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:18px 0 12px}
+#page-progress .n5-prep-section-head h4{font-size:17px;color:var(--n5-prep-text);margin:0}
+#page-progress .n5-prep-section-head small{color:var(--n5-prep-muted);font-size:12px}
+#page-progress .n5-prep-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page-progress .n5-prep-skill{border:1px solid var(--n5-prep-stroke);border-radius:15px;padding:14px;min-width:0}
+#page-progress .n5-prep-skill-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#page-progress .n5-prep-skill-head strong{font-variant-numeric:tabular-nums}
+#page-progress .n5-prep-skill progress{
+ width:100%;display:block;margin:11px 0;height:8px;border-radius:99px;overflow:hidden;
+ background:var(--n5-prep-track);border:none;accent-color:var(--n5-prep-fill)
+}
+#page-progress .n5-prep-skill progress::-webkit-progress-bar{background:var(--n5-prep-track)}
+#page-progress .n5-prep-skill progress::-webkit-progress-value{background:var(--n5-prep-fill);border-radius:99px}
+#page-progress .n5-prep-skill progress::-moz-progress-bar{background:var(--n5-prep-fill)}
+#page-progress .n5-prep-skill small{font-size:12px;color:var(--n5-prep-muted)}
+#page-progress .n5-prep-minutes{display:grid;grid-template-columns:auto auto;gap:10px;align-items:center;font-size:13px}
+#page-progress #n5PrepDailyMinutes{
+ min-height:44px;min-width:85px;background:transparent;border:1px solid var(--n5-prep-stroke);
+ color:var(--n5-prep-text);border-radius:11px;padding:8px;font:inherit
+}
+#page-progress #n5PrepDailyMinutes option{background:#FFFDFB;color:#302636}
+#page-progress .n5-prep-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page-progress .n5-prep-day{border-radius:15px;border:1px solid var(--n5-prep-stroke);padding:15px;min-width:0}
+#page-progress .n5-prep-day h4{margin:0 0 10px;color:var(--n5-prep-text);font-size:18px;font-variant-numeric:tabular-nums}
+#page-progress .n5-prep-day-actions{display:flex;flex-direction:column;gap:9px}
+#page-progress .n5-prep-day-actions button{min-height:44px;white-space:normal;line-height:1.45;text-align:left;padding:8px 12px}
+#page-progress .n5-prep-day button:disabled{opacity:.46;cursor:not-allowed}
+#page-progress .n5-prep-dashboard :is(button,select):focus-visible,
+#page-practice .n5-prep-practice-tile button:focus-visible{outline:3px solid var(--n5-prep-fill,#BA82A3);outline-offset:3px}
+@media(max-width:760px){#page-progress .n5-prep-skill-grid,#page-progress .n5-prep-days{grid-template-columns:1fr}}
+@media(max-width:480px){#page-progress #n5PrepStart,#page-practice #n5PrepPracticeStart{width:100%}
+ #page-progress .n5-prep-minutes{grid-template-columns:1fr;width:100%}
+ #page-progress #n5PrepDailyMinutes{width:100%}}

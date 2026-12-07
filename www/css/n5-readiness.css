@@ -1,0 +1,37 @@
+/* N5 practice diagnostic: quiet, accessible surfaces in both themes. */
+#page-progress .n5-readiness-panel{
+ --nr-surface:#FFFCFA;--nr-muted:#755F70;--nr-line:#E5D2D7;--nr-ink:#392A3A;
+ --nr-track:#EBDDE1;--nr-fill:#9B5571;
+ padding:clamp(18px,3vw,25px);border-radius:22px;max-width:100%;overflow-wrap:anywhere;
+ background:var(--nr-surface);color:var(--nr-ink);
+}
+html[data-theme="dark"] #page-progress .n5-readiness-panel{
+ --nr-surface:#302635;--nr-muted:#D5C4D3;--nr-line:#70576E;--nr-ink:#FFF0F8;
+ --nr-track:#594659;--nr-fill:#E4A5BE;
+}
+#page-progress .n5-readiness-panel h3{margin:0 0 8px;color:var(--nr-ink)}
+#page-progress .n5-readiness-panel p{color:var(--nr-muted);line-height:1.6}
+#page-progress .n5-readiness-metrics{
+ display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 0 20px;
+ border-bottom:1px solid var(--nr-line);
+}
+#page-progress #n5ReadinessCount{font-size:27px;font-weight:850;color:var(--nr-ink);font-variant-numeric:tabular-nums}
+#page-progress #n5ReadinessCountLabel{font-size:13px;color:var(--nr-muted)}
+#page-progress #n5ReadinessRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+#page-progress .n5-readiness-skill{border:1px solid var(--nr-line);border-radius:16px;background:var(--nr-surface);padding:15px;min-width:0}
+#page-progress .n5-readiness-title,#page-progress .n5-readiness-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#page-progress .n5-readiness-title{font-size:15px;color:var(--nr-ink)}
+#page-progress .n5-readiness-title strong{font-variant-numeric:tabular-nums}
+#page-progress .n5-readiness-skill progress{
+ display:block;width:100%;height:9px;margin:14px 0;background:var(--nr-track);
+ border:0;border-radius:99px;overflow:hidden;accent-color:var(--nr-fill);
+}
+#page-progress .n5-readiness-skill progress::-webkit-progress-bar{background:var(--nr-track)}
+#page-progress .n5-readiness-skill progress::-webkit-progress-value{background:var(--nr-fill);border-radius:99px}
+#page-progress .n5-readiness-skill progress::-moz-progress-bar{background:var(--nr-fill);border-radius:99px}
+#page-progress .n5-readiness-foot small{font-size:12px;color:var(--nr-muted);line-height:1.45}
+#page-progress .n5-readiness-foot button{flex-shrink:0;min-height:42px;padding:8px 13px;font-weight:700;border-radius:11px}
+#page-progress .n5-readiness-foot button:focus-visible{outline:3px solid var(--nr-fill);outline-offset:3px}
+#page-progress #n5ReadinessNote{font-size:12px;line-height:1.6;margin:10px 0 0}
+@media(max-width:730px){#page-progress #n5ReadinessRows{grid-template-columns:1fr}}
+@media(max-width:390px){#page-progress .n5-readiness-foot{align-items:flex-start;flex-direction:column}#page-progress .n5-readiness-foot button{width:100%}}
