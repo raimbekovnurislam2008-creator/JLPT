@@ -43,7 +43,7 @@ test("new lessons enter course, review, grammar and reading practice and offline
  assert.match(app,/readingSets\.push\(\.\.\.gapCurriculum\.reading\)/);
  assert.match(app,/n5QuestCurriculumGaps\?\.get\(lesson\.id\)/);
  assert.match(stage,/coreLessonIds\(\)/);
- assert.match(load("sw.js"),/n5quest-v75/);
+ assert.match(load("sw.js"),/n5quest-v76/);
  assert.match(load("sw.js"),/n5-vocab-expansion\.js/);
 });
 
