@@ -51,6 +51,6 @@ test("generated media hashes, safe index and attribution agree",()=>{
  if(process.env.N5_REQUIRE_SENTENCE_AUDIO==="1"){
   assert.ok(m.sentenceSource?.records.length>0,"No authentic sentence recordings");
   assert.ok(m.coverage.newListeningTasks>0,"No newly playable listening exercise");
-  for(const r of m.sentenceSource.records){assert.equal(r.nativeLevel,"self-reported");assert.match(r.license,/^https:\/\/creativecommons\.org\//);assert.ok(r.speaker&&r.audioId);}
+  for(const r of m.sentenceSource.records){if(r.source==="TUFS Open Language Resources"){assert.equal(r.license,"https://creativecommons.org/licenses/by/4.0/");assert.match(r.sourceUrl,/^https:\/\/www\.tufs\.ac\.jp\//);assert.ok(r.aliases.length);}else assert.equal(r.nativeLevel,"self-reported");assert.match(r.license,/^https:\/\/creativecommons\.org\//);assert.ok(r.speaker&&r.audioId);}
  }
 });
