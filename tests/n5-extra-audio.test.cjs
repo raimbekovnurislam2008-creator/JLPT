@@ -34,7 +34,7 @@ test("generated extra audio pack has complete local files and verifiable provena
   assert.equal(b.length,r.size);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256);
   if(r.source==="Lingua Libre"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(crypto.createHash("sha1").update(b).digest("hex"),r.sourceSHA1);assert.ok(["Higa4","Fukujinzuke"].includes(r.speaker));if(r.reviewedSourceChecksum)assert.equal(crypto.createHash(r.reviewedSourceChecksum.length===64?"sha256":"sha1").update(b).digest("hex"),r.reviewedSourceChecksum);}else assert.equal(r.license,r.source==="Tofugu and WaniKani"?"https://creativecommons.org/licenses/by-sa/4.0/":"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);if(r.source==="Tofugu and WaniKani")assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),r.gitBlobSHA1);
  }
- assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=43);
+ assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=63);
  assert.equal(manifest.coverage.existingWordRecords,745);
  assert.ok(manifest.coverage.coveredLegacyPairs>=773,"Audio coverage must not regress below Beta 10044");
  for(const category of ["vocab","kanji"]){const c=manifest.productionCoverage[category];assert.equal(c.coveredReadingPairs+c.missingReadingPairs.length,c.readingPairs);assert.ok(Array.isArray(c.entriesWithoutKanaReading));}
