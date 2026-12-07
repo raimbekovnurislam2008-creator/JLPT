@@ -82,7 +82,7 @@ async function prepare(){
  for(const r of pack.records)r.sha256=hashes.get(r.file);
  const index={plain:pack.plain,pairs:pack.pairs,sentences:{}};
  await fs.writeFile(path.join(JS,"n5-recorded-index.js"),"window.n5QuestRecordedIndex="+JSON.stringify(index).replace(/</g,"\\u003c")+";\n");
- const coverage={source:SOURCE,ref:REF,license:"CC BY-SA 4.0",recordings:pack.records,coverage:{wordCandidates:targets.words.size,matchedSpellings:Object.keys(pack.plain).length,matchedReadingPairs:Object.keys(pack.pairs).length,uniqueFiles:unique.length,sentenceCandidates:targets.phrases.size,recordedSentences:0},unmatched:[...targets.words].filter(w=>!Object.hasOwn(pack.plain,w)&&!pack.records.some(r=>r.word===w)).sort()};
+ const coverage={source:SOURCE,ref:REF,license:"CC BY-SA 4.0",recordings:pack.records,coverage:{wordCandidates:targets.words.size,matchedSpellings:Object.keys(pack.plain).length,matchedReadingPairs:Object.keys(pack.pairs).length,uniqueFiles:unique.length,sentenceCandidates:targets.phrases.size,recordedSentences:0},sentenceTargets:[...targets.phrases].sort(),unmatched:[...targets.words].filter(w=>!Object.hasOwn(pack.plain,w)&&!pack.records.some(r=>r.word===w)).sort()};
  await fs.writeFile(path.join(OUT,"manifest.json"),JSON.stringify(coverage,null,2)+"\n");
  await fs.writeFile(path.join(OUT,"NOTICE.txt"),"Japanese vocabulary pronunciation audio by Tofugu and WaniKani. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ . Unmodified recordings; filenames renamed for local storage. Original source: https://github.com/"+SOURCE+"/tree/"+REF+" . Per-file attribution and checksums: manifest.json.\n");
  console.log("Verified Japanese recording pack:",JSON.stringify(coverage.coverage));
