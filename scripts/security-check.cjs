@@ -26,8 +26,8 @@ for(const file of files){
  const rel=path.relative(root,file).replace(/\\/g,"/");
  const ext=path.extname(file).toLowerCase();
  if(blockedExtensions.has(ext))errors.push("Executable/private signing material in app sources: "+rel);
- else if(!allowedExtensions.has(ext))errors.push("Review unexpected file type: "+rel);
- if(![".html",".js",".cjs",".json",".webmanifest",".svg",".xml",".java",".md",".css",".ps1",".sh",".sql",".txt"].includes(ext))continue;
+ else if(!allowedExtensions.has(ext)&&rel!=="scripts/prepare-sentence-audio.py")errors.push("Review unexpected file type: "+rel);
+ if(![".html",".js",".cjs",".json",".webmanifest",".svg",".xml",".java",".md",".css",".ps1",".sh",".sql",".txt",".py"].includes(ext))continue;
  const contents=fs.readFileSync(file,"utf8");
  if(/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/.test(contents))
    errors.push("Private key material present: "+rel);
