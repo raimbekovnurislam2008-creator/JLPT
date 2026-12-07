@@ -768,6 +768,107 @@ def tatoeba_import(targets,index):
     return records,{"status":"ok","candidateScripts":len(candidates),"nativeTableSHA256":nsha,
                     "sentenceTableSHA256":ssha,"audioTableSHA256":asha,"recordings":len(records)}
 
+
+# Explicit orthographic variants of the same lexeme with the same yomi.
+# No general kanji->kana substitution: that would match unrelated homophones.
+WORD_SPELLINGS=[
+ ("おいしい","美味しい","おいしい"),("きれい","綺麗","きれい"),
+ ("できる","出来る","できる"),("ほしい","欲しい","ほしい"),
+ ("わかる","分かる","わかる"),
+ ("たくさん","沢山","たくさん"),("いろいろ","色々","いろいろ"),
+ ("ときどき","時々","ときどき"),("いっしょ","一緒","いっしょ"),
+ ("いっしょに","一緒に","いっしょに"),("こども","子ども","こども"),
+ ("こども","子供","こども"),("子供","子ども","こども"),
+ ("かばん","鞄","かばん"),("ちゃわん","茶碗","ちゃわん"),
+ ("にぎやか","賑やか","にぎやか"),("あさって","明後日","あさって"),
+ ("ありがとう","有難う","ありがとう"),("ください","下さい","ください"),
+ ("おはよう","お早う","おはよう"),("ごはん","ご飯","ごはん"),
+ ("御飯","ご飯","ごはん"),("おちゃ","お茶","おちゃ"),
+ ("御茶","お茶","おちゃ"),("おなか","お腹","おなか"),
+ ("おふろ","お風呂","おふろ"),("おみやげ","お土産","おみやげ"),
+ ("おかし","お菓子","おかし"),("おかね","お金","おかね"),
+ ("おてあらい","お手洗い","おてあらい"),("おべんとう","お弁当","おべんとう"),
+ ("おとうさん","お父さん","おとうさん"),("おかあさん","お母さん","おかあさん"),
+ ("おにいさん","お兄さん","おにいさん"),("おねえさん","お姉さん","おねえさん"),
+ 
+ ("ともだち","友達","ともだち"),("友だち","友達","ともだち"),
+ ("たまご","卵","たまご"),
+ ("めがね","眼鏡","めがね"),("メガネ","眼鏡","めがね"),
+ ("くつ","靴","くつ"),("かさ","傘","かさ"),("かぎ","鍵","かぎ"),
+ ("はがき","葉書","はがき"),("はがき","ハガキ","はがき"),
+ ("つくえ","机","つくえ"),("いす","椅子","いす"),("まど","窓","まど"),
+ ("ねこ","猫","ねこ"),("いぬ","犬","いぬ"),("うさぎ","兎","うさぎ"),
+ ("みかん","蜜柑","みかん"),("りんご","林檎","りんご"),
+ ("リンゴ","りんご","りんご"),("いちご","苺","いちご"),
+ ("ぶどう","葡萄","ぶどう"),("さくら","桜","さくら"),
+ ("おもしろい","面白い","おもしろい"),("つまらない","詰まらない","つまらない"),
+ ("むずかしい","難しい","むずかしい"),
+ ("あぶない","危ない","あぶない"),("すき","好き","すき"),
+ ("きらい","嫌い","きらい"),("しずか","静か","しずか"),
+ ("たいへん","大変","たいへん"),("だいじょうぶ","大丈夫","だいじょうぶ"),
+ ("いろ","色","いろ"),("ひらがな","平仮名","ひらがな"),
+ ("かたかな","片仮名","かたかな"),("カタカナ","片仮名","かたかな"),
+ ("ふりがな","振り仮名","ふりがな"),("はじめて","初めて","はじめて"),
+ ("はじめまして","初めまして","はじめまして"),("すぐ","直ぐ","すぐ"),
+ ("ぜんぶ","全部","ぜんぶ"),("いつも","何時も","いつも"),
+ ("なぜ","何故","なぜ"),("どうして","如何して","どうして"),
+ 
+ 
+ ("いろんな","色んな","いろんな"),("いろいろな","色々な","いろいろな"),
+ ("あまり","余り","あまり"),("なるほど","成程","なるほど"),
+ ("たぶん","多分","たぶん"),("もちろん","勿論","もちろん"),
+ ("ほんとう","本当","ほんとう"),("本当に","ほんとうに","ほんとうに"),
+ ("ちがう","違う","ちがう"),("おぼえる","覚える","おぼえる"),
+ ("おしえる","教える","おしえる"),("ならう","習う","ならう"),
+ ("うたう","歌う","うたう"),("あそぶ","遊ぶ","あそぶ"),
+ ("きょう","今日","きょう"),("きのう","昨日","きのう"),
+ ("あした","明日","あした"),("あす","明日","あす"),
+ ("おととい","一昨日","おととい"),("おととし","一昨年","おととし"),
+ ("ことし","今年","ことし"),("らいねん","来年","らいねん"),
+ ("けさ","今朝","けさ"),("こんばん","今晩","こんばん"),
+ ("いま","今","いま"),("ひとつ","一つ","ひとつ"),("ふたつ","二つ","ふたつ"),
+ ("みっつ","三つ","みっつ"),("よっつ","四つ","よっつ"),
+ ("いつつ","五つ","いつつ"),("むっつ","六つ","むっつ"),
+ ("ななつ","七つ","ななつ"),("やっつ","八つ","やっつ"),
+ ("ここのつ","九つ","ここのつ"),("とお","十","とお")
+]
+def spelling_sources(words,banks,existing,records,index):
+    wanted={(e["word"],r) for e in banks["vocab"] for r in e["readings"]}-existing
+    # Use only original or previously accepted records, not chained aliases.
+    known={(r["word"],r["reading"]):r for r in records if "word" in r and "reading" in r and not r.get("readingSampleOnly")}
+    result=[]
+    for a,b,reading in WORD_SPELLINGS:
+        for word,source in ((a,b),(b,a)):
+            if (word,reading) not in wanted:
+                continue
+            src=known.get((source,reading))
+            if not src:
+                continue
+            record=dict(src,word=word,sourceSpelling=src.get("sourceSpelling",source),
+                        spellingAliasOf=source,spellingAliasReading=reading)
+            index["pairs"][word+"|"+reading]=record["file"]
+            result.append(record)
+            wanted.remove((word,reading))
+    return result
+def locked_spelling_sources(lock):
+    # Verify source bytes before exposing them through the extra local player.
+    wanted={(s,r) for a,b,r in WORD_SPELLINGS for s in (a,b)}
+    out=[]
+    for r in lock["records"]:
+        word,reading=r["word"],kana(r["reading"])
+        if (word,reading) not in wanted:
+            continue
+        p=ROOT/"www/assets/word-audio"/(r["sha"]+".mp3")
+        audio=p.read_bytes()
+        if len(audio)!=r["size"] or hashlib.sha1(b"blob "+str(len(audio)).encode()+b"\0"+audio).hexdigest()!=r["sha"]:
+            raise RuntimeError("Spelling variant source integrity failure")
+        sha=digest(audio);filename=sha+".mp3"
+        (OUT/filename).write_bytes(audio)
+        out.append({"source":"Tofugu and WaniKani","word":word,"reading":reading,"sourceFile":r["path"],"gitBlobSHA1":r["sha"],
+                    "license":"https://creativecommons.org/licenses/by-sa/4.0/","attributionUrl":"https://github.com/"+TF_REPO+"/tree/"+TF_REF,
+                    "file":filename,"sha256":sha,"size":len(audio)})
+    return out
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     index={"plain":{},"pairs":{},"sentences":{},"readingSamples":{},"readingSampleLabels":{},"compoundExampleLabels":{},"compoundExampleReadings":{}}
@@ -802,11 +903,18 @@ def main():
     ll.extend(adapted)
     ll_exact=[r for r in ll if not r.get("readingSampleOnly")]
     word_records.extend(ll_exact)
+    locked_alias_sources=locked_spelling_sources(lock)
+    aliases=spelling_sources(words,banks,existing|{(r['word'],r['reading']) for r in word_records},word_records+locked_alias_sources,index)
+    retained={r["file"] for r in word_records+aliases+sentence_records+ll}
+    for r in locked_alias_sources:
+        if r["file"] not in retained:
+            (OUT/r["file"]).unlink(missing_ok=True)
+    word_records.extend(aliases)
     sample_records=reading_samples(banks,lock,word_records,ll_samples,index)
     compound_examples(banks,lock,word_records,index)
     actual=set((w,r) for w,rs in words.items() for r in rs)
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
-    coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),"supplementalExampleTargets":sum(len(rs) for rs in source_targets.values())-sum(len(rs) for rs in words.values()),"supplementalExampleRecords":sum((r["word"],r["reading"]) not in actual for r in word_records),
+    coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),"reviewedSpellingAliasPairs":len(aliases),"supplementalExampleTargets":sum(len(rs) for rs in source_targets.values())-sum(len(rs) for rs in words.values()),"supplementalExampleRecords":sum((r["word"],r["reading"]) not in actual for r in word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
               "linguaLibrePairs":len(ll_exact),"adaptedLinguaLibreRecordings":len(adapted),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
     manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"tatoebaSource":tatoeba_meta,"adaptedLinguaLibre":adapted_meta,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
