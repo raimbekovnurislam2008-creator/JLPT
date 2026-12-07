@@ -194,13 +194,13 @@
  }
  let voiceGeneration=0;
  async function stop(){
-  voiceGeneration++;window.n5QuestWordAudio?.stop();window.n5QuestKanaAudio?.stop();
+  voiceGeneration++;window.n5QuestRecordedAudio?.stop();window.n5QuestWordAudio?.stop();window.n5QuestKanaAudio?.stop();
   window.speechSynthesis?.cancel();
   try{if(native()?.stop)await native().stop();}catch(error){console.warn("[N5 Quest] Stop TTS:",error);}
  }
  async function preferred(text,speed=.95,reading="",wait=false){
   const generation=++voiceGeneration,recordings=window.n5QuestWordAudio;
-  recordings?.stop();window.n5QuestKanaAudio?.stop();
+  recordings?.stop();const extra=window.n5QuestRecordedAudio;extra?.stop();window.n5QuestKanaAudio?.stop();
   const sha=recordings?.find(text,reading);
   if(sha){
    window.speechSynthesis?.cancel();
@@ -211,6 +211,14 @@
    if(generation!==voiceGeneration)return false;
   }
   const choices=recordings?.readings(reading)||[];
+  const exact=choices.length===1?choices[0]:undefined;
+  if(choices.length<=1&&extra?.lookup(text,exact)){
+   window.speechSynthesis?.cancel();try{if(native()?.stop)await native().stop();}catch{}
+   if(generation!==voiceGeneration)return false;
+   const result=await extra.play(text,speed,exact);
+   if(result==='ended')return generation===voiceGeneration;
+   if(result==='canceled'||generation!==voiceGeneration)return false;
+  }
   const fallback=choices.length===1?choices[0]:text;
   return wait?systemSpeakAndWait(fallback,speed):systemSpeak(fallback,speed);
  }
