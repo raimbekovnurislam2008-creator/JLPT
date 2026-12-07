@@ -130,7 +130,7 @@ test("UI, offline cache, and existing app integrations support native Android up
  }
  assert.ok(html.includes('href="css/n5-mock-exam.css"'));
  assert.ok(sw.includes('"./css/n5-mock-exam.css"'));
- assert.match(sw,/const CACHE = "n5quest-v51"/);
+ assert.match(sw,/const CACHE = "n5quest-v52"/);
  assert.match(app,/window\.n5QuestMock\.summaryHtml\(record,currentLang\(\)\)/);
  assert.match(app,/variant:quiz\.examVariant/);
  assert.match(app,/window\.n5QuestMock\?\.historyHtml/);

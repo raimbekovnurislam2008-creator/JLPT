@@ -77,7 +77,7 @@ test("readiness panel is accessible and all additions are cached offline after v
  assert.ok(html.includes('href="css/n5-readiness.css"'));
  for(const path of ["js/n5-vocab-expansion.js","js/n5-readiness.js","css/n5-readiness.css"])
   assert.ok(sw.includes('"./'+path+'"'),path+" must precache");
- assert.match(sw,/const CACHE = "n5quest-v51"/);
+ assert.match(sw,/const CACHE = "n5quest-v52"/);
  const css=read("css/n5-readiness.css");
  assert.ok(css.includes('html[data-theme="dark"]'));
  assert.ok(css.includes("@media(max-width:390px)"));

@@ -41,5 +41,5 @@ test("only Home decorative elements are unboxed, preserving other pages",()=>{
  assert.match(css,/#page-home \.quest-skills-grid/);
  assert.match(css,/body #page-home \.quest-skills-grid button \.quest-skill-icon/);
  assert.doesNotMatch(css,/localStorage|state\.done|resetProgress\(/);
- assert.match(sw,/n5quest-v51/);
+ assert.match(sw,/n5quest-v52/);
 });

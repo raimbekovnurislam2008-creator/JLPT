@@ -125,7 +125,7 @@ test("new scripts and CSS are offline, loaded in right order, and do not change 
  assert.ok(html.indexOf('src="js/n5-topic-insights.js"')>html.indexOf('src="js/n5-mistake-review.js"'));
  for(const path of ["js/n5-listening-scenes.js","js/n5-topic-insights.js","css/n5-dialogues-topics.css"])
   assert.ok(sw.includes('"./'+path+'"'),path);
- assert.match(sw,/const CACHE = "n5quest-v51"/);
+ assert.match(sw,/const CACHE = "n5quest-v52"/);
  assert.ok(html.includes('id="n5TopicInsights"'));
  assert.ok(html.includes('id="n5DialogueSpeaker"')||app.includes('id="n5DialogueSpeaker"'));
  assert.ok(read("css/n5-dialogues-topics.css").includes('data-theme="dark"'));

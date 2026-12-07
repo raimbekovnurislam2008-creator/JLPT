@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/n5-mistake-review.css">
 <link rel="stylesheet" href="css/n5-dialogues-topics.css">
 <link rel="stylesheet" href="css/n5-prep-dashboard.css">
+<link rel="stylesheet" href="css/profile-visit-calendar.css">
 </head>
 <body>
 <div class="app-shell">
@@ -290,6 +291,40 @@
           </span>
         </div>
       </section>
+      <section id="profileVisitCalendar" class="profile-visit-calendar" aria-labelledby="profileVisitTitle">
+        <header class="profile-visit-header">
+          <div><h3 id="profileVisitTitle">Календарь активности</h3>
+            <p id="profileVisitIntro">Сколько дней ты открывал приложение и когда именно.</p></div>
+          <button id="profileVisitToggle" type="button" aria-controls="profileVisitBody" aria-expanded="true">Вернуть прежний вид</button>
+        </header>
+        <p id="profileVisitHidden" hidden>Календарь скрыт. История посещений сохранена.</p>
+        <div id="profileVisitBody" class="profile-visit-body">
+          <div class="profile-visit-stats" aria-label="Статистика посещений">
+            <div class="profile-visit-stat"><b id="profileVisitTotal">0</b><small id="profileVisitTotalLabel">Всего дней</small></div>
+            <div class="profile-visit-stat"><b id="profileVisitMonth">0</b><small id="profileVisitMonthLabel">В этом месяце</small></div>
+            <div class="profile-visit-stat"><b id="profileVisitRecent">0</b><small id="profileVisitRecentLabel">За 30 дней</small></div>
+            <div class="profile-visit-stat"><b id="profileVisitStreak">0</b><small id="profileVisitStreakLabel">Дней подряд</small></div>
+          </div>
+          <div class="profile-visit-month-bar">
+            <strong id="profileVisitMonthTitle">Декабрь 2026</strong>
+            <div class="profile-visit-arrows">
+              <button id="profileVisitPrev" type="button" aria-label="Предыдущий месяц">‹</button>
+              <button id="profileVisitNext" type="button" aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+          <div class="profile-visit-scroll" tabindex="0" role="region" aria-label="Календарь посещений">
+            <div id="profileVisitWeekdays" class="profile-visit-weekdays" aria-hidden="true"></div>
+            <div id="profileVisitGrid" class="profile-visit-grid" role="group" aria-label="Дни месяца"></div>
+          </div>
+          <p id="profileVisitSelected" class="profile-visit-selected" aria-live="polite"></p>
+          <div class="profile-visit-legend" aria-label="Обозначения календаря">
+            <span><i class="profile-visit-dot is-active" aria-hidden="true"></i><span id="profileVisitLegendActive">Был активен</span></span>
+            <span><i class="profile-visit-dot is-idle" aria-hidden="true"></i><span id="profileVisitLegendIdle">Не заходил</span></span>
+            <span><i class="profile-visit-dot is-unknown" aria-hidden="true"></i><span id="profileVisitLegendUnknown">Нет данных</span></span>
+          </div>
+          <p id="profileVisitTrackingNote" class="profile-visit-tracking-note">Учёт начинается с установки календаря, без выдуманных прошлых посещений.</p>
+        </div>
+      </section>
       <div class="profile-management-heading">
         <h3 data-profile-i18n="manageTitle">Управление профилем</h3>
         <p data-profile-i18n="manageIntro">Настрой приложение под себя и управляй данными обучения.</p>
@@ -372,4 +407,5 @@
 <script src="js/n5-mistake-review.js"></script>
 <script src="js/n5-topic-insights.js"></script>
 <script src="js/n5-prep-dashboard.js"></script>
+<script src="js/profile-visit-calendar.js"></script>
 </body></html>

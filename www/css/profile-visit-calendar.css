@@ -1,0 +1,80 @@
+/* N5 Quest Profile · visit calendar. Independent reversible layer, no profile changes. */
+#page-profile .profile-visit-calendar{
+ --visit-ink:#3E2D3F;--visit-muted:#66546A;--visit-border:#DFC9D7;
+ --visit-background:#FFFCFB;--visit-soft:#F8EFF4;--visit-highlight:#965371;
+ --visit-highlight-ink:#FFF9FD;
+ display:grid;gap:19px;padding:clamp(17px,3vw,25px);border-radius:22px;
+ background:var(--visit-background);border:1px solid var(--visit-border);color:var(--visit-ink);
+ box-shadow:0 12px 30px rgba(45,30,47,.045);margin:18px 0 26px;
+}
+html[data-theme="dark"] #page-profile .profile-visit-calendar{
+ --visit-ink:#F9EDF8;--visit-muted:#DCC8DB;--visit-border:#76586F;
+ --visit-background:#312736;--visit-soft:#413346;--visit-highlight:#E0A2BF;
+ --visit-highlight-ink:#302435;
+}
+#page-profile .profile-visit-header{display:flex;gap:15px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#page-profile .profile-visit-header>div{flex:1 1 280px}
+#page-profile .profile-visit-header h3{font-size:20px;line-height:1.4;margin:0 0 6px;color:var(--visit-ink)}
+#page-profile .profile-visit-header p{margin:0;font-size:14px;line-height:1.6;color:var(--visit-muted)}
+#page-profile #profileVisitToggle{
+ flex:0 1 auto;min-height:44px;padding:11px 15px;border:1px solid var(--visit-border);
+ border-radius:12px;background:var(--visit-soft);color:var(--visit-ink);font-weight:750;font-size:13px;
+}
+#page-profile .profile-visit-body{display:grid;gap:18px}
+#page-profile .profile-visit-body[hidden],
+#page-profile #profileVisitHidden[hidden]{display:none!important}
+#page-profile #profileVisitHidden{margin:0;padding:12px 15px;border-radius:12px;background:var(--visit-soft);font-size:13px;line-height:1.6;color:var(--visit-muted)}
+#page-profile .profile-visit-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-profile .profile-visit-stat{padding:14px 12px;border:1px solid var(--visit-border);border-radius:15px;min-width:0;background:var(--visit-soft)}
+#page-profile .profile-visit-stat b{display:block;font-size:26px;line-height:1.25;font-weight:850;font-variant-numeric:tabular-nums;color:var(--visit-ink)}
+#page-profile .profile-visit-stat small{display:block;margin-top:5px;font-size:12px;line-height:1.55;color:var(--visit-muted)}
+#page-profile .profile-visit-month-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#page-profile #profileVisitMonthTitle{font-size:17px;font-weight:850;line-height:1.4;color:var(--visit-ink);text-transform:capitalize}
+#page-profile .profile-visit-arrows{display:flex;gap:8px}
+#page-profile .profile-visit-arrows button{
+ min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--visit-border);
+ background:var(--visit-soft);color:var(--visit-ink);font-size:27px;font-weight:650;line-height:1;
+}
+#page-profile .profile-visit-arrows button:disabled{opacity:.42;cursor:not-allowed}
+#page-profile .profile-visit-scroll{max-width:100%;overflow-x:auto;padding:0 0 4px;scrollbar-width:thin}
+#page-profile .profile-visit-grid,#page-profile .profile-visit-weekdays{
+ display:grid;grid-template-columns:repeat(7,minmax(40px,1fr));gap:7px;min-width:322px;
+}
+#page-profile .profile-visit-weekdays{margin-bottom:9px}
+#page-profile .profile-visit-weekdays span{font-size:12px;font-weight:750;text-align:center;color:var(--visit-muted)}
+#page-profile .profile-visit-day{
+ min-height:44px;min-width:40px;display:grid;place-items:center;
+ border:1px solid transparent;border-radius:11px;cursor:pointer;
+ color:var(--visit-ink);background:var(--visit-soft);font-weight:700;font-size:14px;
+ font-variant-numeric:tabular-nums;
+}
+#page-profile .profile-visit-day.is-active{background:var(--visit-highlight);color:var(--visit-highlight-ink);font-weight:850}
+#page-profile .profile-visit-day.is-idle{border-color:var(--visit-border)}
+#page-profile .profile-visit-day.is-unknown{background:transparent;color:var(--visit-muted);border:1px dashed var(--visit-border);opacity:.8}
+#page-profile .profile-visit-day.is-future{opacity:.35;cursor:not-allowed}
+#page-profile .profile-visit-day[aria-current="date"]{outline:2px solid var(--visit-ink);outline-offset:2px}
+#page-profile .profile-visit-day[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--visit-ink)}
+#page-profile :is(.profile-visit-day,#profileVisitToggle,.profile-visit-arrows button):focus-visible{
+ outline:3px solid var(--visit-highlight);outline-offset:3px;
+}
+#page-profile .profile-visit-selected{font-size:14px;color:var(--visit-ink);min-height:24px;line-height:1.6}
+#page-profile .profile-visit-legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+#page-profile .profile-visit-legend>span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--visit-muted);line-height:1.5}
+#page-profile .profile-visit-dot{width:13px;height:13px;display:inline-block;border-radius:4px;border:1px solid var(--visit-border)}
+#page-profile .profile-visit-dot.is-active{background:var(--visit-highlight)}
+#page-profile .profile-visit-dot.is-idle{background:var(--visit-soft)}
+#page-profile .profile-visit-dot.is-unknown{background:transparent;border-style:dashed}
+#page-profile .profile-visit-tracking-note{font-size:12px;line-height:1.65;color:var(--visit-muted);margin:0}
+@media(max-width:730px){
+ #page-profile .profile-visit-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-profile .profile-visit-stat b{font-size:24px}
+}
+@media(max-width:390px){
+ #page-profile .profile-visit-calendar{padding:16px;gap:13px}
+ #page-profile #profileVisitToggle{width:100%}
+ #page-profile .profile-visit-month-bar{gap:8px}
+ #page-profile #profileVisitMonthTitle{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-profile .profile-visit-calendar *,#page-profile .profile-visit-calendar *::before,#page-profile .profile-visit-calendar *::after{transition:none!important;animation:none!important}
+}
