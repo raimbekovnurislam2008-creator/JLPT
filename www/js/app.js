@@ -323,8 +323,11 @@ function renderLessons(){
  nextButton.onclick=nextLesson?()=>openLesson(nextLesson.id):null;
  for(const level of ["N4","N3"])$("#level"+level).textContent=level+" · "+questText("later");
  if(!lessons.length){list.textContent=questText("noLessons");return;}
- const boundaries=[0,7,14,lessons.length];
- list.innerHTML=questText("chapters").map((chapter,chapterIndex)=>{
+ const boundaries=[0,7,14,Math.min(20,lessons.length)];
+ const chapterNames=questText("chapters").slice(0,3);
+ const extraNames={ru:["Словарь: повседневная жизнь","Словарь: люди и места","Словарь: действия и ситуации","Кандзи и чтения","Чтение и понимание","Аудирование и диалоги"],en:["Vocabulary: daily life","Vocabulary: people and places","Vocabulary: actions and situations","Kanji and readings","Reading comprehension","Listening and dialogues"],ja:["単語：日常生活","単語：人と場所","単語：動作と場面","漢字と読み方","読解","聴解と会話"]};
+ for(let pos=20;pos<lessons.length;pos+=10){chapterNames.push((extraNames[currentLang()]||extraNames.ru)[Math.floor((pos-20)/10)]||String(pos+1));boundaries.push(Math.min(pos+10,lessons.length));}
+ list.innerHTML=chapterNames.map((chapter,chapterIndex)=>{
    const start=boundaries[chapterIndex];
    const entries=lessons.slice(start,boundaries[chapterIndex+1]).map((lesson,index)=>{
      const done=state.done.includes(lesson.id);
@@ -333,7 +336,7 @@ function renderLessons(){
      const content=`<span class="lesson-icon" aria-hidden="true">${lesson.icon}</span><span class="lesson-copy"><strong>${lesson.id}. ${copy.title}</strong><span>${copy.desc}</span><small class="lesson-state">${questText(done?"done":locked?"locked":"current")}</small></span>`;
      return locked?`<div class="lesson-card locked" aria-disabled="true">${content}</div>`:`<button class="lesson-card ${done?"done":"available"}" type="button" onclick="openLesson(${lesson.id})">${content}</button>`;
    });
-   return `<section class="path-chapter"><h3>${chapter}</h3><div class="path-lessons">${entries.join("")}</div></section>`;
+   return `<section class="path-chapter" data-course-unit="${chapterIndex}"><h3>${chapter}</h3><div class="path-lessons">${entries.join("")}</div></section>`;
  }).join("");
  if(typeof window!=="undefined") window.n5QuestStage7?.mountCourse();
 }

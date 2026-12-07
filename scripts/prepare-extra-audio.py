@@ -943,4 +943,6 @@ def main():
     if not word_records:
         raise RuntimeError("No additional Kanji alive clips imported")
 if __name__=="__main__":
+    import sys
+    subprocess.run([sys.executable,str(ROOT/"scripts/prepare-japanese-font.py")],check=True)
     main()

@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v78";
+const CACHE = "n5quest-v80";
 const ASSETS = [
   "./",
   "./index.html",
@@ -55,6 +55,10 @@ const ASSETS = [
   "./js/n5-release-polish.js",
   "./css/n5-release-polish.css",
   "./css/kitsune-room.css",
+  "./css/n5-visual-refresh.css",
+  "./css/n5-japanese-font.css",
+  "./js/n5-course-browser.js",
+  "./assets/kitsune/moon-garden.svg",
   "./assets/kitsune/chibi-base.webp",
   "./assets/kitsune/plain.svg",
   "./assets/kitsune/ribbon.svg",
@@ -200,7 +204,9 @@ const ASSETS = [
 ];
 // Install the entire app shell atomically. Wait for existing tabs to close
 // before activating, so an older page never receives a mixture of JS versions.
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
+const FONT_ASSETS=["./assets/fonts/sazanami-mincho.ttf","./assets/fonts/SAZANAMI-LICENSE.txt","./assets/fonts/SAZANAMI-PROVENANCE.json"];
+// Generated assets are present in the packaged app. A source-only preview can still install its shell.
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(ASSETS);try{await cache.addAll(FONT_ASSETS);}catch(error){console.warn("Optional source-preview font cache:",error);}})));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("n5quest-")&&key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
