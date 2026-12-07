@@ -190,3 +190,21 @@ test("adapted native recordings require exact kana, approved speaker, licence an
  if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
  assert.equal(p.status,0,p.stderr||String(p.error||""));
 });
+
+test("reviewed spelling variants fill missing vocabulary only with the identical reading and preserve source credits",()=>{
+ const child=require("node:child_process"),py=process.platform==="win32"?"python":"python3";
+ const script=[
+ 'import runpy',
+ 'm=runpy.run_path("scripts/prepare-extra-audio.py")',
+ 'banks={"vocab":[{"word":"おいしい","readings":["おいしい"]},{"word":"ほしい","readings":["ほしい"]},{"word":"はし","readings":["はし"]},{"word":"明日","readings":["あした","あす"]}]}',
+ 'records=[{"word":"美味しい","reading":"おいしい","file":"original.mp3","license":"CC BY-SA 4.0","speaker":"speaker"},{"word":"欲しい","reading":"ほしい","file":"other.mp3"},{"word":"橋","reading":"はし","file":"bridge.mp3"},{"word":"あす","reading":"あす","file":"tomorrow.mp3"}]',
+ 'index={"pairs":{}}',
+ 'out=m["spelling_sources"]({},banks,{("ほしい","ほしい")},records,index)',
+ 'assert index["pairs"]=={"おいしい|おいしい":"original.mp3","明日|あす":"tomorrow.mp3"}',
+ 'assert out[0]["sourceSpelling"]=="美味しい" and out[0]["speaker"]=="speaker" and out[0]["license"]=="CC BY-SA 4.0"',
+ 'assert records[0]["word"]=="美味しい" and all(r["word"]!="はし" for r in out)'
+ ].join("\n");
+ const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
+ if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
+ assert.equal(p.status,0,p.stderr||String(p.error||""));
+});
