@@ -626,7 +626,14 @@ def production_coverage(banks,existing,index):
     report["kanji"]["additionalReadingSamples"]=len(index["readingSamples"])
     report["kanji"]["coveredWithReadingSamples"]=report["kanji"]["coveredReadingPairs"]+len(index["readingSamples"])
     scripts=set(banks["listening"])
-    report["listening"]={"uniqueScripts":len(scripts),"exactFullScriptRecordings":sum(s in index["sentences"] for s in scripts),"missingFullScripts":sorted(scripts-set(index["sentences"]))}
+    full=set(index["sentences"])&scripts
+    assembled=set()
+    for script,turns in banks.get("listeningTurns",{}).items():
+        if script in scripts-full and turns and all(t["text"] in index["sentences"] or (t["pieces"] and all(p in index["sentences"] for p in t["pieces"])) for t in turns):
+            assembled.add(script)
+    report["listening"]={"uniqueScripts":len(scripts),"exactFullScriptRecordings":len(full),"missingFullScripts":sorted(scripts-full),
+                         "assembledScriptRecordings":len(assembled),"assembledScripts":sorted(assembled),"fullyRecordedPlaybackScripts":len(full|assembled)}
+
     return report
 
 
@@ -701,13 +708,15 @@ def main():
         if entry['readings']:
             words.setdefault(entry['word'],set()).update(entry['readings'])
     targets.update(banks['listening'])
+    dialogue_targets={text for turns in banks.get('listeningTurns',{}).values() for t in turns for text in [t['text'],*t['pieces']] if text}
+    targets.update(dialogue_targets)
     seed=(ROOT/"www/js/n5-native-listening.js").read_text(encoding="utf-8")
     tasks=json.loads(seed.split("const rows=",1)[1].split(";\n",1)[0])
     targets.update(r[1] for r in tasks)
     lock=json.loads((ROOT/"data/word-audio-lock.json").read_text(encoding="utf-8"))
     existing={(r["word"],kana(r["reading"])) for r in lock["records"]}
     sentence_records,tufs=tufs_import(targets,tasks,index)
-    tatoeba,tatoeba_meta=tatoeba_import(set(banks['listening'])|{r[1] for r in tasks},index)
+    tatoeba,tatoeba_meta=tatoeba_import(set(banks['listening'])|dialogue_targets|{r[1] for r in tasks},index)
     sentence_records.extend(tatoeba)
     source_targets=supplemental_targets(words,banks)
     word_records,ka=kanji_alive(source_targets,existing,index)
