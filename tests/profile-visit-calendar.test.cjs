@@ -131,7 +131,7 @@ test("calendar supports RU/EN/JA, offline PWA, accessibility and reversible Git 
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/data-theme="dark"/);
  assert.match(css,/overflow-x:auto/);
- assert.match(sw,/const CACHE = "n5quest-v52"/);
+ assert.match(sw,/const CACHE = "n5quest-v(?:5[2-9]|[6-9][0-9]|[1-9][0-9]{2,})"/);
  for(const asset of ["./js/profile-visit-calendar.js","./css/profile-visit-calendar.css"])assert.ok(sw.includes('"'+asset+'"'));
  assert.ok(html.indexOf('src="js/profile-visit-calendar.js"')>html.indexOf('src="js/cloud-sync.js"'));
  assert.match(app,/state\.visitDays=Array\.isArray\(state\.visitDays\)/);

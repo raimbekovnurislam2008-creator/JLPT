@@ -119,14 +119,15 @@
     return indices.length===sentence.tokens.length && indices.every((item,i)=>Number.isInteger(item)&&item===i);
   }
   let kanaSession=null,wordSession=null;
+  const coreLessonIds=()=>typeof lessons!=="undefined"?lessons.map(l=>l.id):Array.from({length:20},(_,i)=>i+1);
   function milestones(snapshot){
   const completed=new Set(snapshot?.stage7?.kanaDone||[]);
   const finishedLessons=new Set(snapshot?.done||[]);
   const goodMocks=(snapshot?.examHistory||[]).filter(exam=>exam?.examType==="jlpt" && Number(exam.total)>=20 && Number(exam.pct)>=80).length;
   const kanaDone=starterGroups.filter(g=>completed.has(g.id)).length;
-  const lessonsDone=[...Array(20)].filter((_,i)=>finishedLessons.has(i+1)).length;
-  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<10?"kana":lessonsDone<20?"lesson":goodMocks<2?"mock":"review",
-    ready:kanaDone===10&&lessonsDone===20&&goodMocks>=2};
+  const ids=coreLessonIds(),lessonsDone=ids.filter(id=>finishedLessons.has(id)).length,lessonTotal=ids.length;
+  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<10?"kana":lessonsDone<lessonTotal?"lesson":goodMocks<2?"mock":"review",
+    ready:kanaDone===10&&lessonsDone===lessonTotal&&goodMocks>=2,lessonTotal};
 }
   function stage7ReadinessHTML(info){
   const isRu=lang()==="ru",isEn=lang()==="en";
@@ -140,9 +141,9 @@
   const note=isRu?"Это учебные ориентиры, а не официальный прогноз балла или гарантия сдачи JLPT.":
     isEn?"Study milestones, not a predicted official JLPT score or a pass guarantee.":
     "学習の目安であり、公式の得点予測や合格保証ではありません。";
-  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===10)+Number(info.lessonsDone===20)+Number(info.goodMocks>=2)}/3</span></div>
+  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===10)+Number(info.lessonsDone===info.lessonTotal)+Number(info.goodMocks>=2)}/3</span></div>
    <div class="st7-readiness-metrics"><span>${info.kanaDone===10?"✓":"○"} ${labelKana}: ${info.kanaDone}/10</span>
-    <span>${info.lessonsDone===20?"✓":"○"} ${labelLesson}: ${info.lessonsDone}/20</span>
+    <span>${info.lessonsDone===info.lessonTotal?"✓":"○"} ${labelLesson}: ${info.lessonsDone}/${info.lessonTotal}</span>
     <span>${info.goodMocks>=2?"✓":"○"} ${labelMock}: ${Math.min(info.goodMocks,2)}/2</span></div>
    <p>${note}</p><button id="st7NextAction" class="primary" type="button">${next[info.next]} →</button></section>`;
 }
@@ -193,7 +194,7 @@
         const next=starterGroups.findIndex(group=>!data.kanaDone.includes(group.id));
         openKana(next<0?0:next);
       }else if(info.next==="lesson"){
-        const nextId=[...Array(20)].findIndex((_,i)=>!(state.done||[]).includes(i+1))+1;
+        const nextId=coreLessonIds().find(id=>!(state.done||[]).includes(id))||1;
         openLesson(Math.max(1,nextId));
       }else if(info.next==="mock")startMockExam("jlpt");
       else go("review");
