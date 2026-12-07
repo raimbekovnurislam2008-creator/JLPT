@@ -23,7 +23,7 @@ function turns(script){
 }
 function spokenText(script){return turns(script).map(t=>t.text).join("").trim();}
 function hasRoles(script){return turns(script).some(t=>!!t.speaker);}
-function stop(){generation++;}
+function stop(){generation++;window.n5QuestVoice?.stop?.();}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function transcriptHtml(script){
  return '<div class="n5-dialogue-transcript">'+turns(script).map(t=>
