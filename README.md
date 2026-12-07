@@ -281,3 +281,8 @@ New optional fields in `state.personalization`: `coverFit`, `coverX`, `coverY`, 
 - Five-skill practice indicators on the Progress page: vocabulary, kanji, grammar, reading and listening. Indicators use existing `state.skillStats` correctly answered/attempted counts; target is **20 answers and at least 80% accuracy** per skill. This is a self-study threshold, **not** an official JLPT/NAT pass score prediction or a guarantee.
 - Each indicator has a working action to start its own training, and the copy is available in RU/EN/JA with light/dark responsive layouts. No new persisted fields, database or external services.
 - PWA precache v47 includes new local JS and CSS assets.
+
+
+## Extended mock exams (Beta 10034)
+
+Added **three repeatable extended practice variants** for JLPT N5 (68 questions / 90 min each) and NAT-TEST 5Q (76 questions / 105 min each), with balanced vocabulary, kanji, grammar, reading and listening and deterministic variant question selection. Added 12 original reading passages and 12 original listening situations to the shared banks. These modes are **practice simulations, not official test forms**, and raw percentages must never be interpreted as scaled JLPT/NAT scores or pass guarantees. During timed mock exams correct answers and listening transcripts are hidden; the result screen later displays both scoring groups (language knowledge + reading, listening), five skill results, answered/skipped counts, mistakes with audio transcripts, and a practice button for the weakest section. Training audio can be replayed with speed controls; its transcript unlocks only after answering. The existing SRS, XP, cloud sync, lesson progression, signed updater and history schema remain compatible. PWA cache updated to v48.

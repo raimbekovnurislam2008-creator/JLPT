@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/study-pages.css">
 <link rel="stylesheet" href="css/topbar-cleanup.css">
 <link rel="stylesheet" href="css/n5-readiness.css">
+<link rel="stylesheet" href="css/n5-mock-exam.css">
 </head>
 <body>
 <div class="app-shell">
@@ -153,8 +154,22 @@
       <h2 class="screen-heading" data-i18n="training">Тренировочные экзамены</h2>
       <p class="exam-disclaimer" data-i18n="examDisclaimer">Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.</p>
       <div class="practice-grid exam-grid">
-        <article class="card practice-tile exam-tile"><h3>JLPT N5</h3><p data-i18n="jlptDesc">25 заданий · 20 минут · тренировочный формат</p><button class="primary" onclick="startMockExam('jlpt')" data-i18n="start">Начать</button></article>
-        <article class="card practice-tile exam-tile"><h3>NAT-TEST 5Q</h3><p data-i18n="natDesc">30 заданий · 30 минут · тренировочный формат</p><button class="primary" onclick="startMockExam('nat')" data-i18n="start">Начать</button></article>
+        <article class="card practice-tile exam-tile"><h3>JLPT N5</h3>
+  <p data-mock-description="jlpt">68 заданий · 90 минут · учебная симуляция</p>
+  <div class="n5-mock-picker"><label for="jlptVariant" data-mock-label="jlpt">Вариант</label>
+    <select id="jlptVariant" aria-label="Practice JLPT N5 variant">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+    </select></div>
+  <button class="primary" onclick="startMockExam('jlpt')" data-i18n="start">Начать</button>
+  </article>
+        <article class="card practice-tile exam-tile"><h3>NAT-TEST 5Q</h3>
+  <p data-mock-description="nat">76 заданий · 105 минут · учебная симуляция</p>
+  <div class="n5-mock-picker"><label for="natVariant" data-mock-label="nat">Вариант</label>
+    <select id="natVariant" aria-label="Practice NAT-TEST 5Q variant">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+    </select></div>
+  <button class="primary" onclick="startMockExam('nat')" data-i18n="start">Начать</button>
+  </article>
       </div>
       <h2 class="screen-heading" data-i18n="library">Справочник по грамматике N5</h2>
       <div id="grammarGuide" class="grammar-guide"></div>
@@ -288,6 +303,8 @@
 <script src="js/level-system.js"></script>
 <script src="js/n5-exam-patterns.js"></script>
 <script src="js/n5-mastery-bank.js"></script>
+<script src="js/n5-mock-exam.js"></script>
+<script src="js/n5-mock-extra.js"></script>
 <script src="js/n5-vocab-expansion.js"></script>
 <script src="js/n5-lesson-guides.js"></script>
 <script src="js/n5-kanji-dictionary.js"></script>
