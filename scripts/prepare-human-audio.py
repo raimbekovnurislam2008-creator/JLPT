@@ -39,7 +39,7 @@ def store(b,credit,credits):
     if not mp3_ok(b): raise ValueError("Invalid MP3: "+str(credit.get("source")))
     sha=hashlib.sha256(b).hexdigest()
     path=OUT/(sha+".mp3")
-    if not path.exists(): path.write_bytes(b)
+    if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()!=sha: path.write_bytes(b)
     item=dict(credit,sha256=sha,size=len(b))
     if item not in credits: credits.append(item)
     return sha

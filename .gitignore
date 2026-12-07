@@ -18,3 +18,6 @@
 
 # Build-generated, licensed offline speech assets
 /www/assets/neural-audio/*.mp3
+
+/www/assets/human-audio/*.mp3
+/www/assets/human-audio/credits.json
