@@ -1,0 +1,22 @@
+/* N5 Quest — multi-turn listening, honest transcript reveal and topic insights */
+#page-quiz .n5-dialogue-now{display:block;font-size:12px;font-weight:750;min-height:1.15em;line-height:1.5;opacity:.88}
+#page-quiz .n5-dialogue-transcript{display:grid;gap:9px;margin-top:8px}
+#page-quiz .n5-dialogue-turn{display:flex;align-items:flex-start;gap:11px;margin:0;line-height:1.8}
+#page-quiz .n5-dialogue-speaker{display:inline-flex;align-items:center;justify-content:center;min-width:42px;
+ padding:4px 9px;border-radius:11px;background:#E9DFE9;color:#493C52;font-weight:800;font-size:12px;flex:none}
+html[data-theme="dark"] #page-quiz .n5-dialogue-speaker{background:#57485F;color:#F8E7F5}
+#page-quiz .n5-dialogue-turn>span:last-child{overflow-wrap:anywhere}
+#page-progress .n5-topic-insights{padding:clamp(18px,3vw,24px);border-radius:20px}
+#page-progress .n5-topic-insights h3{margin:0 0 9px}
+#page-progress .n5-topic-insights p{line-height:1.6}
+#page-progress #n5TopicList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+#page-progress .n5-topic-item{border:1px solid #CCB8C9;border-radius:15px;padding:15px;
+ display:grid;gap:10px;align-items:start;min-width:0}
+#page-progress .n5-topic-item b{font-size:15px;overflow-wrap:anywhere}
+#page-progress .n5-topic-item small{font-size:12px;line-height:1.5;opacity:.82}
+#page-progress .n5-topic-item button{min-height:42px;font-weight:750;justify-self:start}
+#page-progress .n5-topic-item button:disabled{opacity:.5;cursor:not-allowed}
+#page-progress .n5-topic-item button:focus-visible{outline:3px solid #AE7596;outline-offset:3px}
+html[data-theme="dark"] #page-progress .n5-topic-item{border-color:#775F75}
+@media(max-width:700px){#page-progress #n5TopicList{grid-template-columns:1fr}
+ #page-progress .n5-topic-item button{justify-self:stretch}}

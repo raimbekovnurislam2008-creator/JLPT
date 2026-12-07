@@ -26,7 +26,7 @@ test("theme-aware icon wrappers exist on quick actions, practice, profile and st
 test("new cross-platform CSS loads last and is available offline",()=>{
  assert.ok(html.indexOf('href="css/ui-quality.css"')>html.indexOf('href="css/icon-harmony.css"'));
  assert.ok(sw.includes('"./css/ui-quality.css"'));
- assert.ok(sw.includes('n5quest-v49'));
+ assert.ok(sw.includes('n5quest-v50'));
  assert.match(css,/html\.n5-native-android/);
  assert.match(css,/#profileUpdateHost \.android-update-panel/);
  assert.match(css,/@media\(max-width:680px\)/);

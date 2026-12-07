@@ -49,6 +49,13 @@ function choose(){
  if(quiz){quiz.mistakeReview=true;quiz.mistakeReviewCount=qs.length;}
  return true;
 }
+function chooseTopic(topic){
+ const qs=ready("all",1000).filter(item=>window.n5QuestTopics?.classify(item)===topic).slice(0,10).map(question);
+ if(!qs.length)return false;
+ startCustomQuiz(qs,words().quiz,null,"mixed");
+ if(quiz){quiz.mistakeReview=true;quiz.mistakeReviewCount=qs.length;}
+ return true;
+}
 function textElement(tag,value,className){
  const el=document.createElement(tag);
  if(className)el.className=className;
@@ -95,7 +102,7 @@ function render(){
  if(empty){empty.textContent=t.empty;empty.hidden=!start?.disabled;}
  const legacy=document.querySelector("#n5MistakeLegacy");if(legacy)showLegacy(legacy,t);
 }
-window.n5QuestMistakeReview={key,valid,ready,question,remove,choose,render,count:()=>ready("all",1000).length,label:()=>words().start};
+window.n5QuestMistakeReview={key,valid,ready,question,remove,choose,chooseTopic,render,count:()=>ready("all",1000).length,label:()=>words().start};
 document.querySelector("#language")?.addEventListener("change",render);
 document.querySelector("#n5MistakeSkill")?.addEventListener("change",render);
 render();
