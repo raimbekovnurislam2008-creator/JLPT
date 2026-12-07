@@ -65,3 +65,18 @@ test("native coverage agrees with actual runtime lookup for every known reading"
  assert.equal(new Set(requests.map(r=>r.id)).size,requests.length);
  assert.equal(requests.length,["vocab","kanji"].reduce((n,k)=>n+manifest.productionCoverage[k].missingReadingPairs.length+manifest.productionCoverage[k].entriesWithoutKanaReading.length,0)+manifest.productionCoverage.listening.missingFullScripts.length);
 });
+
+test("TUFS exact matching handles spelling variants but rejects unrelated homophones and ambiguous readings",()=>{
+ const child=require("node:child_process");
+ const py=process.platform==="win32"?"python":"python3";
+ const script=[
+ 'import runpy',
+ 'm=runpy.run_path("scripts/prepare-extra-audio.py")',
+ 'rows=[{"lang":"ja","wid":"1297","lemma":"あちら","comment":"【よみ】; あちら;【意味 】; that way"},{"lang":"ja","wid":"679","lemma":"かばん","comment":"【よみ】; かばん;【意味】; bag"},{"lang":"ja","wid":"1670","lemma":"四","comment":"【よみ】; し／よん;【意味】; four"},{"lang":"ja","wid":"12","lemma":"秋","comment":"【よみ】; あき;【意味】; autumn"}]',
+ 'wanted={("あちら","あちら"),("鞄","かばん"),("四","し"),("空き","あき")}',
+ 'assert m["tufs_vocab_candidates"](rows,wanted)=={("あちら","あちら"):[("1297","あちら")],("鞄","かばん"):[("679","かばん")]}'
+ ].join("\n");
+ const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
+ if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
+ assert.equal(p.status,0,p.stderr||String(p.error||""));
+});
