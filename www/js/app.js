@@ -271,7 +271,7 @@ function questText(key){return questUI[currentLang()][key]}
 function updatePageTitle(){
  const page = document.querySelector(".page.active").id.slice(5);
  const key = {home:"homeGreeting",review:"reviewNav",writing:"writeNav"}[page] || page;
- $("#pageTitle").textContent = page === "profile" && window.n5QuestProfile ? window.n5QuestProfile.title() : questText(key) || translations[currentLang()][key] || reviewTranslations[currentLang()][key] || stage4Text(key);
+ $("#pageTitle").textContent = page === "kitsune" && window.n5QuestKitsuneUI ? window.n5QuestKitsuneUI.title() : page === "profile" && window.n5QuestProfile ? window.n5QuestProfile.title() : questText(key) || translations[currentLang()][key] || reviewTranslations[currentLang()][key] || stage4Text(key);
  document.querySelectorAll("[data-nav]").forEach(nav=>nav.setAttribute("aria-label",questText("nav")));
  document.querySelectorAll("[data-label]").forEach(el=>el.setAttribute("aria-label",questText(el.dataset.label)));
  document.querySelectorAll(".nav-btn").forEach(button=>{
@@ -291,7 +291,7 @@ function go(page){
  if(previous!==page)void window.n5QuestVoice?.stop?.();
  if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();if(quiz&&!quiz.finished)quiz.finished=true;}
  document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
- const parent={lesson:"learn",writing:"practice",quiz:quizReturnPage}[page];
+ const parent={lesson:"learn",writing:"practice",kitsune:"profile",quiz:quizReturnPage}[page];
  document.querySelectorAll(".nav-btn").forEach(button=>{
    const section=page==="writing"&&button.closest(".sidebar")?"writing":parent==="lesson"?"learn":parent||page;
    const active=button.dataset.page===section;
