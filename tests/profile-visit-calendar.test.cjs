@@ -121,12 +121,12 @@ test("existing Cloud Sync merges valid unique visit dates from multiple devices"
  assert.equal(context.result.xp,150);
  assert.deepEqual(JSON.parse(JSON.stringify(context.result.done)),[1,2]);
 });
-test("calendar supports RU/EN/JA, offline PWA, accessibility and reversible Git changes",()=>{
+test("profile calendar UI is removed while actual visit tracking and offline data are preserved",()=>{
  for(const id of ["profileVisitCalendar","profileVisitToggle","profileVisitBody","profileVisitTotal","profileVisitMonth","profileVisitRecent","profileVisitStreak","profileVisitPrev","profileVisitNext","profileVisitGrid","profileVisitSelected","profileVisitTrackingNote"]){
-  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,0,id);
  }
  assert.match(source,/en:\{/);assert.match(source,/ja:\{/);assert.match(source,/ru:\{/);
- assert.ok(html.includes('aria-controls="profileVisitBody"'));
+ assert.ok(!html.includes('aria-controls="profileVisitBody"'));assert.ok(html.includes('id="n5AnalyticsCalendar"'));
  assert.match(css,/:focus-visible/);
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/data-theme="dark"/);

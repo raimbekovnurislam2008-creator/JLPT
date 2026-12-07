@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/profile-visit-calendar.css">
 <link rel="stylesheet" href="css/n5-release-polish.css">
 <link rel="stylesheet" href="css/kitsune-room.css">
+<link rel="stylesheet" href="css/n5-visual-refresh.css">
 </head>
 <body>
 <div class="app-shell">
@@ -141,6 +142,7 @@
         <progress id="studyLearnMeter" value="0" max="20" aria-label="Course progress"></progress>
         <div class="study-route-foot"><span data-study-t="nextStep">Следующий шаг</span><b id="studyLearnNext" aria-live="polite">Урок 1</b></div>
       </section>
+      <section class="course-browser" aria-labelledby="courseBrowserTitle"><div class="course-browser-head"><h2 id="courseBrowserTitle">Все уроки</h2><span id="courseResultCount" aria-live="polite"></span></div><label for="courseSearch" id="courseSearchLabel">Найти урок</label><input id="courseSearch" type="search" autocomplete="off" placeholder="Название или номер"><div id="courseFilters" class="course-filters" role="group" aria-label="Фильтр уроков"><button type="button" data-course-filter="all" aria-pressed="true">Все</button><button type="button" data-course-filter="available" aria-pressed="false">Доступные</button><button type="button" data-course-filter="done" aria-pressed="false">Пройденные</button></div><p id="courseEmpty" hidden></p></section>
       <div id="lessonList" class="lesson-list"></div>
     </section>
     <section id="page-practice" class="page">
@@ -324,40 +326,6 @@
         </div>
       </section>
       <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><button type="button" class="secondary" id="n5KitsuneProfileOpen">Настроить кицунэ</button></section>
-      <section id="profileVisitCalendar" class="profile-visit-calendar" aria-labelledby="profileVisitTitle">
-        <header class="profile-visit-header">
-          <div><h3 id="profileVisitTitle">Календарь активности</h3>
-            <p id="profileVisitIntro">Сколько дней ты открывал приложение и когда именно.</p></div>
-          <button id="profileVisitToggle" type="button" aria-controls="profileVisitBody" aria-expanded="true">Вернуть прежний вид</button>
-        </header>
-        <p id="profileVisitHidden" hidden>Календарь скрыт. История посещений сохранена.</p>
-        <div id="profileVisitBody" class="profile-visit-body">
-          <div class="profile-visit-stats" aria-label="Статистика посещений">
-            <div class="profile-visit-stat"><b id="profileVisitTotal">0</b><small id="profileVisitTotalLabel">Всего дней</small></div>
-            <div class="profile-visit-stat"><b id="profileVisitMonth">0</b><small id="profileVisitMonthLabel">В этом месяце</small></div>
-            <div class="profile-visit-stat"><b id="profileVisitRecent">0</b><small id="profileVisitRecentLabel">За 30 дней</small></div>
-            <div class="profile-visit-stat"><b id="profileVisitStreak">0</b><small id="profileVisitStreakLabel">Дней подряд</small></div>
-          </div>
-          <div class="profile-visit-month-bar">
-            <strong id="profileVisitMonthTitle">Декабрь 2026</strong>
-            <div class="profile-visit-arrows">
-              <button id="profileVisitPrev" type="button" aria-label="Предыдущий месяц">‹</button>
-              <button id="profileVisitNext" type="button" aria-label="Следующий месяц">›</button>
-            </div>
-          </div>
-          <div class="profile-visit-scroll" tabindex="0" role="region" aria-label="Календарь посещений">
-            <div id="profileVisitWeekdays" class="profile-visit-weekdays" aria-hidden="true"></div>
-            <div id="profileVisitGrid" class="profile-visit-grid" role="group" aria-label="Дни месяца"></div>
-          </div>
-          <p id="profileVisitSelected" class="profile-visit-selected" aria-live="polite"></p>
-          <div class="profile-visit-legend" aria-label="Обозначения календаря">
-            <span><i class="profile-visit-dot is-active" aria-hidden="true"></i><span id="profileVisitLegendActive">Был активен</span></span>
-            <span><i class="profile-visit-dot is-idle" aria-hidden="true"></i><span id="profileVisitLegendIdle">Не заходил</span></span>
-            <span><i class="profile-visit-dot is-unknown" aria-hidden="true"></i><span id="profileVisitLegendUnknown">Нет данных</span></span>
-          </div>
-          <p id="profileVisitTrackingNote" class="profile-visit-tracking-note">Учёт начинается с установки календаря, без выдуманных прошлых посещений.</p>
-        </div>
-      </section>
       <div class="profile-management-heading">
         <h3 data-profile-i18n="manageTitle">Управление профилем</h3>
         <p data-profile-i18n="manageIntro">Настрой приложение под себя и управляй данными обучения.</p>
@@ -485,4 +453,5 @@
 <script src="js/n5-dictionary-ui.js"></script>
 <script src="js/n5-release-polish.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
+<script src="js/n5-course-browser.js"></script>
 </body></html>
