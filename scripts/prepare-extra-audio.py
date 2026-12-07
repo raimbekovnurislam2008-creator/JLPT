@@ -2,13 +2,13 @@
 import csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
-from urllib.parse import urlparse, quote
+from urllib.parse import urlparse, quote, urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "www/assets/recorded"
 INDEX = ROOT / "www/js/n5-recorded-index.js"
 BASE = "https://downloads.tatoeba.org/exports/"
-HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp", "api.github.com"}
+HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp", "api.github.com", "commons.wikimedia.org", "upload.wikimedia.org"}
 LICENSES = {}
 for version in ("2.0", "2.5", "3.0", "4.0"):
     for kind in ("by", "by-sa"):
@@ -271,6 +271,117 @@ def tofugu_extra(words,existing,index):
         records.append({"source":"Tofugu and WaniKani","word":word,"reading":reading,"sourceFile":e["path"],"gitBlobSHA1":e["sha"],"license":"https://creativecommons.org/licenses/by-sa/4.0/","attributionUrl":"https://github.com/"+TF_REPO+"/tree/"+TF_REF,"file":filename,"sha256":sha,"size":len(audio)})
     return records,{"ref":TF_REF,"treeSHA256":digest(raw),"candidatePairs":len(choices)}
 
+
+# Higa4 declares Japanese as their native language (Wikidata User ja-N).
+# Only unambiguous kana transcriptions from this speaker are eligible here.
+# No spelling inference from a kanji filename, and no inference from homophones.
+LL_API="https://commons.wikimedia.org/w/api.php"
+LL_AUTHOR="Higa4"
+def lingua_libre(words,existing,banks,index):
+    targets={(w,r) for w,rs in words.items() for r in rs
+             if re.fullmatch(r"[ぁ-ゖァ-ヶー]+",w) and kana(w)==r} - existing
+    # Standalone kana readings may also serve a separate phonetic practice button.
+    needed={r for k in banks["kanji"] for r in k["readings"] if (k["word"],r) not in existing}
+    forms=sorted({w for w,r in targets}|needed)
+    metadata={}
+    for start in range(0,len(forms),25):
+        group=forms[start:start+25]
+        titles=["File:LL-Q5287 (jpn)-"+LL_AUTHOR+"-"+w+".wav" for w in group]
+        params={"action":"query","format":"json","formatversion":"2","prop":"imageinfo",
+                "iiprop":"url|size|sha1|mime|extmetadata","titles":"|".join(titles)}
+        try:
+            response=json.loads(fetch(LL_API+"?"+urlencode(params),4*1024*1024))
+        except Exception as e:
+            print("Lingua Libre metadata unavailable:",str(e),flush=True);break
+        for page in response.get("query",{}).get("pages",[]):
+            m=re.fullmatch(r"File:LL-Q5287 \(jpn\)-Higa4-([ぁ-ゖァ-ヶー]+)\.wav",page.get("title",""))
+            if not m or not page.get("imageinfo"):
+                continue
+            info=page["imageinfo"][0];extra=info.get("extmetadata",{})
+            license=license_url(extra.get("LicenseUrl",{}).get("value","")) or license_url(extra.get("LicenseShortName",{}).get("value",""))
+            if not license or "higa4" not in extra.get("Artist",{}).get("value","").lower():
+                continue
+            if info.get("mime") not in ("audio/wav","audio/x-wav","audio/wave") or not isinstance(info.get("size"),int) or not 100<=info["size"]<=2*1024*1024:
+                continue
+            metadata[m[1]]=(page,info,license)
+    records=[];samples={}
+    for form,(page,info,license) in sorted(metadata.items()):
+        try:
+            audio=fetch(info["url"],2*1024*1024)
+            original_sha=info.get("sha1","")
+            if len(audio)!=info["size"] or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE":
+                raise ValueError("Invalid WAV size or header")
+            actual=hashlib.sha1(audio).hexdigest()
+            if actual!=original_sha and int(actual,16)!=int(original_sha,36):
+                raise ValueError("Original SHA-1 mismatch")
+        except Exception as e:
+            print("Lingua Libre clip skipped:",form,str(e),flush=True);continue
+        sha=digest(audio);filename=sha+".wav"
+        (OUT/filename).write_bytes(audio)
+        record={"source":"Lingua Libre","speaker":LL_AUTHOR,"word":form,"reading":kana(form),
+                "sourceFile":page["title"],"sourceUrl":info["url"],"sourceSHA1":actual,
+                "license":license,"attributionUrl":"https://commons.wikimedia.org/wiki/"+quote(page["title"].replace(" ","_"),safe=":"),
+                "file":filename,"sha256":sha,"size":len(audio)}
+        samples[form]=record
+        if (form,kana(form)) in targets:
+            index["pairs"][form+"|"+kana(form)]=filename
+            index["plain"][form]=filename
+            records.append(record)
+        else:
+            records.append(dict(record,readingSampleOnly=True))
+    print("Lingua Libre:",len(metadata),"licensed candidates;",sum(not r.get("readingSampleOnly") for r in records),"exact kana pairs",flush=True)
+    return records,samples
+# For kun-yomi written without okurigana on a kanji card, use the actual
+# complete Japanese word, explicitly listed here, not an unrelated homophone.
+READING_FORMS={
+ ("一","ひとつ"):"一つ",("二","ふたつ"):"二つ",("三","みっつ"):"三つ",("五","いつつ"):"五つ",("六","むっつ"):"六つ",("八","やっつ"):"八つ",
+ ("上","あがる"):"上がる",("下","さがる"):"下がる",("休","やすむ"):"休む",("会","あう"):"会う",("入","いれる"):"入れる",("入","はいる"):"入る",
+ ("出","だす"):"出す",("出","でる"):"出る",("分","わかる"):"分かる",("分","わける"):"分ける",("円","まるい"):"円い",("古","ふるい"):"古い",
+ ("売","うる"):"売る",("外","はずす"):"外す",("多","おおい"):"多い",("大","おおきい"):"大きい",("学","まなぶ"):"学ぶ",("安","やすい"):"安い",
+ ("小","ちいさい"):"小さい",("少","すくない"):"少ない",("新","あたらしい"):"新しい",("書","かく"):"書く",("来","くる"):"来る",
+ ("止","とまる"):"止まる",("止","とめる"):"止める",("生","いきる"):"生きる",("空","あく"):"空く",("立","たつ"):"立つ",
+ ("聞","きく"):"聞く",("行","いく"):"行く",("見","みる"):"見る",("言","いう"):"言う",("話","はなす"):"話す",("読","よむ"):"読む",
+ ("買","かう"):"買う",("走","はしる"):"走る",("長","ながい"):"長い",("食","たべる"):"食べる",("飲","のむ"):"飲む",("高","たかい"):"高い",("黒","くろい"):"黒い"
+}
+def reading_samples(banks,lock,records,lingua,index):
+    known={(r["word"],kana(r["reading"])):r for r in lock["records"]}
+    exact=set(known)|{tuple(k.split("|",1)) for k in index["pairs"]}
+    supplemental={(r["word"],r["reading"]):r for r in records if "word" in r and not r.get("readingSampleOnly")}
+    kana_lock=json.loads((ROOT/"data/kana-audio-lock.json").read_text(encoding="utf-8"))
+    mora={r["hiragana"]:r for r in kana_lock["records"]}
+    samples=[]
+    for word,reading in sorted({(k["word"],r) for k in banks["kanji"] for r in k["readings"]}-exact):
+        form=READING_FORMS.get((word,reading))
+        old=known.get((form,reading));supp=supplemental.get((form,reading))
+        if supp:
+            filename=supp["file"];kind="word-form"
+        elif old:
+            audio=(ROOT/"www/assets/word-audio"/(old["sha"]+".mp3")).read_bytes()
+            if hashlib.sha1(b"blob "+str(len(audio)).encode()+b"\0"+audio).hexdigest()!=old["sha"]:
+                raise RuntimeError("Reading word-form integrity failure")
+            sha=digest(audio);filename=sha+".mp3"
+            (OUT/filename).write_bytes(audio)
+            samples.append({"source":"Tofugu and WaniKani","sourceFile":old["path"],"gitBlobSHA1":old["sha"],
+                "word":form,"reading":reading,"readingSampleOnly":True,"license":"https://creativecommons.org/licenses/by-sa/4.0/",
+                "attributionUrl":"https://github.com/"+TF_REPO+"/tree/"+TF_REF,"sha256":sha,"size":len(audio),"file":filename})
+            kind="word-form"
+        elif reading in lingua:
+            filename=lingua[reading]["file"];form=reading;kind="kana-recording"
+        elif reading in mora:
+            old=mora[reading];audio=(ROOT/"www/assets/kana"/old["path"]).read_bytes()
+            if hashlib.sha1(b"blob "+str(len(audio)).encode()+b"\0"+audio).hexdigest()!=old["sha"]:
+                raise RuntimeError("Reading kana integrity failure")
+            sha=digest(audio);filename=sha+".mp3";(OUT/filename).write_bytes(audio)
+            form=reading;kind="kana-recording"
+            samples.append({"source":"FUN Japanese Learning","sourceFile":old["path"],"word":form,"reading":reading,
+                "readingSampleOnly":True,"license":"https://creativecommons.org/licenses/by/4.0/",
+                "attributionUrl":"https://funjapaneselearning.com/","sha256":sha,"size":len(audio),"file":filename})
+        else:
+            continue
+        key=word+"|"+reading;index["readingSamples"][key]=filename
+        index["readingSampleLabels"][key]=form
+    return samples
+
 def production_coverage(banks,existing,index):
     exact=set(existing)|{tuple(k.split("|",1)) for k in index["pairs"]}
     report={}
@@ -279,13 +390,15 @@ def production_coverage(banks,existing,index):
         missing=sorted(pairs-exact)
         unknown=[w for w in banks[category] if not w["readings"]]
         report[category]={"entries":len(banks[category]),"readingPairs":len(pairs),"coveredReadingPairs":len(pairs&exact),"missingReadingPairs":missing,"entriesWithoutKanaReading":unknown}
+    report["kanji"]["additionalReadingSamples"]=len(index["readingSamples"])
+    report["kanji"]["coveredWithReadingSamples"]=report["kanji"]["coveredReadingPairs"]+len(index["readingSamples"])
     scripts=set(banks["listening"])
     report["listening"]={"uniqueScripts":len(scripts),"exactFullScriptRecordings":sum(s in index["sentences"] for s in scripts),"missingFullScripts":sorted(scripts-set(index["sentences"]))}
     return report
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    index={"plain":{},"pairs":{},"sentences":{}}
+    index={"plain":{},"pairs":{},"sentences":{},"readingSamples":{},"readingSampleLabels":{}}
     words,targets=get_targets()
     legacy_pairs={(w,r) for w,rs in words.items() for r in rs}
     banks=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/collect-audio-targets.cjs')],cwd=ROOT))
@@ -306,16 +419,21 @@ def main():
     first_covered.update((r['word'],r['reading']) for r in tofugu)
     additional,tv=tufs_vocab(words,first_covered,index)
     word_records.extend(additional)
+    now_covered=existing|{(r["word"],r["reading"]) for r in word_records}
+    ll,ll_samples=lingua_libre(words,now_covered,banks,index)
+    ll_exact=[r for r in ll if not r.get("readingSampleOnly")]
+    word_records.extend(ll_exact)
+    sample_records=reading_samples(banks,lock,word_records,ll_samples,index)
     actual=set((w,r) for w,rs in words.items() for r in rs)
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
-    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records,
+              "linguaLibrePairs":len(ll_exact),"additionalKanjiReadingSamples":len(index["readingSamples"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+    manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
     # Export the remaining human recording requests; do not count synthesized audio.
     report=manifest["productionCoverage"]
     requests=[]
