@@ -154,6 +154,8 @@
 </section>
 
 <section class="card n5-prep-practice-tile"><div><h3>Exam mode · N5</h3><p>NAT-TEST / JLPT</p></div><button type="button" class="primary" id="n5IntensiveShortcut">Открыть план</button></section>
+<section class="card n5-prep-practice-tile" aria-labelledby="n5VisualTitle"><div><h3 id="n5VisualTitle">Визуальный словарь</h3><p id="n5VisualIntro">40 карточек · 4 темы</p></div><button class="primary" type="button" id="n5VisualOpen" aria-expanded="false" aria-controls="n5VisualSection">Изучать с картинками</button></section>
+<section class="card n5-visual-section" id="n5VisualSection" hidden><div id="n5VisualBody"></div></section>
 <div class="practice-grid">
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><h3 data-i18n="vocab">Слова</h3><p data-practice-description="0"></p><button class="primary" onclick="startQuiz('vocab')" data-i18n="start">Начать</button></article>
         <article class="card practice-tile"><span class="n5-icon-chip" aria-hidden="true"><img class="tile-symbol" src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><h3 data-i18n="kanji">Кандзи</h3><p data-practice-description="1"></p><button class="primary" onclick="startQuiz('kanji')" data-i18n="start">Начать</button></article>
@@ -429,5 +431,6 @@
 <script src="js/n5-topic-insights.js"></script>
 <script src="js/n5-prep-dashboard.js"></script>
 <script src="js/n5-intensive.js"></script>
+<script src="js/n5-visual.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
 </body></html>

@@ -627,3 +627,22 @@ html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-st
 @media(prefers-reduced-motion:reduce){#writingStrokeGuide.is-animating path{animation:none;stroke-dashoffset:0;opacity:.7}}
 #page-writing .writing-credit{font-size:12px;text-align:center;overflow-wrap:anywhere}
 #page-writing #writingStrokeStatus,#page-writing #writingFeedback{line-height:1.55;min-height:1.4em}
+
+.n5-visual-section{scroll-margin-top:16px;padding:16px;margin:12px 0}
+.n5-visual-section[hidden]{display:none!important}
+.n5-visual-topic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.n5-visual-topic strong{flex:1 1 100%;font-size:15px}
+.n5-visual-topic button{flex:1;min-height:44px}
+.n5-visual-card{display:grid;gap:10px;text-align:center;max-width:480px;margin:auto}
+.n5-visual-card button{min-height:44px;white-space:normal}
+.n5-visual-card p,.n5-visual-example p{margin:4px 0;line-height:1.5}
+.n5-visual-picture{min-height:128px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 5%,transparent);border-radius:18px}
+.n5-visual-emoji{font-size:76px;line-height:1.2}
+.n5-visual-desk{width:84px;height:84px;color:#a66c4d}
+.n5-visual-mini .n5-visual-emoji{font-size:34px}
+.n5-visual-mini .n5-visual-desk{width:40px;height:40px}
+.n5-visual-example{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+.n5-visual-example>div:last-child{min-width:0;flex:1}
+.n5-visual-example button{min-height:44px;font-size:12px}
+.n5-visual-correct{outline:2px solid #3b9369}
+.n5-visual-wrong{outline:2px solid #c25f6b}
