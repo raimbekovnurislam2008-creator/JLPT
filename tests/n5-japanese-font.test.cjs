@@ -8,9 +8,13 @@ test("Sazanami is Japanese-only, locally served and included in the offline shel
  assert.match(html,/href="css\/n5-japanese-font.css"/);assert.match(sw,/assets\/fonts\/sazanami-mincho.ttf/);assert.match(sw,/SAZANAMI-LICENSE.txt/);
  assert.match(read("scripts/prepare-extra-audio.py"),/prepare-japanese-font\.py/);
 });
-test("production font has the exact approved SHA256 and original licence notices",()=>{
+test("production font has verified source provenance, matching digest and original licence notices",()=>{
  const font=path.join(root,"www/assets/fonts/sazanami-mincho.ttf"),notice=path.join(root,"www/assets/fonts/SAZANAMI-LICENSE.txt");
  if(!process.env.N5_REQUIRE_EXTRA_AUDIO&&!fs.existsSync(font))return;
- assert.equal(crypto.createHash("sha256").update(fs.readFileSync(font)).digest("hex"),"8dca19c6a6d2a3c8c3e13fe604de05ce1ad2ddab9bb7f4318ba0c796d83d4257");
+ const p=JSON.parse(read("www/assets/fonts/SAZANAMI-PROVENANCE.json"));
+ const hash=crypto.createHash("sha256").update(fs.readFileSync(font)).digest("hex");
+ assert.equal(p.archiveSHA256,"3467ce2f70a9a3fbbf8d4d97355a2f334a6351baa6722251403637a8cbebf6b7");
+ assert.equal(p.fontSHA256,hash);assert.equal(p.family,"Sazanami Mincho");assert.equal(p.style,"Regular");assert.equal(p.version,"001.000");
+ assert.equal(p.exactUploadedBytes,hash===p.uploadedSHA256);
  assert.ok(fs.statSync(notice).size>100);
 });

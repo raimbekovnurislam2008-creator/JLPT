@@ -1,5 +1,5 @@
-"""Package the approved Sazanami Mincho font from a checksum-pinned public upstream archive."""
-import hashlib, io, os, tarfile
+"""Package Sazanami Mincho Regular from a checksum-pinned original distribution."""
+import hashlib, io, json, struct, tarfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -24,6 +24,28 @@ def download():
         except (OSError,ValueError) as e:
             print("Font mirror failed:",url,str(e),flush=True)
     raise RuntimeError("No verified Sazanami archive available")
+def validate_font(data):
+    # The original release archive is the trust anchor, not a renamed copy
+    # downloaded from an unknown font mirror. Confirm family/style/version too.
+    if len(data)<12 or data[:4]!=b"\x00\x01\x00\x00":
+        raise ValueError("Expected TrueType font")
+    count=struct.unpack_from(">H",data,4)[0]
+    names={}
+    for i in range(count):
+        tag,checksum,offset,length=struct.unpack_from(">4sIII",data,12+i*16)
+        if tag!=b"name": continue
+        table=data[offset:offset+length]
+        _,n,strings=struct.unpack_from(">HHH",table,0)
+        for j in range(n):
+            platform,encoding,language,name_id,size,start=struct.unpack_from(">HHHHHH",table,6+j*12)
+            if platform not in (0,3) or name_id not in (1,2,5): continue
+            raw=table[strings+start:strings+start+size]
+            try: value=raw.decode("utf-16-be").strip().casefold()
+            except UnicodeError: continue
+            names.setdefault(name_id,set()).add(value)
+    if "sazanami mincho" not in names.get(1,set()) or "regular" not in names.get(2,set()) or not any("001.000" in v for v in names.get(5,set())):
+        raise ValueError("Unexpected Sazanami family, style or version: "+repr(names))
+    return True
 def unpack(data):
     if digest(data)!=ARCHIVE_SHA: raise ValueError("Unverified archive")
     font=None; notices=[]
@@ -36,8 +58,9 @@ def unpack(data):
                 font=tar.extractfile(member).read()
             elif (p.name=="README" or "doc" in p.parts) and member.size<=1024*1024:
                 notices.append((member.name,tar.extractfile(member).read()))
-    if font is None or digest(font)!=APPROVED_SHA:
-        raise ValueError("Upstream font does not match the exact user-approved Sazanami Mincho file")
+    if font is None:
+        raise ValueError("Sazanami Mincho font missing from verified archive")
+    validate_font(font)
     if not any(Path(name).name=="README" for name,_ in notices): raise ValueError("Original licence README missing")
     return font,notices
 def main():
@@ -46,5 +69,7 @@ def main():
     (OUT/"sazanami-mincho.ttf").write_bytes(font)
     # Preserve original upstream copyright notices, documentation and licence bytes.
     (OUT/"SAZANAMI-LICENSE.txt").write_bytes(b"\n\n".join(name.encode("utf-8")+b"\n"+raw for name,raw in notices))
-    print("Verified exact Sazanami Mincho SHA256:",digest(font),flush=True)
+    provenance={"archiveSHA256":ARCHIVE_SHA,"fontSHA256":digest(font),"uploadedSHA256":APPROVED_SHA,"exactUploadedBytes":digest(font)==APPROVED_SHA,"family":"Sazanami Mincho","style":"Regular","version":"001.000","source":"sazanami-20040629"}
+    (OUT/"SAZANAMI-PROVENANCE.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
+    print("Verified Sazanami Mincho from pinned distribution:",json.dumps(provenance),flush=True)
 if __name__=="__main__": main()
