@@ -22,6 +22,12 @@ function render(force=false){
  for(const d of s.days){const b=el("button",d.date.slice(8),"n5-analytics-day");b.type="button";b.dataset.intensity=!d.known?"unknown":d.actions===0?"zero":d.actions<10?"low":d.actions<30?"medium":"high";b.setAttribute("aria-pressed",String(d.date===selected));b.setAttribute("aria-label",d.date+" · "+(!d.known?t.unknown:d.actions+" "+t.actions));b.title=b.getAttribute("aria-label");b.addEventListener("click",()=>{selected=d.date;render(true);});chart.append(b);}
  const d=s.days.find(d=>d.date===selected);q("n5AnalyticsDayDetail").textContent=t.selected+": "+d.date+" · "+(!d.known?t.unknown:d.actions+" "+t.actions+" · "+t.answers+": "+d.attempts+" · "+t.accuracy+": "+(d.accuracy===null?"—":d.accuracy+"%"));
  q("n5AnalyticsLegend").textContent=t.unknown+" · "+t.idle+" · "+t.trained;
+ const trend=q("n5AnalyticsTrend");if(trend){trend.replaceChildren();
+ for(const d of s.days){const item=el("div","","n5-trend-day"),meter=el("span","","n5-trend-meter"),bar=el("span","","n5-trend-fill");
+ const value=d.accuracy;bar.style.height=(value===null?0:value)+"%";meter.append(bar);
+ item.title=d.date+" · "+(value===null?"—":value+"% ("+d.correct+"/"+d.attempts+")");item.setAttribute("aria-label",item.title);
+ item.append(el("small",value===null?"—":value+"%"),meter,el("small",d.date.slice(8)));trend.append(item);}
+ }
  const skills=q("n5AnalyticsSkills");skills.replaceChildren();
  for(const skill of s.skills){const row=el("div","","n5-analytics-skill"),meter=el("progress","");meter.max=100;meter.value=skill.accuracy??0;meter.setAttribute("aria-label",t.names[skill.skill]);row.append(el("strong",t.names[skill.skill]),el("span",skill.accuracy===null?"—":skill.accuracy+"% ("+skill.correct+"/"+skill.attempts+")"),meter);skills.append(row);}
  const priority=q("n5AnalyticsPriority");priority.replaceChildren();

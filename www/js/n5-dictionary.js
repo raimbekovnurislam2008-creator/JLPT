@@ -15,7 +15,7 @@ function roman(v){
  out+=token;
  }return out;
 }
-function norm(v){return hira(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ё/g,"е").replace(/[\s・·/,'’.-]+/g,"");}
+function norm(v){return hira(v).toLowerCase().replace(/[āīūēōâîûêô]/g,c=>({ā:"a",ī:"i",ū:"u",ē:"e",ō:"o",â:"a",î:"i",û:"u",ê:"e",ô:"o"}[c])).replace(/ё/g,"е").replace(/[\s・·/,'’.-]+/g,"");}
 function simpleRoman(v){return norm(v).replace(/ou|oo/g,"o").replace(/uu/g,"u").replace(/ee/g,"e").replace(/ii/g,"i").replace(/aa/g,"a");}
 function index(entries){
  const seen=new Set(),out=[];
