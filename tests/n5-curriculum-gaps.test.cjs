@@ -7,10 +7,10 @@ const load=name=>fs.readFileSync(path.join(root,name),"utf8");
 const context={window:{}};
 vm.runInNewContext(load("js/n5-vocab-expansion.js"),context);
 const bank=context.window.n5QuestCurriculumGaps;
-test("gap pack has 50 stable lessons and 500 distinct vocabulary entries",()=>{
- assert.equal(bank.lessons.length,50);
- assert.equal(bank.words.length,500);
- assert.equal(new Set(bank.words.map(w=>w[0])).size,500);
+test("gap pack has 60 stable lessons and 600 distinct vocabulary entries",()=>{
+ assert.equal(bank.lessons.length,60);
+ assert.equal(bank.words.length,600);
+ assert.equal(new Set(bank.words.map(w=>w[0])).size,600);
  bank.lessons.forEach((l,i)=>{
   assert.equal(l.id,21+i);
   assert.equal(l.words.length,10);
@@ -19,11 +19,11 @@ test("gap pack has 50 stable lessons and 500 distinct vocabulary entries",()=>{
  });
 });
 test("each lesson includes checked grammar and reading answer keys",()=>{
- assert.equal(bank.grammar.length,50);
- assert.equal(bank.reading.length,80);
+ assert.equal(bank.grammar.length,60);
+ assert.equal(bank.reading.length,90);
  for(const l of bank.lessons){
   const qs=bank.get(l.id);
-  assert.equal(qs.length,l.id>=61?5:l.id>=51?12:2);
+  assert.equal(qs.length,l.id>=71?6:l.id>=61?5:l.id>=51?12:2);
   for(const q of qs){
    assert.equal(q[2].length,4);
    assert.equal(new Set(q[2]).size,4);
@@ -43,7 +43,7 @@ test("new lessons enter course, review, grammar and reading practice and offline
  assert.match(app,/readingSets\.push\(\.\.\.gapCurriculum\.reading\)/);
  assert.match(app,/n5QuestCurriculumGaps\?\.get\(lesson\.id\)/);
  assert.match(stage,/coreLessonIds\(\)/);
- assert.match(load("sw.js"),/n5quest-v57/);
+ assert.match(load("sw.js"),/n5quest-v58/);
  assert.match(load("sw.js"),/n5-vocab-expansion\.js/);
 });
 
@@ -78,4 +78,18 @@ test("reading expansion has two original passages and four questions per lesson,
  assert.equal(new Set(questions.map(q=>q[5].passage)).size,20);
  assert.ok(questions.some(q=>q[5].format==="information"&&q[5].passage.includes("\n")));
  assert.match(load("js/app.js"),/q\[5\]\.translationEn\|\|readingTranslationsEn/);
+});
+
+test("listening expansion has 20 original dialogues and 40 checked questions without visible transcript before answering",()=>{
+ assert.equal(bank.listening.length,40);
+ assert.equal(new Set(bank.listening.map(q=>q.audio)).size,20);
+ const keys=new Set();
+ for(let id=71;id<=80;id++){
+  const qs=bank.get(id).filter(q=>q[6].section==="listening");assert.equal(qs.length,4);assert.equal(new Set(qs.map(q=>q[5].audio)).size,2);
+  for(const q of qs){assert.ok(q[5].audio&&q[5].topic);assert.ok(q[7].ru&&q[7].en&&q[7].ja);assert.ok(!keys.has(q[0]));keys.add(q[0]);}
+ }
+ const app=load("js/app.js");assert.match(app,/listeningSets\.push\(\.\.\.gapCurriculum\.listening\)/);
+ const render=app.slice(app.indexOf("function renderQuestion()"),app.indexOf("function sectionName("));
+ assert.doesNotMatch(render,/transcriptHtml\(extra\.audio\)/);
+ assert.match(app,/transcript\.innerHTML=window\.n5QuestListening\?\.transcriptHtml\(q\[5\]\.audio\)/);
 });

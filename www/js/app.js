@@ -155,7 +155,7 @@ if(window.n5QuestMockExtra){
 /* Twenty original conversations, labelled by practice topic. */
 if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
 
-if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);}
+if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);listeningSets.push(...gapCurriculum.listening);}
 /* Stage 4: localization, handwriting practice, exam tracks and diagnostics */
 const stage4LessonText={
 1:{en:['Greetings and introductions','こんにちは · はじめまして','A は B です identifies or describes A. は marks the topic.','わたしは がくせいです。\nI am a student.'],ja:['あいさつと自己紹介','こんにちは · はじめまして','A は B です は、Aについて説明する文型です。は は話題を示します。','わたしは がくせいです。']},
@@ -510,7 +510,7 @@ function renderQuestion(){
    <button class="listen-btn" type="button">${questText("listen")}</button>
    <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95" selected>0.95×</option><option value="1.08">1.08×</option></select></label>
-   ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden>${window.n5QuestListening?.transcriptHtml(extra.audio)||extra.audio}</div>`}
+   ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden></div>`}
  </div>`:"";
  const prompt=extra.passage?question[0].split("\n\n").at(-1):question[0];
  const formattedPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
@@ -520,7 +520,7 @@ function renderQuestion(){
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
    <div class="quiz-layout">${passage}<div class="quiz-task">${player}
      <div class="quiz-q"><span class="quiz-prompt">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
-     <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
+     <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId&&!extra.audio?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
      <div id="feedback" role="status" aria-live="polite"></div>
      <div class="quiz-footer"><span class="muted">+5 XP</span><button id="nextQ" class="primary" hidden onclick="nextQuestion()">${position===total?stage4Text("quizFinish"):stage4Text("quizNext")}</button></div>
    </div></div>
@@ -551,7 +551,7 @@ const miss={
  options:[...q[2]],correctIndex:q[3],date:today()
 };quiz.wrong.push(miss);
 // Repeating a mistake incorrectly again increases its real attempt count.
-state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button)button.hidden=false;}
+state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
 $("#nextQ").hidden=false}
 function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
 function finishQuiz(timedOut=false){
