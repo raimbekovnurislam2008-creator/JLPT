@@ -62,3 +62,8 @@ html[data-theme="dark"] #page-progress .n5-prep-dashboard{
 @media(max-width:480px){#page-progress #n5PrepStart,#page-practice #n5PrepPracticeStart{width:100%}
  #page-progress .n5-prep-minutes{grid-template-columns:1fr;width:100%}
  #page-progress #n5PrepDailyMinutes{width:100%}}
+
+#page-progress .n5-prep-evidence{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+#page-progress .n5-prep-evidence h4{margin:0;font-size:16px;color:var(--n5-prep-text)}
+#page-progress .n5-prep-evidence strong{font-size:15px;line-height:1.5}
+#page-progress .n5-prep-evidence button{margin-top:auto;min-height:44px;white-space:normal}

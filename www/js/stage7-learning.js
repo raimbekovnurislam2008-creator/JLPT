@@ -26,6 +26,16 @@
       starterGroups.push({id:script+"-"+(group+1),script,number:group+1,items:chunk});
     }
   }
+  // Supplemental voiced and contracted kana (old group IDs remain stable).
+  const supplementalKana=[["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"],["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"],["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"],["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"],["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"],["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"],["しゃ","sha"],["しゅ","shu"],["しょ","sho"],["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"],["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"],["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"],["みゃ","mya"],["みゅ","myu"],["みょ","myo"],["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"],["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"],["じゃ","ja"],["じゅ","ju"],["じょ","jo"],["びゃ","bya"],["びゅ","byu"],["びょ","byo"],["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]];
+  for(const script of ["hiragana","katakana"]){
+    const items=supplementalKana.map(([glyph,reading])=>({glyph:script==="hiragana"?glyph:[...glyph].map(c=>String.fromCodePoint(c.codePointAt(0)+0x60)).join(""),reading,script}));
+    letters.push(...items);
+    for(let i=0;i<items.length;i+=11){
+      const number=6+Math.floor(i/11);
+      starterGroups.push({id:script+"-"+number,script,number,items:items.slice(i,i+11)});
+    }
+  }
   // Original, instructional example sentences: two exercises for each of the 20 existing N5 lessons.
   // No lines are copied from the official JLPT exercise book.
   const rawSentences=[
@@ -126,8 +136,8 @@
   const goodMocks=(snapshot?.examHistory||[]).filter(exam=>exam?.examType==="jlpt" && Number(exam.total)>=20 && Number(exam.pct)>=80).length;
   const kanaDone=starterGroups.filter(g=>completed.has(g.id)).length;
   const ids=coreLessonIds(),lessonsDone=ids.filter(id=>finishedLessons.has(id)).length,lessonTotal=ids.length;
-  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<10?"kana":lessonsDone<lessonTotal?"lesson":goodMocks<2?"mock":"review",
-    ready:kanaDone===10&&lessonsDone===lessonTotal&&goodMocks>=2,lessonTotal};
+  return {kanaDone,lessonsDone,goodMocks,next:kanaDone<starterGroups.length?"kana":lessonsDone<lessonTotal?"lesson":goodMocks<2?"mock":"review",
+    ready:kanaDone===starterGroups.length&&lessonsDone===lessonTotal&&goodMocks>=2,lessonTotal};
 }
   function stage7ReadinessHTML(info){
   const isRu=lang()==="ru",isEn=lang()==="en";
@@ -141,8 +151,8 @@
   const note=isRu?"Это учебные ориентиры, а не официальный прогноз балла или гарантия сдачи JLPT.":
     isEn?"Study milestones, not a predicted official JLPT score or a pass guarantee.":
     "学習の目安であり、公式の得点予測や合格保証ではありません。";
-  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===10)+Number(info.lessonsDone===info.lessonTotal)+Number(info.goodMocks>=2)}/3</span></div>
-   <div class="st7-readiness-metrics"><span>${info.kanaDone===10?"✓":"○"} ${labelKana}: ${info.kanaDone}/10</span>
+  return `<section class="st7-readiness"><div class="st7-readiness-top"><h4>${title}</h4><span class="st7-milestone-summary">${Number(info.kanaDone===starterGroups.length)+Number(info.lessonsDone===info.lessonTotal)+Number(info.goodMocks>=2)}/3</span></div>
+   <div class="st7-readiness-metrics"><span>${info.kanaDone===starterGroups.length?"✓":"○"} ${labelKana}: ${info.kanaDone}/${starterGroups.length}</span>
     <span>${info.lessonsDone===info.lessonTotal?"✓":"○"} ${labelLesson}: ${info.lessonsDone}/${info.lessonTotal}</span>
     <span>${info.goodMocks>=2?"✓":"○"} ${labelMock}: ${Math.min(info.goodMocks,2)}/2</span></div>
    <p>${note}</p><button id="st7NextAction" class="primary" type="button">${next[info.next]} →</button></section>`;

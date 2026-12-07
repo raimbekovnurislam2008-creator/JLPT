@@ -51,13 +51,13 @@ test("mock JLPT/NAT variants remain balanced while preferring answered-question 
  const p=window.n5QuestExamPrep,eng=window.n5QuestMock,pools=banks(48);
  const history={vocab:pools.vocab.slice(0,42).map(q=>p.key(q,"vocab"))};
  const exam=eng.build("jlpt",2,pools,history);
- assert.equal(exam.total,68);
- assert.equal(exam.questions.filter(q=>q[6].section==="vocab").length,18);
+ assert.equal(exam.total,67);
+ assert.equal(exam.questions.filter(q=>q[6].section==="vocab").length,9);
  assert.equal(exam.coverage.bySkill.vocab.unseen,6);
- assert.equal(exam.coverage.bySkill.vocab.reused,12);
+ assert.equal(exam.coverage.bySkill.vocab.reused,3);
  assert.equal(exam.coverage.bySkill.listening.reused,0);
  assert.ok(exam.questions.filter(q=>q[6].section==="vocab").slice(0,6).every(q=>!history.vocab.includes(p.key(q,"vocab"))));
- assert.equal(eng.build("nat",3,pools).total,76);
+ assert.equal(eng.build("nat",3,pools).total,67);
 });
 test("cloud merge unions opaque seen IDs without resetting other progress",()=>{
  const p=prep(),a={vocab:["a","b"],grammar:["g1"]},b={vocab:["b","c"],reading:["r1"]};
@@ -131,4 +131,40 @@ test("new routes and assets are cached offline, translated and retain Android up
  assert.match(dash,/not an official/);
  assert.doesNotMatch(code,/localStorage\.|fetch\s*\(/);
  assert.match(html,/src="js\/android-updater.js"/);
+});
+
+test("readiness needs two distinct recent full variants with verified unfamiliar answers per exam type",()=>{
+ const now=Date.parse("2026-12-07T12:00:00Z"),api=dashboard({});
+ const counts={vocab:9,kanji:12,grammar:17,reading:5,listening:24};
+ function record(type,variant,overrides={}){
+  const sections=Object.fromEntries(Object.entries(counts).map(([k,total])=>[k,{total,answered:total,correct:Math.ceil(total*.9)}]));
+  const evidence=Object.fromEntries(Object.entries(sections).map(([k,s])=>[k,{answered:s.answered,correct:s.correct,fresh:s.answered,freshCorrect:s.correct}]));
+  return {examType:type,variant,total:67,date:"2026-12-07",completedAt:now,sections,evidence,...overrides};
+ }
+ const a=record("nat",1),b=record("nat",2),c=record("jlpt",1);
+ let result=api.examReadiness({examHistory:[a,a,b,c]},now);
+ assert.equal(result.nat.ready,true);assert.equal(result.nat.qualified.length,2);assert.equal(result.jlpt.ready,false);
+ assert.equal(api.assessMock({...a,evidence:null},now).qualifies,false);
+ assert.equal(api.assessMock({...a,timedOut:true},now).qualifies,false);
+ assert.equal(api.assessMock({...a,completedAt:now-15*86400000},now).qualifies,false);
+ const familiar=record("nat",3);for(const v of Object.values(familiar.evidence)){v.fresh=0;v.freshCorrect=0;}
+ assert.equal(api.assessMock(familiar,now).qualifies,false);
+ const partial=record("nat",4);partial.sections.reading.answered=4;partial.sections.reading.correct=4;partial.evidence.reading={answered:4,correct:4,fresh:4,freshCorrect:4};
+ assert.equal(api.assessMock(partial,now).qualifies,false);
+ const weak=record("nat",5);weak.sections.reading.correct=3;weak.evidence.reading.correct=3;weak.evidence.reading.freshCorrect=3;
+ assert.equal(api.assessMock(weak,now).qualifies,false);
+ assert.ok(api.assessMock(weak,now).weak.includes("reading"));
+});
+test("recommendations use latest mock, count skipped items in denominator and allocate actual 45 minute check",()=>{
+ const state={examHistory:[{examType:"diagnostic",date:"2026-12-01",sections:{vocab:{total:6,answered:6,correct:6}}},{examType:"nat",date:"2026-12-07",sections:{vocab:{total:9,answered:5,correct:5}}}],mistakes:[]};
+ const api=dashboard(state),e=api.evaluate(state);
+ assert.equal(e.record.examType,"nat");assert.equal(e.priorities.find(r=>r.skill==="vocab").percent,56);
+ assert.equal(api.plan(state,120)[6].steps[0].minutes,45);
+ assert.equal(api.plan(state,45)[6].steps.length,1);
+ assert.equal(api.plan(state,30)[6].steps[0].key,"mixed");
+ for(const n of [30,45,60,90,120])assert.ok(api.plan(state,n).every(day=>day.steps.reduce((s,x)=>s+x.minutes,0)===n));
+ assert.match(app,/const wasNew=typeof window/);
+ assert.match(app,/if\(wasNew\)\{evidence\.fresh\+\+;if\(ok\)evidence\.freshCorrect\+\+;/);
+ assert.match(app,/evidence:quiz\.examEvidence\|\|null/);
+ assert.match(html,/id="n5PrepEvidence"/);
 });

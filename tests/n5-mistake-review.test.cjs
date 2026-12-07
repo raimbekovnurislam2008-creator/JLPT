@@ -109,7 +109,7 @@ test("new review panel is local, offline and accessible without changing the use
   assert.ok(sw.includes('"./'+path+'"'),path);
  }
  assert.match(sw,/const CACHE = "n5quest-v(?:5[2-9]|[6-9][0-9]|[1-9][0-9]{2,})"/);
- assert.match(app,/function save\(\).*n5QuestMistakeReview\?\.render/);
+ assert.match(app.slice(app.indexOf("function save()"),app.indexOf("function defaults()")),/n5QuestMistakeReview\?\.render/);
  assert.doesNotMatch(mistakeSource,/localStorage|Supabase|fetch\s*\(/);
  assert.match(read("css/n5-mistake-review.css"),/focus-visible/);
  assert.match(read("css/n5-mistake-review.css"),/data-theme="dark"/);

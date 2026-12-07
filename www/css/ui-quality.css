@@ -612,3 +612,5 @@ html[data-theme="dark"] #page-home :is(.quest-skills-grid button,.quest-story-st
     min-width:22px;
   }
 }
+
+#localSaveWarning:not([hidden]){position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);max-width:560px;margin:auto;padding:12px 16px;border:1px solid #B96C54;border-radius:12px;background:#FFF4E8;color:#753B22;z-index:2000;box-shadow:0 3px 12px #0002;font-size:14px;line-height:1.5}

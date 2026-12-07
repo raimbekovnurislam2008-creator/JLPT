@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v58";
+const CACHE = "n5quest-v64";
 const ASSETS = [
   "./",
   "./index.html",
@@ -45,6 +45,7 @@ const ASSETS = [
   "./js/n5-lesson-guides.js",
   "./js/n5-kanji-dictionary.js",
   "./js/japanese-voice.js",
+  "./js/n5-srs.js",
   "./js/app.js",
   "./js/stage7-learning.js",
   "./js/android-bridge.js",
@@ -162,4 +163,29 @@ const ASSETS = [
   "./assets/buttons/start-review.svg",
   "./assets/buttons/take-test.svg",
 ];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('n5quest-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+// Install the entire app shell atomically. Wait for existing tabs to close
+// before activating, so an older page never receives a mixture of JS versions.
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
+self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("n5quest-")&&key!==CACHE).map(key=>caches.delete(key))))));
+self.addEventListener("fetch",event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=="GET"||url.origin!==self.location.origin)return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  const cached=await cache.match(request);
+  if(cached)return cached;
+  try{return await fetch(request);}
+  catch(error){
+   if(request.mode==="navigate"){
+    const root=new URL("./",self.registration.scope);
+    const index=new URL("index.html",root);
+    // Only fall back for the app entry point, not unrelated routes or APIs.
+    if(url.pathname===root.pathname||url.pathname===index.pathname){
+     const shell=await cache.match(index.href);
+     if(shell)return shell;
+    }
+   }
+   throw error;
+  }
+ })());
+});

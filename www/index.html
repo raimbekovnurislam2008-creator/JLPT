@@ -166,18 +166,18 @@
       <p class="exam-disclaimer" data-i18n="examDisclaimer">Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.</p>
       <div class="practice-grid exam-grid">
         <article class="card practice-tile exam-tile"><h3>JLPT N5</h3>
-  <p data-mock-description="jlpt">68 заданий · 90 минут · учебная симуляция</p>
+  <p data-mock-description="jlpt">67 заданий · 90 минут · учебная симуляция</p>
   <div class="n5-mock-picker"><label for="jlptVariant" data-mock-label="jlpt">Вариант</label>
     <select id="jlptVariant" aria-label="Practice JLPT N5 variant">
-      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
     </select></div>
   <button class="primary" onclick="startMockExam('jlpt')" data-i18n="start">Начать</button>
   </article>
         <article class="card practice-tile exam-tile"><h3>NAT-TEST 5Q</h3>
-  <p data-mock-description="nat">76 заданий · 105 минут · учебная симуляция</p>
+  <p data-mock-description="nat">67 заданий · 90 минут · учебная симуляция</p>
   <div class="n5-mock-picker"><label for="natVariant" data-mock-label="nat">Вариант</label>
     <select id="natVariant" aria-label="Practice NAT-TEST 5Q variant">
-      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
     </select></div>
   <button class="primary" onclick="startMockExam('nat')" data-i18n="start">Начать</button>
   </article>
@@ -190,11 +190,13 @@
         <header class="review-hero">
           <div class="review-hero-copy"><span class="eyebrow">N5 QUEST · 復習</span><h2 data-i18n="reviewTitle">Умное повторение</h2><p data-i18n="reviewDesc">Повторяй слова в нужный момент, чтобы лучше запоминать.</p><div class="review-hero-count"><b id="reviewDue">0</b><span data-review-copy="sessionReady">Карточек в тренировке</span></div></div>
         </header>
+        <div class="card review-srs-controls"><label><span data-srs-copy="filter">Тип карточек</span><select id="reviewMode" onchange="setReviewMode(this.value)"><option value="all">Все карточки</option><option value="vocab">Слова</option><option value="kanji">Кандзи</option></select></label><p id="reviewSrsLimit" class="muted"></p></div>
         <div class="review-dashboard">
           <article class="review-metric"><img src="assets/icons/clock.svg" alt="" width="24" height="24"><b id="reviewDueKnown">0</b><span data-review-copy="due">Пора повторить</span></article>
           <article class="review-metric"><img src="assets/icons/vocabulary.svg" alt="" width="24" height="24"><b id="reviewNew">0</b><span data-review-copy="fresh">Новые сегодня</span></article>
           <article class="review-metric"><img src="assets/icons/calendar.svg" alt="" width="24" height="24"><b id="reviewScheduled">0</b><span data-review-copy="scheduled">Запланировано</span></article>
         </div>
+        <div class="review-dashboard review-srs-summary"><article class="review-metric"><b id="reviewMastered">0</b><span data-srs-copy="mastered">Закреплено</span></article><article class="review-metric"><b id="reviewForgotten">0</b><span data-srs-copy="forgotten">Забытые</span></article><article class="review-metric"><b id="reviewIntroduced">0 / 10</b><span data-srs-copy="daily">Новых за день</span></article></div>
         <div class="card review-vocab-progress"><div><strong data-review-copy="vocabProgress">Охват словаря</strong><b id="reviewVocabCount">0 / 0</b></div><progress id="reviewVocabProgress" value="0" max="1" aria-label="Vocabulary progress"></progress><p data-review-copy="vocabHelp">Слова, которые ты уже повторял хотя бы один раз.</p></div>
       </div>
       <div id="reviewIntro" class="card review-intro"><h3 data-i18n="reviewReady">Готов повторить слова?</h3><p data-i18n="reviewExplain">Карточки используют интервалы повторения: чем лучше помнишь слово, тем позже оно появится снова.</p><button class="primary" id="startReviewBtn" onclick="startReview()" data-i18n="startReview">Начать повторение →</button></div>
@@ -227,6 +229,9 @@
   <p id="n5PrepRecap" aria-live="polite"></p>
   <div class="n5-prep-section-head"><h4 id="n5PrepResultsTitle">Результаты по навыкам</h4><small id="n5PrepSource"></small></div>
   <div id="n5PrepScores" class="n5-prep-skill-grid"></div>
+  <div class="n5-prep-section-head"><h4 id="n5PrepEvidenceTitle">Готовность по новым экзаменам</h4></div>
+  <div id="n5PrepEvidence" class="n5-prep-skill-grid" aria-live="polite"></div>
+  <p id="n5PrepEvidenceNote" class="n5-prep-muted"></p>
   <div class="n5-prep-section-head"><h4 id="n5PrepPlanTitle">Личный план на 7 дней</h4>
     <label class="n5-prep-minutes"><span id="n5PrepDailyLabel">Минут в день</span>
       <select id="n5PrepDailyMinutes" aria-label="Длительность ежедневной подготовки">
@@ -381,6 +386,7 @@
   </nav>
 </div>
 <div id="appNotice" role="status" aria-live="polite"></div>
+<div id="localSaveWarning" role="alert" hidden></div>
 <script src="js/level-system.js"></script>
 <script src="js/n5-exam-patterns.js"></script>
 <script src="js/n5-mastery-bank.js"></script>
@@ -393,6 +399,7 @@
 <script src="js/japanese-voice.js"></script>
 <script src="js/n5-listening-dialogue.js"></script>
 <script src="js/n5-listening-scenes.js"></script>
+<script src="js/n5-srs.js"></script>
 <script src="js/app.js"></script>
 <script src="js/stage7-learning.js"></script>
 <script src="js/android-bridge.js"></script>
