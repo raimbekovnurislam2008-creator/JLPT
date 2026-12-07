@@ -81,6 +81,7 @@ jobs:
           path: |
             www/assets/recorded/manifest.json
             www/assets/recorded/NOTICE.txt
+            www/assets/recorded/recording-requests.json
           if-no-files-found: warn
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
