@@ -22,3 +22,5 @@
 /www/assets/recorded/NOTICE.txt
 
 /www/assets/recorded/recording-requests.json
+
+/www/assets/recorded/*.wav
