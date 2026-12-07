@@ -12,6 +12,8 @@ if (-not (Test-Path "www\index.html")) { throw "Missing web app at www\index.htm
 if ($LASTEXITCODE -ne 0) { throw "Capacitor sync failed." }
 & node scripts/integrate-android-updater.cjs
 if ($LASTEXITCODE -ne 0) { throw "Native updater integration failed." }
+& node scripts/integrate-android-icon.cjs
+if ($LASTEXITCODE -ne 0) { throw "Launcher icon integration failed." }
 
 Push-Location "android"
 try {
