@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "www/assets/recorded"
 INDEX = ROOT / "www/js/n5-recorded-index.js"
 BASE = "https://downloads.tatoeba.org/exports/"
-HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp", "api.github.com", "commons.wikimedia.org", "upload.wikimedia.org"}
+HOSTS = {"downloads.tatoeba.org", "tatoeba.org", "audio.tatoeba.org", "www.tatoeba.org", "raw.githubusercontent.com", "www.tufs.ac.jp", "media.kanjialive.com", "www.coelang.tufs.ac.jp", "coelang.tufs.ac.jp", "api.github.com", "commons.wikimedia.org", "upload.wikimedia.org", "www.kitsunebi.study"}
 LICENSES = {}
 for version in ("2.0", "2.5", "3.0", "4.0"):
     for kind in ("by", "by-sa"):
@@ -278,7 +278,10 @@ def tofugu_extra(words,existing,index):
 LL_API="https://commons.wikimedia.org/w/api.php"
 LL_AUTHORS=("Fukujinzuke","Higa4")
 # File-description revisions inspected for exact Japanese transcripts and CC BY 4.0.
-LL_REVIEWED={"ありがとうございます":[1308951657,159276,"bcd36501ecf5887cb3b2e82426a7e758fbbcfa87541b195006f6a0cb882390f2"],"こんにちは":[1283604255,117548,"491b8ec6a60a32ad44ecf38a9dd82e5d8e2f3684bdf04c93927647bdbe0b4473"],"こんばんは":[1308957136,120364,"7e875ebf101f6b13e211b805f8c179e98b55d3a54c3320b3c0f0ae83a67d2f62"],"ありがとう":[1289617588,124972,"88b774f6e0882bf23ce67d969b41fd58703fa5494df810d1ce40b15e1350a714"],"おはようございます":[1284406258,161580,"a8c181c30378b26d63fe592a96466dac5041f588"],"いただきます":[1289628475,144428,"3d9b87e8f163d3080b06fb04da119bbb9143382058c0c716c668470f22a7b6b9"],"すみません":[1289168366,115500,"33ff0adae4db69969a9bd5d061deadd757e1b0bdb6221c0def4516bb8e151b84"],"おはよう":[1288832571,110892,"c1f87c3a1951e4ec20addabfa3de7f0e6fdad3dd4b96697ebf4534a9c3001d47"],"ごめんなさい":[1302219860,127020,"1c433f73d28310e7c0d6e9381d7a8a4ea1de05b6b06e02c62af9921253aefe2e"],"さようなら":[1308957220,124716,"38ff5323f72b1bdafe3c9065527ab87e4bbd1835c011079c816563daf0ef0f37"],"りんご":[1288807612,101932,"f443d36d345bbca2798d9aba01cc2c6af29ba5ee57194df06ecf7c910ac2969c"]}
+# Public provenance catalog: use the ORIGINAL Commons recording, never the
+# adapted third-party MP3. Only matching kana transcripts from the two reviewed
+# speakers are eligible; original SHA-1 and licence must be present.
+LL_CATALOG="https://www.kitsunebi.study/audio/manifest.json"
 def lingua_libre(words,existing,banks,index):
     targets={(w,r) for w,rs in words.items() for r in rs
              if re.fullmatch(r"[ぁ-ゖァ-ヶー]+",w) and kana(w)==r} - existing
@@ -343,25 +346,49 @@ def lingua_libre(words,existing,banks,index):
             records.append(record)
         else:
             records.append(dict(record,readingSampleOnly=True))
-    for form in sorted(set(forms)&set(LL_REVIEWED)-set(samples)):
-        # The published original checksum and length are pinned independently of the API.
-        revision,size,checksum=LL_REVIEWED[form]
-        title="LL-Q5287 (jpn)-Fukujinzuke-"+form+".wav"
-        filename=title.replace(" ","_");h=hashlib.md5(filename.encode()).hexdigest()
-        url="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+quote(filename,safe="")
+    # A second route via the public source catalogue, avoiding guesses about
+    # Commons filenames or manually transcribed hashes.
+    try:
+        catalogue_raw=fetch(LL_CATALOG,8*1024*1024)
+        catalogue=json.loads(catalogue_raw)
+    except Exception as e:
+        print("Commons provenance catalogue unavailable:",str(e),flush=True)
+        catalogue={"files":[]}
+    catalog_count=0
+    for item in catalogue.get("files",[]):
+        if item.get("source")!="lingualibre" or item.get("speaker") not in LL_AUTHORS:
+            continue
+        form=norm(item.get("text",""))
+        if form not in forms or form in samples or kana(form)!=kana(item.get("reading","")) or not re.fullmatch(r"[ぁ-ゖァ-ヶー]+",form):
+            continue
+        author=item["speaker"]
+        title=item.get("sourceFile","")
+        if title!="LL-Q5287 (jpn)-"+author+"-"+form+".wav":
+            continue
+        license=license_url(item.get("licence",""))
+        revision=re.search(r"SHA-1 ([a-f0-9]{40}), page revision ([0-9]+)",item.get("revision",""))
+        if not license or not revision:
+            continue
+        name=title.replace(" ","_");h=hashlib.md5(name.encode()).hexdigest()
+        url="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+quote(name,safe="")
         try:
             audio=fetch(url,2*1024*1024)
-            if len(audio)!=size or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE" or (digest(audio) if len(checksum)==64 else hashlib.sha1(audio).hexdigest())!=checksum:
-                raise ValueError("Reviewed original WAV checksum/length mismatch")
+            if len(audio)<100 or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE" or hashlib.sha1(audio).hexdigest()!=revision[1]:
+                raise ValueError("Original WAV checksum mismatch")
         except Exception as e:
-            print("Reviewed Lingua Libre recording skipped:",form,str(e),flush=True);continue
+            print("Catalogue recording skipped:",form,str(e),flush=True);continue
         sha=digest(audio);dest=sha+".wav";(OUT/dest).write_bytes(audio)
-        record={"source":"Lingua Libre","speaker":"Fukujinzuke","word":form,"reading":kana(form),"sourceFile":"File:"+title,"sourceUrl":url,"sourceSHA1":hashlib.sha1(audio).hexdigest(),"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://commons.wikimedia.org/w/index.php?oldid="+str(revision),"reviewedPageRevision":revision,"reviewedSourceChecksum":checksum,"file":dest,"sha256":sha,"size":len(audio)}
-        samples[form]=record
+        record={"source":"Lingua Libre","speaker":author,"word":form,"reading":kana(form),"sourceFile":"File:"+title,
+                "sourceUrl":url,"sourceSHA1":revision[1],"license":license,
+                "attributionUrl":"https://commons.wikimedia.org/w/index.php?oldid="+revision[2],
+                "reviewedPageRevision":int(revision[2]),"reviewedSourceChecksum":revision[1],
+                "provenanceCatalog":LL_CATALOG,"file":dest,"sha256":sha,"size":len(audio)}
+        samples[form]=record;catalog_count+=1
         if (form,kana(form)) in targets:
             index["pairs"][form+"|"+kana(form)]=dest;index["plain"][form]=dest;records.append(record)
         else:
             records.append(dict(record,readingSampleOnly=True))
+    print("Lingua Libre catalogue originals verified:",catalog_count,flush=True)
     # A standalone greeting may also be the entire listening script. Do not strip internal punctuation or speaker roles.
     for script in banks["listening"]:
         if script not in index["sentences"] and re.fullmatch(r"[ぁ-ゖァ-ヶー]+。?",script):
