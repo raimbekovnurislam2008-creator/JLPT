@@ -234,7 +234,18 @@
   if(result==="canceled"||generation!==voiceGeneration)return false;
   return speak(text,speed,reading);
  }
- window.n5QuestVoice={speak,speakAndWait,speakReading,stop,testVoice,showHelp,setupProfile};
+ // Strict recorded playback for native listening tasks. No silent TTS fallback.
+ async function speakRecorded(text,speed=.95){
+  const extra=window.n5QuestRecordedAudio;
+  const pending=stop(),generation=voiceGeneration;await pending;
+  if(generation!==voiceGeneration)return false;
+  const status=extra?.lookup(text)?await extra.play(text,speed):"error";
+  if(generation!==voiceGeneration||status==="canceled")return false;
+  if(status==="ended")return true;
+  notice(({ru:"Запись недоступна. Попробуй воспроизвести её снова.",en:"Recording unavailable. Try playing it again.",ja:"録音を再生できません。もう一度お試しください。"})[getLang()]||"Recording unavailable.");
+  return false;
+ }
+ window.n5QuestVoice={speak,speakAndWait,speakReading,speakRecorded,stop,testVoice,showHelp,setupProfile};
  // Scripts are loaded at the end of body: the profile DOM already exists.
  setupProfile();
 })();
