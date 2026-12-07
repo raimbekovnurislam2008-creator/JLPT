@@ -7,10 +7,10 @@ const load=name=>fs.readFileSync(path.join(root,name),"utf8");
 const context={window:{}};
 vm.runInNewContext(load("js/n5-vocab-expansion.js"),context);
 const bank=context.window.n5QuestCurriculumGaps;
-test("gap pack has 20 stable lessons and 200 distinct vocabulary entries",()=>{
- assert.equal(bank.lessons.length,20);
- assert.equal(bank.words.length,200);
- assert.equal(new Set(bank.words.map(w=>w[0])).size,200);
+test("gap pack has 30 stable lessons and 300 distinct vocabulary entries",()=>{
+ assert.equal(bank.lessons.length,30);
+ assert.equal(bank.words.length,300);
+ assert.equal(new Set(bank.words.map(w=>w[0])).size,300);
  bank.lessons.forEach((l,i)=>{
   assert.equal(l.id,21+i);
   assert.equal(l.words.length,10);
@@ -19,8 +19,8 @@ test("gap pack has 20 stable lessons and 200 distinct vocabulary entries",()=>{
  });
 });
 test("each lesson includes checked grammar and reading answer keys",()=>{
- assert.equal(bank.grammar.length,20);
- assert.equal(bank.reading.length,20);
+ assert.equal(bank.grammar.length,30);
+ assert.equal(bank.reading.length,30);
  for(const l of bank.lessons){
   const qs=bank.get(l.id);
   assert.equal(qs.length,2);
@@ -43,7 +43,7 @@ test("new lessons enter course, review, grammar and reading practice and offline
  assert.match(app,/readingSets\.push\(\.\.\.gapCurriculum\.reading\)/);
  assert.match(app,/n5QuestCurriculumGaps\?\.get\(lesson\.id\)/);
  assert.match(stage,/coreLessonIds\(\)/);
- assert.match(load("sw.js"),/n5quest-v54/);
+ assert.match(load("sw.js"),/n5quest-v55/);
  assert.match(load("sw.js"),/n5-vocab-expansion\.js/);
 });
 
