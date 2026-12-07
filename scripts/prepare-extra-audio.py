@@ -278,8 +278,7 @@ def tofugu_extra(words,existing,index):
 LL_API="https://commons.wikimedia.org/w/api.php"
 LL_AUTHORS=("Fukujinzuke","Higa4")
 # File-description revisions inspected for exact Japanese transcripts and CC BY 4.0.
-LL_REVIEWED={"ありがとうございます":1308951657,"こんにちは":None,"こんばんは":1308957136,"ありがとう":1289617588,"おはようございます":1284406258,"いただきます":1289628475}
-LL_REVIEWED={k:v for k,v in LL_REVIEWED.items() if v is not None}
+LL_REVIEWED={"ありがとうございます":[1308951657,159276,"bcd36501ecf5887cb3b2e82426a7e758fbbcfa87541b195006f6a0cb882390f2"],"こんにちは":[1283604255,117548,"491b8ec6a60a32ad44ecf38a9dd82e5d8e2f3684bdf04c93927647bdbe0b4473"],"こんばんは":[1308957136,120364,"7e875ebf101f6b13e211b805f8c179e98b55d3a54c3320b3c0f0ae83a67d2f62"],"ありがとう":[1289617588,124972,"88b774f6e0882bf23ce67d969b41fd58703fa5494df810d1ce40b15e1350a714"],"おはようございます":[1284406258,161580,"a8c181c30378b26d63fe592a96466dac5041f588"],"いただきます":[1289628475,144428,"3d9b87e8f163d3080b06fb04da119bbb9143382058c0c716c668470f22a7b6b9"],"すみません":[1289168366,115500,"33ff0adae4db69969a9bd5d061deadd757e1b0bdb6221c0def4516bb8e151b84"]}
 def lingua_libre(words,existing,banks,index):
     targets={(w,r) for w,rs in words.items() for r in rs
              if re.fullmatch(r"[ぁ-ゖァ-ヶー]+",w) and kana(w)==r} - existing
@@ -345,23 +344,30 @@ def lingua_libre(words,existing,banks,index):
         else:
             records.append(dict(record,readingSampleOnly=True))
     for form in sorted(set(forms)&set(LL_REVIEWED)-set(samples)):
-        # The reviewed revision is an independent provenance fallback if metadata omits Artist.
+        # The published original checksum and length are pinned independently of the API.
+        revision,size,checksum=LL_REVIEWED[form]
         title="LL-Q5287 (jpn)-Fukujinzuke-"+form+".wav"
         filename=title.replace(" ","_");h=hashlib.md5(filename.encode()).hexdigest()
         url="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+quote(filename,safe="")
         try:
             audio=fetch(url,2*1024*1024)
-            if len(audio)<100 or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE":
-                raise ValueError("Not a valid WAV")
+            if len(audio)!=size or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE" or (digest(audio) if len(checksum)==64 else hashlib.sha1(audio).hexdigest())!=checksum:
+                raise ValueError("Reviewed original WAV checksum/length mismatch")
         except Exception as e:
             print("Reviewed Lingua Libre recording skipped:",form,str(e),flush=True);continue
         sha=digest(audio);dest=sha+".wav";(OUT/dest).write_bytes(audio)
-        record={"source":"Lingua Libre","speaker":"Fukujinzuke","word":form,"reading":kana(form),"sourceFile":"File:"+title,"sourceUrl":url,"sourceSHA1":hashlib.sha1(audio).hexdigest(),"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://commons.wikimedia.org/w/index.php?oldid="+str(LL_REVIEWED[form]),"reviewedPageRevision":LL_REVIEWED[form],"file":dest,"sha256":sha,"size":len(audio)}
+        record={"source":"Lingua Libre","speaker":"Fukujinzuke","word":form,"reading":kana(form),"sourceFile":"File:"+title,"sourceUrl":url,"sourceSHA1":hashlib.sha1(audio).hexdigest(),"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://commons.wikimedia.org/w/index.php?oldid="+str(revision),"reviewedPageRevision":revision,"reviewedSourceChecksum":checksum,"file":dest,"sha256":sha,"size":len(audio)}
         samples[form]=record
         if (form,kana(form)) in targets:
             index["pairs"][form+"|"+kana(form)]=dest;index["plain"][form]=dest;records.append(record)
         else:
             records.append(dict(record,readingSampleOnly=True))
+    # A standalone greeting may also be the entire listening script. Do not strip internal punctuation or speaker roles.
+    for script in banks["listening"]:
+        if script not in index["sentences"] and re.fullmatch(r"[ぁ-ゖァ-ヶー]+。?",script):
+            rec=samples.get(script.rstrip("。"))
+            if rec:
+                index["sentences"][script]=rec["file"]
     print("Lingua Libre:",len(metadata),"licensed candidates;",sum(not r.get("readingSampleOnly") for r in records),"exact kana pairs",flush=True)
     return records,samples
 # For kun-yomi written without okurigana on a kanji card, use the actual
