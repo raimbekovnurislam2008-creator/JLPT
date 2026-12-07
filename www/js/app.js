@@ -516,7 +516,7 @@ function renderQuestion(){
  const formattedPrompt=mode==="grammar"?prompt.replace(/_{2,}/g,blank=>`<mark>${blank}</mark>`):prompt;
  const displayPrompt=quiz.lessonId?interactiveKanjiHtml(formattedPrompt):formattedPrompt;
  $("#quizContent").innerHTML=`<div class="quiz-panel quiz-${mode}${quiz.exam?" quiz-exam":""}">
-   <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p>${quiz.exam?`<span class="n5-mock-section-label">${window.n5QuestMock.labels(currentLang()).names[question[6]?.section]||""}</span>`:""}</div>${quiz.exam?`<div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div>`:""}</header>
+   <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p>${quiz.exam?`<span class="n5-mock-section-label">${window.n5QuestMock.labels(currentLang()).names[question[6]?.section]||""}</span>`:""}</div>${quiz.exam?`<div><small class="muted">${quiz.examPhases?window.n5QuestMock.phaseName(quiz.examPhases[quiz.examPhaseIndex],currentLang()):""}</small><div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div></div>`:""}</header>
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
    <div class="quiz-layout">${passage}<div class="quiz-task">${player}
      <div class="quiz-q"><span class="quiz-prompt">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
@@ -531,7 +531,7 @@ function renderQuestion(){
  }
 }
 function sectionName(k){const names={vocab:{ru:'Словарь',en:'Vocabulary',ja:'語彙'},kanji:{ru:'Кандзи',en:'Kanji',ja:'漢字'},grammar:{ru:'Грамматика',en:'Grammar',ja:'文法'},reading:{ru:'Чтение',en:'Reading',ja:'読解'},listening:{ru:'Аудирование',en:'Listening',ja:'聴解'}};return names[k]?.[currentLang()]||k}
-function answer(i){if(!quiz||quiz.finished||quiz.answered)return;quiz.answered=true;let q=quiz.qs[quiz.index],buttons=[...document.querySelectorAll(".option")];buttons.forEach((b,j)=>{
+function answer(i){if(!quiz||quiz.finished||quiz.answered)return;if(quiz.exam&&quiz.examDeadline&&Date.now()>=quiz.examDeadline){if(quiz.examPhases)advanceExamPhase(true);else finishQuiz(true);return;}quiz.answered=true;let q=quiz.qs[quiz.index],buttons=[...document.querySelectorAll(".option")];buttons.forEach((b,j)=>{
  if(quiz.exam){
   if(j===i){b.classList.add("selected");b.setAttribute("aria-pressed","true");}
  }else{
@@ -553,7 +553,17 @@ const miss={
 // Repeating a mistake incorrectly again increases its real attempt count.
 state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
 $("#nextQ").hidden=false}
-function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
+function advanceExamPhase(expired=false){
+ const phase=quiz?.examPhases?.[quiz.examPhaseIndex];if(!phase||quiz.finished)return;
+ if(expired)quiz.phaseTimedOut=true;
+ window.n5QuestListening?.stop();
+ const next=quiz.examPhases[quiz.examPhaseIndex+1];
+ if(!next){finishQuiz(Boolean(quiz.phaseTimedOut));return;}
+ quiz.examPhaseIndex++;quiz.index=next.start;quiz.answered=false;
+ examSeconds=next.seconds;quiz.examDeadline=Date.now()+next.seconds*1000;
+ renderQuestion();
+}
+function nextQuestion(){if(!quiz||quiz.finished||!quiz.answered)return;window.n5QuestListening?.stop();const phase=quiz.examPhases?.[quiz.examPhaseIndex];if(phase&&quiz.index+1>=phase.end){advanceExamPhase();return;}if(quiz.index<quiz.qs.length-1){quiz.index++;quiz.answered=false;renderQuestion()}else finishQuiz()}
 function finishQuiz(timedOut=false){
  if(!quiz||quiz.finished)return;
  quiz.finished=true;
@@ -580,7 +590,7 @@ function finishQuiz(timedOut=false){
    title:quiz.title,score:quiz.score,total:quiz.qs.length,pct,sections,coverage:quiz.examNovelty||null,
    wrong:(quiz.wrong||[]).slice(0,80),
    duration:Math.round((Date.now()-(quiz.examStarted||Date.now()))/1000),
-   timedOut:Boolean(timedOut)
+   timedOut:Boolean(timedOut||quiz.phaseTimedOut)
   };
   state.examHistory.unshift(record);
   state.examHistory=state.examHistory.slice(0,10);
@@ -663,6 +673,10 @@ function startMockExam(type='jlpt',variant){
  quiz.exam=true;
  quiz.examType=type;
  quiz.examVariant=selected;
+ quiz.examPhases=built.phases;
+ quiz.examPhaseIndex=0;
+ quiz.examDeadline=Date.now()+built.phases[0].seconds*1000;
+ examSeconds=built.phases[0].seconds;
  quiz.examNovelty=built.coverage||null;
  quiz.examStarted=Date.now();
  quiz.sectionStats={};
@@ -686,6 +700,7 @@ function startDiagnosticN5(){
  startCustomQuiz(built.questions,label+" · "+built.total,null,"exam");
  quiz.exam=true;
  quiz.examType="diagnostic";
+ quiz.examDeadline=Date.now()+built.seconds*1000;
  quiz.examVariant=1;
  quiz.examNovelty=prep.coverage(built.questions,state.seenQuestions||{});
  quiz.examStarted=Date.now();
@@ -693,7 +708,7 @@ function startDiagnosticN5(){
  renderQuestion();startExamClock();
 }
 
-function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam){clearInterval(examTimer);return}examSeconds--;const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){clearInterval(examTimer);finishQuiz(true)}},1000)}
+function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam||quiz.finished){clearInterval(examTimer);return}examSeconds=quiz.examDeadline?window.n5QuestMock.remaining(quiz.examDeadline,Date.now()):Math.max(0,examSeconds-1);const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){if(quiz.examPhases)advanceExamPhase(true);else{clearInterval(examTimer);finishQuiz(true)}}},250)}
 function formatClock(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 let currentVoiceRate=.95;function setVoiceRate(v){currentVoiceRate=Number(v)||.95}function toggleListeningScript(){if(quiz?.exam&&!quiz.finished)return;const el=$("#listeningScript");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector(".script-toggle");if(b){b.textContent=el.hidden?stage4Text("listeningScript"):stage4Text("hideScript");b.setAttribute("aria-expanded",String(!el.hidden));}}
 function playQuestionAudio(){

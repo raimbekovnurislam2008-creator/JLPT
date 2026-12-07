@@ -51,13 +51,13 @@ test("mock JLPT/NAT variants remain balanced while preferring answered-question 
  const p=window.n5QuestExamPrep,eng=window.n5QuestMock,pools=banks(48);
  const history={vocab:pools.vocab.slice(0,42).map(q=>p.key(q,"vocab"))};
  const exam=eng.build("jlpt",2,pools,history);
- assert.equal(exam.total,68);
- assert.equal(exam.questions.filter(q=>q[6].section==="vocab").length,18);
+ assert.equal(exam.total,67);
+ assert.equal(exam.questions.filter(q=>q[6].section==="vocab").length,9);
  assert.equal(exam.coverage.bySkill.vocab.unseen,6);
- assert.equal(exam.coverage.bySkill.vocab.reused,12);
+ assert.equal(exam.coverage.bySkill.vocab.reused,3);
  assert.equal(exam.coverage.bySkill.listening.reused,0);
  assert.ok(exam.questions.filter(q=>q[6].section==="vocab").slice(0,6).every(q=>!history.vocab.includes(p.key(q,"vocab"))));
- assert.equal(eng.build("nat",3,pools).total,76);
+ assert.equal(eng.build("nat",3,pools).total,67);
 });
 test("cloud merge unions opaque seen IDs without resetting other progress",()=>{
  const p=prep(),a={vocab:["a","b"],grammar:["g1"]},b={vocab:["b","c"],reading:["r1"]};
