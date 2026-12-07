@@ -46,3 +46,11 @@ html[data-theme="dark"] #page-review{--rv-surface:#302638;--rv-ink:#faeaf2;--rv-
 html[data-theme="dark"] #page-review :is(.review-metric,.review-audio) img{filter:brightness(0) invert(1)}
 @media(max-width:600px){#page-review .review-dashboard{gap:8px}#page-review .review-metric{padding:10px}#page-review .review-metric b{font-size:23px}#page-review .review-metric span{font-size:12px;overflow-wrap:anywhere}#page-review .flash-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#page-review *{transition:none!important;animation:none!important}}
+
+#page-review .review-srs-controls{padding:16px;margin:12px 0;display:grid;gap:8px}
+#page-review .review-srs-controls label{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#page-review #reviewMode{min-height:44px;max-width:100%;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:8px 12px}
+html[data-theme="dark"] #page-review #reviewMode option{background:#302635;color:#F9ECF4}
+#page-review .review-srs-controls p{margin:0;font-size:12px}
+#page-review .review-srs-summary{margin-top:12px}
+#page-review .flash-actions button small{font-size:12px;font-variant-numeric:tabular-nums}

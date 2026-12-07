@@ -771,34 +771,58 @@ function speak(text){
 // Stage 2: persistent spaced-repetition vocabulary trainer
 function reviewLang(){return $("#language").value||"ru"}
 function reviewWords(){const all=[...lessons.flatMap(l=>l.words),...extraVocab];const seen=new Set();return all.filter(w=>{if(seen.has(w[0]))return false;seen.add(w[0]);return true}).map(w=>({id:w[0],jp:w[0],reading:w[1],ru:w[2]}))}
-function reviewMeaning(word){return localizedMeaning(word.jp,word.ru)}
-function dueReviewWords(){const words=reviewWords(),now=Date.now(),known=[],fresh=[];words.forEach(w=>{const c=state.reviewCards[w.id];if(!c)fresh.push(w);else if((c.dueAt||0)<=now)known.push(w)});return [...known,...fresh.slice(0,10)]}
+function reviewMeaning(word){return word.kind==="kanji"&&reviewLang()==="ja"?word.ru:localizedMeaning(word.jp,word.ru)}
+let reviewMode="all";
+function reviewDeck(){
+ const words=reviewWords().map(w=>({...w,kind:"vocab"}));
+ const seen=new Set(),kanji=[];
+ for(const k of typeof extraKanji==="undefined"?[]:extraKanji){if(seen.has(k[0]))continue;seen.add(k[0]);kanji.push({id:window.n5QuestSRS.cardId("kanji",k[0]),jp:k[0],reading:k[1],ru:k[2],kind:"kanji"});}
+ return [...words,...kanji];
+}
+function reviewQueue(mode=reviewMode){return window.n5QuestSRS.queue(reviewDeck(),state.reviewCards,mode);}
+function dueReviewWords(){return reviewQueue().cards;}
+function setReviewMode(mode){if(!["all","vocab","kanji"].includes(mode))return;reviewMode=mode;renderReviewHome();}
 const reviewCopy={
  ru:{sessionReady:"Карточек в тренировке",due:"Пора повторить",fresh:"Новые сегодня",scheduled:"Запланировано",vocabProgress:"Охват словаря",vocabHelp:"Слова, которые ты уже повторял хотя бы один раз.",listen:"Озвучить слово",leave:"Выйти",recall:"Вспомни значение слова",rate:"Насколько хорошо ты помнишь слово?",earned:"Заработано XP",later:"Интервал зависит от предыдущих повторений",progress:"Прогресс тренировки"},
  en:{sessionReady:"Cards in this session",due:"Due for review",fresh:"New today",scheduled:"Scheduled",vocabProgress:"Vocabulary coverage",vocabHelp:"Words you have reviewed at least once.",listen:"Listen to word",leave:"Exit",recall:"Recall the word’s meaning",rate:"How well did you remember?",earned:"XP earned",later:"Interval depends on previous reviews",progress:"Session progress"},
  ja:{sessionReady:"今回のカード",due:"復習が必要",fresh:"今日の新しい単語",scheduled:"復習予定",vocabProgress:"単語の学習範囲",vocabHelp:"一度以上復習した単語の数です。",listen:"単語を聞く",leave:"終了",recall:"単語の意味を思い出しましょう",rate:"どのくらい覚えていましたか？",earned:"獲得XP",later:"間隔はこれまでの復習によって変わります",progress:"復習の進捗"}
 };
+const srsCopy={"ru":{"all":"Все карточки","vocab":"Слова","kanji":"Кандзи · 漢字","filter":"Тип карточек","mastered":"Закреплено","forgotten":"Забытые","daily":"Новых за день","coverage":"Охват карточек","help":"Карточки, которые ты уже повторял.","recall":"Вспомни чтение и значение","word":"Слова · 単語","again":"Снова","later":"Следующее повторение","limit":"До 30 карточек за подход; 10 новых за местный календарный день."},"en":{"all":"All cards","vocab":"Words","kanji":"Kanji · 漢字","filter":"Card type","mastered":"Consolidated","forgotten":"Forgotten","daily":"New today","coverage":"Card coverage","help":"Cards you have reviewed.","recall":"Recall the reading and meaning","word":"Vocabulary · 単語","again":"Again","later":"Next review","limit":"Up to 30 cards per session; 10 new per local calendar day."},"ja":{"all":"すべて","vocab":"単語","kanji":"漢字","filter":"カードの種類","mastered":"定着","forgotten":"忘れたカード","daily":"今日の新規","coverage":"学習範囲","help":"復習したカードの数です。","recall":"読み方と意味を思い出しましょう","word":"単語","again":"もう一度","later":"次の復習","limit":"1回30枚まで、1日新規10枚まで（現地の日付）。"}};
 function reviewOverviewStats(){
- const words=reviewWords(),now=Date.now();let due=0,fresh=0,scheduled=0,seen=0;
- for(const w of words){const c=state.reviewCards[w.id];if(!c){fresh++;continue}seen++;if((c.dueAt||0)<=now)due++;else scheduled++}
- return {due,fresh:Math.min(10,fresh),scheduled,seen,total:words.length};
+ const {due,fresh,scheduled,seen,total}=reviewQueue();
+ return {due,fresh,scheduled,seen,total};
 }
 function renderReviewHome(){
- const due=dueReviewWords(),stats=reviewOverviewStats(),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru;
- for(const [id,value] of Object.entries({reviewDueBadge:due.length,homeReviewDue:due.length,reviewDue:due.length,reviewDueKnown:stats.due,reviewNew:stats.fresh,reviewScheduled:stats.scheduled,reviewVocabCount:stats.seen+" / "+stats.total})){const el=$("#"+id);if(el)el.textContent=value}
+ const queue=reviewQueue(),due=queue.cards,stats=reviewOverviewStats(),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru;
+ const allQueue=reviewQueue("all");
+ const mode=$("#reviewMode");if(mode){mode.value=reviewMode;mode.setAttribute("aria-label",sc.filter);for(const option of mode.options)option.textContent=sc[option.value];}
+ for(const [id,value] of Object.entries({reviewMastered:queue.mastered,reviewForgotten:queue.forgotten,reviewIntroduced:queue.introduced+" / 10",reviewSrsLimit:sc.limit})){const el=$("#"+id);if(el)el.textContent=value;}
+ document.querySelectorAll("[data-srs-copy]").forEach(el=>el.textContent=sc[el.dataset.srsCopy]||"");
+ for(const [id,value] of Object.entries({reviewDueBadge:allQueue.cards.length,homeReviewDue:allQueue.cards.length,reviewDue:due.length,reviewDueKnown:stats.due,reviewNew:stats.fresh,reviewScheduled:stats.scheduled,reviewVocabCount:stats.seen+" / "+stats.total})){const el=$("#"+id);if(el)el.textContent=value}
  const meter=$("#reviewVocabProgress");if(meter){meter.max=Math.max(1,stats.total);meter.value=stats.seen;meter.setAttribute("aria-label",copy.vocabProgress)}
- document.querySelectorAll("[data-review-copy]").forEach(el=>{el.textContent=copy[el.dataset.reviewCopy]||""});
+ document.querySelectorAll("[data-review-copy]").forEach(el=>{el.textContent=el.dataset.reviewCopy==="vocabProgress"?sc.coverage:el.dataset.reviewCopy==="vocabHelp"?sc.help:copy[el.dataset.reviewCopy]||""});
  const intro=$("#reviewIntro");if(intro){$("#reviewLearn").hidden=due.length>0||intro.hidden;intro.querySelector("h3").textContent=due.length?t.reviewReady:t.reviewEmpty;intro.querySelector("p").textContent=t.reviewExplain;$("#startReviewBtn").textContent=due.length?t.startReview:t.reviewEmpty;$("#startReviewBtn").disabled=!due.length}
 }
 let reviewSession=null;
 function startReview(){const due=dueReviewWords();if(!due.length){renderReviewHome();return}reviewSession={cards:due,index:0,completed:0,revealed:false,earnedXP:0};$("#reviewOverview").hidden=true;$("#reviewIntro").hidden=true;$("#reviewLearn").hidden=true;$("#reviewSession").hidden=false;renderReviewCard()}
 function speakReviewWord(){const w=reviewSession?.cards[reviewSession.index];if(w)speak(w.jp)}
 function renderReviewCard(){
- const s=reviewSession;if(!s)return;const w=s.cards[s.index],l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,el=$("#reviewSession");
- el.innerHTML=`<div class="review-session-head"><button type="button" class="secondary review-exit" onclick="closeReview()">← ${copy.leave}</button><div class="flash-progress"><span>${t.reviewOf} ${s.index+1} / ${s.cards.length}</span><span>+${s.earnedXP} XP</span></div><progress class="review-session-progress" max="${s.cards.length}" value="${s.completed}" aria-label="${copy.progress}"></progress></div><div class="flashcard"><span class="eyebrow">N5 VOCABULARY · 単語</span><div class="flash-jp">${w.jp}</div><div class="flash-reading">${w.reading}</div><button type="button" class="secondary review-audio" onclick="speakReviewWord()"><img src="assets/icons/volume.svg" alt="" width="22" height="22"> ${copy.listen}</button>${s.revealed?`<div class="flash-meaning" aria-live="polite">${reviewMeaning(w)}</div><small class="muted">${t.reviewMeaning}</small>`:`<p class="review-recall">${copy.recall}</p><button class="primary" onclick="revealReviewAnswer()">${t.showAnswer}</button>`}</div>${s.revealed?`<p class="review-rate-heading">${copy.rate}</p><div class="flash-actions"><button class="again" onclick="rateReview('again')">${t.again}<br><small>${t.reviewAgain}</small></button><button class="hard" onclick="rateReview('hard')">${t.hard}</button><button class="good" onclick="rateReview('good')">${t.good}</button><button class="easy" onclick="rateReview('easy')">${t.easy}</button></div><p class="review-help">${copy.later}</p>`:""}`;
+ const s=reviewSession;if(!s)return;const w=s.cards[s.index],l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru,el=$("#reviewSession");
+ const preview=rating=>window.n5QuestSRS.label(window.n5QuestSRS.schedule(state.reviewCards[w.id],rating).interval,l);
+ el.innerHTML=`<div class="review-session-head"><button type="button" class="secondary review-exit" onclick="closeReview()">← ${copy.leave}</button><div class="flash-progress"><span>${t.reviewOf} ${s.index+1} / ${s.cards.length}</span><span>+${s.earnedXP} XP</span></div><progress class="review-session-progress" max="${s.cards.length}" value="${s.completed}" aria-label="${copy.progress}"></progress></div><div class="flashcard"><span class="eyebrow">N5 · ${w.kind==="kanji"?sc.kanji:sc.word}</span><div class="flash-jp">${w.jp}</div>${s.revealed?`<div class="flash-reading">${w.reading}</div><button type="button" class="secondary review-audio" onclick="speakReviewWord()"><img src="assets/icons/volume.svg" alt="" width="22" height="22"> ${copy.listen}</button>`:""}${s.revealed?`<div class="flash-meaning" aria-live="polite">${reviewMeaning(w)}</div><small class="muted">${t.reviewMeaning}</small>`:`<p class="review-recall">${sc.recall}</p><button class="primary" onclick="revealReviewAnswer()">${t.showAnswer}</button>`}</div>${s.revealed?`<p class="review-rate-heading">${copy.rate}</p><div class="flash-actions"><button class="again" onclick="rateReview('again')">${t.again}<br><small>${preview("again")}</small></button><button class="hard" onclick="rateReview('hard')">${t.hard}<br><small>${preview("hard")}</small></button><button class="good" onclick="rateReview('good')">${t.good}<br><small>${preview("good")}</small></button><button class="easy" onclick="rateReview('easy')">${t.easy}<br><small>${preview("easy")}</small></button></div><p class="review-help">${copy.later}</p>`:""}`;
 }
 function revealReviewAnswer(){if(!reviewSession)return;reviewSession.revealed=true;renderReviewCard()}
-function rateReview(rating){if(!reviewSession||!reviewSession.revealed||!["again","hard","good","easy"].includes(rating))return;const w=reviewSession.cards[reviewSession.index],old=state.reviewCards[w.id]||{interval:0,repetitions:0};let interval=old.interval||0,days=0;if(rating==="again"){days=1/144;interval=0}else if(rating==="hard"){days=Math.max(1,interval?interval*1.2:1);interval=days}else if(rating==="good"){days=interval?Math.max(3,interval*2):3;interval=days}else{days=interval?Math.max(7,interval*2.5):7;interval=days}state.reviewCards[w.id]={interval,repetitions:(old.repetitions||0)+1,dueAt:Date.now()+days*86400000,lastReviewed:Date.now()};reviewSession.completed++;reviewSession.earnedXP+=rating==="again"?1:2;addXP(rating==="again"?1:2,"Повторение: "+w.jp);reviewSession.index++;reviewSession.revealed=false;if(reviewSession.index>=reviewSession.cards.length)finishReview();else renderReviewCard();renderReviewHome()}
+function rateReview(rating){
+ if(!reviewSession||!reviewSession.revealed||!["again","hard","good","easy"].includes(rating))return;
+ const s=reviewSession,w=s.cards[s.index],old=state.reviewCards[w.id];
+ s.revealed=false;
+ state.reviewCards[w.id]=window.n5QuestSRS.schedule(old,rating);
+ s.completed++;s.earnedXP+=rating==="again"?1:2;
+ addXP(rating==="again"?1:2,"Повторение: "+w.jp);
+ s.index++;
+ if(s.index>=s.cards.length)finishReview();else renderReviewCard();
+ renderReviewHome();
+}
 function finishReview(){const s=reviewSession,l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru;$("#reviewSession").innerHTML=`<div class="card review-intro review-result"><img src="assets/badges/xp.svg" alt="" width="64" height="72"><h2>${t.reviewDone}</h2><div class="review-result-stats"><span>${t.reviewCount}<b>${s.completed}</b></span><span>${copy.earned}<b>+${s.earnedXP} XP</b></span></div><button class="primary" onclick="closeReview()">${t.reviewFinish}</button></div>`;reviewSession=null;renderReviewHome()}
 function closeReview(){reviewSession=null;$("#reviewSession").hidden=true;$("#reviewOverview").hidden=false;$("#reviewIntro").hidden=false;renderReviewHome()}
 
