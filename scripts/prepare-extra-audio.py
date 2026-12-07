@@ -447,8 +447,10 @@ def main():
     (OUT/"recording-requests.json").write_text(json.dumps(requests,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Remaining recording requests:",len(requests),flush=True)
     print("Expanded offline audio coverage:",json.dumps(coverage),flush=True)
-    if coverage["newListeningTasks"]<19:
-        raise RuntimeError("Expected at least 19 verified listening exercises")
+    required={r[1] for r in tasks if len(r)>10}
+    missing_curated=required-set(index["sentences"])
+    if missing_curated:
+        raise RuntimeError("Missing curated TUFS recordings: "+repr(sorted(missing_curated)))
     print("Production coverage summary:",json.dumps({k:{a:b for a,b in v.items() if not isinstance(b,list)} for k,v in manifest["productionCoverage"].items()}),flush=True)
     if not word_records:
         raise RuntimeError("No additional Kanji alive clips imported")
