@@ -115,7 +115,18 @@ listeningSets.push(
 {audio:"この近くに郵便局がありますか。はい、あの銀行の隣にあります。",q:"郵便局はどこにありますか。",opts:["学校の前","銀行の隣","駅の中","公園の後ろ"],correct:1,explain:"あの銀行の隣にあります — рядом с тем банком."}
 );
 
-function makeMeaningQuestions(items){return items.map((w,i)=>{let choices=[w[2]];for(let j=1;choices.length<4;j++){let candidate=items[(i+j*7)%items.length][2];if(!choices.includes(candidate))choices.push(candidate)}let opts=choices.slice();const shift=i%4;for(let n=0;n<shift;n++)opts.push(opts.shift());return [w[0],w[2],opts,opts.indexOf(w[2]),`${w[0]}（${w[1]}）— ${w[2]}.`]})}
+function makeMeaningQuestions(items){
+ const meanings=[...new Set(items.map(w=>w[2]).filter(Boolean))];
+ if(meanings.length<4)return [];
+ return items.filter(w=>w[2]).map((w,i)=>{
+  const choices=[w[2]];
+  // Bounded traversal: stride 7 may revisit the same indices for small banks.
+  for(let j=1;j<=items.length&&choices.length<4;j++){const candidate=items[(i+j*7)%items.length][2];if(candidate&&!choices.includes(candidate))choices.push(candidate);}
+  for(const candidate of meanings){if(choices.length===4)break;if(!choices.includes(candidate))choices.push(candidate);}
+  const shift=i%4,opts=choices.slice(shift).concat(choices.slice(0,shift));
+  return [w[0],w[2],opts,opts.indexOf(w[2]),`${w[0]}（${w[1]}）— ${w[2]}.`];
+ });
+}
 questions.vocab=questions.vocab.concat(makeMeaningQuestions(extraVocab));
 if(window.n5QuestCoreAudit)questions.vocab.push(...window.n5QuestCoreAudit.vocab);
 questions.kanji=questions.kanji.concat(makeMeaningQuestions(extraKanji));
@@ -219,13 +230,25 @@ readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 ][i]||r.translationEn||'Read the Japanese passage and answer the question.');
 
 let state=load();
-function load(){try{return JSON.parse(localStorage.getItem("n5quest")||"{}")}catch{return {}}}
-function save(){localStorage.setItem("n5quest",JSON.stringify(state));renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render();window.n5QuestPrepDashboard?.render()}
+function load(){try{const value=JSON.parse(localStorage.getItem("n5quest")||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{}}catch{return {}}}
+function save(){
+ let stored=true;
+ try{localStorage.setItem("n5quest",JSON.stringify(state));}catch(error){stored=false;console.warn("N5 Quest: local progress save failed",error?.name);}
+ renderStats();if(typeof renderWeakTopics==='function')renderWeakTopics();
+ window.n5QuestMistakeReview?.render();window.n5QuestTopics?.render();window.n5QuestPrepDashboard?.render();
+ const warning=document.querySelector("#localSaveWarning");
+ if(warning){
+  warning.hidden=stored;
+  const lang=currentLang();
+  warning.textContent=stored?"":lang==="en"?"Progress could not be saved on this device. Free up storage and try again.":lang==="ja"?"端末に進捗を保存できません。空き容量を確認してください。":"Не удалось сохранить прогресс на устройстве. Освободи память и повтори попытку.";
+ }
+ return stored;
+}
 function defaults(){state={xp:0,done:[],attempts:0,correct:0,streak:0,lastDate:"",activity:[],dailyXP:0,dailyDate:"",reviewCards:{},examHistory:[],mistakes:[],skillStats:{},kanjiWriteStats:{},seenQuestions:{},visitDays:[],visitTrackingStart:""}}
-if(!state.done)defaults();
+if(!Array.isArray(state.done))defaults();
 state.reviewCards=state.reviewCards||{}; state.examHistory=state.examHistory||[]; state.mistakes=state.mistakes||[]; state.skillStats=state.skillStats||{}; state.kanjiWriteStats=state.kanjiWriteStats||{}; state.seenQuestions=state.seenQuestions||{}; state.visitDays=Array.isArray(state.visitDays)?state.visitDays:[]; state.visitTrackingStart=state.visitTrackingStart||"";
 function today(){return new Date().toISOString().slice(0,10)}
-function addXP(n,action){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyXP=0}state.xp+=n;state.dailyXP+=n;if(state.lastDate!==today()){let y=new Date();y.setDate(y.getDate()-1);state.streak=state.lastDate===y.toISOString().slice(0,10)?(state.streak||0)+1:1;state.lastDate=today()}state.activity.unshift({date:today(),action,xp:n});state.activity=state.activity.slice(0,8);save();if(!quiz?.exam||!$("#page-quiz.active"))notifyPlayer("+"+n+" XP")}
+function addXP(n,action,persist=true){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyXP=0}state.xp+=n;state.dailyXP+=n;if(state.lastDate!==today()){let y=new Date();y.setDate(y.getDate()-1);state.streak=state.lastDate===y.toISOString().slice(0,10)?(state.streak||0)+1:1;state.lastDate=today()}state.activity.unshift({date:today(),action,xp:n});state.activity=state.activity.slice(0,8);if(persist)save();if(!quiz?.exam||!$("#page-quiz.active"))notifyPlayer("+"+n+" XP")}
 const translations={ru:{home:"Главная",learn:"Обучение",practice:"Практика",progress:"Прогресс",welcome:"ТВОЁ ПУТЕШЕСТВИЕ В ЯПОНИЮ",heroTitle:"Каждый день —<br>шаг к свободному японскому.",heroText:"Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.",continue:"Продолжить обучение →",daily:"Твой учебный маршрут",journeyText:"Начни с основ и постепенно открой новые темы.",openPath:"Открыть программу →",dailyGoal:"ДНЕВНАЯ ЦЕЛЬ",goalText:"Немного практики каждый день — большой результат.",quick:"Быстрая практика",vocab:"Слова",kanji:"Кандзи",grammar:"Грамматика",mock:"Мини-тест",curriculum:"Учебная программа",curriculumText:"Уроки открываются по мере прохождения. Начни с первого!",practiceTitle:"Тренировочный зал",practiceText:"Выбери направление и проверь, что уже запомнил.",progressTitle:"Твой прогресс",activity:"Последняя активность",reset:"Сбросить прогресс",back:"Назад",streak:"дней"},en:{home:"Home",learn:"Learning",practice:"Practice",progress:"Progress",welcome:"YOUR JOURNEY TO JAPAN",heroTitle:"Every day —<br>one step closer to Japanese.",heroText:"Learn at your own pace: vocabulary, kanji, grammar and exam-style practice.",continue:"Continue learning →",daily:"Your learning path",journeyText:"Start with the basics and unlock new topics step by step.",openPath:"Open curriculum →",dailyGoal:"DAILY GOAL",goalText:"A little practice every day makes a big difference.",quick:"Quick practice",vocab:"Vocabulary",kanji:"Kanji",grammar:"Grammar",mock:"Mock test",curriculum:"Curriculum",curriculumText:"Lessons unlock as you progress. Start with the first one!",practiceTitle:"Practice hall",practiceText:"Choose a skill and see what you remember.",progressTitle:"Your progress",activity:"Recent activity",reset:"Reset progress",back:"Back",streak:"days"},ja:{home:"ホーム",learn:"学習",practice:"練習",progress:"進捗",welcome:"日本語の旅へようこそ",heroTitle:"毎日一歩ずつ、<br>日本語を学ぼう。",heroText:"単語、漢字、文法、試験形式の問題を自分のペースで学習しましょう。",continue:"学習を続ける →",daily:"学習ルート",journeyText:"基礎から始めて、新しいテーマを開きましょう。",openPath:"カリキュラムを見る →",dailyGoal:"毎日の目標",goalText:"毎日の少しの練習が大きな成果になります。",quick:"クイック練習",vocab:"単語",kanji:"漢字",grammar:"文法",mock:"模擬テスト",curriculum:"カリキュラム",curriculumText:"レッスンを順番に進めましょう。",practiceTitle:"練習",practiceText:"分野を選んで、覚えたことを確認しましょう。",progressTitle:"学習の進捗",activity:"最近の活動",reset:"進捗をリセット",back:"戻る",streak:"日"}};
 
 const reviewTranslations={
@@ -264,7 +287,7 @@ function go(page){
  if(!target)return;
  const previous = document.querySelector(".page.active").id.slice(5);
  if(page==="quiz"&&previous!=="quiz")quizReturnPage=previous;
- if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();}
+ if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();if(quiz&&!quiz.finished)quiz.finished=true;}
  document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
  const parent={lesson:"learn",writing:"practice",quiz:quizReturnPage}[page];
  document.querySelectorAll(".nav-btn").forEach(button=>{
@@ -566,7 +589,7 @@ const miss={
  options:[...q[2]],correctIndex:q[3],date:today()
 };quiz.wrong.push(miss);
 // Repeating a mistake incorrectly again increases its real attempt count.
-state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ")}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
+state.mistakes=[miss,...(state.mistakes||[]).filter(m=>m.section!==miss.section||m.question!==miss.question)].slice(0,100);}if(ok){quiz.score++;if(quiz.mistakeReview)window.n5QuestMistakeReview?.remove(q);addXP(5,"Правильный ответ",false)}state.attempts=(state.attempts||0)+1;if(ok)state.correct=(state.correct||0)+1;save();$("#feedback").innerHTML=quiz.exam?`<div class="feedback neutral">${window.n5QuestMock.labels(currentLang()).selected}</div>`:`<div class="feedback ${ok?"success":"error"}">${ok?'🌸 '+stage4Text('correctFeedback'):'💡 '+stage4Text('wrongFeedback')} ${q[7]?.[currentLang()] || (currentLang()==='ru'?q[4]:stage4Text('correctAnswer')+': '+q[1]+'. '+stage4Text('correctConcept'))}${q[5]?.passage&&currentLang()!=="ja"?`<details><summary>${questText("translation")}</summary>${currentLang()==="en"?q[5].translationEn||readingTranslationsEn[q[5].passage]||q[5].translation:q[5].translation}</details>`:""}</div>`;if(!quiz.exam&&q[5]?.audio){const button=document.querySelector(".script-toggle");if(button){const transcript=document.querySelector("#listeningScript");if(transcript)transcript.innerHTML=window.n5QuestListening?.transcriptHtml(q[5].audio)||q[5].audio;button.hidden=false;}}
 $("#nextQ").hidden=false}
 function advanceExamPhase(expired=false){
  const phase=quiz?.examPhases?.[quiz.examPhaseIndex];if(!phase||quiz.finished)return;
@@ -668,7 +691,28 @@ function makeSkillQuestions(type){
  }
  return sample(questions[type]||questions.mixed,type==="kanji"?15:20,type);
 }
-function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q];if(["reading","writtenForm","context","paraphrase"].includes(q[6]?.kind))return copy;const mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(window.n5QuestCurriculumGaps?.gloss?.[k[0]]?.[0]||hint?.[1]||opt):currentLang()==='ja'?k[0]:opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
+function localizeQuizBank(bank,type){
+ const lang=currentLang();
+ if(lang==="ru"||(type!=="vocab"&&type!=="kanji"))return bank.map(q=>[...q]);
+ // Build the lookup once per bank rather than reconstructing the deck per option.
+ const index=new Map();
+ for(const w of reviewWords())if(!index.has(w.ru))index.set(w.ru,localizedMeaning(w.jp,w.ru));
+ if(type==="kanji")for(const k of allKanjiForWriting){
+  const hint=stage4KanjiHints[k[0]];
+  const translated=lang==="en"?(window.n5QuestCurriculumGaps?.gloss?.[k[0]]?.[0]||hint?.[1]||k[2]):k[0];
+  index.set(k[2],translated);
+ }
+ return bank.map(q=>{
+  const copy=[...q];
+  if(["reading","writtenForm","context","paraphrase"].includes(q[6]?.kind))return copy;
+  const opts=q[2].map(opt=>index.get(opt)||opt);
+  // Two different original meanings can map to the same localized answer.
+  // Keep the original options in that case rather than create ambiguous keys.
+  if(new Set(opts).size!==opts.length)return copy;
+  copy[2]=opts;copy[1]=opts[q[3]];copy[4]=`${q[0]} — ${copy[1]}.`;
+  return copy;
+ });
+}
 function startQuiz(type){
  const titles={vocab:{ru:'Слова N5',en:'N5 Vocabulary',ja:'N5 単語'},kanji:{ru:'Кандзи N5',en:'N5 Kanji',ja:'N5 漢字'},grammar:{ru:'Грамматика N5',en:'N5 Grammar',ja:'N5 文法'},mixed:{ru:'Мини-тест JLPT / NAT-TEST',en:'JLPT / NAT-TEST mini test',ja:'JLPT / NAT-TEST ミニテスト'},reading:{ru:'Чтение N5',en:'N5 Reading',ja:'N5 読解'},listening:{ru:'Аудирование N5',en:'N5 Listening',ja:'N5 聴解'}};
  startCustomQuiz(localizeQuizBank(makeSkillQuestions(type),type),titles[type]?.[currentLang()]||titles[type]?.ru||'N5 Practice',null,type);
@@ -791,12 +835,12 @@ const reviewCopy={
  ja:{sessionReady:"今回のカード",due:"復習が必要",fresh:"今日の新しい単語",scheduled:"復習予定",vocabProgress:"単語の学習範囲",vocabHelp:"一度以上復習した単語の数です。",listen:"単語を聞く",leave:"終了",recall:"単語の意味を思い出しましょう",rate:"どのくらい覚えていましたか？",earned:"獲得XP",later:"間隔はこれまでの復習によって変わります",progress:"復習の進捗"}
 };
 const srsCopy={"ru":{"all":"Все карточки","vocab":"Слова","kanji":"Кандзи · 漢字","filter":"Тип карточек","mastered":"Закреплено","forgotten":"Забытые","daily":"Новых за день","coverage":"Охват карточек","help":"Карточки, которые ты уже повторял.","recall":"Вспомни чтение и значение","word":"Слова · 単語","again":"Снова","later":"Следующее повторение","limit":"До 30 карточек за подход; 10 новых за местный календарный день."},"en":{"all":"All cards","vocab":"Words","kanji":"Kanji · 漢字","filter":"Card type","mastered":"Consolidated","forgotten":"Forgotten","daily":"New today","coverage":"Card coverage","help":"Cards you have reviewed.","recall":"Recall the reading and meaning","word":"Vocabulary · 単語","again":"Again","later":"Next review","limit":"Up to 30 cards per session; 10 new per local calendar day."},"ja":{"all":"すべて","vocab":"単語","kanji":"漢字","filter":"カードの種類","mastered":"定着","forgotten":"忘れたカード","daily":"今日の新規","coverage":"学習範囲","help":"復習したカードの数です。","recall":"読み方と意味を思い出しましょう","word":"単語","again":"もう一度","later":"次の復習","limit":"1回30枚まで、1日新規10枚まで（現地の日付）。"}};
-function reviewOverviewStats(){
- const {due,fresh,scheduled,seen,total}=reviewQueue();
+function reviewOverviewStats(mode="all"){
+ const {due,fresh,scheduled,seen,total}=reviewQueue(mode);
  return {due,fresh,scheduled,seen,total};
 }
 function renderReviewHome(){
- const queue=reviewQueue(),due=queue.cards,stats=reviewOverviewStats(),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru;
+ const queue=reviewQueue(),due=queue.cards,stats=reviewOverviewStats(reviewMode),l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru;
  const allQueue=reviewQueue("all");
  const mode=$("#reviewMode");if(mode){mode.value=reviewMode;mode.setAttribute("aria-label",sc.filter);for(const option of mode.options)option.textContent=sc[option.value];}
  for(const [id,value] of Object.entries({reviewMastered:queue.mastered,reviewForgotten:queue.forgotten,reviewIntroduced:queue.introduced+" / 10",reviewSrsLimit:sc.limit})){const el=$("#"+id);if(el)el.textContent=value;}
