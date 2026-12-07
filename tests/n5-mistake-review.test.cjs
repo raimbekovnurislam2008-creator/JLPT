@@ -6,7 +6,7 @@ const mistakeSource=read("js/n5-mistake-review.js");
 const voiceSource=read("js/n5-listening-dialogue.js");
 const app=read("js/app.js"),html=read("index.html"),sw=read("sw.js");
 function createMistakeEnv(initial=[],skill="all"){
- const state={mistakes:initial},select={value:skill},lang={value:"ru",addEventListener(){}},started=[];
+ const state={mistakes:initial},select={value:skill,addEventListener(){}},lang={value:"ru",addEventListener(){}},started=[];
  const ctx={window:{},state,quiz:null,document:{querySelector(id){
   if(id==="#n5MistakeSkill")return select;
   if(id==="#language")return lang;
