@@ -2,7 +2,7 @@
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const root=path.join(__dirname,"../www"),read=p=>fs.readFileSync(path.join(root,p),"utf8"),app=read("js/app.js");
 function actualBanks(){
- const language={value:"ru"},ctx={window:{},document:{querySelector:()=>language}};
+ const language={value:"ru",addEventListener(){}},ctx={window:{},document:{querySelector:()=>language}};
  vm.createContext(ctx);
  for(const file of ["n5-exam-patterns","n5-mastery-bank","n5-mock-exam","n5-exam-prep","n5-mock-extra","n5-vocab-expansion","n5-lesson-guides","n5-kanji-dictionary","n5-listening-scenes","n5-srs"])vm.runInContext(read("js/"+file+".js"),ctx,{filename:file});
  const slice=(a,b)=>{const start=app.indexOf(a),end=app.indexOf(b,start);assert.ok(start>=0&&end>start,a);return app.slice(start,end);};
