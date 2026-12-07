@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   debug-apk:
@@ -38,6 +39,22 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Restore verified Commons audio cache
+        id: commons-cache
+        uses: actions/cache@v4
+        with:
+          path: .n5-commons-cache
+          key: n5-commons-originals-47893886176
+      - name: Recover trusted previously verified recording artifact
+        if: steps.commons-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: N5-Quest-Android-Debug
+          run-id: 47893886176
+          github-token: ${{ github.token }}
+          path: .n5-commons-seed
 
       - name: Validate JavaScript and web assets
         run: |
