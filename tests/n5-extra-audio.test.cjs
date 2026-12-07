@@ -21,11 +21,11 @@ test("generated extra audio pack has complete local files and verifiable provena
  if(!fs.existsSync(file)){assert.notEqual(process.env.N5_REQUIRE_EXTRA_AUDIO,"1","Build must include the additional audio pack");return;}
  const manifest=JSON.parse(fs.readFileSync(file,"utf8")),window={};vm.runInNewContext(read("www/js/n5-recorded-index.js"),{window});
  const records=new Map(manifest.records.map(r=>[r.file,r]));
- for(const group of Object.values(window.n5QuestRecordedIndex))for(const name of Object.values(group))assert.ok(records.has(name),name);
+ for(const [key,group] of Object.entries(window.n5QuestRecordedIndex))if(key!=="readingSampleLabels")for(const name of Object.values(group))assert.ok(records.has(name),name);
  for(const r of records.values()){
-  assert.match(r.file,/^[a-f0-9]{64}\.mp3$/);const b=fs.readFileSync(path.join(dir,r.file));
+  assert.match(r.file,/^[a-f0-9]{64}\.(?:mp3|wav)$/);const b=fs.readFileSync(path.join(dir,r.file));
   assert.equal(b.length,r.size);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256);
-  assert.equal(r.license,r.source==="Tofugu and WaniKani"?"https://creativecommons.org/licenses/by-sa/4.0/":"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);if(r.source==="Tofugu and WaniKani")assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),r.gitBlobSHA1);
+  if(r.source==="Lingua Libre"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(crypto.createHash("sha1").update(b).digest("hex"),r.sourceSHA1);assert.equal(r.speaker,"Higa4");}else assert.equal(r.license,r.source==="Tofugu and WaniKani"?"https://creativecommons.org/licenses/by-sa/4.0/":"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);if(r.source==="Tofugu and WaniKani")assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),r.gitBlobSHA1);
  }
  assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=19);
  assert.equal(manifest.coverage.existingWordRecords,745);
@@ -46,6 +46,10 @@ test("native coverage agrees with actual runtime lookup for every known reading"
   const covered=[...pairs.values()].filter(([w,r])=>window.n5QuestWordAudio.find(w,r)||window.n5QuestRecordedAudio.lookup(w,r));
   assert.equal(covered.length,manifest.productionCoverage[category].coveredReadingPairs,category);
  }
+ const samples=window.n5QuestRecordedIndex.readingSamples||{};
+ assert.equal(Object.keys(samples).length,manifest.productionCoverage.kanji.additionalReadingSamples);
+ assert.equal(manifest.productionCoverage.kanji.coveredWithReadingSamples,manifest.productionCoverage.kanji.coveredReadingPairs+Object.keys(samples).length);
+ for(const key of Object.keys(samples)){const [w,r]=key.split("|");assert.ok(!window.n5QuestRecordedAudio.lookup(w,r));assert.ok(!window.n5QuestWordAudio.find(w,r));assert.ok(window.n5QuestRecordedAudio.sample(w,r));}
  const requests=JSON.parse(fs.readFileSync(path.join(root,"www/assets/recorded/recording-requests.json"),"utf8"));
  assert.equal(new Set(requests.map(r=>r.id)).size,requests.length);
  assert.equal(requests.length,["vocab","kanji"].reduce((n,k)=>n+manifest.productionCoverage[k].missingReadingPairs.length+manifest.productionCoverage[k].entriesWithoutKanaReading.length,0)+manifest.productionCoverage.listening.missingFullScripts.length);
