@@ -28,7 +28,7 @@ test("generated extra audio pack has complete local files and verifiable provena
  if(!fs.existsSync(file)){assert.notEqual(process.env.N5_REQUIRE_EXTRA_AUDIO,"1","Build must include the additional audio pack");return;}
  const manifest=JSON.parse(fs.readFileSync(file,"utf8")),window={};vm.runInNewContext(read("www/js/n5-recorded-index.js"),{window});
  const records=new Map(manifest.records.map(r=>[r.file,r]));
- for(const [key,group] of Object.entries(window.n5QuestRecordedIndex))if(key!=="readingSampleLabels")for(const name of Object.values(group))assert.ok(records.has(name),name);
+ for(const [key,group] of Object.entries(window.n5QuestRecordedIndex))if(!["readingSampleLabels","compoundExampleLabels","compoundExampleReadings"].includes(key))for(const name of Object.values(group))assert.ok(records.has(name),name);
  for(const r of records.values()){
   assert.match(r.file,/^[a-f0-9]{64}\.(?:mp3|wav)$/);const b=fs.readFileSync(path.join(dir,r.file));
   assert.equal(b.length,r.size);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256);
@@ -57,6 +57,10 @@ test("native coverage agrees with actual runtime lookup for every known reading"
  assert.equal(Object.keys(samples).length,manifest.productionCoverage.kanji.additionalReadingSamples);
  assert.equal(manifest.productionCoverage.kanji.coveredWithReadingSamples,manifest.productionCoverage.kanji.coveredReadingPairs+Object.keys(samples).length);
  for(const key of Object.keys(samples)){const [w,r]=key.split("|");assert.ok(!window.n5QuestRecordedAudio.lookup(w,r));assert.ok(!window.n5QuestWordAudio.find(w,r));assert.ok(window.n5QuestRecordedAudio.sample(w,r));}
+ const compounds=window.n5QuestRecordedIndex.compoundExampleLabels||{};
+ assert.equal(Object.keys(compounds).length,manifest.productionCoverage.kanji.compoundExamples);
+ assert.ok(Object.keys(compounds).length>=35,"Missing contextual kanji recordings");
+ for(const key of Object.keys(compounds)){const [w,r]=key.split("|");const ex=window.n5QuestRecordedAudio.compound(w,r);assert.ok(ex,key);assert.ok(ex.word.includes(w));assert.ok(ex.reading.includes(r));assert.ok(window.n5QuestWordAudio.find(ex.word,ex.reading)||window.n5QuestRecordedAudio.lookup(ex.word,ex.reading));}
  const requests=JSON.parse(fs.readFileSync(path.join(root,"www/assets/recorded/recording-requests.json"),"utf8"));
  assert.equal(new Set(requests.map(r=>r.id)).size,requests.length);
  assert.equal(requests.length,["vocab","kanji"].reduce((n,k)=>n+manifest.productionCoverage[k].missingReadingPairs.length+manifest.productionCoverage[k].entriesWithoutKanaReading.length,0)+manifest.productionCoverage.listening.missingFullScripts.length);
