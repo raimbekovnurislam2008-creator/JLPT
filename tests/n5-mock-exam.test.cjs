@@ -159,3 +159,26 @@ test("section timeout skips unanswered questions and does not reset earned score
  assert.equal(ctx.quiz.index,21);assert.equal(ctx.examSeconds,2400);assert.equal(ctx.quiz.score,3);assert.equal(ctx.quiz.phaseTimedOut,true);
  vm.runInContext("advanceExamPhase()",ctx);assert.equal(ctx.quiz.index,43);assert.equal(ctx.examSeconds,1800);vm.runInContext("advanceExamPhase()",ctx);assert.equal(ctx.finished,true);
 });
+
+test("120 original exam-style items have unique prompts, correct answer indices and four distinct options",()=>{
+ const window={};vm.runInNewContext(extraScript,{window});const bank=window.n5QuestExamTypes;
+ assert.equal(bank.grammar.length,40);assert.equal(bank.kanji.length,40);assert.equal(bank.listening.length,40);
+ for(const q of [...bank.grammar,...bank.kanji]){assert.equal(q[2].length,4);assert.equal(new Set(q[2]).size,4,q[0]);assert.equal(q[2][q[3]],q[1]);assert.ok(q[7].ru&&q[7].en&&q[7].ja);}
+ assert.equal(new Set([...bank.grammar,...bank.kanji].map(q=>q[0])).size,80);
+ for(const q of bank.listening){assert.equal(new Set(q.opts).size,4);assert.equal(q.correct,0);assert.ok(q.audio&&q.explainI18n.ru);if(q.kind==="quick")assert.ok(!q.q.includes(q.audio));}
+ assert.equal(new Set(bank.listening.map(q=>q.audio)).size,40);
+ assert.equal(bank.grammar.filter(q=>q[6].kind==="sentenceOrder").length,20);
+ assert.ok(bank.grammar.filter(q=>q[6].kind==="sentenceOrder").every(q=>q[0].includes("★")&&q[3]===2));
+});
+test("all ten mock variants include the planned grammar and listening subtypes when banks suffice",()=>{
+ const window={};vm.runInNewContext(extraScript,{window});const bank=window.n5QuestExamTypes,engine=env(),pool=pools();
+ pool.grammar.push(...bank.grammar);pool.kanji.push(...bank.kanji);
+ pool.listening.push(...bank.listening.map(q=>[q.q,q.opts[q.correct],q.opts,q.correct,q.explain,{audio:q.audio},{section:"listening",kind:q.kind},q.explainI18n]));
+ for(const type of ["jlpt","nat"])for(let i=1;i<=10;i++){
+  const q=engine.build(type,i,pool).questions;
+  for(const [kind,n] of [["sentenceOrder",5],["textGrammar",4],["task",8],["quick",6],["reading",7],["writtenForm",5]])assert.equal(q.filter(x=>x[6].kind===kind).length,n);
+  assert.equal(new Set(q.map(x=>x[0])).size,67);
+ }
+ assert.match(app,/questions\.grammar\.push\(\.\.\.window\.n5QuestExamTypes\.grammar\)/);
+ assert.match(app,/listeningSets\.push\(\.\.\.window\.n5QuestExamTypes\.listening\)/);
+});

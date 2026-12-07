@@ -156,6 +156,11 @@ if(window.n5QuestMockExtra){
 if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
 
 if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);listeningSets.push(...gapCurriculum.listening);}
+if(window.n5QuestExamTypes){
+ questions.grammar.push(...window.n5QuestExamTypes.grammar);
+ questions.kanji.push(...window.n5QuestExamTypes.kanji);
+ listeningSets.push(...window.n5QuestExamTypes.listening);
+}
 /* Stage 4: localization, handwriting practice, exam tracks and diagnostics */
 const stage4LessonText={
 1:{en:['Greetings and introductions','こんにちは · はじめまして','A は B です identifies or describes A. は marks the topic.','わたしは がくせいです。\nI am a student.'],ja:['あいさつと自己紹介','こんにちは · はじめまして','A は B です は、Aについて説明する文型です。は は話題を示します。','わたしは がくせいです。']},
@@ -519,7 +524,7 @@ function renderQuestion(){
    <header class="quiz-header"><div><h2>${quiz.title}</h2><p>${questText("quiz")} · ${position} / ${total}</p>${quiz.exam?`<span class="n5-mock-section-label">${window.n5QuestMock.labels(currentLang()).names[question[6]?.section]||""}</span>`:""}</div>${quiz.exam?`<div><small class="muted">${quiz.examPhases?window.n5QuestMock.phaseName(quiz.examPhases[quiz.examPhaseIndex],currentLang()):""}</small><div class="exam-clock" id="examClock">${formatClock(examSeconds)}</div></div>`:""}</header>
    <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${progress}%"></div></div>
    <div class="quiz-layout">${passage}<div class="quiz-task">${player}
-     <div class="quiz-q"><span class="quiz-prompt">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
+     <div class="quiz-q"><span class="quiz-prompt" style="white-space:pre-line">${displayPrompt}</span><small class="muted">${stage4Text(extra.audio?"quizListenPrompt":"quizChoose")}</small></div>
      <div class="quiz-options">${question[2].map((option,index)=>`<div class="quiz-option-row"><button class="option" type="button" onclick="answer(${index})">${option}</button>${quiz.lessonId&&!extra.audio?quizOptionKanjiHelp(option):""}</div>`).join("")}</div>
      <div id="feedback" role="status" aria-live="polite"></div>
      <div class="quiz-footer"><span class="muted">+5 XP</span><button id="nextQ" class="primary" hidden onclick="nextQuestion()">${position===total?stage4Text("quizFinish"):stage4Text("quizNext")}</button></div>
@@ -627,7 +632,7 @@ function readingPracticeQuestions(){
 }
 function listeningPracticeQuestions(){
  return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {audio:x.audio,topic:x.topic||""},{section:"listening"},x.explainI18n]);
+ {audio:x.audio,topic:x.topic||""},{section:"listening",kind:x.kind||"point"},x.explainI18n]);
 }
 function makeSkillQuestions(type){
  const sample=(items,count,skill)=>{
