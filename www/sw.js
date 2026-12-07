@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v75";
+const CACHE = "n5quest-v76";
 const ASSETS = [
   "./",
   "./index.html",
@@ -64,6 +64,9 @@ const ASSETS = [
   "./js/n5-lesson-guides.js",
   "./js/n5-kanji-dictionary.js",
   "./js/japanese-voice.js",
+  "./js/n5-neural-audio-index.js",
+  "./js/n5-neural-audio.js",
+  "./assets/neural-audio/NOTICE.txt",
   "./js/n5-word-audio-index.js",
   "./js/n5-word-audio.js",
   "./js/n5-reading-audio.js",

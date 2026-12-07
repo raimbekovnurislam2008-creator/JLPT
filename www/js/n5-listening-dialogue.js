@@ -38,9 +38,9 @@ async function play(script,rate=.95,onTurn){
   if(version!==generation)return false;
   const turn=segments[i];
   onTurn?.({speaker:turn.speaker,index:i+1,total:segments.length});
-  // Small natural separation, not an artificial second voice.
+  // Retain exact speaker turns and wait for each recorded/synthesized utterance.
   const speed=Math.max(.6,Math.min(1.3,Number(rate)||.95));
-  const spoken=await (voice.speakAndWait||voice.speak)(turn.text,speed);
+  const spoken=await (voice.speakAndWait||voice.speak)(turn.text,speed,"",turn.speaker);
   if(version!==generation||spoken===false)return false;
   if(i<segments.length-1)await new Promise(resolve=>setTimeout(resolve,230));
  }
