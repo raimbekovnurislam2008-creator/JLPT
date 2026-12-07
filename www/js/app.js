@@ -88,6 +88,7 @@ const gapCurriculum=window.n5QuestCurriculumGaps;
 if(gapCurriculum){
  lessons.push(...gapCurriculum.lessons);
  extraVocab.push(...gapCurriculum.words);
+ extraKanji.push(...gapCurriculum.kanji);
 }
 const previouslyKnownWords=new Set([...lessons.flatMap(lesson=>lesson.words),...extraVocab].map(w=>w[0]));
 const n5VocabBoost=window.n5QuestVocabExpansion?.words||[];
@@ -117,6 +118,7 @@ listeningSets.push(
 function makeMeaningQuestions(items){return items.map((w,i)=>{let choices=[w[2]];for(let j=1;choices.length<4;j++){let candidate=items[(i+j*7)%items.length][2];if(!choices.includes(candidate))choices.push(candidate)}let opts=choices.slice();const shift=i%4;for(let n=0;n<shift;n++)opts.push(opts.shift());return [w[0],w[2],opts,opts.indexOf(w[2]),`${w[0]}（${w[1]}）— ${w[2]}.`]})}
 questions.vocab=questions.vocab.concat(makeMeaningQuestions(extraVocab));
 questions.kanji=questions.kanji.concat(makeMeaningQuestions(extraKanji));
+if(gapCurriculum)questions.kanji.push(...gapCurriculum.kanjiQuestions);
 questions.grammar=questions.grammar.concat([
 ["昨日、学校へ ___。","行きました",["行きます","行きました","行きません","行きたい"],1,"昨日 указывает на прошедшее время; 行きました — ходил."],
 ["ここで写真を撮って ___ ですか。","もいい",["はいけない","もいい","います","あります"],1,"てもいいですか — можно ли?"],
@@ -369,7 +371,12 @@ function showKanjiInfo(char,contextWord=""){
 }
 function lessonGuideHtml(id){
  const guide=window.n5QuestLessonGuides?.get(id);
- if(!guide)return "";
+ if(!guide){
+ const chars=window.n5QuestCurriculumGaps?.kanjiByLesson?.[id]||[];
+ if(!chars.length)return "";
+ const locale=currentLang(),labels=locale==="en"?["Kanji of this lesson","On reading","Kun reading"]:locale==="ja"?["このレッスンの漢字","音読み","訓読み"]:["Кандзи этого урока","Онъёми","Кунъёми"];
+ return `<section class="lesson-section lesson-guide"><h3>${labels[0]}</h3>${chars.map(k=>`<div class="lesson-guide-step"><h4 lang="ja">${interactiveKanjiText(k[0])} — ${locale==="en"?k[4]:locale==="ja"?k[0]:k[3]}</h4><p>${labels[1]}: ${k[1]} · ${labels[2]}: ${k[2]}</p><p lang="ja">${interactiveKanjiText(k[5])}（${k[6]}）</p></div>`).join("")}</section>`;
+ }
  const isRu=currentLang()==="ru",isEn=currentLang()==="en";
  const title=isRu?"Подробное объяснение":isEn?"Step-by-step explanation":"くわしい説明";
  const intro=isRu?"Разбираем правило, применение и типичные ошибки перед тестом.":
@@ -635,7 +642,7 @@ function makeSkillQuestions(type){
  }
  return sample(questions[type]||questions.mixed,type==="kanji"?15:20,type);
 }
-function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q],mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(hint?.[1]||opt):currentLang()==='ja'?(hint?.[2]||k[0]):opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
+function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q];if(q[6]?.kind==="reading"||q[6]?.kind==="writtenForm")return copy;const mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(window.n5QuestCurriculumGaps?.gloss?.[k[0]]?.[0]||hint?.[1]||opt):currentLang()==='ja'?k[0]:opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
 function startQuiz(type){
  const titles={vocab:{ru:'Слова N5',en:'N5 Vocabulary',ja:'N5 単語'},kanji:{ru:'Кандзи N5',en:'N5 Kanji',ja:'N5 漢字'},grammar:{ru:'Грамматика N5',en:'N5 Grammar',ja:'N5 文法'},mixed:{ru:'Мини-тест JLPT / NAT-TEST',en:'JLPT / NAT-TEST mini test',ja:'JLPT / NAT-TEST ミニテスト'},reading:{ru:'Чтение N5',en:'N5 Reading',ja:'N5 読解'},listening:{ru:'Аудирование N5',en:'N5 Listening',ja:'N5 聴解'}};
  startCustomQuiz(localizeQuizBank(makeSkillQuestions(type),type),titles[type]?.[currentLang()]||titles[type]?.ru||'N5 Practice',null,type);
