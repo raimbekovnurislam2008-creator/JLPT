@@ -77,7 +77,7 @@ function build(type,variant,pools,seenQuestions={}){
     continue;
    }
   }
-  const plan=key==="grammar"?[["form",8],["sentenceOrder",5],["textGrammar",4]]:key==="listening"?[["task",8],["point",10],["quick",6]]:null;
+  const plan=key==="vocab"?[["context",6],["paraphrase",3]]:key==="grammar"?(type==="nat"?[["form",9],["sentenceOrder",4],["textGrammar",4]]:[["form",8],["sentenceOrder",5],["textGrammar",4]]):key==="listening"?[["task",8],["point",10],["quick",6]]:null;
   if(plan){
    const valid=unique(pool),groups=plan.map(([kind,n])=>({kind,n,items:valid.filter(q=>(q[6]?.kind||(key==="grammar"?"form":"point"))===kind)}));
    if(groups.every(g=>g.items.length>=g.n)){

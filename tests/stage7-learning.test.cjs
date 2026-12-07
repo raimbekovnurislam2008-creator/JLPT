@@ -64,12 +64,12 @@ function click(root,dataset){
  const button={dataset};
  root.handlers.click({target:{closest:()=>button}});
 }
-test("stage 7 has a real zero-to-N5 path with all 92 basic kana and 40 original sentences",()=>{
+test("stage 7 has a real zero-to-N5 path with 92 basic and 116 supplemental kana and 40 original sentences",()=>{
  const h=harness();
- assert.equal(h.api.letters.length,92);
- assert.equal(h.api.starterGroups.length,10);
- assert.equal(new Set(h.api.letters.map(x=>x.glyph)).size,92);
- assert.equal(h.api.starterGroups.reduce((n,g)=>n+g.items.length,0),92);
+ assert.equal(h.api.letters.length,208);
+ assert.equal(h.api.starterGroups.length,22);
+ assert.equal(new Set(h.api.letters.map(x=>x.glyph)).size,208);
+ assert.equal(h.api.starterGroups.reduce((n,g)=>n+g.items.length,0),208);
  assert.equal(Object.keys(h.api.sentenceSets).length,20);
  for(let i=1;i<=20;i++){
   assert.equal(h.api.sentenceSets[i].length,2);

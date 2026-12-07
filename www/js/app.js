@@ -91,7 +91,7 @@ if(gapCurriculum){
  extraKanji.push(...gapCurriculum.kanji);
 }
 const previouslyKnownWords=new Set([...lessons.flatMap(lesson=>lesson.words),...extraVocab].map(w=>w[0]));
-const n5VocabBoost=window.n5QuestVocabExpansion?.words||[];
+const n5VocabBoost=[...(window.n5QuestVocabExpansion?.words||[]),...(window.n5QuestCoreAudit?.words||[])];
 for(const word of n5VocabBoost){
  if(!Array.isArray(word)||word.length<4||previouslyKnownWords.has(word[0]))continue;
  extraVocab.push([word[0],word[1],word[2]]);
@@ -117,6 +117,7 @@ listeningSets.push(
 
 function makeMeaningQuestions(items){return items.map((w,i)=>{let choices=[w[2]];for(let j=1;choices.length<4;j++){let candidate=items[(i+j*7)%items.length][2];if(!choices.includes(candidate))choices.push(candidate)}let opts=choices.slice();const shift=i%4;for(let n=0;n<shift;n++)opts.push(opts.shift());return [w[0],w[2],opts,opts.indexOf(w[2]),`${w[0]}（${w[1]}）— ${w[2]}.`]})}
 questions.vocab=questions.vocab.concat(makeMeaningQuestions(extraVocab));
+if(window.n5QuestCoreAudit)questions.vocab.push(...window.n5QuestCoreAudit.vocab);
 questions.kanji=questions.kanji.concat(makeMeaningQuestions(extraKanji));
 if(gapCurriculum)questions.kanji.push(...gapCurriculum.kanjiQuestions);
 questions.grammar=questions.grammar.concat([
@@ -199,13 +200,15 @@ ja:{writeNav:'漢字を書く',writeTitle:'漢字の書き取り練習',writeDes
 function currentLang(){return document.querySelector('#language')?.value||'ru'}
 function stage4Text(key){return stage4UI[currentLang()][key]||stage4UI.ru[key]||key}
 function localizedLesson(l){const t=stage4LessonText[l.id]||l.localized;const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
-function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp]||window.n5QuestCurriculumGaps?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
+function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp]||window.n5QuestCurriculumGaps?.gloss?.[jp]||window.n5QuestCoreAudit?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
 
 
 const grammarEnglish=[
 ['This is a book.','これ is used for something near the speaker.'],['This book is interesting.','この comes before a noun: この + noun.'],['There is a bank over there.','に marks the place where something exists; あります is used for things.'],['I rest on Sunday.','に can mark a specific time.'],['I go to school by bus.','で marks a means of transport or a way of doing something.'],['I talk with a friend.','と marks a companion or a joint action.'],['I like coffee.','好きです is commonly used with が.'],['I understand a little Japanese.','少し means “a little”; わかります means “understand”.'],['I studied yesterday.','ました is the polite past-tense form.'],['I am not going to school today.','ません forms the polite negative.'],['I want to drink water.','たいです expresses the speaker’s desire to do something.'],['You may take photos here.','てもいいです expresses permission.'],['You must not eat here.','てはいけません expresses prohibition.'],['I get up at six every morning.','毎朝 means every morning; 起きます means get up.'],['I am reading a book.','ています can describe an action happening now.']
 ];
 const grammarJapanese=extraGrammar.map(g=>[g[0],g[2]]);
+const auditGuide=window.n5QuestCoreAudit?.guide||[];
+for(const g of auditGuide){extraGrammar.push([g.example,g.ru,g.ruleRu]);grammarEnglish[extraGrammar.length-1]=[g.en,g.ruleEn];grammarJapanese.push([g.example,g.ruleJa]);}
 const readingTranslationsEn={};
 readingSets.forEach((r,i)=>readingTranslationsEn[r.passage]=[
 'My name is Maria. I get up at seven every morning. I eat bread and an egg, then go to school at eight. I study Japanese.',
@@ -665,7 +668,7 @@ function makeSkillQuestions(type){
  }
  return sample(questions[type]||questions.mixed,type==="kanji"?15:20,type);
 }
-function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q];if(q[6]?.kind==="reading"||q[6]?.kind==="writtenForm")return copy;const mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(window.n5QuestCurriculumGaps?.gloss?.[k[0]]?.[0]||hint?.[1]||opt):currentLang()==='ja'?k[0]:opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
+function localizeQuizBank(bank,type){if(currentLang()==='ru'||(type!=='vocab'&&type!=='kanji'))return bank.map(q=>[...q]);return bank.map(q=>{const copy=[...q];if(["reading","writtenForm","context","paraphrase"].includes(q[6]?.kind))return copy;const mapOption=opt=>{if(type==='kanji'){const k=allKanjiForWriting.find(w=>w[2]===opt);if(k){const hint=stage4KanjiHints[k[0]];return currentLang()==='en'?(window.n5QuestCurriculumGaps?.gloss?.[k[0]]?.[0]||hint?.[1]||opt):currentLang()==='ja'?k[0]:opt}}const found=reviewWords().find(w=>w.ru===opt);return found?localizedMeaning(found.jp,found.ru):opt};copy[1]=mapOption(q[1]);copy[2]=q[2].map(mapOption);copy[4]=`${q[0]} — ${copy[1]}.`;return copy})}
 function startQuiz(type){
  const titles={vocab:{ru:'Слова N5',en:'N5 Vocabulary',ja:'N5 単語'},kanji:{ru:'Кандзи N5',en:'N5 Kanji',ja:'N5 漢字'},grammar:{ru:'Грамматика N5',en:'N5 Grammar',ja:'N5 文法'},mixed:{ru:'Мини-тест JLPT / NAT-TEST',en:'JLPT / NAT-TEST mini test',ja:'JLPT / NAT-TEST ミニテスト'},reading:{ru:'Чтение N5',en:'N5 Reading',ja:'N5 読解'},listening:{ru:'Аудирование N5',en:'N5 Listening',ja:'N5 聴解'}};
  startCustomQuiz(localizeQuizBank(makeSkillQuestions(type),type),titles[type]?.[currentLang()]||titles[type]?.ru||'N5 Practice',null,type);

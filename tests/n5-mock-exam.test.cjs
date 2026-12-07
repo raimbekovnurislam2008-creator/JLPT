@@ -176,7 +176,7 @@ test("all ten mock variants include the planned grammar and listening subtypes w
  pool.listening.push(...bank.listening.map(q=>[q.q,q.opts[q.correct],q.opts,q.correct,q.explain,{audio:q.audio},{section:"listening",kind:q.kind},q.explainI18n]));
  for(const type of ["jlpt","nat"])for(let i=1;i<=10;i++){
   const q=engine.build(type,i,pool).questions;
-  for(const [kind,n] of [["sentenceOrder",5],["textGrammar",4],["task",8],["quick",6],["reading",7],["writtenForm",5]])assert.equal(q.filter(x=>x[6].kind===kind).length,n);
+  for(const [kind,n] of [["sentenceOrder",type==="nat"?4:5],["textGrammar",4],["task",8],["quick",6],["reading",7],["writtenForm",5]])assert.equal(q.filter(x=>x[6].kind===kind).length,n);
   assert.equal(new Set(q.map(x=>x[0])).size,67);
  }
  assert.match(app,/questions\.grammar\.push\(\.\.\.window\.n5QuestExamTypes\.grammar\)/);
