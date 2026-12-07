@@ -36,6 +36,7 @@ const ASSETS = [
   "./js/n5-mock-extra.js",
   "./js/n5-listening-dialogue.js",
   "./js/n5-listening-scenes.js",
+  "./js/n5-native-listening.js",
   "./js/n5-mistake-review.js",
   "./js/n5-topic-insights.js",
   "./js/n5-prep-dashboard.js",
