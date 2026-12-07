@@ -276,7 +276,10 @@ def tofugu_extra(words,existing,index):
 # Only unambiguous kana transcriptions from this speaker are eligible here.
 # No spelling inference from a kanji filename, and no inference from homophones.
 LL_API="https://commons.wikimedia.org/w/api.php"
-LL_AUTHOR="Higa4"
+LL_AUTHORS=("Fukujinzuke","Higa4")
+# File-description revisions inspected for exact Japanese transcripts and CC BY 4.0.
+LL_REVIEWED={"ありがとうございます":1308951657,"こんにちは":None,"こんばんは":1308957136,"ありがとう":1289617588,"おはようございます":1284406258,"いただきます":1289628475}
+LL_REVIEWED={k:v for k,v in LL_REVIEWED.items() if v is not None}
 def lingua_libre(words,existing,banks,index):
     targets={(w,r) for w,rs in words.items() for r in rs
              if re.fullmatch(r"[ぁ-ゖァ-ヶー]+",w) and kana(w)==r} - existing
@@ -284,28 +287,40 @@ def lingua_libre(words,existing,banks,index):
     needed={r for k in banks["kanji"] for r in k["readings"] if (k["word"],r) not in existing}
     forms=sorted({w for w,r in targets}|needed)
     metadata={}
-    for start in range(0,len(forms),25):
-        group=forms[start:start+25]
-        titles=["File:LL-Q5287 (jpn)-"+LL_AUTHOR+"-"+w+".wav" for w in group]
-        params={"action":"query","format":"json","formatversion":"2","prop":"imageinfo",
-                "iiprop":"url|size|sha1|mime|extmetadata","titles":"|".join(titles)}
-        try:
-            response=json.loads(fetch(LL_API+"?"+urlencode(params),4*1024*1024))
-        except Exception as e:
-            print("Lingua Libre metadata unavailable:",str(e),flush=True);break
-        for page in response.get("query",{}).get("pages",[]):
-            m=re.fullmatch(r"File:LL-Q5287 \(jpn\)-Higa4-([ぁ-ゖァ-ヶー]+)\.wav",page.get("title",""))
-            if not m or not page.get("imageinfo"):
-                continue
-            info=page["imageinfo"][0];extra=info.get("extmetadata",{})
-            license=license_url(extra.get("LicenseUrl",{}).get("value","")) or license_url(extra.get("LicenseShortName",{}).get("value",""))
-            if not license or "higa4" not in extra.get("Artist",{}).get("value","").lower():
-                continue
-            if info.get("mime") not in ("audio/wav","audio/x-wav","audio/wave") or not isinstance(info.get("size"),int) or not 100<=info["size"]<=2*1024*1024:
-                continue
-            metadata[m[1]]=(page,info,license)
+    diagnostics={"pages":0,"withAudio":0,"licensed":0,"attributed":0}
+    for author in LL_AUTHORS:
+        for start in range(0,len(forms),20):
+            group=forms[start:start+20]
+            titles=["File:LL-Q5287 (jpn)-"+author+"-"+w+".wav" for w in group]
+            params={"action":"query","format":"json","formatversion":"2","prop":"imageinfo",
+                    "iiprop":"url|size|sha1|mime|extmetadata","titles":"|".join(titles)}
+            try:
+                response=json.loads(fetch(LL_API+"?"+urlencode(params),4*1024*1024))
+                if "error" in response:
+                    print("Lingua Libre API error:",response["error"].get("code"),flush=True)
+                    break
+            except Exception as e:
+                print("Lingua Libre metadata unavailable:",str(e),flush=True);break
+            for page in response.get("query",{}).get("pages",[]):
+                diagnostics["pages"]+=1
+                m=re.fullmatch(r"File:LL-Q5287 \(jpn\)-"+re.escape(author)+r"-([ぁ-ゖァ-ヶー]+)\.wav",page.get("title",""))
+                if not m or not page.get("imageinfo"):
+                    continue
+                diagnostics["withAudio"]+=1
+                info=page["imageinfo"][0];extra=info.get("extmetadata",{})
+                license=license_url(extra.get("LicenseUrl",{}).get("value","")) or license_url(extra.get("LicenseShortName",{}).get("value",""))
+                if not license:
+                    continue
+                diagnostics["licensed"]+=1
+                if author.lower() not in extra.get("Artist",{}).get("value","").lower():
+                    continue
+                diagnostics["attributed"]+=1
+                if info.get("mime") not in ("audio/wav","audio/x-wav","audio/wave","application/ogg") or not isinstance(info.get("size"),int) or not 100<=info["size"]<=2*1024*1024:
+                    continue
+                metadata.setdefault(m[1],(page,info,license,author))
+    print("Lingua Libre metadata diagnostics:",json.dumps(diagnostics),flush=True)
     records=[];samples={}
-    for form,(page,info,license) in sorted(metadata.items()):
+    for form,(page,info,license,author) in sorted(metadata.items()):
         try:
             audio=fetch(info["url"],2*1024*1024)
             original_sha=info.get("sha1","")
@@ -318,7 +333,7 @@ def lingua_libre(words,existing,banks,index):
             print("Lingua Libre clip skipped:",form,str(e),flush=True);continue
         sha=digest(audio);filename=sha+".wav"
         (OUT/filename).write_bytes(audio)
-        record={"source":"Lingua Libre","speaker":LL_AUTHOR,"word":form,"reading":kana(form),
+        record={"source":"Lingua Libre","speaker":author,"word":form,"reading":kana(form),
                 "sourceFile":page["title"],"sourceUrl":info["url"],"sourceSHA1":actual,
                 "license":license,"attributionUrl":"https://commons.wikimedia.org/wiki/"+quote(page["title"].replace(" ","_"),safe=":"),
                 "file":filename,"sha256":sha,"size":len(audio)}
@@ -327,6 +342,24 @@ def lingua_libre(words,existing,banks,index):
             index["pairs"][form+"|"+kana(form)]=filename
             index["plain"][form]=filename
             records.append(record)
+        else:
+            records.append(dict(record,readingSampleOnly=True))
+    for form in sorted(set(forms)&set(LL_REVIEWED)-set(samples)):
+        # The reviewed revision is an independent provenance fallback if metadata omits Artist.
+        title="LL-Q5287 (jpn)-Fukujinzuke-"+form+".wav"
+        filename=title.replace(" ","_");h=hashlib.md5(filename.encode()).hexdigest()
+        url="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+quote(filename,safe="")
+        try:
+            audio=fetch(url,2*1024*1024)
+            if len(audio)<100 or audio[:4]!=b"RIFF" or audio[8:12]!=b"WAVE":
+                raise ValueError("Not a valid WAV")
+        except Exception as e:
+            print("Reviewed Lingua Libre recording skipped:",form,str(e),flush=True);continue
+        sha=digest(audio);dest=sha+".wav";(OUT/dest).write_bytes(audio)
+        record={"source":"Lingua Libre","speaker":"Fukujinzuke","word":form,"reading":kana(form),"sourceFile":"File:"+title,"sourceUrl":url,"sourceSHA1":hashlib.sha1(audio).hexdigest(),"license":"https://creativecommons.org/licenses/by/4.0/","attributionUrl":"https://commons.wikimedia.org/w/index.php?oldid="+str(LL_REVIEWED[form]),"reviewedPageRevision":LL_REVIEWED[form],"file":dest,"sha256":sha,"size":len(audio)}
+        samples[form]=record
+        if (form,kana(form)) in targets:
+            index["pairs"][form+"|"+kana(form)]=dest;index["plain"][form]=dest;records.append(record)
         else:
             records.append(dict(record,readingSampleOnly=True))
     print("Lingua Libre:",len(metadata),"licensed candidates;",sum(not r.get("readingSampleOnly") for r in records),"exact kana pairs",flush=True)
@@ -433,7 +466,7 @@ def main():
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
+    (OUT/"NOTICE.txt").write_text("Word recordings: Kanji alive and TUFS Basic Vocabulary (Bond, Nomoto, Morgado da Costa and Bond, 2020), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ , https://kanjialive.com/credits/ . TUFS Open Language Resources, Tokyo University of Foreign Studies, CC BY 4.0, https://malindo.aa-ken.jp/TUFSOpenLgResources.html . TALPCo: Nomoto, Okano, Moeljadi and Sawada (2018). Additional recordings from Tofugu and WaniKani are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Lingua Libre pronunciation by Higa4 and Fukujinzuke: individual licenses and source URLs are in manifest.json. Kana reading examples: FUN Japanese Learning, CC BY 4.0. Unmodified audio, local filenames changed. Per-file attribution and hashes in manifest.json.\n",encoding="utf-8")
     # Export the remaining human recording requests; do not count synthesized audio.
     report=manifest["productionCoverage"]
     requests=[]
