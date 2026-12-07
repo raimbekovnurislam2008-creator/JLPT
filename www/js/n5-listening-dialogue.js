@@ -30,6 +30,39 @@ function transcriptHtml(script){
  '<p class="n5-dialogue-turn">'+(t.speaker?'<span class="n5-dialogue-speaker">'+escapeHtml(t.speaker)+'</span>':"")+
  '<span>'+escapeHtml(t.text)+'</span></p>').join("")+'</div>';
 }
+// Whole recordings and assembled exact clips are separate coverage types.
+function sentencePieces(text){
+ return String(text).match(/[^。！？!?]+[。！？!?]?/gu)?.map(x=>x.trim()).filter(Boolean)||[];
+}
+function recordingPlan(script,lookup=window.n5QuestRecordedAudio?.lookup){
+ if(typeof lookup!=="function")return null;
+ const segments=turns(script);
+ if(!segments.length)return null;
+ if(!hasRoles(script)&&lookup(String(script).trim()))return {kind:"full",turns:[{speaker:"",clips:[String(script).trim()]}]};
+ const planned=[];
+ for(const turn of segments){
+  const pieces=sentencePieces(turn.text);
+  const clips=lookup(turn.text)?[turn.text]:pieces.length>0&&pieces.every(x=>lookup(x))?pieces:null;
+  if(!clips)return null;
+  planned.push({speaker:turn.speaker,clips});
+ }
+ return {kind:"assembled",turns:planned};
+}
+async function playRecorded(script,rate=.95,onTurn){
+ const version=++generation,plan=recordingPlan(script),voice=window.n5QuestVoice;
+ if(!plan||!voice?.speakRecorded)return false;
+ for(let i=0;i<plan.turns.length;i++){
+  const turn=plan.turns[i];
+  if(version!==generation)return false;
+  onTurn?.({speaker:turn.speaker,index:i+1,total:plan.turns.length});
+  for(const clip of turn.clips){
+   if(version!==generation||!await voice.speakRecorded(clip,rate))return false;
+  }
+  if(i<plan.turns.length-1)await new Promise(resolve=>setTimeout(resolve,230));
+ }
+ if(version===generation)onTurn?.({speaker:"",index:plan.turns.length,total:plan.turns.length,done:true});
+ return version===generation;
+}
 async function play(script,rate=.95,onTurn){
  const version=++generation,segments=turns(script);
  const voice=window.n5QuestVoice;
@@ -50,5 +83,5 @@ async function play(script,rate=.95,onTurn){
  if(version===generation)onTurn?.({speaker:"",index:segments.length,total:segments.length,done:true});
  return version===generation;
 }
-window.n5QuestListening=Object.freeze({turns,spokenText,hasRoles,transcriptHtml,play,stop});
+window.n5QuestListening=Object.freeze({turns,spokenText,hasRoles,transcriptHtml,play,stop,sentencePieces,recordingPlan,playRecorded});
 })();
