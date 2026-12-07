@@ -15,3 +15,8 @@
 **/N5_ANDROID_KEYSTORE_BASE64.txt
 **/N5_ANDROID_STORE_PASSWORD.txt
 **/README-SECRET.txt
+
+# Build-generated, verified recordings (not committed as binary blobs).
+/www/assets/recorded/*.mp3
+/www/assets/recorded/manifest.json
+/www/assets/recorded/NOTICE.txt
