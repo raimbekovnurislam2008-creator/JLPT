@@ -877,19 +877,81 @@ function closeReview(){reviewSession=null;$("#reviewSession").hidden=true;$("#re
 /* Stage 4 handwriting and personal weak-topic planner */
 const allKanjiForWriting=(()=>{const m=new Map();[...extraKanji,...stage3Kanji].forEach(k=>{if(!m.has(k[0]))m.set(k[0],k)});Object.keys(stage4KanjiHints).forEach(k=>{if(!m.has(k))m.set(k,[k,stage4KanjiHints[k][0],stage4KanjiHints[k][1]])});return [...m.values()]})();
 let writingIndex=0,writingCanvas=null,writingCtx=null,writingDrawing=false,writingStrokes=[],activeStroke=[];
+let writingPointer=null,writingMode="trace",writingReferences=[],writingSaved=false,writingHint=false,writingAnimating=false;
 function writingData(){const k=allKanjiForWriting[writingIndex]||allKanjiForWriting[0],hint=stage4KanjiHints[k[0]];return {char:k[0],reading:hint?.[0]||k[1],meaning:localizedMeaning(k[0],k[2]),en:hint?.[1]||k[2]}}
-function renderKanjiWriter(){const d=writingData();$('#writingKanji').textContent=d.char;$('#writingReading').textContent=d.reading;$('#writingMeaning').textContent=d.meaning;$('#writingCount').textContent=(writingIndex+1)+' / '+allKanjiForWriting.length;$('#writingStreak').textContent=Object.keys(state.kanjiWriteStats||{}).length+" "+questText("practiced");const model=$('#kanjiModel');if(model)model.textContent=d.char;writingCanvas=$('#writingCanvas');if(writingCanvas){writingCtx=writingCanvas.getContext('2d');writingCtx.lineCap='round';writingCtx.lineJoin='round';writingCtx.lineWidth=13;writingCtx.strokeStyle='#3b315c';writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;writingCanvas.onpointercancel=endStroke;writingCanvas.onpointerleave=endStroke;redrawWriting();}const fb=$('#writingFeedback');if(fb)fb.textContent='';}
-function canvasPoint(e){const r=writingCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*writingCanvas.width/r.width,y:(e.clientY-r.top)*writingCanvas.height/r.height}}
-function beginStroke(e){if(!writingCanvas)return;e.preventDefault();writingDrawing=true;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId)}
-function moveStroke(e){if(!writingDrawing)return;e.preventDefault();const p=canvasPoint(e),last=activeStroke[activeStroke.length-1];activeStroke.push(p);writingCtx.beginPath();writingCtx.moveTo(last.x,last.y);writingCtx.lineTo(p.x,p.y);writingCtx.stroke()}
-function endStroke(){if(!writingDrawing)return;writingDrawing=false;if(activeStroke.length)writingStrokes.push(activeStroke);activeStroke=[]}
-function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);writingStrokes.forEach(st=>{if(!st.length)return;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));writingCtx.stroke()})}
-function clearWriting(){writingStrokes=[];activeStroke=[];redrawWriting();$('#writingFeedback').textContent=''}
-function undoStroke(){writingStrokes.pop();redrawWriting()}
-function toggleKanjiModel(){const el=$('#kanjiModel');if(!el)return;el.hidden=!el.hidden;const b=[...document.querySelectorAll('[data-i18n="showModel"]')][0];if(b){b.textContent=el.hidden?stage4Text('showModel'):stage4Text('hideModel');b.setAttribute('aria-pressed',String(!el.hidden))}}
-function markKanjiPracticed(){const d=writingData();state.kanjiWriteStats[d.char]={count:(state.kanjiWriteStats[d.char]?.count||0)+1,last:today()};save();$('#writingFeedback').textContent=stage4Text('writingDone')+' · '+d.char+' ✓';$('#writingStreak').textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");addXP(3,'Kanji writing: '+d.char);}
-function nextKanji(){writingIndex=(writingIndex+1)%allKanjiForWriting.length;writingStrokes=[];renderKanjiWriter()}
-function previousKanji(){writingIndex=(writingIndex-1+allKanjiForWriting.length)%allKanjiForWriting.length;writingStrokes=[];renderKanjiWriter()}
+function strokeText(){return window.n5QuestStroke.messages(currentLang());}
+function writingFeedback(message){const el=$("#writingFeedback");if(el)el.textContent=message;}
+function checkedWriting(){return writingReferences.length>0&&writingReferences.every(r=>r.length>0);}
+function renderStrokeGuide(rebuild=false){
+ const svg=$("#writingStrokeGuide"),t=strokeText(),paths=window.n5QuestStroke.paths(writingData().char);if(!svg)return;
+ if(rebuild){
+  svg.replaceChildren();
+  for(const d of paths){const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("pathLength","1");svg.append(p);}
+  writingReferences=Array.from(svg.children,p=>window.n5QuestStroke.reference(p));
+ }
+ const checked=checkedWriting();
+ svg.classList.toggle("is-animating",writingAnimating&&checked);
+ for(const [i,p] of Array.from(svg.children).entries()){
+  p.style.setProperty("--stroke-index",i);
+  p.classList.toggle("is-visible",checked&&(writingMode==="trace"||writingHint&&i===writingStrokes.length));
+  p.classList.toggle("is-next",checked&&i===writingStrokes.length&&(writingMode==="trace"||writingHint));
+ }
+ for(const [id,label] of Object.entries({writingTrace:t.trace,writingMemory:t.memory,writingAnimate:t.animate,writingHint:t.hint,writingCheck:checked?t.check:t.self,writingCheckedJump:t.next})){const el=$("#"+id);if(el)el.textContent=label;}
+ for(const id of ["writingTrace","writingMemory","writingAnimate","writingHint"]){const el=$("#"+id);if(el)el.disabled=!checked||writingSaved;}
+ $("#writingTrace")?.setAttribute("aria-pressed",String(writingMode==="trace"));
+ $("#writingMemory")?.setAttribute("aria-pressed",String(writingMode==="memory"));
+ const status=$("#writingStrokeStatus");if(status)status.textContent=checked?t.verified+": "+writingStrokes.length+" / "+paths.length+" · "+t.instruction:paths.length?t.unavailable:t.manual;
+ const check=$("#writingCheck");if(check)check.disabled=writingSaved||(checked?writingStrokes.length!==paths.length:writingStrokes.length===0);
+}
+function renderKanjiWriter(){
+ const d=writingData();$("#writingKanji").textContent=d.char;$("#writingReading").textContent=d.reading;$("#writingMeaning").textContent=d.meaning;$("#writingCount").textContent=(writingIndex+1)+" / "+allKanjiForWriting.length;$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats||{}).length+" "+questText("practiced");
+ const model=$("#kanjiModel");if(model){model.textContent=d.char;model.hidden=true;}
+ writingCanvas=$("#writingCanvas");if(writingCanvas){
+  writingCtx=writingCanvas.getContext("2d");writingCtx.lineCap="round";writingCtx.lineJoin="round";writingCtx.lineWidth=13;writingCtx.strokeStyle="#3b315c";
+  writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;
+  writingCanvas.onpointercancel=cancelWritingStroke;writingCanvas.onlostpointercapture=cancelWritingStroke;redrawWriting();
+ }
+ writingAnimating=false;writingHint=false;renderStrokeGuide(true);writingFeedback("");
+}
+function canvasPoint(e){const r=writingCanvas.getBoundingClientRect();return {x:Math.max(0,Math.min(writingCanvas.width,(e.clientX-r.left)*writingCanvas.width/r.width)),y:Math.max(0,Math.min(writingCanvas.height,(e.clientY-r.top)*writingCanvas.height/r.height))};}
+function stopWritingAnimation(){writingAnimating=false;$("#writingStrokeGuide")?.classList.remove("is-animating");}
+function beginStroke(e){
+ if(!writingCanvas||writingSaved||writingDrawing||e.button>0||checkedWriting()&&writingStrokes.length>=writingReferences.length)return;
+ e.preventDefault();stopWritingAnimation();writingDrawing=true;writingPointer=e.pointerId;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId);
+}
+function moveStroke(e){if(!writingDrawing||e.pointerId!==writingPointer)return;e.preventDefault();const p=canvasPoint(e),last=activeStroke.at(-1);activeStroke.push(p);writingCtx.beginPath();writingCtx.moveTo(last.x,last.y);writingCtx.lineTo(p.x,p.y);writingCtx.stroke();}
+function endStroke(e){
+ if(!writingDrawing||e.pointerId!==writingPointer)return;
+ activeStroke.push(canvasPoint(e));const stroke=activeStroke;writingDrawing=false;writingPointer=null;activeStroke=[];
+ const normalized=stroke.map(p=>({x:p.x*109/writingCanvas.width,y:p.y*109/writingCanvas.height}));
+ if(checkedWriting()){
+  const ref=writingReferences[writingStrokes.length],result=window.n5QuestStroke.assess(normalized,ref);
+  if(!result.ok){redrawWriting();writingFeedback(strokeText().wrong);renderStrokeGuide();return;}
+ }else if(window.n5QuestStroke.length(normalized)<2){redrawWriting();writingFeedback(strokeText().empty);return;}
+ writingStrokes.push(stroke);writingHint=false;redrawWriting();renderStrokeGuide();
+ writingFeedback(checkedWriting()&&writingStrokes.length===writingReferences.length?strokeText().done:"");
+}
+function cancelWritingStroke(){if(!writingDrawing)return;writingDrawing=false;writingPointer=null;activeStroke=[];redrawWriting();}
+function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);writingStrokes.forEach(st=>{if(!st.length)return;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));writingCtx.stroke();});}
+function resetWritingAttempt(){writingDrawing=false;writingPointer=null;writingStrokes=[];activeStroke=[];writingSaved=false;writingHint=false;stopWritingAnimation();}
+function clearWriting(){resetWritingAttempt();redrawWriting();renderStrokeGuide();writingFeedback("");}
+function undoStroke(){if(writingSaved)return;cancelWritingStroke();writingStrokes.pop();writingHint=false;redrawWriting();renderStrokeGuide();writingFeedback("");}
+function setWritingMode(mode){if(!["trace","memory"].includes(mode)||!checkedWriting())return;writingMode=mode;clearWriting();}
+function animateKanjiStrokes(){if(!checkedWriting())return;const svg=$("#writingStrokeGuide");stopWritingAnimation();void svg.getBoundingClientRect();writingAnimating=true;renderStrokeGuide();}
+function showNextWritingStroke(){if(!checkedWriting()||writingStrokes.length>=writingReferences.length)return;stopWritingAnimation();writingHint=true;renderStrokeGuide();}
+function toggleKanjiModel(){const el=$("#kanjiModel");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector('[data-i18n="showModel"]');if(b){b.textContent=el.hidden?stage4Text("showModel"):stage4Text("hideModel");b.setAttribute("aria-pressed",String(!el.hidden));}}
+function markKanjiPracticed(){
+ if(writingSaved)return;
+ if(!writingStrokes.length){writingFeedback(strokeText().empty);return;}
+ if(checkedWriting()&&writingStrokes.length!==writingReferences.length){writingFeedback(strokeText().incomplete);return;}
+ const d=writingData(),old=state.kanjiWriteStats[d.char]||{};
+ writingSaved=true;state.kanjiWriteStats[d.char]={...old,count:(old.count||0)+1,last:today()};
+ addXP(3,"Kanji writing: "+d.char);
+ writingFeedback(strokeText().saved+" · "+d.char+" ✓");$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");renderStrokeGuide();
+}
+function nextKanji(){resetWritingAttempt();writingIndex=(writingIndex+1)%allKanjiForWriting.length;renderKanjiWriter();}
+function previousKanji(){resetWritingAttempt();writingIndex=(writingIndex-1+allKanjiForWriting.length)%allKanjiForWriting.length;renderKanjiWriter();}
+function nextCheckedKanji(){resetWritingAttempt();let i=allKanjiForWriting.findIndex((k,i)=>i>writingIndex&&window.n5QuestStroke.paths(k[0]).length);if(i<0)i=allKanjiForWriting.findIndex(k=>window.n5QuestStroke.paths(k[0]).length);if(i>=0)writingIndex=i;renderKanjiWriter();}
 function renderWeakTopics(){const el=$('#weakTopics');if(!el)return;const stats=state.skillStats||{},items=Object.entries(stats).filter(([,v])=>v.total>=1).map(([k,v])=>({key:k,total:v.total,correct:v.correct||0,pct:Math.round((v.correct||0)/v.total*100)})).sort((a,b)=>a.pct-b.pct);if(!items.length){el.innerHTML=`<p class="muted">${stage4Text('weakEmpty')}</p>`;return}const plan=items.slice(0,3);el.innerHTML=plan.map(x=>`<div class="weak-topic"><span>${sectionName(x.key)}</span><b>${stage4Text('weakAccuracy')}: ${x.pct}% · ${x.total} ${stage4Text('weakAttempts')}</b><div class="progress-track"><div class="progress-fill" style="width:${x.pct}%"></div></div><button onclick="startQuiz('${x.key==='exam'?'mixed':x.key}')">${stage4Text('weakAction')} →</button></div>`).join('')+`<p class="muted">${stage4Text('studyPlan')}: ${plan.map(x=>sectionName(x.key)).join(' · ')}</p>`}
 
 setLang(currentLang());renderReviewHome();go("home");
