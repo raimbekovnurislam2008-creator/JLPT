@@ -80,7 +80,7 @@ test("short sessions include randomized pools and five balanced mixed skills",()
 test("new learning bank is loaded before app and cached offline without changing learner data",()=>{
  const n5=html.indexOf('src="js/n5-mastery-bank.js"'),core=html.indexOf('src="js/app.js"');
  assert.ok(n5>0&&n5<core);
- assert.match(sw,/const CACHE = "n5quest-v51"/);
+ assert.match(sw,/const CACHE = "n5quest-v52"/);
  assert.ok(sw.includes('"./js/n5-mastery-bank.js"'));
  assert.match(app,/q\[7\]\?\.\[currentLang\(\)\]/);
  assert.doesNotMatch(source,/https?:\/\//);

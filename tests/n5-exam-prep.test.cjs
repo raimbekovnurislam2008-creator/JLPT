@@ -126,7 +126,7 @@ test("new routes and assets are cached offline, translated and retain Android up
  assert.ok(html.indexOf('src="js/n5-exam-prep.js"')<html.indexOf('src="js/app.js"'));
  assert.ok(html.indexOf('src="js/n5-prep-dashboard.js"')>html.indexOf('src="js/app.js"'));
  for(const path of ["js/n5-exam-prep.js","js/n5-prep-dashboard.js","css/n5-prep-dashboard.css"])assert.ok(sw.includes('"./'+path+'"'));
- assert.match(sw,/const CACHE = "n5quest-v51"/);
+ assert.match(sw,/const CACHE = "n5quest-v52"/);
  assert.match(dash,/ru:\{/);assert.match(dash,/en:\{/);assert.match(dash,/ja:\{/);
  assert.match(dash,/not an official/);
  assert.doesNotMatch(code,/localStorage\.|fetch\s*\(/);
