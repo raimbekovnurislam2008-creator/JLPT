@@ -219,7 +219,7 @@
   function playKana(glyph){
     if(!knownKana.has(glyph))return false;
     const fallback=()=>{if(typeof speak==="function")speak(kanaSoundText(glyph));};
-    if(window.n5QuestKanaAudio){window.n5QuestKanaAudio.play(glyph,fallback);return true;}
+    if(window.n5QuestKanaAudio){window.n5QuestListening?.stop();window.n5QuestVoice?.stop();window.n5QuestKanaAudio.play(glyph,fallback);return true;}
     fallback();return true;
   }
   const kanaAudioCopy={
