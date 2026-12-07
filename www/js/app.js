@@ -166,6 +166,7 @@ if(window.n5QuestMockExtra){
 }
 /* Twenty original conversations, labelled by practice topic. */
 if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
+if(window.n5QuestNativeListening){listeningSets.push(...window.n5QuestNativeListening.listening);}
 
 if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);listeningSets.push(...gapCurriculum.listening);}
 if(window.n5QuestExamTypes){
@@ -270,7 +271,7 @@ function questText(key){return questUI[currentLang()][key]}
 function updatePageTitle(){
  const page = document.querySelector(".page.active").id.slice(5);
  const key = {home:"homeGreeting",review:"reviewNav",writing:"writeNav"}[page] || page;
- $("#pageTitle").textContent = page === "profile" && window.n5QuestProfile ? window.n5QuestProfile.title() : questText(key) || translations[currentLang()][key] || reviewTranslations[currentLang()][key] || stage4Text(key);
+ $("#pageTitle").textContent = page === "kitsune" && window.n5QuestKitsuneUI ? window.n5QuestKitsuneUI.title() : page === "profile" && window.n5QuestProfile ? window.n5QuestProfile.title() : questText(key) || translations[currentLang()][key] || reviewTranslations[currentLang()][key] || stage4Text(key);
  document.querySelectorAll("[data-nav]").forEach(nav=>nav.setAttribute("aria-label",questText("nav")));
  document.querySelectorAll("[data-label]").forEach(el=>el.setAttribute("aria-label",questText(el.dataset.label)));
  document.querySelectorAll(".nav-btn").forEach(button=>{
@@ -287,9 +288,10 @@ function go(page){
  if(!target)return;
  const previous = document.querySelector(".page.active").id.slice(5);
  if(page==="quiz"&&previous!=="quiz")quizReturnPage=previous;
+ if(previous!==page)void window.n5QuestVoice?.stop?.();
  if(previous==="quiz"&&page!=="quiz"){clearInterval(examTimer);window.n5QuestListening?.stop();if(quiz&&!quiz.finished)quiz.finished=true;}
  document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
- const parent={lesson:"learn",writing:"practice",quiz:quizReturnPage}[page];
+ const parent={lesson:"learn",writing:"practice",kitsune:"profile",quiz:quizReturnPage}[page];
  document.querySelectorAll(".nav-btn").forEach(button=>{
    const section=page==="writing"&&button.closest(".sidebar")?"writing":parent==="lesson"?"learn":parent||page;
    const active=button.dataset.page===section;
@@ -365,14 +367,14 @@ function showKanjiInfo(char,contextWord=""){
   dialog.setAttribute("aria-labelledby","kanjiInfoTitle");
   dialog.innerHTML=`<button type="button" class="kanji-info-close" aria-label="Close">×</button>
    <div id="kanjiInfoTitle" class="kanji-info-char" lang="ja"></div>
-   <p class="kanji-info-label" id="kanjiInfoReadingLabel"></p><p id="kanjiInfoReading" lang="ja"></p>
+   <p class="kanji-info-label" id="kanjiInfoReadingLabel"></p><p id="kanjiInfoReading" lang="ja"></p><div id="kanjiInfoReadingsAudio" class="n5-reading-audio"></div>
    <p class="kanji-info-label" id="kanjiInfoMeaningLabel"></p><p id="kanjiInfoMeaning"></p>
    <p class="kanji-info-context" id="kanjiInfoContext"></p>
    <p class="kanji-info-note" id="kanjiInfoNote"></p>
    <button type="button" class="kanji-info-speak" id="kanjiInfoSpeak">▶</button>`;
   document.body.appendChild(dialog);
   dialog.querySelector(".kanji-info-close").addEventListener("click",()=>dialog.close());
-  dialog.querySelector("#kanjiInfoSpeak").addEventListener("click",()=>speak(dialog.dataset.speakText||dialog.querySelector("#kanjiInfoTitle").textContent));
+  dialog.querySelector("#kanjiInfoSpeak").addEventListener("click",()=>speak(dialog.dataset.speakText||dialog.querySelector("#kanjiInfoTitle").textContent,dialog.dataset.speakReading||""));
   dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
  }
  const labels=currentLang()==="ru"?["Чтения","Значение","В слове","Пока нет в словаре"]:
@@ -398,6 +400,9 @@ function showKanjiInfo(char,contextWord=""){
  dialog.querySelector("#kanjiInfoSpeak").textContent=currentLang()==="ru"?"▶ Произнести":
    currentLang()==="en"?"▶ Listen":"▶ 読み上げ";
  dialog.dataset.speakText=wordInContext?.[0]||char;
+ dialog.dataset.speakReading=wordInContext?.[1]||window.n5QuestWordAudio?.readings(entry?.reading)?.[0]||"";
+ const contextButton=dialog.querySelector("#kanjiInfoSpeak");if(wordInContext)contextButton.textContent="▶ "+wordInContext[0];
+ window.n5QuestReadingAudio?.mount(dialog.querySelector("#kanjiInfoReadingsAudio"),char,entry?.reading);
  if(!dialog.open)dialog.showModal();
 }
 function lessonGuideHtml(id){
@@ -443,7 +448,7 @@ function lessonExamStudyHtml(id){
   <details><summary>${texts[3]}</summary><p>${reading[5]?.translation||""}</p><p>${reading[4]}</p></details>
  </section>`;
 }
-let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonGuideHtml(id)}${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson");window.n5QuestStage7?.mountLesson(id);window.n5QuestVisual?.mountLesson(id)}
+let currentLessonId=null;function openLesson(id){const index=lessons.findIndex(x=>x.id===id);if(!isLessonUnlocked(index))return;currentLessonId=id;const l=lessons[index];const t=localizedLesson(l),lang=currentLang(),labels=lang==='ru'?['Слова и кандзи','Грамматика','Проверь себя','После изучения материала пройди короткий тест по теме.','Начать тест урока →']:lang==='en'?['Vocabulary and kanji','Grammar','Check yourself','After studying, take a short quiz on this topic.','Start lesson quiz →']:['単語と漢字','文法','確認テスト','学習した後、このテーマの小テストに挑戦しましょう。','レッスンテスト開始 →'];$("#lessonContent").innerHTML=`<article class="lesson-panel"><header class="lesson-heading"><img class="mentor-avatar" src="assets/anime/mentor-portrait.webp" alt="" width="72" height="72"><div><span class="eyebrow">${questText("lesson")} ${String(id).padStart(2,"0")} · JLPT N5</span><h2>${t.title}</h2><p class="muted">${t.desc}</p></div></header><div class="lesson-section"><h3 class="lesson-words">${labels[0]}</h3>${l.words.map(w=>`<div class="word-row"><strong lang="ja">${interactiveKanjiText(w[0])}</strong><span lang="ja">${w[1]}</span><small>${localizedMeaning(w[0],w[2])}</small><button class="speak" aria-label="${questText("listen")} ${w[0]}" onclick='speak(${JSON.stringify(w[0])},${JSON.stringify(w[1])})'></button></div>`).join("")}</div><div class="lesson-section"><h3 class="lesson-grammar">${labels[1]}</h3><p>${interactiveKanjiHtml(t.grammar)}</p><div class="example">${interactiveKanjiHtml(t.example)}</div></div>${lessonGuideHtml(id)}${lessonExamStudyHtml(id)}<div class="lesson-section"><h3 class="lesson-check">${labels[2]}</h3><p>${labels[3]}</p><button class="primary" onclick="startLessonQuiz(${id})">${labels[4]}</button></div></article>`;go("lesson");window.n5QuestStage7?.mountLesson(id);window.n5QuestVisual?.mountLesson(id)}
 let quiz=null;
 // One reusable shuffle for lesson tests, mini-tests and mock exams.
 // Each question is copied before its option order changes; shared question banks stay unchanged.
@@ -539,6 +544,7 @@ function renderQuestion(){
  const passage=extra.passage?`<article class="reading-passage" lang="ja" style="white-space:pre-line">${quiz.lessonId?interactiveKanjiHtml(extra.passage):extra.passage}</article>`:"";
  const player=extra.audio?`<div class="listening-box">
    <button class="listen-btn" type="button">${questText("listen")}</button>
+   ${extra.recorded?`<small class="muted">${extra.recordingKind==="assembled"?(currentLang()==="ru"?"Диалог из отдельных записей":currentLang()==="en"?"Assembled recorded dialogue":"録音をつないだ会話"):(currentLang()==="ru"?"Запись носителя":currentLang()==="en"?"Native recording":"日本語の録音")}</small>`:""}
    <span id="n5AudioPlayCount" class="n5-mock-audio-count" aria-live="polite"></span><span id="n5DialogueSpeaker" class="n5-dialogue-now" role="status" aria-live="polite"></span>
    <label>${stage4Text("speed")} <select id="voiceRate" onchange="setVoiceRate(this.value)"><option value="0.82">0.82×</option><option value="0.95" selected>0.95×</option><option value="1.08">1.08×</option></select></label>
    ${quiz.exam?'<small class="n5-mock-audio-rule">'+window.n5QuestMock.labels(currentLang()).audioHint+'</small>':`<button class="script-toggle" hidden aria-controls="listeningScript" aria-expanded="false" onclick="toggleListeningScript()">${stage4Text("listeningScript")}</button><div id="listeningScript" class="listening-script" lang="ja" hidden></div>`}
@@ -665,8 +671,8 @@ function readingPracticeQuestions(){
  {passage:x.passage,translation:x.translation,translationEn:x.translationEn,format:x.format||"short"},{section:"reading"},x.explainI18n]);
 }
 function listeningPracticeQuestions(){
- return listeningSets.map(x=>[x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
- {audio:x.audio,topic:x.topic||""},{section:"listening",kind:x.kind||"point"},x.explainI18n]);
+ return listeningSets.map(x=>{const plan=window.n5QuestListening?.recordingPlan?.(x.audio);return [x.q,x.opts[x.correct],x.opts,x.correct,x.explain,
+ {audio:x.audio,topic:x.topic||"",recorded:Boolean(plan||window.n5QuestRecordedAudio?.lookup(x.audio)),recordingKind:plan?.kind||""},{section:"listening",kind:x.kind||"point"},x.explainI18n];});
 }
 function makeSkillQuestions(type){
  const sample=(items,count,skill)=>{
@@ -676,7 +682,10 @@ function makeSkillQuestions(type){
    return prep?.pick(randomized,count,skill,seen).questions||randomized.slice(0,count);
  };
  if(type==="reading")return sample(readingPracticeQuestions(),12,"reading");
- if(type==="listening")return sample(listeningPracticeQuestions(),12,"listening");
+ if(type==="listening"){
+   const all=listeningPracticeQuestions(),recorded=all.filter(q=>q[5]?.recorded);
+   return sample(recorded.length>=12?recorded:all,12,"listening");
+ }
  if(type==="mixed"){
    const tagged=(items,section)=>items.map(q=>{
      const copy=[...q];copy[6]=copy[6]||{section};return copy;
@@ -777,7 +786,11 @@ function playQuestionAudio(){
  const text=quiz?.qs?.[quiz.index]?.[5]?.audio;
  if(!text)return;
  const player=window.n5QuestListening;
- if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
+ if(quiz?.qs?.[quiz.index]?.[5]?.recordingKind==="assembled"&&player?.playRecorded){
+  void player.playRecorded(text,currentVoiceRate,({speaker,index,total,done})=>{const el=$("#n5DialogueSpeaker");if(el)el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");});
+ }else if(quiz?.qs?.[quiz.index]?.[5]?.recorded&&window.n5QuestVoice?.speakRecorded){
+  void window.n5QuestVoice.speakRecorded(text,currentVoiceRate);
+ }else if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
   void player.play(text,currentVoiceRate,({speaker,index,total,done})=>{
    const el=$("#n5DialogueSpeaker");if(!el)return;
    el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");
@@ -797,10 +810,10 @@ function notifyPlayer(message){
  clearTimeout(noticeTimer);
  noticeTimer=setTimeout(()=>{target.textContent=""},2600);
 }
-function speak(text){
+function speak(text,reading=""){
   if(window.n5QuestVoice?.speak){
     // Native Android TTS first; browser voice used only as fallback.
-    void window.n5QuestVoice.speak(text,currentVoiceRate);
+    void window.n5QuestVoice.speak(text,currentVoiceRate,reading);
     return;
   }
   // Fallback for users whose previously cached app has not loaded the voice module.
@@ -852,7 +865,7 @@ function renderReviewHome(){
 }
 let reviewSession=null;
 function startReview(){const due=dueReviewWords();if(!due.length){renderReviewHome();return}reviewSession={cards:due,index:0,completed:0,revealed:false,earnedXP:0};$("#reviewOverview").hidden=true;$("#reviewIntro").hidden=true;$("#reviewLearn").hidden=true;$("#reviewSession").hidden=false;renderReviewCard()}
-function speakReviewWord(){const w=reviewSession?.cards[reviewSession.index];if(w)speak(w.jp)}
+function speakReviewWord(){const w=reviewSession?.cards[reviewSession.index];if(w){if(w.kind==="kanji"){const reading=window.n5QuestWordAudio?.readings(w.reading)?.[0];speak(w.jp,reading||"");}else speak(w.jp,w.reading);}}
 function renderReviewCard(){
  const s=reviewSession;if(!s)return;const w=s.cards[s.index],l=reviewLang(),t=reviewTranslations[l],copy=reviewCopy[l]||reviewCopy.ru,sc=srsCopy[l]||srsCopy.ru,el=$("#reviewSession");
  const preview=rating=>window.n5QuestSRS.label(window.n5QuestSRS.schedule(state.reviewCards[w.id],rating).interval,l);
@@ -906,6 +919,7 @@ function renderStrokeGuide(rebuild=false){
 }
 function renderKanjiWriter(){
  const d=writingData();$("#writingKanji").textContent=d.char;$("#writingReading").textContent=d.reading;$("#writingMeaning").textContent=d.meaning;$("#writingCount").textContent=(writingIndex+1)+" / "+allKanjiForWriting.length;$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats||{}).length+" "+questText("practiced");
+ window.n5QuestReadingAudio?.mount($("#writingReadingAudio"),d.char,d.reading);
  const model=$("#kanjiModel");if(model){model.textContent=d.char;model.hidden=true;}
  writingCanvas=$("#writingCanvas");if(writingCanvas){
   writingCtx=writingCanvas.getContext("2d");writingCtx.lineCap="round";writingCtx.lineJoin="round";writingCtx.lineWidth=13;writingCtx.strokeStyle="#3b315c";

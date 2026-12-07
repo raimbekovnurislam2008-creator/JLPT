@@ -33,8 +33,11 @@ if (-not (Test-Path "android\app\src\main\AndroidManifest.xml")) {
 
 Write-Host "[3/3] Syncing web app and plugins into Android..." -ForegroundColor Cyan
 Invoke-Checked "node" @("scripts/prepare-kana-audio.cjs")
+Invoke-Checked "node" @("scripts/prepare-word-audio.cjs")
+Invoke-Checked "python" @("scripts/prepare-extra-audio.py")
 Invoke-Checked "npx.cmd" @("cap", "sync", "android")
 Invoke-Checked "node" @("scripts/integrate-android-updater.cjs")
+Invoke-Checked "node" @("scripts/integrate-android-icon.cjs")
 
 Write-Host "Android project is ready in: $project\android" -ForegroundColor Green
 $studioPaths = @(

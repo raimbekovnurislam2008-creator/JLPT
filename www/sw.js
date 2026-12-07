@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v74";
+const CACHE = "n5quest-v78";
 const ASSETS = [
   "./",
   "./index.html",
@@ -36,6 +36,7 @@ const ASSETS = [
   "./js/n5-mock-extra.js",
   "./js/n5-listening-dialogue.js",
   "./js/n5-listening-scenes.js",
+  "./js/n5-native-listening.js",
   "./js/n5-mistake-review.js",
   "./js/n5-topic-insights.js",
   "./js/n5-prep-dashboard.js",
@@ -53,6 +54,8 @@ const ASSETS = [
   "./js/n5-dictionary-ui.js",
   "./js/n5-release-polish.js",
   "./css/n5-release-polish.css",
+  "./css/kitsune-room.css",
+  "./assets/kitsune/chibi-base.webp",
   "./assets/kitsune/plain.svg",
   "./assets/kitsune/ribbon.svg",
   "./assets/kitsune/bell.svg",
@@ -64,6 +67,12 @@ const ASSETS = [
   "./js/n5-lesson-guides.js",
   "./js/n5-kanji-dictionary.js",
   "./js/japanese-voice.js",
+  "./js/n5-recorded-index.js",
+  "./js/n5-recorded-audio.js",
+  "./js/n5-word-audio-index.js",
+  "./js/n5-word-audio.js",
+  "./js/n5-reading-audio.js",
+  "./assets/word-audio/NOTICE.txt",
   "./js/n5-srs.js",
   "./js/n5-kanji-stroke-data.js",
   "./js/n5-kanji-stroke-data-2.js",

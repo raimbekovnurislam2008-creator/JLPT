@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - stage-6-android-mvp
+      - feat/audio-10044
+      - feat/audio-10045-coverage
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   debug-apk:
@@ -37,10 +40,27 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Restore verified Commons audio cache
+        id: commons-cache
+        uses: actions/cache@v4
+        with:
+          path: .n5-commons-cache
+          key: n5-commons-originals-47893886176
+      - name: Recover trusted previously verified recording artifact
+        if: steps.commons-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: N5-Quest-Android-Debug
+          run-id: 47893886176
+          github-token: ${{ github.token }}
+          path: .n5-commons-seed
+
       - name: Validate JavaScript and web assets
         run: |
           npm run audio:prepare
-          npm test
+          python3 scripts/prepare-extra-audio.py
+          N5_REQUIRE_EXTRA_AUDIO=1 npm test
           node --check www/js/android-updater.js
           node --check www/js/app.js
           node --check www/js/cloud-sync.js
@@ -61,12 +81,25 @@ jobs:
       - name: Enable native Android Japanese pronunciation
         run: node scripts/integrate-android-tts.cjs
 
+      - name: Install N5 Quest kitsune launcher icon
+        run: node scripts/integrate-android-icon.cjs
+
       - name: Build Android debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
+      - name: Upload additional recording coverage and attribution
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: N5-extra-recording-coverage
+          path: |
+            www/assets/recorded/manifest.json
+            www/assets/recorded/NOTICE.txt
+            www/assets/recorded/recording-requests.json
+          if-no-files-found: warn
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:

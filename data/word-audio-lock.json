@@ -1,0 +1,5222 @@
+{
+  "source": "tofugu/japanese-vocabulary-pronunciation-audio",
+  "ref": "9725e0e7d628ab616e8b14e126d3daa33eba8d36",
+  "license": "CC BY-SA 4.0",
+  "records": [
+    {
+      "word": "お兄さん",
+      "reading": "おにいさん",
+      "path": "lib/mp3/お兄さん【おにいさん】.mp3",
+      "sha": "13f651cb155e02713c20d16506582daf1d579d21",
+      "size": 16444
+    },
+    {
+      "word": "お土産",
+      "reading": "おみやげ",
+      "path": "lib/mp3/お土産【おみやげ】.mp3",
+      "sha": "7390826186e57bccf16dda0155622f48646f39fc",
+      "size": 34670
+    },
+    {
+      "word": "お姉さん",
+      "reading": "おねえさん",
+      "path": "lib/mp3/お姉さん【おねえさん】.mp3",
+      "sha": "79d176be7a4d85b80c0dc08b0b7c35250d72dafa",
+      "size": 16838
+    },
+    {
+      "word": "お母さん",
+      "reading": "おかあさん",
+      "path": "lib/mp3/お母さん【おかあさん】.mp3",
+      "sha": "17d10fb7d1cfb0d085ab2befa8bb4ced290bea5a",
+      "size": 16026
+    },
+    {
+      "word": "お父さん",
+      "reading": "おとうさん",
+      "path": "lib/mp3/お父さん【おとうさん】.mp3",
+      "sha": "ff69ed7e34b68f416bd3d1b8b94c46c01224de73",
+      "size": 16862
+    },
+    {
+      "word": "お疲れ様",
+      "reading": "おつかれさま",
+      "path": "lib/mp3/お疲れ様【おつかれさま】.mp3",
+      "sha": "c4ba475721828f872553c337b1a63a4bb951c28a",
+      "size": 38858
+    },
+    {
+      "word": "お知らせ",
+      "reading": "おしらせ",
+      "path": "lib/mp3/お知らせ【おしらせ】.mp3",
+      "sha": "ac0f3d775ae64fc54534f668d799243e48dd6e30",
+      "size": 27991
+    },
+    {
+      "word": "お腹",
+      "reading": "おなか",
+      "path": "lib/mp3/お腹【おなか】.mp3",
+      "sha": "605569e45ff7c0e8e59c8a9e8318273786fa627b",
+      "size": 25483
+    },
+    {
+      "word": "お茶",
+      "reading": "おちゃ",
+      "path": "lib/mp3/お茶【おちゃ】.mp3",
+      "sha": "fdd1116dd0bfd565773c07f6644ce0e501c15163",
+      "size": 11404
+    },
+    {
+      "word": "お菓子",
+      "reading": "おかし",
+      "path": "lib/mp3/お菓子【おかし】.mp3",
+      "sha": "ec4b16acf0723b7b223ed583ef39b8a85ee02b4d",
+      "size": 28827
+    },
+    {
+      "word": "お酒",
+      "reading": "おさけ",
+      "path": "lib/mp3/お酒【おさけ】.mp3",
+      "sha": "fa40cf61488494fef9db6883494a0cdd8001ad3e",
+      "size": 12663
+    },
+    {
+      "word": "お金",
+      "reading": "おかね",
+      "path": "lib/mp3/お金【おかね】.mp3",
+      "sha": "ac31bace9dbe6a87248a2c260ec159fe7d0e2686",
+      "size": 13936
+    },
+    {
+      "word": "お願いします",
+      "reading": "おねがいします",
+      "path": "lib/mp3/お願いします【おねがいします】.mp3",
+      "sha": "e25cbfe1c9ecb78e571d064c491d15e75ea6daa1",
+      "size": 38858
+    },
+    {
+      "word": "お風呂",
+      "reading": "おふろ",
+      "path": "lib/mp3/お風呂【おふろ】.mp3",
+      "sha": "254d86a6bb851723d96db9cea0db30514eb1fc9e",
+      "size": 34480
+    },
+    {
+      "word": "ご飯",
+      "reading": "ごはん",
+      "path": "lib/mp3/ご飯【ごはん】.mp3",
+      "sha": "3bf5c4c77d98cfbfa720c851007aea848b97a743",
+      "size": 14268
+    },
+    {
+      "word": "バス停",
+      "reading": "ばすてい",
+      "path": "lib/mp3/バス停【ばすてい】.mp3",
+      "sha": "2217039fa6ad80eda0fea2f768cffd97755d7b13",
+      "size": 25483
+    },
+    {
+      "word": "フランス語",
+      "reading": "ふらんすご",
+      "path": "lib/mp3/フランス語【ふらんすご】.mp3",
+      "sha": "eabdfe2fcfdf4ea32eef40e4fd827bdb0830e0c1",
+      "size": 17261
+    },
+    {
+      "word": "一",
+      "reading": "いち",
+      "path": "lib/mp3/一【いち】.mp3",
+      "sha": "728d7ca631fcfbb1c9401d903d538a23166660c3",
+      "size": 9757
+    },
+    {
+      "word": "一つ",
+      "reading": "ひとつ",
+      "path": "lib/mp3/一つ【ひとつ】.mp3",
+      "sha": "c06b52852c3fefbb56c34e0dea40cc04fa4a6a64",
+      "size": 11428
+    },
+    {
+      "word": "一人",
+      "reading": "ひとり",
+      "path": "lib/mp3/一人【ひとり】.mp3",
+      "sha": "8e0e05e81d5c2c1ddaf1d5b4444925e29286625f",
+      "size": 12264
+    },
+    {
+      "word": "一人暮らし",
+      "reading": "ひとりぐらし",
+      "path": "lib/mp3/一人暮らし【ひとりぐらし】.mp3",
+      "sha": "c0ff669099c1355b3cdedab3670f1f6e9d58b450",
+      "size": 30499
+    },
+    {
+      "word": "一昨日",
+      "reading": "おととい",
+      "path": "lib/mp3/一昨日【おととい】.mp3",
+      "sha": "1433951c2c517bf9bc40bbe6aa98fa39cef34712",
+      "size": 32581
+    },
+    {
+      "word": "一月",
+      "reading": "いちがつ",
+      "path": "lib/mp3/一月【いちがつ】.mp3",
+      "sha": "b316aafd5f566333afb7eb280f2405afd1160120",
+      "size": 16862
+    },
+    {
+      "word": "一番",
+      "reading": "いちばん",
+      "path": "lib/mp3/一番【いちばん】.mp3",
+      "sha": "14f3644f17b4f9c8be4e802f2a7388e44f1b7fb9",
+      "size": 13552
+    },
+    {
+      "word": "一緒",
+      "reading": "いっしょ",
+      "path": "lib/mp3/一緒【いっしょ】.mp3",
+      "sha": "442661f94bdbb05bbbac41283578ad9cff84a977",
+      "size": 22140
+    },
+    {
+      "word": "丁寧",
+      "reading": "ていねい",
+      "path": "lib/mp3/丁寧【ていねい】.mp3",
+      "sha": "a8c411d215f853bb084d1b189f38f38f0077aa8f",
+      "size": 22976
+    },
+    {
+      "word": "七",
+      "reading": "なな",
+      "path": "lib/mp3/七【なな】.mp3",
+      "sha": "c5ab9215b17123fd0388da2099815bc7e66ca89c",
+      "size": 9339
+    },
+    {
+      "word": "七つ",
+      "reading": "ななつ",
+      "path": "lib/mp3/七つ【ななつ】.mp3",
+      "sha": "d794faadf7679d9acc085068ac541b18dc045520",
+      "size": 12264
+    },
+    {
+      "word": "七日",
+      "reading": "なのか",
+      "path": "lib/mp3/七日【なのか】.mp3",
+      "sha": "b50cf4182544502017c77d57877bcbfcc677c717",
+      "size": 33625
+    },
+    {
+      "word": "万",
+      "reading": "まん",
+      "path": "lib/mp3/万【まん】.mp3",
+      "sha": "bf86791d064cfaf6744533ef1755c60d582bbe33",
+      "size": 20251
+    },
+    {
+      "word": "丈夫",
+      "reading": "じょうぶ",
+      "path": "lib/mp3/丈夫【じょうぶ】.mp3",
+      "sha": "ee6bcf402e589d7fb25e2750b95425752eb2dd2f",
+      "size": 22976
+    },
+    {
+      "word": "三",
+      "reading": "さん",
+      "path": "lib/mp3/三【さん】.mp3",
+      "sha": "516204a5f2b30e5e86e6439e52345baf02e23073",
+      "size": 10175
+    },
+    {
+      "word": "三つ",
+      "reading": "みっつ",
+      "path": "lib/mp3/三つ【みっつ】.mp3",
+      "sha": "ea28c5891c9606b07d568d5857cdadfafee54fb0",
+      "size": 14354
+    },
+    {
+      "word": "三日",
+      "reading": "みっか",
+      "path": "lib/mp3/三日【みっか】.mp3",
+      "sha": "b8287dcb6b240724d7907e4e6e4f7b044438f3f4",
+      "size": 30491
+    },
+    {
+      "word": "上",
+      "reading": "うえ",
+      "path": "lib/mp3/上【うえ】.mp3",
+      "sha": "1a9cc30e00fffda5a2b95684d4145ba76d98b5ed",
+      "size": 9757
+    },
+    {
+      "word": "上がる",
+      "reading": "あがる",
+      "path": "lib/mp3/上がる【あがる】.mp3",
+      "sha": "8f93580e4835cc3988e18c5619391c0b08436ad7",
+      "size": 11428
+    },
+    {
+      "word": "上手",
+      "reading": "じょうず",
+      "path": "lib/mp3/上手【じょうず】.mp3",
+      "sha": "4bb9eefc43df496238a6c2f2b1c94893622144b9",
+      "size": 13518
+    },
+    {
+      "word": "下",
+      "reading": "した",
+      "path": "lib/mp3/下【した】.mp3",
+      "sha": "1c92b791492a79e4fea5dc9e384dd8acadc5b420",
+      "size": 11011
+    },
+    {
+      "word": "下がる",
+      "reading": "さがる",
+      "path": "lib/mp3/下がる【さがる】.mp3",
+      "sha": "89a355261d22f7773eb68b1898d4d7cc1f6d2858",
+      "size": 12682
+    },
+    {
+      "word": "下手",
+      "reading": "へた",
+      "path": "lib/mp3/下手【へた】.mp3",
+      "sha": "fe7a3259a6b3a03c726d9d709e3011310e6e1132",
+      "size": 11011
+    },
+    {
+      "word": "下着",
+      "reading": "したぎ",
+      "path": "lib/mp3/下着【したぎ】.mp3",
+      "sha": "d13c9c1717b7ff477bfe48845a5dbd9669ae6fdf",
+      "size": 12178
+    },
+    {
+      "word": "不便",
+      "reading": "ふべん",
+      "path": "lib/mp3/不便【ふべん】.mp3",
+      "sha": "dffff5cbfef37139ff1bb1e963778ab7be107984",
+      "size": 13917
+    },
+    {
+      "word": "両方",
+      "reading": "りょうほう",
+      "path": "lib/mp3/両方【りょうほう】.mp3",
+      "sha": "49d42ec3d770b30cd89c2a028800834e040ee69f",
+      "size": 12955
+    },
+    {
+      "word": "並ぶ",
+      "reading": "ならぶ",
+      "path": "lib/mp3/並ぶ【ならぶ】.mp3",
+      "sha": "931c6a3a71a0b3e24dd74b18ae15d5c75015d356",
+      "size": 26319
+    },
+    {
+      "word": "並べる",
+      "reading": "ならべる",
+      "path": "lib/mp3/並べる【ならべる】.mp3",
+      "sha": "2fcf5a3736ec7e048be4d035b807f0cdab0b980f",
+      "size": 27991
+    },
+    {
+      "word": "中",
+      "reading": "なか",
+      "path": "lib/mp3/中【なか】.mp3",
+      "sha": "1eeeaa3c7a44d8c481ac5e483824aa8e4afd055f",
+      "size": 11846
+    },
+    {
+      "word": "中国",
+      "reading": "ちゅうごく",
+      "path": "lib/mp3/中国【ちゅうごく】.mp3",
+      "sha": "e7ff55283978e47d07c67d8a3c52cf643cceee4d",
+      "size": 16299
+    },
+    {
+      "word": "中止",
+      "reading": "ちゅうし",
+      "path": "lib/mp3/中止【ちゅうし】.mp3",
+      "sha": "91c432b0e5b9af3f564d2a4e960cc833f2000ad2",
+      "size": 14772
+    },
+    {
+      "word": "丸い",
+      "reading": "まるい",
+      "path": "lib/mp3/丸い【まるい】.mp3",
+      "sha": "6d42737012d752d13aab29436ab5b0d75aadea68",
+      "size": 14772
+    },
+    {
+      "word": "乗り場",
+      "reading": "のりば",
+      "path": "lib/mp3/乗り場【のりば】.mp3",
+      "sha": "481b28411da4f0806f3f8c52081e4f552b0dab7b",
+      "size": 9320
+    },
+    {
+      "word": "乗り換える",
+      "reading": "のりかえる",
+      "path": "lib/mp3/乗り換える【のりかえる】.mp3",
+      "sha": "01db359a63c520b0d0de48373884d134efe98fb2",
+      "size": 26319
+    },
+    {
+      "word": "乗る",
+      "reading": "のる",
+      "path": "lib/mp3/乗る【のる】.mp3",
+      "sha": "a426c775fe13387a06bb7638fd7a4912dabe513f",
+      "size": 20468
+    },
+    {
+      "word": "九",
+      "reading": "きゅう",
+      "path": "lib/mp3/九【きゅう】.mp3",
+      "sha": "a3cfbb86f17e4fc59b5052e7658dfbf17faf1ae5",
+      "size": 8085
+    },
+    {
+      "word": "九つ",
+      "reading": "ここのつ",
+      "path": "lib/mp3/九つ【ここのつ】.mp3",
+      "sha": "22464f2d7a79037dd4251d7600b2bf1ef134fcdc",
+      "size": 13936
+    },
+    {
+      "word": "九日",
+      "reading": "ここのか",
+      "path": "lib/mp3/九日【ここのか】.mp3",
+      "sha": "22ab5fff7d8837653fce625ec1162bc8488e7a5b",
+      "size": 38850
+    },
+    {
+      "word": "乾く",
+      "reading": "かわく",
+      "path": "lib/mp3/乾く【かわく】.mp3",
+      "sha": "9d92142f957fb3b44bdffd94e3974c539c7d7eb3",
+      "size": 22140
+    },
+    {
+      "word": "予定",
+      "reading": "よてい",
+      "path": "lib/mp3/予定【よてい】.mp3",
+      "sha": "93065dfbeadb1f7eed0b433ff6eaf2919ffd2177",
+      "size": 13081
+    },
+    {
+      "word": "予約",
+      "reading": "よやく",
+      "path": "lib/mp3/予約【よやく】.mp3",
+      "sha": "c9ba240312fd70b4deaffc6fa97e90ade2fb224b",
+      "size": 13432
+    },
+    {
+      "word": "事",
+      "reading": "こと",
+      "path": "lib/mp3/事【こと】.mp3",
+      "sha": "bb2386eb11f0df895297af4c5f1480cc5474d54f",
+      "size": 8902
+    },
+    {
+      "word": "事務所",
+      "reading": "じむしょ",
+      "path": "lib/mp3/事務所【じむしょ】.mp3",
+      "sha": "09b462b90a9a3ded95adb9ae5147433ee54bab4d",
+      "size": 27155
+    },
+    {
+      "word": "二",
+      "reading": "に",
+      "path": "lib/mp3/二【に】.mp3",
+      "sha": "7674cf973625e3f0d50fdad1fb275617b3ea0f99",
+      "size": 8921
+    },
+    {
+      "word": "二つ",
+      "reading": "ふたつ",
+      "path": "lib/mp3/二つ【ふたつ】.mp3",
+      "sha": "e4b09016111c12377904c1bc4a87edc5bb1f99d1",
+      "size": 12264
+    },
+    {
+      "word": "二人",
+      "reading": "ふたり",
+      "path": "lib/mp3/二人【ふたり】.mp3",
+      "sha": "3fb3f8b184c79151fa02c5051638edd9b66af710",
+      "size": 11011
+    },
+    {
+      "word": "二十日",
+      "reading": "はつか",
+      "path": "lib/mp3/二十日【はつか】.mp3",
+      "sha": "96e9d7a1c5146e29258e562040ccc18f4807ac68",
+      "size": 33625
+    },
+    {
+      "word": "二十歳",
+      "reading": "はたち",
+      "path": "lib/mp3/二十歳【はたち】.mp3",
+      "sha": "90839ad41daec8551b605b14e8e9ecd2d04dc283",
+      "size": 22140
+    },
+    {
+      "word": "二日",
+      "reading": "ふつか",
+      "path": "lib/mp3/二日【ふつか】.mp3",
+      "sha": "4f822c58e5b08e04960c0dfdb9ffe372ffbdfb94",
+      "size": 30282
+    },
+    {
+      "word": "二月",
+      "reading": "にがつ",
+      "path": "lib/mp3/二月【にがつ】.mp3",
+      "sha": "eda1849ad4b49767582a016bba47b9c7907c02a2",
+      "size": 14772
+    },
+    {
+      "word": "五",
+      "reading": "ご",
+      "path": "lib/mp3/五【ご】.mp3",
+      "sha": "8a5a01bbacb802021be2f36cbbf14f0193a6098f",
+      "size": 8085
+    },
+    {
+      "word": "五つ",
+      "reading": "いつつ",
+      "path": "lib/mp3/五つ【いつつ】.mp3",
+      "sha": "f20bf0e65ed1a784455823398b9531d4e46e40d3",
+      "size": 12264
+    },
+    {
+      "word": "五日",
+      "reading": "いつか",
+      "path": "lib/mp3/五日【いつか】.mp3",
+      "sha": "7d90e58effee32c4e0386aab50935074b7ac0043",
+      "size": 15608
+    },
+    {
+      "word": "五月",
+      "reading": "ごがつ",
+      "path": "lib/mp3/五月【ごがつ】.mp3",
+      "sha": "57f849bacc227dae7ffb9beff90f3be2712af0d9",
+      "size": 12682
+    },
+    {
+      "word": "交差点",
+      "reading": "こうさてん",
+      "path": "lib/mp3/交差点【こうさてん】.mp3",
+      "sha": "cfc914a266462549cfe406639fcd1608fc452bb0",
+      "size": 28827
+    },
+    {
+      "word": "交番",
+      "reading": "こうばん",
+      "path": "lib/mp3/交番【こうばん】.mp3",
+      "sha": "e528d8679ff42973d44acb571ee1bbf725c7edc6",
+      "size": 17314
+    },
+    {
+      "word": "人",
+      "reading": "ひと",
+      "path": "lib/mp3/人【ひと】.mp3",
+      "sha": "2989297c32bb0c3ea70d81c04ab893d542160af3",
+      "size": 10175
+    },
+    {
+      "word": "人気",
+      "reading": "にんき",
+      "path": "lib/mp3/人気【にんき】.mp3",
+      "sha": "a0eaa0f8f1468e6acd7ab678a350f1846049cf42",
+      "size": 15190
+    },
+    {
+      "word": "今",
+      "reading": "いま",
+      "path": "lib/mp3/今【いま】.mp3",
+      "sha": "620c50cd81bb40ed4a74a8477681a5c51fd55498",
+      "size": 10175
+    },
+    {
+      "word": "今夜",
+      "reading": "こんや",
+      "path": "lib/mp3/今夜【こんや】.mp3",
+      "sha": "8813c1d69db609f261011efb4e00613eb682a4d4",
+      "size": 14748
+    },
+    {
+      "word": "今年",
+      "reading": "ことし",
+      "path": "lib/mp3/今年【ことし】.mp3",
+      "sha": "1d42e62611050377a6f27d93e8e1f0f27d7c8ade",
+      "size": 12682
+    },
+    {
+      "word": "今度",
+      "reading": "こんど",
+      "path": "lib/mp3/今度【こんど】.mp3",
+      "sha": "9a6696d303c8f830e9895c25cbb408e7d140781a",
+      "size": 12245
+    },
+    {
+      "word": "今日",
+      "reading": "きょう",
+      "path": "lib/mp3/今日【きょう】.mp3",
+      "sha": "67646b4cca9c8dcb67f2a7e206545d1a96f2e1b2",
+      "size": 8921
+    },
+    {
+      "word": "今月",
+      "reading": "こんげつ",
+      "path": "lib/mp3/今月【こんげつ】.mp3",
+      "sha": "4fe4aa79568f0abe01d4c72695b1c6b6989abe56",
+      "size": 15190
+    },
+    {
+      "word": "今朝",
+      "reading": "けさ",
+      "path": "lib/mp3/今朝【けさ】.mp3",
+      "sha": "6b727ddae2356dd6f9875976ae20c090c3168aa8",
+      "size": 25266
+    },
+    {
+      "word": "今週",
+      "reading": "こんしゅう",
+      "path": "lib/mp3/今週【こんしゅう】.mp3",
+      "sha": "dffa2c51d7de229e3c5c6d66da0ac8f5d23808e4",
+      "size": 16838
+    },
+    {
+      "word": "仕事",
+      "reading": "しごと",
+      "path": "lib/mp3/仕事【しごと】.mp3",
+      "sha": "e18ad9d8b359c1dbcd51dd2b87a28dca82840c98",
+      "size": 13081
+    },
+    {
+      "word": "以上",
+      "reading": "いじょう",
+      "path": "lib/mp3/以上【いじょう】.mp3",
+      "sha": "6f556242154e40873596489dbf639313fd7ca9db",
+      "size": 13076
+    },
+    {
+      "word": "以下",
+      "reading": "いか",
+      "path": "lib/mp3/以下【いか】.mp3",
+      "sha": "2910f4d347aa8f06041df7533a650698bebaca2d",
+      "size": 26311
+    },
+    {
+      "word": "休み",
+      "reading": "やすみ",
+      "path": "lib/mp3/休み【やすみ】.mp3",
+      "sha": "81c65083f963800e00a20d3517f0442f9d04f794",
+      "size": 13100
+    },
+    {
+      "word": "休む",
+      "reading": "やすむ",
+      "path": "lib/mp3/休む【やすむ】.mp3",
+      "sha": "fbc3dcef76908685bd6dbcc3e9c60a0c07605c1e",
+      "size": 13518
+    },
+    {
+      "word": "休憩",
+      "reading": "きゅうけい",
+      "path": "lib/mp3/休憩【きゅうけい】.mp3",
+      "sha": "1851e731757651ad867d2a4eb000c76b0a21d1f0",
+      "size": 25483
+    },
+    {
+      "word": "休日",
+      "reading": "きゅうじつ",
+      "path": "lib/mp3/休日【きゅうじつ】.mp3",
+      "sha": "49e423d920898513bf3a4c2fffd5833e59bc6db6",
+      "size": 14354
+    },
+    {
+      "word": "会",
+      "reading": "かい",
+      "path": "lib/mp3/会【かい】.mp3",
+      "sha": "6108c02f5d699c434b425f6a5aa84a8bca99e4de",
+      "size": 16071
+    },
+    {
+      "word": "会う",
+      "reading": "あう",
+      "path": "lib/mp3/会う【あう】.mp3",
+      "sha": "6f271ebd4626f744a5395c0d079df38b7eb45e00",
+      "size": 9757
+    },
+    {
+      "word": "会社",
+      "reading": "かいしゃ",
+      "path": "lib/mp3/会社【かいしゃ】.mp3",
+      "sha": "83c1edbddbbb3e1f75975908a7934daeacf48701",
+      "size": 13936
+    },
+    {
+      "word": "会社員",
+      "reading": "かいしゃいん",
+      "path": "lib/mp3/会社員【かいしゃいん】.mp3",
+      "sha": "7fd84103e3b97df2bdb6db4208b66721043cbcc5",
+      "size": 15104
+    },
+    {
+      "word": "会話",
+      "reading": "かいわ",
+      "path": "lib/mp3/会話【かいわ】.mp3",
+      "sha": "1728d1db8416de522a4a95426508d2ab1b743c69",
+      "size": 13970
+    },
+    {
+      "word": "会議",
+      "reading": "かいぎ",
+      "path": "lib/mp3/会議【かいぎ】.mp3",
+      "sha": "b41b33ba00e6d470688d8780a83103575c954601",
+      "size": 28473
+    },
+    {
+      "word": "低い",
+      "reading": "ひくい",
+      "path": "lib/mp3/低い【ひくい】.mp3",
+      "sha": "bdc79457f0a19b38d474a4bfa6a4397adfe762b1",
+      "size": 11409
+    },
+    {
+      "word": "住む",
+      "reading": "すむ",
+      "path": "lib/mp3/住む【すむ】.mp3",
+      "sha": "a6710cae72196424854e490e91472b0ac8cb25aa",
+      "size": 13076
+    },
+    {
+      "word": "住所",
+      "reading": "じゅうしょ",
+      "path": "lib/mp3/住所【じゅうしょ】.mp3",
+      "sha": "7c535728e8b5af19a33fed9bdea96bf839e5acd4",
+      "size": 16060
+    },
+    {
+      "word": "体",
+      "reading": "からだ",
+      "path": "lib/mp3/体【からだ】.mp3",
+      "sha": "99bfb7f0e576c860f50d6b1f34ddc8af0ea2b87f",
+      "size": 12264
+    },
+    {
+      "word": "体重",
+      "reading": "たいじゅう",
+      "path": "lib/mp3/体重【たいじゅう】.mp3",
+      "sha": "36b5c6921b9018bce3157333be34c7d9610b29f5",
+      "size": 16843
+    },
+    {
+      "word": "何",
+      "reading": "なに",
+      "path": "lib/mp3/何【なに】.mp3",
+      "sha": "cf70bf0ecbb13766135207ef6aef7c0f3d7b5cd8",
+      "size": 11011
+    },
+    {
+      "word": "何人",
+      "reading": "なんにん",
+      "path": "lib/mp3/何人【なんにん】.mp3",
+      "sha": "4b514cc17515bf887341e85a3ecc7a4de6b41442",
+      "size": 13518
+    },
+    {
+      "word": "何時",
+      "reading": "なんじ",
+      "path": "lib/mp3/何時【なんじ】.mp3",
+      "sha": "d256e731b5bd87043b0e2511691945b8cc9df1cc",
+      "size": 14748
+    },
+    {
+      "word": "何枚",
+      "reading": "なんまい",
+      "path": "lib/mp3/何枚【なんまい】.mp3",
+      "sha": "e1cbcb13956aa47f353b68cca917791f39d62e94",
+      "size": 28473
+    },
+    {
+      "word": "作る",
+      "reading": "つくる",
+      "path": "lib/mp3/作る【つくる】.mp3",
+      "sha": "d4265a37e83992c525f559c2ba04251500e9970a",
+      "size": 11846
+    },
+    {
+      "word": "作文",
+      "reading": "さくぶん",
+      "path": "lib/mp3/作文【さくぶん】.mp3",
+      "sha": "f2f292512c9354a55ca27a5ac887e04dc0f55035",
+      "size": 14772
+    },
+    {
+      "word": "使い方",
+      "reading": "つかいかた",
+      "path": "lib/mp3/使い方【つかいかた】.mp3",
+      "sha": "edec6450dd685ae1cd615e04ac45580165abd157",
+      "size": 15589
+    },
+    {
+      "word": "使う",
+      "reading": "つかう",
+      "path": "lib/mp3/使う【つかう】.mp3",
+      "sha": "7d115a4a68e6b3f230b664c7f82f119f97d7a2c2",
+      "size": 11409
+    },
+    {
+      "word": "例えば",
+      "reading": "たとえば",
+      "path": "lib/mp3/例えば【たとえば】.mp3",
+      "sha": "8c92f6f0ba6e364919ae84b66ed04e1d78266034",
+      "size": 13432
+    },
+    {
+      "word": "便利",
+      "reading": "べんり",
+      "path": "lib/mp3/便利【べんり】.mp3",
+      "sha": "99df5a1bfcec9f3d407ec18438545d3c2a526da6",
+      "size": 13081
+    },
+    {
+      "word": "信号",
+      "reading": "しんごう",
+      "path": "lib/mp3/信号【しんごう】.mp3",
+      "sha": "438f90b718bc4f461ef7acdc3059c4e3663d61e6",
+      "size": 17194
+    },
+    {
+      "word": "借りる",
+      "reading": "かりる",
+      "path": "lib/mp3/借りる【かりる】.mp3",
+      "sha": "dfccd027efceb0158841764eb030c3ff75f3381f",
+      "size": 28473
+    },
+    {
+      "word": "値段",
+      "reading": "ねだん",
+      "path": "lib/mp3/値段【ねだん】.mp3",
+      "sha": "1ec78bc942d94a4f17ecdeae43d2d624fbf20861",
+      "size": 25483
+    },
+    {
+      "word": "傘",
+      "reading": "かさ",
+      "path": "lib/mp3/傘【かさ】.mp3",
+      "sha": "8deb628cd7b4495c362a53d5af33e35bc0145074",
+      "size": 18796
+    },
+    {
+      "word": "働く",
+      "reading": "はたらく",
+      "path": "lib/mp3/働く【はたらく】.mp3",
+      "sha": "10860a6cf712ec7558e670075eb7a67f3d8feefa",
+      "size": 15589
+    },
+    {
+      "word": "元",
+      "reading": "もと",
+      "path": "lib/mp3/元【もと】.mp3",
+      "sha": "2b572d5ff07ad3d8cbd17c150c954baa99a047a8",
+      "size": 11846
+    },
+    {
+      "word": "元気",
+      "reading": "げんき",
+      "path": "lib/mp3/元気【げんき】.mp3",
+      "sha": "2b1e3fdce95c0007646de55648cd668252ea7201",
+      "size": 14772
+    },
+    {
+      "word": "兄",
+      "reading": "あに",
+      "path": "lib/mp3/兄【あに】.mp3",
+      "sha": "b7fcecbdbf8aba5edfec5bca0d60a4407d904d48",
+      "size": 10175
+    },
+    {
+      "word": "兄弟",
+      "reading": "きょうだい",
+      "path": "lib/mp3/兄弟【きょうだい】.mp3",
+      "sha": "f2f29e8cf7242fef34b0b5334a72ed6e3b595d41",
+      "size": 13100
+    },
+    {
+      "word": "先",
+      "reading": "さき",
+      "path": "lib/mp3/先【さき】.mp3",
+      "sha": "5eaec87c9c1d76778eca6980ff18a1a75d52bfc5",
+      "size": 12264
+    },
+    {
+      "word": "先月",
+      "reading": "せんげつ",
+      "path": "lib/mp3/先月【せんげつ】.mp3",
+      "sha": "d7772236381273fd44eec943fee275708ae76755",
+      "size": 17698
+    },
+    {
+      "word": "先生",
+      "reading": "せんせい",
+      "path": "lib/mp3/先生【せんせい】.mp3",
+      "sha": "817a05ec9d7f246a9f58947aac0c4d92e80525d4",
+      "size": 14354
+    },
+    {
+      "word": "先週",
+      "reading": "せんしゅう",
+      "path": "lib/mp3/先週【せんしゅう】.mp3",
+      "sha": "bee2fad8940f500343d2b3288ab419db3f153a02",
+      "size": 18092
+    },
+    {
+      "word": "入る",
+      "reading": "はいる",
+      "path": "lib/mp3/入る【はいる】.mp3",
+      "sha": "a9920d59a8deb101e37eda5f9b73cb1e7c20e309",
+      "size": 10593
+    },
+    {
+      "word": "入れる",
+      "reading": "いれる",
+      "path": "lib/mp3/入れる【いれる】.mp3",
+      "sha": "1c39f10bdf8ff7eb331a2fc9373b2434591a4fc7",
+      "size": 11428
+    },
+    {
+      "word": "入場",
+      "reading": "にゅうじょう",
+      "path": "lib/mp3/入場【にゅうじょう】.mp3",
+      "sha": "e99ae0ff7a5d18cbf3333d0ce14a1900d511344f",
+      "size": 17314
+    },
+    {
+      "word": "入学",
+      "reading": "にゅうがく",
+      "path": "lib/mp3/入学【にゅうがく】.mp3",
+      "sha": "dd32e4badac045e72bc84fcd9fe97f99c8512636",
+      "size": 13518
+    },
+    {
+      "word": "全然",
+      "reading": "ぜんぜん",
+      "path": "lib/mp3/全然【ぜんぜん】.mp3",
+      "sha": "653925c9299893578b5526872425675be3e089dd",
+      "size": 16358
+    },
+    {
+      "word": "全部",
+      "reading": "ぜんぶ",
+      "path": "lib/mp3/全部【ぜんぶ】.mp3",
+      "sha": "ff94f6a88ada6913339e3a45a52ebad64839e9cb",
+      "size": 23811
+    },
+    {
+      "word": "八",
+      "reading": "はち",
+      "path": "lib/mp3/八【はち】.mp3",
+      "sha": "c70ddd867871111646510a0a6fadcb6c8473a48e",
+      "size": 9339
+    },
+    {
+      "word": "八つ",
+      "reading": "やっつ",
+      "path": "lib/mp3/八つ【やっつ】.mp3",
+      "sha": "aed49340f9050525be2c709f78a230762b7e370b",
+      "size": 13518
+    },
+    {
+      "word": "八日",
+      "reading": "ようか",
+      "path": "lib/mp3/八日【ようか】.mp3",
+      "sha": "808d0fb8aecc1f0f556a265d124dc8cc1bde056b",
+      "size": 29446
+    },
+    {
+      "word": "公園",
+      "reading": "こうえん",
+      "path": "lib/mp3/公園【こうえん】.mp3",
+      "sha": "dd7b756e5334e685a456e378de4c996e36d93f36",
+      "size": 27991
+    },
+    {
+      "word": "六",
+      "reading": "ろく",
+      "path": "lib/mp3/六【ろく】.mp3",
+      "sha": "9ed88fbbb12a0f2013d42563d35ebb1eeaaf9717",
+      "size": 11846
+    },
+    {
+      "word": "六つ",
+      "reading": "むっつ",
+      "path": "lib/mp3/六つ【むっつ】.mp3",
+      "sha": "a60477cfe17dbd2edda6f34a9364b2d9346ca634",
+      "size": 14354
+    },
+    {
+      "word": "六日",
+      "reading": "むいか",
+      "path": "lib/mp3/六日【むいか】.mp3",
+      "sha": "07bf6c17ff13053ebed7bdb6c1962686f73a9621",
+      "size": 26319
+    },
+    {
+      "word": "六月",
+      "reading": "ろくがつ",
+      "path": "lib/mp3/六月【ろくがつ】.mp3",
+      "sha": "142e154aa7fc79aa01677cbbad65f5cec8a3ff7f",
+      "size": 16026
+    },
+    {
+      "word": "具合",
+      "reading": "ぐあい",
+      "path": "lib/mp3/具合【ぐあい】.mp3",
+      "sha": "fe494706e229b417267fec446a12a1907bfa6c44",
+      "size": 27356
+    },
+    {
+      "word": "内",
+      "reading": "うち",
+      "path": "lib/mp3/内【うち】.mp3",
+      "sha": "2a0727bb661a46fbd02afbe6ae63e11c1fc38bc4",
+      "size": 20468
+    },
+    {
+      "word": "内容",
+      "reading": "ないよう",
+      "path": "lib/mp3/内容【ないよう】.mp3",
+      "sha": "fe09d87d242b82853080c3a176cc34a02f6ad3e7",
+      "size": 30981
+    },
+    {
+      "word": "写真",
+      "reading": "しゃしん",
+      "path": "lib/mp3/写真【しゃしん】.mp3",
+      "sha": "c9fade58a1061510b0bce4d587a5ff6dee9f7789",
+      "size": 29663
+    },
+    {
+      "word": "冬",
+      "reading": "ふゆ",
+      "path": "lib/mp3/冬【ふゆ】.mp3",
+      "sha": "72b125bf606c7af9bb6d9c83a0f51e25c36e5b3c",
+      "size": 9339
+    },
+    {
+      "word": "冬休み",
+      "reading": "ふゆやすみ",
+      "path": "lib/mp3/冬休み【ふゆやすみ】.mp3",
+      "sha": "fd3ca295c3648de1b7465dc469f268cedc3ffc28",
+      "size": 15608
+    },
+    {
+      "word": "冷たい",
+      "reading": "つめたい",
+      "path": "lib/mp3/冷たい【つめたい】.mp3",
+      "sha": "f73a9f12758fa5606e01b99c0a74f50477c184a6",
+      "size": 26319
+    },
+    {
+      "word": "冷蔵庫",
+      "reading": "れいぞうこ",
+      "path": "lib/mp3/冷蔵庫【れいぞうこ】.mp3",
+      "sha": "49d454762161157ee115b9c808b6ee4e3cc31dae",
+      "size": 26319
+    },
+    {
+      "word": "出かける",
+      "reading": "でかける",
+      "path": "lib/mp3/出かける【でかける】.mp3",
+      "sha": "874770d24b97997bcfd778fd277df12c2ef679db",
+      "size": 38850
+    },
+    {
+      "word": "出す",
+      "reading": "だす",
+      "path": "lib/mp3/出す【だす】.mp3",
+      "sha": "92789af6e8f252ea5ec53f60d2e6d682c436215d",
+      "size": 11846
+    },
+    {
+      "word": "出る",
+      "reading": "でる",
+      "path": "lib/mp3/出る【でる】.mp3",
+      "sha": "129305068059bb99a56a4fa7f13c7efdad8dc52a",
+      "size": 10175
+    },
+    {
+      "word": "出口",
+      "reading": "でぐち",
+      "path": "lib/mp3/出口【でぐち】.mp3",
+      "sha": "74dee3a6ad24330a251b4e57a7200658e1239385",
+      "size": 13100
+    },
+    {
+      "word": "出席",
+      "reading": "しゅっせき",
+      "path": "lib/mp3/出席【しゅっせき】.mp3",
+      "sha": "95d21e26d410af69f719021883535bd523f8da7d",
+      "size": 34678
+    },
+    {
+      "word": "出発",
+      "reading": "しゅっぱつ",
+      "path": "lib/mp3/出発【しゅっぱつ】.mp3",
+      "sha": "8d844687b9c4e1c64fda92955d2297a9eb748c9c",
+      "size": 34678
+    },
+    {
+      "word": "分",
+      "reading": "ふん",
+      "path": "lib/mp3/分【ふん】.mp3",
+      "sha": "947d7e427dbf4dc02f545b42209be0c6f9989913",
+      "size": 11846
+    },
+    {
+      "word": "分かる",
+      "reading": "わかる",
+      "path": "lib/mp3/分かる【わかる】.mp3",
+      "sha": "9888310f9ff2e09b50cb2fc1154e2db82bb707b0",
+      "size": 12682
+    },
+    {
+      "word": "切る",
+      "reading": "きる",
+      "path": "lib/mp3/切る【きる】.mp3",
+      "sha": "d7e67d3e1483d287353bbe856f92162a0b2609f6",
+      "size": 9757
+    },
+    {
+      "word": "切手",
+      "reading": "きって",
+      "path": "lib/mp3/切手【きって】.mp3",
+      "sha": "4856297da035be55c7f35173ae3ce4a7da12380e",
+      "size": 15190
+    },
+    {
+      "word": "切符",
+      "reading": "きっぷ",
+      "path": "lib/mp3/切符【きっぷ】.mp3",
+      "sha": "750082d87cd9cb3134d46c063e89c4eafd30b92f",
+      "size": 24647
+    },
+    {
+      "word": "初めて",
+      "reading": "はじめて",
+      "path": "lib/mp3/初めて【はじめて】.mp3",
+      "sha": "83c88228e0b074c6bf2ee6f9609a90b06d490209",
+      "size": 15171
+    },
+    {
+      "word": "別",
+      "reading": "べつ",
+      "path": "lib/mp3/別【べつ】.mp3",
+      "sha": "4323e36258e10be1f204806b411bc5037d0de961",
+      "size": 26311
+    },
+    {
+      "word": "到着",
+      "reading": "とうちゃく",
+      "path": "lib/mp3/到着【とうちゃく】.mp3",
+      "sha": "3aef6d09a25e4a1b53935c9b3cc09d2b691ea020",
+      "size": 25483
+    },
+    {
+      "word": "前",
+      "reading": "まえ",
+      "path": "lib/mp3/前【まえ】.mp3",
+      "sha": "84370926881562867d0fa9ccc06fbe812d06ea24",
+      "size": 12537
+    },
+    {
+      "word": "力",
+      "reading": "ちから",
+      "path": "lib/mp3/力【ちから】.mp3",
+      "sha": "8cb3c6ebec781c00891b968eaa21add4981dd55a",
+      "size": 12264
+    },
+    {
+      "word": "勉強",
+      "reading": "べんきょう",
+      "path": "lib/mp3/勉強【べんきょう】.mp3",
+      "sha": "06a93a28849cbe0c9f611108fca917ef7ff24c34",
+      "size": 13850
+    },
+    {
+      "word": "動く",
+      "reading": "うごく",
+      "path": "lib/mp3/動く【うごく】.mp3",
+      "sha": "e3aa58135a7acde16dae6959354296dfd37109ba",
+      "size": 26319
+    },
+    {
+      "word": "動物園",
+      "reading": "どうぶつえん",
+      "path": "lib/mp3/動物園【どうぶつえん】.mp3",
+      "sha": "f3f6f2024ca148b8f52985f465acc0f51ff28f22",
+      "size": 44074
+    },
+    {
+      "word": "勤める",
+      "reading": "つとめる",
+      "path": "lib/mp3/勤める【つとめる】.mp3",
+      "sha": "f3dbe55ee7d26ecc3093fb60b56c6a20c53e2a2b",
+      "size": 25483
+    },
+    {
+      "word": "北",
+      "reading": "きた",
+      "path": "lib/mp3/北【きた】.mp3",
+      "sha": "f71801bd1ee829c1f5bbd620ee0e746b3d6f6737",
+      "size": 10593
+    },
+    {
+      "word": "医者",
+      "reading": "いしゃ",
+      "path": "lib/mp3/医者【いしゃ】.mp3",
+      "sha": "54ff30d09911ddc9e50408e8689084a446c14057",
+      "size": 12298
+    },
+    {
+      "word": "十",
+      "reading": "じゅう",
+      "path": "lib/mp3/十【じゅう】.mp3",
+      "sha": "975cdfed68a7fc971500638b8061575ac85f78cb",
+      "size": 10175
+    },
+    {
+      "word": "十日",
+      "reading": "とおか",
+      "path": "lib/mp3/十日【とおか】.mp3",
+      "sha": "2fb6e632146ef850dd3a2c8b9fa49bafa2fc9ac6",
+      "size": 29446
+    },
+    {
+      "word": "十月",
+      "reading": "じゅうがつ",
+      "path": "lib/mp3/十月【じゅうがつ】.mp3",
+      "sha": "b3f7e5d8b5053895d2dd35c05886074fb07975bd",
+      "size": 16026
+    },
+    {
+      "word": "千",
+      "reading": "せん",
+      "path": "lib/mp3/千【せん】.mp3",
+      "sha": "fa3f7111a9ee16d977460daaafda0a7bb9f0016d",
+      "size": 10175
+    },
+    {
+      "word": "千円札",
+      "reading": "せんえんさつ",
+      "path": "lib/mp3/千円札【せんえんさつ】.mp3",
+      "sha": "f8184961da839e496eaafe661daf43a397a19873",
+      "size": 21435
+    },
+    {
+      "word": "午前",
+      "reading": "ごぜん",
+      "path": "lib/mp3/午前【ごぜん】.mp3",
+      "sha": "80f219b38e3987da3d9787c85dd82a49d85ea4ca",
+      "size": 10866
+    },
+    {
+      "word": "午後",
+      "reading": "ごご",
+      "path": "lib/mp3/午後【ごご】.mp3",
+      "sha": "1bcfab980dc4a97f46613b7d4a1212af39512890",
+      "size": 11822
+    },
+    {
+      "word": "半",
+      "reading": "はん",
+      "path": "lib/mp3/半【はん】.mp3",
+      "sha": "713de0d25fc66e65c93f16158a5096d92d988c2f",
+      "size": 7667
+    },
+    {
+      "word": "半分",
+      "reading": "はんぶん",
+      "path": "lib/mp3/半分【はんぶん】.mp3",
+      "sha": "b37d382e322f4e071bd9bfecadec67c53771db55",
+      "size": 15190
+    },
+    {
+      "word": "南",
+      "reading": "みなみ",
+      "path": "lib/mp3/南【みなみ】.mp3",
+      "sha": "9db4be8c98c12f4fa21862e68b1d1019c4e9d364",
+      "size": 12955
+    },
+    {
+      "word": "南口",
+      "reading": "みなみぐち",
+      "path": "lib/mp3/南口【みなみぐち】.mp3",
+      "sha": "2dd277b5bc314fe3abf3988b7a040286c63781d6",
+      "size": 19643
+    },
+    {
+      "word": "単語",
+      "reading": "たんご",
+      "path": "lib/mp3/単語【たんご】.mp3",
+      "sha": "669f0a7cbf0781c554436417f737e94491a44519",
+      "size": 13014
+    },
+    {
+      "word": "危ない",
+      "reading": "あぶない",
+      "path": "lib/mp3/危ない【あぶない】.mp3",
+      "sha": "b3179b07427c305d967d22ef293408528d2b6e06",
+      "size": 25483
+    },
+    {
+      "word": "危険",
+      "reading": "きけん",
+      "path": "lib/mp3/危険【きけん】.mp3",
+      "sha": "2c4b5a6e8857da0b312ce696e910c36487fa8a46",
+      "size": 24647
+    },
+    {
+      "word": "卵",
+      "reading": "たまご",
+      "path": "lib/mp3/卵【たまご】.mp3",
+      "sha": "bac248bda3e12932ad6de5ce6cc50947bab5ff56",
+      "size": 21304
+    },
+    {
+      "word": "厚い",
+      "reading": "あつい",
+      "path": "lib/mp3/厚い【あつい】.mp3",
+      "sha": "5fc1d411e94618e9aa8d73daeec98ca077a91be1",
+      "size": 31335
+    },
+    {
+      "word": "去年",
+      "reading": "きょねん",
+      "path": "lib/mp3/去年【きょねん】.mp3",
+      "sha": "0336c29e4e0df16e08392d9eef71ed17ca168a33",
+      "size": 11846
+    },
+    {
+      "word": "友達",
+      "reading": "ともだち",
+      "path": "lib/mp3/友達【ともだち】.mp3",
+      "sha": "65f1274d4dc0e058b05ee0ccff5e686d9f47b48c",
+      "size": 31817
+    },
+    {
+      "word": "取る",
+      "reading": "とる",
+      "path": "lib/mp3/取る【とる】.mp3",
+      "sha": "7ebcd61ee207cbce271dae18463039a73e6cb78d",
+      "size": 17960
+    },
+    {
+      "word": "受ける",
+      "reading": "うける",
+      "path": "lib/mp3/受ける【うける】.mp3",
+      "sha": "94bed0527dab7bb499414da89bf9d15612f0e230",
+      "size": 10992
+    },
+    {
+      "word": "受付",
+      "reading": "うけつけ",
+      "path": "lib/mp3/受付【うけつけ】.mp3",
+      "sha": "6748abd3cdff52c302fa0a422c0d7f16d4f73b9d",
+      "size": 15589
+    },
+    {
+      "word": "口",
+      "reading": "くち",
+      "path": "lib/mp3/口【くち】.mp3",
+      "sha": "f22b0fcefc7a2f49177103d3bf4868c8b8df915e",
+      "size": 10175
+    },
+    {
+      "word": "古い",
+      "reading": "ふるい",
+      "path": "lib/mp3/古い【ふるい】.mp3",
+      "sha": "c3d32c45c2ef35b0fbd2d71757ddd3fb4478ba3a",
+      "size": 10175
+    },
+    {
+      "word": "台所",
+      "reading": "だいどころ",
+      "path": "lib/mp3/台所【だいどころ】.mp3",
+      "sha": "f55704e555ad287575be1ef1d55339380019c1f9",
+      "size": 39895
+    },
+    {
+      "word": "台風",
+      "reading": "たいふう",
+      "path": "lib/mp3/台風【たいふう】.mp3",
+      "sha": "2a78657b439209fc57d2a79613f1c784a2d2c12e",
+      "size": 34670
+    },
+    {
+      "word": "右",
+      "reading": "みぎ",
+      "path": "lib/mp3/右【みぎ】.mp3",
+      "sha": "38e4b69718b3ee3b7edb0a99278779d46c27b3c7",
+      "size": 11011
+    },
+    {
+      "word": "右側",
+      "reading": "みぎがわ",
+      "path": "lib/mp3/右側【みぎがわ】.mp3",
+      "sha": "3f0e81511c8faf21a8fda034961b084ecd99bf13",
+      "size": 27991
+    },
+    {
+      "word": "合計",
+      "reading": "ごうけい",
+      "path": "lib/mp3/合計【ごうけい】.mp3",
+      "sha": "e4882e513a4a2d60c870547e711c5fb5841642e0",
+      "size": 15104
+    },
+    {
+      "word": "同じ",
+      "reading": "おなじ",
+      "path": "lib/mp3/同じ【おなじ】.mp3",
+      "sha": "c4abe7a2126c56580bdefd9a7a70bd2a20407e61",
+      "size": 13518
+    },
+    {
+      "word": "名",
+      "reading": "な",
+      "path": "lib/mp3/名【な】.mp3",
+      "sha": "ab7e92b72c6934ace8157c68e4ce1907e1eba145",
+      "size": 18796
+    },
+    {
+      "word": "名前",
+      "reading": "なまえ",
+      "path": "lib/mp3/名前【なまえ】.mp3",
+      "sha": "8da4d3a6f0662c93e1e5528773cfd31eeaa1f2aa",
+      "size": 14748
+    },
+    {
+      "word": "向こう",
+      "reading": "むこう",
+      "path": "lib/mp3/向こう【むこう】.mp3",
+      "sha": "88019cfa7213a0d2cf59cc423cb8b343952c94f8",
+      "size": 14627
+    },
+    {
+      "word": "吸う",
+      "reading": "すう",
+      "path": "lib/mp3/吸う【すう】.mp3",
+      "sha": "407f0b24ee92565d38c0ed1525d9f284636cb5b6",
+      "size": 19632
+    },
+    {
+      "word": "吹く",
+      "reading": "ふく",
+      "path": "lib/mp3/吹く【ふく】.mp3",
+      "sha": "09f48615425b7e64e11c8fd7046313db68e12e47",
+      "size": 26319
+    },
+    {
+      "word": "味",
+      "reading": "あじ",
+      "path": "lib/mp3/味【あじ】.mp3",
+      "sha": "94af75be03fa4947ee67e13e71f851a576d77283",
+      "size": 12245
+    },
+    {
+      "word": "味噌汁",
+      "reading": "みそしる",
+      "path": "lib/mp3/味噌汁【みそしる】.mp3",
+      "sha": "5afcffcc89cb8598bffba5edcbcbeb0cf759ca03",
+      "size": 24647
+    },
+    {
+      "word": "呼ぶ",
+      "reading": "よぶ",
+      "path": "lib/mp3/呼ぶ【よぶ】.mp3",
+      "sha": "77c065030e0f57d8864cfc78957c1e79ca3376b5",
+      "size": 19632
+    },
+    {
+      "word": "咲く",
+      "reading": "さく",
+      "path": "lib/mp3/咲く【さく】.mp3",
+      "sha": "2074ef6c700804a819a5ca82fac56e213737c805",
+      "size": 21304
+    },
+    {
+      "word": "品",
+      "reading": "ひん",
+      "path": "lib/mp3/品【ひん】.mp3",
+      "sha": "b74315300f875cae4ce9b73c02ca5f893904897e",
+      "size": 22140
+    },
+    {
+      "word": "品物",
+      "reading": "しなもの",
+      "path": "lib/mp3/品物【しなもの】.mp3",
+      "sha": "6c1587b5eb54f4d8e3760494adad8c2c050e6e1f",
+      "size": 22568
+    },
+    {
+      "word": "商品",
+      "reading": "しょうひん",
+      "path": "lib/mp3/商品【しょうひん】.mp3",
+      "sha": "54285233bc913d180834e79dfffe0df29f85be36",
+      "size": 27155
+    },
+    {
+      "word": "問題",
+      "reading": "もんだい",
+      "path": "lib/mp3/問題【もんだい】.mp3",
+      "sha": "584b944d8cd123d1706f4af7943fde7328f26ead",
+      "size": 15940
+    },
+    {
+      "word": "喉",
+      "reading": "のど",
+      "path": "lib/mp3/喉【のど】.mp3",
+      "sha": "6fb8e1ba0b2aee6157567e02a0bfd7bf98f2e955",
+      "size": 7903
+    },
+    {
+      "word": "喫茶店",
+      "reading": "きっさてん",
+      "path": "lib/mp3/喫茶店【きっさてん】.mp3",
+      "sha": "94ab9d62309130f94e168e19085984f99ee0ddc6",
+      "size": 30981
+    },
+    {
+      "word": "四",
+      "reading": "よん",
+      "path": "lib/mp3/四【よん】.mp3",
+      "sha": "cc33b2ada9b8db959b84f5756f5a27aa41f9a9bc",
+      "size": 9339
+    },
+    {
+      "word": "四つ",
+      "reading": "よっつ",
+      "path": "lib/mp3/四つ【よっつ】.mp3",
+      "sha": "206fa300372d4edbdae90dbfaf730e6eca063cc4",
+      "size": 14772
+    },
+    {
+      "word": "四日",
+      "reading": "よっか",
+      "path": "lib/mp3/四日【よっか】.mp3",
+      "sha": "4274c34595fcf5221e1a210a67a2df8738ea9f90",
+      "size": 14354
+    },
+    {
+      "word": "四月",
+      "reading": "しがつ",
+      "path": "lib/mp3/四月【しがつ】.mp3",
+      "sha": "3e2fd607207877c0b7a79c2d8763db2c9ff3115e",
+      "size": 15608
+    },
+    {
+      "word": "困る",
+      "reading": "こまる",
+      "path": "lib/mp3/困る【こまる】.mp3",
+      "sha": "1d2142c67d3983f28a85cf6a097f27fe92acb6c6",
+      "size": 29309
+    },
+    {
+      "word": "図",
+      "reading": "ず",
+      "path": "lib/mp3/図【ず】.mp3",
+      "sha": "ac19cedd3cb22bfd45bbb8ed42eb57d928debb0d",
+      "size": 8921
+    },
+    {
+      "word": "図書館",
+      "reading": "としょかん",
+      "path": "lib/mp3/図書館【としょかん】.mp3",
+      "sha": "74238285c9798bf82a9fbd4a82f556c6931ca724",
+      "size": 26319
+    },
+    {
+      "word": "固い",
+      "reading": "かたい",
+      "path": "lib/mp3/固い【かたい】.mp3",
+      "sha": "a7d5b35781900a929f4f89d8ac38b9904d0c8715",
+      "size": 14268
+    },
+    {
+      "word": "国",
+      "reading": "くに",
+      "path": "lib/mp3/国【くに】.mp3",
+      "sha": "fffd4bbeeeb01d37202e070ff87f9b0c7e0c62e5",
+      "size": 9612
+    },
+    {
+      "word": "園",
+      "reading": "えん",
+      "path": "lib/mp3/園【えん】.mp3",
+      "sha": "9454adcc9071a5d6872dca7f956cd950b6e8ef03",
+      "size": 17124
+    },
+    {
+      "word": "土",
+      "reading": "つち",
+      "path": "lib/mp3/土【つち】.mp3",
+      "sha": "fb2c319b6495438390e5a02cdd7e555f9449da75",
+      "size": 11011
+    },
+    {
+      "word": "土曜日",
+      "reading": "どようび",
+      "path": "lib/mp3/土曜日【どようび】.mp3",
+      "sha": "05b7421b8c3ca881d12531c8125a1ba6c7ade9bb",
+      "size": 31335
+    },
+    {
+      "word": "地",
+      "reading": "ち",
+      "path": "lib/mp3/地【ち】.mp3",
+      "sha": "1a597e3b40c76f4c2df359a0ca88866b3a188bb5",
+      "size": 10448
+    },
+    {
+      "word": "地下",
+      "reading": "ちか",
+      "path": "lib/mp3/地下【ちか】.mp3",
+      "sha": "1b69434a268509d0c9811bf3cf87a949679088eb",
+      "size": 13791
+    },
+    {
+      "word": "地下鉄",
+      "reading": "ちかてつ",
+      "path": "lib/mp3/地下鉄【ちかてつ】.mp3",
+      "sha": "1a27ac28cb31005d80a0802a829646358b3f0184",
+      "size": 16425
+    },
+    {
+      "word": "地図",
+      "reading": "ちず",
+      "path": "lib/mp3/地図【ちず】.mp3",
+      "sha": "eeb7aafde58f53eebc4c8d593c9c709bf66f5843",
+      "size": 10987
+    },
+    {
+      "word": "場所",
+      "reading": "ばしょ",
+      "path": "lib/mp3/場所【ばしょ】.mp3",
+      "sha": "a57e27a0bc808b878d5b7c7f501ee8d81eaace07",
+      "size": 13134
+    },
+    {
+      "word": "塩",
+      "reading": "しお",
+      "path": "lib/mp3/塩【しお】.mp3",
+      "sha": "3ae4c58735e46f1a92fab08dd1f9ec0e9987458c",
+      "size": 27991
+    },
+    {
+      "word": "声",
+      "reading": "こえ",
+      "path": "lib/mp3/声【こえ】.mp3",
+      "sha": "b0b30e382c4e5b4c486f81d1fbd07110ebb2e19a",
+      "size": 11428
+    },
+    {
+      "word": "売る",
+      "reading": "うる",
+      "path": "lib/mp3/売る【うる】.mp3",
+      "sha": "b92b37fed54bbaf3435155b3a2d6cbc2c97828f3",
+      "size": 8085
+    },
+    {
+      "word": "変更",
+      "reading": "へんこう",
+      "path": "lib/mp3/変更【へんこう】.mp3",
+      "sha": "21a88cb6af376848a364cb0317a12cde847cd434",
+      "size": 22976
+    },
+    {
+      "word": "夏",
+      "reading": "なつ",
+      "path": "lib/mp3/夏【なつ】.mp3",
+      "sha": "9114e37e6aca4950075e70027e6a810d3f651264",
+      "size": 13076
+    },
+    {
+      "word": "夏休み",
+      "reading": "なつやすみ",
+      "path": "lib/mp3/夏休み【なつやすみ】.mp3",
+      "sha": "d4503937ae31d5ed46a36ba7461bdd5377d22f70",
+      "size": 18928
+    },
+    {
+      "word": "外",
+      "reading": "そと",
+      "path": "lib/mp3/外【そと】.mp3",
+      "sha": "04a5d5e8a62647c98d3e03c41d1d13a4942d7184",
+      "size": 13518
+    },
+    {
+      "word": "外国",
+      "reading": "がいこく",
+      "path": "lib/mp3/外国【がいこく】.mp3",
+      "sha": "e60ffa0c430ea969efe1183b4b63ed1f8200aa3e",
+      "size": 16299
+    },
+    {
+      "word": "外国人",
+      "reading": "がいこくじん",
+      "path": "lib/mp3/外国人【がいこくじん】.mp3",
+      "sha": "4f5910d60e2f9fb4fb1a77f18b9e61b2a235eafb",
+      "size": 19643
+    },
+    {
+      "word": "多い",
+      "reading": "おおい",
+      "path": "lib/mp3/多い【おおい】.mp3",
+      "sha": "0eb90e8fdfb8c1206e149029ca0a62ec087b4758",
+      "size": 11846
+    },
+    {
+      "word": "夜",
+      "reading": "よる",
+      "path": "lib/mp3/夜【よる】.mp3",
+      "sha": "3247719d44eab6f84a9ef5d940b69ba660377a20",
+      "size": 12240
+    },
+    {
+      "word": "夢",
+      "reading": "ゆめ",
+      "path": "lib/mp3/夢【ゆめ】.mp3",
+      "sha": "9e29b4ffe63bb8b3311988ee7a4159099331244d",
+      "size": 25965
+    },
+    {
+      "word": "大きい",
+      "reading": "おおきい",
+      "path": "lib/mp3/大きい【おおきい】.mp3",
+      "sha": "7b0545b1ec9451f58fedde7656a412a4e32db478",
+      "size": 12682
+    },
+    {
+      "word": "大丈夫",
+      "reading": "だいじょうぶ",
+      "path": "lib/mp3/大丈夫【だいじょうぶ】.mp3",
+      "sha": "ee0f6594c15ec14bad7d00201e5733289ad9feeb",
+      "size": 31335
+    },
+    {
+      "word": "大人",
+      "reading": "おとな",
+      "path": "lib/mp3/大人【おとな】.mp3",
+      "sha": "1ef48ef0904717f5063c8fbcab06286c3786a34b",
+      "size": 11428
+    },
+    {
+      "word": "大切",
+      "reading": "たいせつ",
+      "path": "lib/mp3/大切【たいせつ】.mp3",
+      "sha": "2245d930c56493e2a06b4015aff04c7a75f5aab5",
+      "size": 16444
+    },
+    {
+      "word": "大変",
+      "reading": "たいへん",
+      "path": "lib/mp3/大変【たいへん】.mp3",
+      "sha": "9c7f72b8f0948f7bf297573b33df65db3f191ad7",
+      "size": 15104
+    },
+    {
+      "word": "大学",
+      "reading": "だいがく",
+      "path": "lib/mp3/大学【だいがく】.mp3",
+      "sha": "210a2ef38843a00d89165fc6d48645b5cdeba45f",
+      "size": 16444
+    },
+    {
+      "word": "大学生",
+      "reading": "だいがくせい",
+      "path": "lib/mp3/大学生【だいがくせい】.mp3",
+      "sha": "6cda1829b6356c5d7eaebf4d4fe4f155a164de94",
+      "size": 16862
+    },
+    {
+      "word": "天",
+      "reading": "てん",
+      "path": "lib/mp3/天【てん】.mp3",
+      "sha": "b2949e6cbdbe8466b2f027410a3c146392c44d48",
+      "size": 10175
+    },
+    {
+      "word": "天気",
+      "reading": "てんき",
+      "path": "lib/mp3/天気【てんき】.mp3",
+      "sha": "9ba2ce3bcc4b8dd39cc8610f3ff8654368177a5d",
+      "size": 13100
+    },
+    {
+      "word": "天気予報",
+      "reading": "てんきよほう",
+      "path": "lib/mp3/天気予報【てんきよほう】.mp3",
+      "sha": "0ddc78b761dbd83e4a8d53b3d25290aa9004b3d4",
+      "size": 43030
+    },
+    {
+      "word": "太い",
+      "reading": "ふとい",
+      "path": "lib/mp3/太い【ふとい】.mp3",
+      "sha": "2d7da7cca934255f6f15e55547873b080133ed42",
+      "size": 11011
+    },
+    {
+      "word": "夫",
+      "reading": "おっと",
+      "path": "lib/mp3/夫【おっと】.mp3",
+      "sha": "1fd656a357aec1e22fff5213c4019d1fa19b5f04",
+      "size": 13432
+    },
+    {
+      "word": "奥さん",
+      "reading": "おくさん",
+      "path": "lib/mp3/奥さん【おくさん】.mp3",
+      "sha": "e6b51384a034ce4d1fbf2329a86d8115cecd7d15",
+      "size": 22976
+    },
+    {
+      "word": "女",
+      "reading": "おんな",
+      "path": "lib/mp3/女【おんな】.mp3",
+      "sha": "85f1453f9abb58874cf5862c449370f6f8b517cc",
+      "size": 11011
+    },
+    {
+      "word": "女の子",
+      "reading": "おんなのこ",
+      "path": "lib/mp3/女の子【おんなのこ】.mp3",
+      "sha": "e3dc72ad54900abab881666c52c6746636aa46cb",
+      "size": 17280
+    },
+    {
+      "word": "好き",
+      "reading": "すき",
+      "path": "lib/mp3/好き【すき】.mp3",
+      "sha": "ca485784a38d0598768d0d8c959ba32f057d65ff",
+      "size": 12663
+    },
+    {
+      "word": "妹",
+      "reading": "いもうと",
+      "path": "lib/mp3/妹【いもうと】.mp3",
+      "sha": "1e7d0e54b564a26b7aa6cdaf37a3a61628dae433",
+      "size": 16420
+    },
+    {
+      "word": "妻",
+      "reading": "つま",
+      "path": "lib/mp3/妻【つま】.mp3",
+      "sha": "3958949d19b27fcc6bf33851963fc8bb3957fe9b",
+      "size": 35996
+    },
+    {
+      "word": "姉",
+      "reading": "あね",
+      "path": "lib/mp3/姉【あね】.mp3",
+      "sha": "f2ee5c46a52cdbcf92bf0045a5f67d4640e848a1",
+      "size": 20251
+    },
+    {
+      "word": "始まる",
+      "reading": "はじまる",
+      "path": "lib/mp3/始まる【はじまる】.mp3",
+      "sha": "58ee6d69acc4179f2617ac5263cbd0e5cf1f3cab",
+      "size": 14335
+    },
+    {
+      "word": "始める",
+      "reading": "はじめる",
+      "path": "lib/mp3/始める【はじめる】.mp3",
+      "sha": "a089a2574c651bf53a88085fc138ca95ec0cb2d6",
+      "size": 13917
+    },
+    {
+      "word": "嫌い",
+      "reading": "きらい",
+      "path": "lib/mp3/嫌い【きらい】.mp3",
+      "sha": "69d79d4b18a00de0002dfc00a8b5369cf1e64458",
+      "size": 28473
+    },
+    {
+      "word": "子",
+      "reading": "こ",
+      "path": "lib/mp3/子【こ】.mp3",
+      "sha": "5d43ffc8144473d10b2eaa4464722e6886ac4040",
+      "size": 7667
+    },
+    {
+      "word": "字",
+      "reading": "じ",
+      "path": "lib/mp3/字【じ】.mp3",
+      "sha": "ae5bf88cb2abed98a00c240b8848257d187c6dc9",
+      "size": 8085
+    },
+    {
+      "word": "季節",
+      "reading": "きせつ",
+      "path": "lib/mp3/季節【きせつ】.mp3",
+      "sha": "a3db5405fa6b7108d35a65582feb7e2b73154025",
+      "size": 25129
+    },
+    {
+      "word": "学校",
+      "reading": "がっこう",
+      "path": "lib/mp3/学校【がっこう】.mp3",
+      "sha": "723d9c89e8ab8cd7051b49ffbd5a98cb4f71b7e9",
+      "size": 16420
+    },
+    {
+      "word": "学生",
+      "reading": "がくせい",
+      "path": "lib/mp3/学生【がくせい】.mp3",
+      "sha": "b91df15dbf048bb0b0cde5974f23737c2f535625",
+      "size": 17280
+    },
+    {
+      "word": "安い",
+      "reading": "やすい",
+      "path": "lib/mp3/安い【やすい】.mp3",
+      "sha": "b9d413bf617e10bf8b70d40a82ae660816523b9d",
+      "size": 12658
+    },
+    {
+      "word": "家",
+      "reading": "いえ",
+      "path": "lib/mp3/家【いえ】.mp3",
+      "sha": "5bad62ce21932bc562c9587f552543f8274accf9",
+      "size": 11822
+    },
+    {
+      "word": "家族",
+      "reading": "かぞく",
+      "path": "lib/mp3/家族【かぞく】.mp3",
+      "sha": "dc0b1de1e1b9037492791c9440746be888532902",
+      "size": 13850
+    },
+    {
+      "word": "家賃",
+      "reading": "やちん",
+      "path": "lib/mp3/家賃【やちん】.mp3",
+      "sha": "981c950e391bca517009a69aa72e0948de6fea03",
+      "size": 19632
+    },
+    {
+      "word": "宿",
+      "reading": "やど",
+      "path": "lib/mp3/宿【やど】.mp3",
+      "sha": "a2e64acbeb9ba052de5c94f190050df7512cc1f4",
+      "size": 20468
+    },
+    {
+      "word": "宿題",
+      "reading": "しゅくだい",
+      "path": "lib/mp3/宿題【しゅくだい】.mp3",
+      "sha": "daaca0eaecb3cd46696bbe892c2513caa8074f7f",
+      "size": 14268
+    },
+    {
+      "word": "寒い",
+      "reading": "さむい",
+      "path": "lib/mp3/寒い【さむい】.mp3",
+      "sha": "0e9aae61ebd3fd13bc07eb82b67708a2ac54fddd",
+      "size": 12596
+    },
+    {
+      "word": "寝る",
+      "reading": "ねる",
+      "path": "lib/mp3/寝る【ねる】.mp3",
+      "sha": "c33f277c971a0a3634289f46430867f4d99593a5",
+      "size": 22976
+    },
+    {
+      "word": "寿司",
+      "reading": "すし",
+      "path": "lib/mp3/寿司【すし】.mp3",
+      "sha": "cda3f054da69fc5bb4cee016a8e1ddc34c01f367",
+      "size": 22976
+    },
+    {
+      "word": "封筒",
+      "reading": "ふうとう",
+      "path": "lib/mp3/封筒【ふうとう】.mp3",
+      "sha": "a103f6b2eb515dbab0da6b1cf5b51cb76d28ab44",
+      "size": 28827
+    },
+    {
+      "word": "小さい",
+      "reading": "ちいさい",
+      "path": "lib/mp3/小さい【ちいさい】.mp3",
+      "sha": "bd0d2000354933446e0c64f9601b1b41c9f1d3ff",
+      "size": 15608
+    },
+    {
+      "word": "小学校",
+      "reading": "しょうがっこう",
+      "path": "lib/mp3/小学校【しょうがっこう】.mp3",
+      "sha": "df421dbb39f7625d65cdcb1fe24aec4eccdf7b82",
+      "size": 19769
+    },
+    {
+      "word": "小説",
+      "reading": "しょうせつ",
+      "path": "lib/mp3/小説【しょうせつ】.mp3",
+      "sha": "b3870b0ae9ac7ba18e785283302625f732c83855",
+      "size": 30499
+    },
+    {
+      "word": "少し",
+      "reading": "すこし",
+      "path": "lib/mp3/少し【すこし】.mp3",
+      "sha": "82aac92f5d0d1e378c3b145af217f9883e6854ad",
+      "size": 12682
+    },
+    {
+      "word": "少ない",
+      "reading": "すくない",
+      "path": "lib/mp3/少ない【すくない】.mp3",
+      "sha": "e9e9add483affd4b1f0a7d06f33c2f5180b8958a",
+      "size": 14354
+    },
+    {
+      "word": "局",
+      "reading": "きょく",
+      "path": "lib/mp3/局【きょく】.mp3",
+      "sha": "093044566cc2107fe264e4d95f209252da3dac58",
+      "size": 13134
+    },
+    {
+      "word": "届く",
+      "reading": "とどく",
+      "path": "lib/mp3/届く【とどく】.mp3",
+      "sha": "c513167180bc74dfe09b927b63c80c5eda846e61",
+      "size": 22976
+    },
+    {
+      "word": "屋上",
+      "reading": "おくじょう",
+      "path": "lib/mp3/屋上【おくじょう】.mp3",
+      "sha": "91f74ad8e0ad347989c2310e2539b355da3f98e9",
+      "size": 35715
+    },
+    {
+      "word": "履く",
+      "reading": "はく",
+      "path": "lib/mp3/履く【はく】.mp3",
+      "sha": "c0fb5f66c9cdb039dc24c29643206a66774dba20",
+      "size": 24647
+    },
+    {
+      "word": "山",
+      "reading": "やま",
+      "path": "lib/mp3/山【やま】.mp3",
+      "sha": "d289da52fa9fbae95b0be19430cacc4e8ce59ade",
+      "size": 12264
+    },
+    {
+      "word": "川",
+      "reading": "かわ",
+      "path": "lib/mp3/川【かわ】.mp3",
+      "sha": "232edac969d9622d71bf4e5015ddce657559dca1",
+      "size": 11011
+    },
+    {
+      "word": "工場",
+      "reading": "こうじょう",
+      "path": "lib/mp3/工場【こうじょう】.mp3",
+      "sha": "c738772313a068da8b6e2a7e2d12928dfb3d4f6f",
+      "size": 17314
+    },
+    {
+      "word": "左",
+      "reading": "ひだり",
+      "path": "lib/mp3/左【ひだり】.mp3",
+      "sha": "c832ff9b1af69028b143fc337bf79ca1c73bd2a1",
+      "size": 11011
+    },
+    {
+      "word": "左側",
+      "reading": "ひだりがわ",
+      "path": "lib/mp3/左側【ひだりがわ】.mp3",
+      "sha": "873d4caa4f68518fbfab10a1d90ca2d05ece6310",
+      "size": 34678
+    },
+    {
+      "word": "左右",
+      "reading": "さゆう",
+      "path": "lib/mp3/左右【さゆう】.mp3",
+      "sha": "b241a0c230a48d4c19f57fd7a076dc1a2de5d36c",
+      "size": 30491
+    },
+    {
+      "word": "席",
+      "reading": "せき",
+      "path": "lib/mp3/席【せき】.mp3",
+      "sha": "f6a25ea90b2832ca288ffedeb884648600e2ebae",
+      "size": 27155
+    },
+    {
+      "word": "帰る",
+      "reading": "かえる",
+      "path": "lib/mp3/帰る【かえる】.mp3",
+      "sha": "47ac04dc71d5feabdc79cabcc6bffe061fb8be87",
+      "size": 12596
+    },
+    {
+      "word": "帽子",
+      "reading": "ぼうし",
+      "path": "lib/mp3/帽子【ぼうし】.mp3",
+      "sha": "95a33e8d8241a809a41bde429ff25a168e210145",
+      "size": 21304
+    },
+    {
+      "word": "年",
+      "reading": "とし",
+      "path": "lib/mp3/年【とし】.mp3",
+      "sha": "5359ff8d241217c1727d4dc748260966dbd9fa77",
+      "size": 23811
+    },
+    {
+      "word": "広い",
+      "reading": "ひろい",
+      "path": "lib/mp3/広い【ひろい】.mp3",
+      "sha": "7fe5c08d1eaf526a1498d34d92fc23126205b182",
+      "size": 12682
+    },
+    {
+      "word": "店",
+      "reading": "みせ",
+      "path": "lib/mp3/店【みせ】.mp3",
+      "sha": "da890bc0b3855e14df88e690d31c3854cd429b13",
+      "size": 13494
+    },
+    {
+      "word": "店員",
+      "reading": "てんいん",
+      "path": "lib/mp3/店員【てんいん】.mp3",
+      "sha": "9bd7fca91b135d26f215618cd88d275e3444338d",
+      "size": 29663
+    },
+    {
+      "word": "座る",
+      "reading": "すわる",
+      "path": "lib/mp3/座る【すわる】.mp3",
+      "sha": "2cbb7399de8a3351576d470ebb88615968550e53",
+      "size": 27991
+    },
+    {
+      "word": "庭",
+      "reading": "にわ",
+      "path": "lib/mp3/庭【にわ】.mp3",
+      "sha": "845138ab7f2491c9e55e7a97d3ca001333b14128",
+      "size": 10507
+    },
+    {
+      "word": "建てる",
+      "reading": "たてる",
+      "path": "lib/mp3/建てる【たてる】.mp3",
+      "sha": "dbc70d7f640c653ddbfb7a772c626d2a441fed74",
+      "size": 11342
+    },
+    {
+      "word": "建物",
+      "reading": "たてもの",
+      "path": "lib/mp3/建物【たてもの】.mp3",
+      "sha": "8cba8ca335902e6d07bbd0394950aaaab7c304f5",
+      "size": 28827
+    },
+    {
+      "word": "弁当",
+      "reading": "べんとう",
+      "path": "lib/mp3/弁当【べんとう】.mp3",
+      "sha": "218434d1a3efdf70de3f5e4f6e317d0853664620",
+      "size": 26319
+    },
+    {
+      "word": "引く",
+      "reading": "ひく",
+      "path": "lib/mp3/引く【ひく】.mp3",
+      "sha": "9f0ccf41ab6a43862e995ed62f0618cded78cdb1",
+      "size": 8921
+    },
+    {
+      "word": "引っ越す",
+      "reading": "ひっこす",
+      "path": "lib/mp3/引っ越す【ひっこす】.mp3",
+      "sha": "eddbffeb5cc76a60fa21bd5e9d9851eae66b456b",
+      "size": 27991
+    },
+    {
+      "word": "弟",
+      "reading": "おとうと",
+      "path": "lib/mp3/弟【おとうと】.mp3",
+      "sha": "0b120018a66e98b080095b4ac87d003d0b50fd8d",
+      "size": 15608
+    },
+    {
+      "word": "弱い",
+      "reading": "よわい",
+      "path": "lib/mp3/弱い【よわい】.mp3",
+      "sha": "0f5fd84321bbf6dfba7299a80621e24ba2f929c0",
+      "size": 13494
+    },
+    {
+      "word": "強い",
+      "reading": "つよい",
+      "path": "lib/mp3/強い【つよい】.mp3",
+      "sha": "a1a3ca5dfc3dc1c7b05cf19938031f405b13d0f3",
+      "size": 12240
+    },
+    {
+      "word": "形",
+      "reading": "かたち",
+      "path": "lib/mp3/形【かたち】.mp3",
+      "sha": "4d8afc38f48d90195021bc90e01d47914687b257",
+      "size": 12682
+    },
+    {
+      "word": "彼",
+      "reading": "かれ",
+      "path": "lib/mp3/彼【かれ】.mp3",
+      "sha": "60451afa90fce7c3564297cf2d324dc9d9d94bd2",
+      "size": 17124
+    },
+    {
+      "word": "彼女",
+      "reading": "かのじょ",
+      "path": "lib/mp3/彼女【かのじょ】.mp3",
+      "sha": "68b69e8e5976fd08798ecbb9126ed30c54d31acd",
+      "size": 19632
+    },
+    {
+      "word": "往復",
+      "reading": "おうふく",
+      "path": "lib/mp3/往復【おうふく】.mp3",
+      "sha": "e04b3ada5a1197943c8cddb0e1682bbabe25aed3",
+      "size": 24647
+    },
+    {
+      "word": "待つ",
+      "reading": "まつ",
+      "path": "lib/mp3/待つ【まつ】.mp3",
+      "sha": "883a09c79f086d7b2e01bdb8def9f254d1ff1a6a",
+      "size": 13917
+    },
+    {
+      "word": "後で",
+      "reading": "あとで",
+      "path": "lib/mp3/後で【あとで】.mp3",
+      "sha": "7c857cdd48ce3161b28ec6eb0530d2d6a9190921",
+      "size": 13076
+    },
+    {
+      "word": "後ろ",
+      "reading": "うしろ",
+      "path": "lib/mp3/後ろ【うしろ】.mp3",
+      "sha": "fa67d0ee76d97829e151108d9ca546fcc6c444c5",
+      "size": 11822
+    },
+    {
+      "word": "復習",
+      "reading": "ふくしゅう",
+      "path": "lib/mp3/復習【ふくしゅう】.mp3",
+      "sha": "6746bd160e589b0faad7f3b3c05429716d7bd2d3",
+      "size": 25483
+    },
+    {
+      "word": "必要",
+      "reading": "ひつよう",
+      "path": "lib/mp3/必要【ひつよう】.mp3",
+      "sha": "8839aa9c97f4e122a06860dac3cb7fc243347107",
+      "size": 17261
+    },
+    {
+      "word": "忘れる",
+      "reading": "わすれる",
+      "path": "lib/mp3/忘れる【わすれる】.mp3",
+      "sha": "f7901ff753ea618c96fb34c97e243754ea5d4d8c",
+      "size": 32652
+    },
+    {
+      "word": "忙しい",
+      "reading": "いそがしい",
+      "path": "lib/mp3/忙しい【いそがしい】.mp3",
+      "sha": "e791fe6c7ba2975175b7733542a4f62133beb604",
+      "size": 34678
+    },
+    {
+      "word": "思い出",
+      "reading": "おもいで",
+      "path": "lib/mp3/思い出【おもいで】.mp3",
+      "sha": "449587ceed2fb89e1d0f5bab8574db8757e0b2e8",
+      "size": 16478
+    },
+    {
+      "word": "思う",
+      "reading": "おもう",
+      "path": "lib/mp3/思う【おもう】.mp3",
+      "sha": "953b9a361380413b9c194e81311b7bc7a3d6c989",
+      "size": 11822
+    },
+    {
+      "word": "急ぐ",
+      "reading": "いそぐ",
+      "path": "lib/mp3/急ぐ【いそぐ】.mp3",
+      "sha": "0fdcf3e5cb185423911b8de9450eaea9dcd3dee4",
+      "size": 27155
+    },
+    {
+      "word": "悪い",
+      "reading": "わるい",
+      "path": "lib/mp3/悪い【わるい】.mp3",
+      "sha": "829983a164cd9291227c84c6988374818167096d",
+      "size": 11342
+    },
+    {
+      "word": "意味",
+      "reading": "いみ",
+      "path": "lib/mp3/意味【いみ】.mp3",
+      "sha": "1e4c883744e94679ec7027d5bda8c3748731cd97",
+      "size": 10992
+    },
+    {
+      "word": "慣れる",
+      "reading": "なれる",
+      "path": "lib/mp3/慣れる【なれる】.mp3",
+      "sha": "4209ab7873c9f558ed56482451bd530a8c1bc580",
+      "size": 22140
+    },
+    {
+      "word": "所",
+      "reading": "ところ",
+      "path": "lib/mp3/所【ところ】.mp3",
+      "sha": "fee16dab2d74b7675dd35630ce28b4635251f3e5",
+      "size": 14806
+    },
+    {
+      "word": "手",
+      "reading": "て",
+      "path": "lib/mp3/手【て】.mp3",
+      "sha": "de4676749973832d26d5de250f14bc39d6f1affd",
+      "size": 8921
+    },
+    {
+      "word": "手紙",
+      "reading": "てがみ",
+      "path": "lib/mp3/手紙【てがみ】.mp3",
+      "sha": "2ca2a9e912c4e8fa902fbabc0577e5bdda09212a",
+      "size": 10987
+    },
+    {
+      "word": "払う",
+      "reading": "はらう",
+      "path": "lib/mp3/払う【はらう】.mp3",
+      "sha": "5f21fc4dd220c8c27318b403937e3525daa3e486",
+      "size": 20468
+    },
+    {
+      "word": "押す",
+      "reading": "おす",
+      "path": "lib/mp3/押す【おす】.mp3",
+      "sha": "16140641aa564755dd7a4552c7bebe020ac00d4c",
+      "size": 21304
+    },
+    {
+      "word": "持つ",
+      "reading": "もつ",
+      "path": "lib/mp3/持つ【もつ】.mp3",
+      "sha": "964294e04432b95c7f9daa0754b1426e07a25c0f",
+      "size": 14753
+    },
+    {
+      "word": "指",
+      "reading": "ゆび",
+      "path": "lib/mp3/指【ゆび】.mp3",
+      "sha": "5c48c093ba2585a086b4a6696503c5a4ce7d876d",
+      "size": 12245
+    },
+    {
+      "word": "挨拶",
+      "reading": "あいさつ",
+      "path": "lib/mp3/挨拶【あいさつ】.mp3",
+      "sha": "601fad94405dc3150464a6074675ac217997b6a7",
+      "size": 13766
+    },
+    {
+      "word": "捨てる",
+      "reading": "すてる",
+      "path": "lib/mp3/捨てる【すてる】.mp3",
+      "sha": "b9f79e34b74d84d4063d5c2d1b13b877c1bed249",
+      "size": 22140
+    },
+    {
+      "word": "掃除",
+      "reading": "そうじ",
+      "path": "lib/mp3/掃除【そうじ】.mp3",
+      "sha": "ddaefc6087e70c26a9c83a38629f54e970c96b21",
+      "size": 27991
+    },
+    {
+      "word": "掃除機",
+      "reading": "そうじき",
+      "path": "lib/mp3/掃除機【そうじき】.mp3",
+      "sha": "d7bde70ddcae55dad2d060a9f7679125082d1e69",
+      "size": 27991
+    },
+    {
+      "word": "授業",
+      "reading": "じゅぎょう",
+      "path": "lib/mp3/授業【じゅぎょう】.mp3",
+      "sha": "892c878613d114463c72496ee94ed78af8544544",
+      "size": 24647
+    },
+    {
+      "word": "探す",
+      "reading": "さがす",
+      "path": "lib/mp3/探す【さがす】.mp3",
+      "sha": "5941cdb128f71eb2c3a175f1f102e8e1783f4f13",
+      "size": 27155
+    },
+    {
+      "word": "描く",
+      "reading": "かく",
+      "path": "lib/mp3/描く【かく】.mp3",
+      "sha": "d60d9c528a019ebb46fccfd8429184c3982363d8",
+      "size": 17960
+    },
+    {
+      "word": "提出",
+      "reading": "ていしゅつ",
+      "path": "lib/mp3/提出【ていしゅつ】.mp3",
+      "sha": "a2ebed9f251263ef26e09f789f43ff3944813541",
+      "size": 27155
+    },
+    {
+      "word": "撮る",
+      "reading": "とる",
+      "path": "lib/mp3/撮る【とる】.mp3",
+      "sha": "83eaa283017a28e30619281e5ef902df1d7b8cc3",
+      "size": 17960
+    },
+    {
+      "word": "教える",
+      "reading": "おしえる",
+      "path": "lib/mp3/教える【おしえる】.mp3",
+      "sha": "37f0f264b2e4edd2ed93d41f0fa4e33492ac3831",
+      "size": 17674
+    },
+    {
+      "word": "教室",
+      "reading": "きょうしつ",
+      "path": "lib/mp3/教室【きょうしつ】.mp3",
+      "sha": "4cd0ed0ba9534abca53ad98e026670898c518289",
+      "size": 16838
+    },
+    {
+      "word": "教科書",
+      "reading": "きょうかしょ",
+      "path": "lib/mp3/教科書【きょうかしょ】.mp3",
+      "sha": "76df27c2b843dd5e7e83fc327e189b809daa3252",
+      "size": 27991
+    },
+    {
+      "word": "散歩",
+      "reading": "さんぽ",
+      "path": "lib/mp3/散歩【さんぽ】.mp3",
+      "sha": "1a2e6342a8fd346a98ce10ba29ca3f4fbeb7cb11",
+      "size": 25483
+    },
+    {
+      "word": "数",
+      "reading": "かず",
+      "path": "lib/mp3/数【かず】.mp3",
+      "sha": "a44557e849168f7329ee9dac78871ad7a5c52af3",
+      "size": 13970
+    },
+    {
+      "word": "文",
+      "reading": "ぶん",
+      "path": "lib/mp3/文【ぶん】.mp3",
+      "sha": "eb1a8be22d45585ccb57c72a6d2d9dd5d189b327",
+      "size": 11011
+    },
+    {
+      "word": "文字",
+      "reading": "もじ",
+      "path": "lib/mp3/文字【もじ】.mp3",
+      "sha": "331182d32952abc4766f89dabab67e9cbf629114",
+      "size": 11428
+    },
+    {
+      "word": "文法",
+      "reading": "ぶんぽう",
+      "path": "lib/mp3/文法【ぶんぽう】.mp3",
+      "sha": "dbf4ca17915ddde3f6db74b586198217de06766f",
+      "size": 15104
+    },
+    {
+      "word": "文章",
+      "reading": "ぶんしょう",
+      "path": "lib/mp3/文章【ぶんしょう】.mp3",
+      "sha": "c0b7ab9ba0800412dbfce580d1b4d227f4ebdc7a",
+      "size": 13850
+    },
+    {
+      "word": "料理",
+      "reading": "りょうり",
+      "path": "lib/mp3/料理【りょうり】.mp3",
+      "sha": "83c65e81f8f6d15988bc7a781cc7deb0d82fa911",
+      "size": 13432
+    },
+    {
+      "word": "料金",
+      "reading": "りょうきん",
+      "path": "lib/mp3/料金【りょうきん】.mp3",
+      "sha": "15749ea2cb2274ee9cf43f1d5a35cc6383c96c3a",
+      "size": 16358
+    },
+    {
+      "word": "新しい",
+      "reading": "あたらしい",
+      "path": "lib/mp3/新しい【あたらしい】.mp3",
+      "sha": "41131cc1cfcbb6ee2e5cd7a1245bcd1080503063",
+      "size": 16425
+    },
+    {
+      "word": "新幹線",
+      "reading": "しんかんせん",
+      "path": "lib/mp3/新幹線【しんかんせん】.mp3",
+      "sha": "0e6937462fdb2b00e3dc1c6389541107572826ba",
+      "size": 33842
+    },
+    {
+      "word": "新聞",
+      "reading": "しんぶん",
+      "path": "lib/mp3/新聞【しんぶん】.mp3",
+      "sha": "0a799e4262acf50dbc3b92664927d35016197390",
+      "size": 15589
+    },
+    {
+      "word": "方",
+      "reading": "かた",
+      "path": "lib/mp3/方【かた】.mp3",
+      "sha": "0908adeecb332c125ea6582d8d3c7df760a3a452",
+      "size": 22976
+    },
+    {
+      "word": "方法",
+      "reading": "ほうほう",
+      "path": "lib/mp3/方法【ほうほう】.mp3",
+      "sha": "91aaa3c7623e989461445828e93f2cb110e6f8ca",
+      "size": 15104
+    },
+    {
+      "word": "旅",
+      "reading": "たび",
+      "path": "lib/mp3/旅【たび】.mp3",
+      "sha": "d7c67d096a393eaafc3d75b0dcf8550c0a56f61b",
+      "size": 10507
+    },
+    {
+      "word": "旅行",
+      "reading": "りょこう",
+      "path": "lib/mp3/旅行【りょこう】.mp3",
+      "sha": "1f2f3b2545f0c329f1da039aa4da63410fc5f939",
+      "size": 13850
+    },
+    {
+      "word": "日",
+      "reading": "ひ",
+      "path": "lib/mp3/日【ひ】.mp3",
+      "sha": "533cc0727db92d90667439bb273ac6c9b6122342",
+      "size": 8085
+    },
+    {
+      "word": "日曜日",
+      "reading": "にちようび",
+      "path": "lib/mp3/日曜日【にちようび】.mp3",
+      "sha": "fe3aaa0d4316aec319829d946877c1be908f7de0",
+      "size": 37668
+    },
+    {
+      "word": "日本",
+      "reading": "にほん",
+      "path": "lib/mp3/日本【にほん】.mp3",
+      "sha": "4a0bd0eeae957a0f63f68877acff062c1992a9c7",
+      "size": 12264
+    },
+    {
+      "word": "日本語",
+      "reading": "にほんご",
+      "path": "lib/mp3/日本語【にほんご】.mp3",
+      "sha": "3675c0380dcea20a81640c97c105f6450af0a064",
+      "size": 15589
+    },
+    {
+      "word": "日程",
+      "reading": "にってい",
+      "path": "lib/mp3/日程【にってい】.mp3",
+      "sha": "1a6051723d1f0f16932a5461c91143fc6be25dbd",
+      "size": 27155
+    },
+    {
+      "word": "日記",
+      "reading": "にっき",
+      "path": "lib/mp3/日記【にっき】.mp3",
+      "sha": "d0dac7fc463195717b1e87c67ef06725ba278043",
+      "size": 13494
+    },
+    {
+      "word": "早い",
+      "reading": "はやい",
+      "path": "lib/mp3/早い【はやい】.mp3",
+      "sha": "c6c8a2af32348dfd089bae7e5492120fccebb8c0",
+      "size": 12682
+    },
+    {
+      "word": "早く",
+      "reading": "はやく",
+      "path": "lib/mp3/早く【はやく】.mp3",
+      "sha": "dadd9af1fc1e79ad8e18131ac70dcc0a2c68f1b7",
+      "size": 27774
+    },
+    {
+      "word": "早退",
+      "reading": "そうたい",
+      "path": "lib/mp3/早退【そうたい】.mp3",
+      "sha": "fcc9fcbd72e570ffb5c566a231f003dd9234b3da",
+      "size": 27155
+    },
+    {
+      "word": "明るい",
+      "reading": "あかるい",
+      "path": "lib/mp3/明るい【あかるい】.mp3",
+      "sha": "3453ee05f366f86952b2bbbd1ab0c223223adc1e",
+      "size": 16838
+    },
+    {
+      "word": "明日",
+      "reading": "あした",
+      "path": "lib/mp3/明日【あした】.mp3",
+      "sha": "3a326911dbe4cd92e3d44c03f7aae3c3802da294",
+      "size": 27991
+    },
+    {
+      "word": "易しい",
+      "reading": "やさしい",
+      "path": "lib/mp3/易しい【やさしい】.mp3",
+      "sha": "be97992df31cc418de0636668340a90f3b999576",
+      "size": 29309
+    },
+    {
+      "word": "星",
+      "reading": "ほし",
+      "path": "lib/mp3/星【ほし】.mp3",
+      "sha": "ad43daa94c5e4f328912bc67d02336f4f57f913d",
+      "size": 10987
+    },
+    {
+      "word": "映画",
+      "reading": "えいが",
+      "path": "lib/mp3/映画【えいが】.mp3",
+      "sha": "3a39880201a5c58ff3f5edb1991caaa1619b6de8",
+      "size": 11760
+    },
+    {
+      "word": "映画館",
+      "reading": "えいがかん",
+      "path": "lib/mp3/映画館【えいがかん】.mp3",
+      "sha": "b182020db8893fb61cb25b2db0db5bafd7c9a249",
+      "size": 16776
+    },
+    {
+      "word": "春",
+      "reading": "はる",
+      "path": "lib/mp3/春【はる】.mp3",
+      "sha": "832ff24550691f04a3e752dd471f240b4d07f497",
+      "size": 10507
+    },
+    {
+      "word": "春休み",
+      "reading": "はるやすみ",
+      "path": "lib/mp3/春休み【はるやすみ】.mp3",
+      "sha": "04460af96ee9f0ad1550fa7090e3788e9440f86e",
+      "size": 15940
+    },
+    {
+      "word": "昨日",
+      "reading": "きのう",
+      "path": "lib/mp3/昨日【きのう】.mp3",
+      "sha": "d6bf3ae9ea23345fc13ee9aa487478902ef1794b",
+      "size": 12178
+    },
+    {
+      "word": "昼",
+      "reading": "ひる",
+      "path": "lib/mp3/昼【ひる】.mp3",
+      "sha": "bf951f345fe2bb2bebf1483fd40669ebe609bc2d",
+      "size": 9671
+    },
+    {
+      "word": "昼ご飯",
+      "reading": "ひるごはん",
+      "path": "lib/mp3/昼ご飯【ひるごはん】.mp3",
+      "sha": "d85cf47dc49d9b61be2712dc03ddd58b0d888c63",
+      "size": 32171
+    },
+    {
+      "word": "昼休み",
+      "reading": "ひるやすみ",
+      "path": "lib/mp3/昼休み【ひるやすみ】.mp3",
+      "sha": "460755336d75f048b5a33ed1a468956711e70f78",
+      "size": 38850
+    },
+    {
+      "word": "時々",
+      "reading": "ときどき",
+      "path": "lib/mp3/時々【ときどき】.mp3",
+      "sha": "74afae938c601d7df60cf99cf1a5e2b9f72ec620",
+      "size": 13917
+    },
+    {
+      "word": "時",
+      "reading": "とき",
+      "path": "lib/mp3/時【とき】.mp3",
+      "sha": "3c1ce5ea4bc4d557d086d5e7b973e70123ac22f3",
+      "size": 22976
+    },
+    {
+      "word": "時刻表",
+      "reading": "じこくひょう",
+      "path": "lib/mp3/時刻表【じこくひょう】.mp3",
+      "sha": "bc4f65df10e7ff807433c3a34fd13ba1faaf2c4e",
+      "size": 29663
+    },
+    {
+      "word": "時計",
+      "reading": "とけい",
+      "path": "lib/mp3/時計【とけい】.mp3",
+      "sha": "a5136ea6c7de2a9f346293971a7ef484f64de185",
+      "size": 13432
+    },
+    {
+      "word": "時間",
+      "reading": "じかん",
+      "path": "lib/mp3/時間【じかん】.mp3",
+      "sha": "469c731f9ba4d997d191f30d07f444fb34a8567e",
+      "size": 16478
+    },
+    {
+      "word": "晩",
+      "reading": "ばん",
+      "path": "lib/mp3/晩【ばん】.mp3",
+      "sha": "8e9d29217b77b87ad6bebd07338515dbd9b9d780",
+      "size": 10507
+    },
+    {
+      "word": "晩ご飯",
+      "reading": "ばんごはん",
+      "path": "lib/mp3/晩ご飯【ばんごはん】.mp3",
+      "sha": "89146d7f42edfb22a8d89a8cbbe7a284a0bc5b71",
+      "size": 30499
+    },
+    {
+      "word": "景色",
+      "reading": "けしき",
+      "path": "lib/mp3/景色【けしき】.mp3",
+      "sha": "814a4e790d0c0ab3d2fafde447009ca02ed6ff20",
+      "size": 21304
+    },
+    {
+      "word": "晴れ",
+      "reading": "はれ",
+      "path": "lib/mp3/晴れ【はれ】.mp3",
+      "sha": "63e55eb852fe58d9c3dfc3ee98f2a9ea94fd907e",
+      "size": 24221
+    },
+    {
+      "word": "晴れる",
+      "reading": "はれる",
+      "path": "lib/mp3/晴れる【はれる】.mp3",
+      "sha": "f9c3db76d1cad11197db465935abd7bca3e35460",
+      "size": 11342
+    },
+    {
+      "word": "暇",
+      "reading": "ひま",
+      "path": "lib/mp3/暇【ひま】.mp3",
+      "sha": "091c2cf0f9298d210289b44ce2023843bc8f9d43",
+      "size": 22140
+    },
+    {
+      "word": "暑い",
+      "reading": "あつい",
+      "path": "lib/mp3/暑い【あつい】.mp3",
+      "sha": "4a8b7017d5cb9fd17282dadc3e181e838f05ef22",
+      "size": 13432
+    },
+    {
+      "word": "暖かい",
+      "reading": "あたたかい",
+      "path": "lib/mp3/暖かい【あたたかい】.mp3",
+      "sha": "86bd4a7b12c69def6ba25285653b2a5c9521643d",
+      "size": 27155
+    },
+    {
+      "word": "暗い",
+      "reading": "くらい",
+      "path": "lib/mp3/暗い【くらい】.mp3",
+      "sha": "d340297d7f53f571c2c569c7ece16ccfd2a0bde7",
+      "size": 12596
+    },
+    {
+      "word": "曇り",
+      "reading": "くもり",
+      "path": "lib/mp3/曇り【くもり】.mp3",
+      "sha": "df9a41c716becba2abbe5dc6fe266e1911973225",
+      "size": 24647
+    },
+    {
+      "word": "曇る",
+      "reading": "くもる",
+      "path": "lib/mp3/曇る【くもる】.mp3",
+      "sha": "01b9b85abe43458239e8326b342ef039b90d8625",
+      "size": 23811
+    },
+    {
+      "word": "曲",
+      "reading": "きょく",
+      "path": "lib/mp3/曲【きょく】.mp3",
+      "sha": "093044566cc2107fe264e4d95f209252da3dac58",
+      "size": 13134
+    },
+    {
+      "word": "曲がる",
+      "reading": "まがる",
+      "path": "lib/mp3/曲がる【まがる】.mp3",
+      "sha": "e85a5350ffc6bd28a4b2163134507d7758e00cc1",
+      "size": 16060
+    },
+    {
+      "word": "書き方",
+      "reading": "かきかた",
+      "path": "lib/mp3/書き方【かきかた】.mp3",
+      "sha": "423e386052058f3affa5bd6f9c711b3685332d9e",
+      "size": 29309
+    },
+    {
+      "word": "書く",
+      "reading": "かく",
+      "path": "lib/mp3/書く【かく】.mp3",
+      "sha": "cab4ce7a2e8ca1b65fdd915ef07112753359c2ee",
+      "size": 22140
+    },
+    {
+      "word": "最初",
+      "reading": "さいしょ",
+      "path": "lib/mp3/最初【さいしょ】.mp3",
+      "sha": "81161c5f49d1031adc1a345b8b0786b91b0f0b99",
+      "size": 14753
+    },
+    {
+      "word": "最後",
+      "reading": "さいご",
+      "path": "lib/mp3/最後【さいご】.mp3",
+      "sha": "9fbbfc37f463a7f06795cd06d63061055121cadb",
+      "size": 13499
+    },
+    {
+      "word": "月",
+      "reading": "つき",
+      "path": "lib/mp3/月【つき】.mp3",
+      "sha": "34ce1af7c3ab9c16535a523fee2b9a6258260e62",
+      "size": 10175
+    },
+    {
+      "word": "月曜日",
+      "reading": "げつようび",
+      "path": "lib/mp3/月曜日【げつようび】.mp3",
+      "sha": "f1239f26d36465ca3760debf21a268ea20f8fe13",
+      "size": 33842
+    },
+    {
+      "word": "有名",
+      "reading": "ゆうめい",
+      "path": "lib/mp3/有名【ゆうめい】.mp3",
+      "sha": "dd38d2c8d2eaf53fa77f8a277ccd1d554be14d8e",
+      "size": 17256
+    },
+    {
+      "word": "服",
+      "reading": "ふく",
+      "path": "lib/mp3/服【ふく】.mp3",
+      "sha": "1627c1536654c12576bbc072ff6d9bc187943ca2",
+      "size": 11827
+    },
+    {
+      "word": "朝",
+      "reading": "あさ",
+      "path": "lib/mp3/朝【あさ】.mp3",
+      "sha": "e10be4f0e7f3b834898a2ea90dc5aba711c25044",
+      "size": 10627
+    },
+    {
+      "word": "朝ご飯",
+      "reading": "あさごはん",
+      "path": "lib/mp3/朝ご飯【あさごはん】.mp3",
+      "sha": "f093d54ea1b375800a7de1564e7d5edbc52a4b2a",
+      "size": 33842
+    },
+    {
+      "word": "木",
+      "reading": "き",
+      "path": "lib/mp3/木【き】.mp3",
+      "sha": "d1fe07ffa04b5ff29dbb0803506b4ea7f5ec669d",
+      "size": 10593
+    },
+    {
+      "word": "木曜日",
+      "reading": "もくようび",
+      "path": "lib/mp3/木曜日【もくようび】.mp3",
+      "sha": "d99934aa35ae3d89f4a013efe856e67cbf30bd58",
+      "size": 34324
+    },
+    {
+      "word": "本",
+      "reading": "ほん",
+      "path": "lib/mp3/本【ほん】.mp3",
+      "sha": "59036955bd131a6768acbcacd66beae9b9bebfd2",
+      "size": 8921
+    },
+    {
+      "word": "本屋",
+      "reading": "ほんや",
+      "path": "lib/mp3/本屋【ほんや】.mp3",
+      "sha": "41e73d6d52f5d574d1f8b466dfbf7a87ed33e53c",
+      "size": 21304
+    },
+    {
+      "word": "本当",
+      "reading": "ほんとう",
+      "path": "lib/mp3/本当【ほんとう】.mp3",
+      "sha": "b8f28fc9606eaf498c65f562501624d4c9390fd0",
+      "size": 31335
+    },
+    {
+      "word": "本当に",
+      "reading": "ほんとうに",
+      "path": "lib/mp3/本当に【ほんとうに】.mp3",
+      "sha": "845880e24377b8c28fe9ea32c48d2a6263d6f2e6",
+      "size": 33842
+    },
+    {
+      "word": "机",
+      "reading": "つくえ",
+      "path": "lib/mp3/机【つくえ】.mp3",
+      "sha": "9fbe0bc0d04a2442926dac949fd9f492274a5bd8",
+      "size": 21304
+    },
+    {
+      "word": "来る",
+      "reading": "くる",
+      "path": "lib/mp3/来る【くる】.mp3",
+      "sha": "8004b109b8c620344033342f228d1bfbc482b2c7",
+      "size": 8921
+    },
+    {
+      "word": "来年",
+      "reading": "らいねん",
+      "path": "lib/mp3/来年【らいねん】.mp3",
+      "sha": "8b73876661cf5d161ddd45a0f28bb22c87c4a9f6",
+      "size": 16444
+    },
+    {
+      "word": "来月",
+      "reading": "らいげつ",
+      "path": "lib/mp3/来月【らいげつ】.mp3",
+      "sha": "eaa5ac1fbc7f1d273bbb98d661a3d8742654aa3a",
+      "size": 16026
+    },
+    {
+      "word": "来週",
+      "reading": "らいしゅう",
+      "path": "lib/mp3/来週【らいしゅう】.mp3",
+      "sha": "49b41eb81196efe7c88113cd253165235350fac8",
+      "size": 40940
+    },
+    {
+      "word": "東",
+      "reading": "ひがし",
+      "path": "lib/mp3/東【ひがし】.mp3",
+      "sha": "e3758dfffa229ff2227e9edd3666d7afcb1e6f20",
+      "size": 23811
+    },
+    {
+      "word": "東京",
+      "reading": "とうきょう",
+      "path": "lib/mp3/東京【とうきょう】.mp3",
+      "sha": "0e37086a1b60f8443427ffb6918a5400653339b8",
+      "size": 16420
+    },
+    {
+      "word": "東口",
+      "reading": "ひがしぐち",
+      "path": "lib/mp3/東口【ひがしぐち】.mp3",
+      "sha": "06fbf8e327e7589833cfb494836d8859bd8188af",
+      "size": 18568
+    },
+    {
+      "word": "果物",
+      "reading": "くだもの",
+      "path": "lib/mp3/果物【くだもの】.mp3",
+      "sha": "63e5ef1a33b65cc62b788937614015d7111bbfc6",
+      "size": 30499
+    },
+    {
+      "word": "柔らかい",
+      "reading": "やわらかい",
+      "path": "lib/mp3/柔らかい【やわらかい】.mp3",
+      "sha": "bfcf9fed58d12bc001d589f97589ef2b7a56e681",
+      "size": 31335
+    },
+    {
+      "word": "棚",
+      "reading": "たな",
+      "path": "lib/mp3/棚【たな】.mp3",
+      "sha": "d43d3297eb03e951541243d55b8a0511d4aeec72",
+      "size": 17124
+    },
+    {
+      "word": "森",
+      "reading": "もり",
+      "path": "lib/mp3/森【もり】.mp3",
+      "sha": "c192e246de5e8fd2943aac3fa899612fce39c26e",
+      "size": 12716
+    },
+    {
+      "word": "椅子",
+      "reading": "いす",
+      "path": "lib/mp3/椅子【いす】.mp3",
+      "sha": "862f837a260dee7ba30062dc14181357b5f28969",
+      "size": 21304
+    },
+    {
+      "word": "楽",
+      "reading": "らく",
+      "path": "lib/mp3/楽【らく】.mp3",
+      "sha": "a42e03a6c33a52e8ffaede921b5ba736a73df587",
+      "size": 12298
+    },
+    {
+      "word": "楽しい",
+      "reading": "たのしい",
+      "path": "lib/mp3/楽しい【たのしい】.mp3",
+      "sha": "76f997fddd90506715a1ecd288456d2c7ea8d07d",
+      "size": 16060
+    },
+    {
+      "word": "楽しみ",
+      "reading": "たのしみ",
+      "path": "lib/mp3/楽しみ【たのしみ】.mp3",
+      "sha": "666affcc18b62417569e6f87284b881dd16572d7",
+      "size": 16007
+    },
+    {
+      "word": "楽しむ",
+      "reading": "たのしむ",
+      "path": "lib/mp3/楽しむ【たのしむ】.mp3",
+      "sha": "1f467773cf5baa6e8eddfea027d7b0a1071b42a9",
+      "size": 14335
+    },
+    {
+      "word": "橋",
+      "reading": "はし",
+      "path": "lib/mp3/橋【はし】.mp3",
+      "sha": "bf7950b670072309775f8577a09da63679af6d1c",
+      "size": 13014
+    },
+    {
+      "word": "機",
+      "reading": "き",
+      "path": "lib/mp3/機【き】.mp3",
+      "sha": "d06eb8a531e6d1f7738bd6905d7f67ce573023bd",
+      "size": 14399
+    },
+    {
+      "word": "欠席",
+      "reading": "けっせき",
+      "path": "lib/mp3/欠席【けっせき】.mp3",
+      "sha": "d4b7c72a48e9cda457fd48ffe2ce1cbc5434fcf8",
+      "size": 27155
+    },
+    {
+      "word": "次",
+      "reading": "つぎ",
+      "path": "lib/mp3/次【つぎ】.mp3",
+      "sha": "5aa0a78b11b9063c9ea1ea8ef7b2a207e15dff11",
+      "size": 13494
+    },
+    {
+      "word": "欲しい",
+      "reading": "ほしい",
+      "path": "lib/mp3/欲しい【ほしい】.mp3",
+      "sha": "479bd6f493fbe8df4e8dc4cb3ecd18f85225f399",
+      "size": 22140
+    },
+    {
+      "word": "歌",
+      "reading": "うた",
+      "path": "lib/mp3/歌【うた】.mp3",
+      "sha": "d7680b248d4e0cc595472f2786a75256cb23a020",
+      "size": 11409
+    },
+    {
+      "word": "歌う",
+      "reading": "うたう",
+      "path": "lib/mp3/歌う【うたう】.mp3",
+      "sha": "e67132347a53e18a43b53fe6d26967cac9f2a65c",
+      "size": 14335
+    },
+    {
+      "word": "止まる",
+      "reading": "とまる",
+      "path": "lib/mp3/止まる【とまる】.mp3",
+      "sha": "2d136ababcf5c4b7990e9095cf97c7cf02b582d0",
+      "size": 11011
+    },
+    {
+      "word": "止める",
+      "reading": "とめる",
+      "path": "lib/mp3/止める【とめる】.mp3",
+      "sha": "34dbd760753ce541e05844a073e8c47af0b869e7",
+      "size": 11846
+    },
+    {
+      "word": "歩く",
+      "reading": "あるく",
+      "path": "lib/mp3/歩く【あるく】.mp3",
+      "sha": "a3755b2102463b48d4a10a48ec0bd06c708852e1",
+      "size": 14330
+    },
+    {
+      "word": "歯",
+      "reading": "は",
+      "path": "lib/mp3/歯【は】.mp3",
+      "sha": "fde519839f7866f8fac69b61be45703965ae069b",
+      "size": 8835
+    },
+    {
+      "word": "歯医者",
+      "reading": "はいしゃ",
+      "path": "lib/mp3/歯医者【はいしゃ】.mp3",
+      "sha": "23e9b6f74f5b6476598ba2a29fec9f055a5a24d3",
+      "size": 14268
+    },
+    {
+      "word": "死ぬ",
+      "reading": "しぬ",
+      "path": "lib/mp3/死ぬ【しぬ】.mp3",
+      "sha": "c06ea91c28e35b196978e743224e02630f83aff9",
+      "size": 15166
+    },
+    {
+      "word": "残念",
+      "reading": "ざんねん",
+      "path": "lib/mp3/残念【ざんねん】.mp3",
+      "sha": "1f68277deb3d8113fba81a06506e2d2f10a618b0",
+      "size": 14686
+    },
+    {
+      "word": "母",
+      "reading": "はは",
+      "path": "lib/mp3/母【はは】.mp3",
+      "sha": "2bb019c8c743cfc1c7001335669326fce4a20001",
+      "size": 11011
+    },
+    {
+      "word": "毎年",
+      "reading": "まいとし",
+      "path": "lib/mp3/毎年【まいとし】.mp3",
+      "sha": "a63ae2620ad86e7157263b6be49730d10266b947",
+      "size": 16444
+    },
+    {
+      "word": "毎日",
+      "reading": "まいにち",
+      "path": "lib/mp3/毎日【まいにち】.mp3",
+      "sha": "b5f0f23d170bf253e58fda216fed5849a4a7e05f",
+      "size": 19822
+    },
+    {
+      "word": "毎晩",
+      "reading": "まいばん",
+      "path": "lib/mp3/毎晩【まいばん】.mp3",
+      "sha": "4abc1f6f5b4ccb5685f8bef7f2c6d79c0d8d1cdb",
+      "size": 13432
+    },
+    {
+      "word": "毎月",
+      "reading": "まいつき",
+      "path": "lib/mp3/毎月【まいつき】.mp3",
+      "sha": "5fa0b4057acfbac81e6c13c0e42566ba8c30a692",
+      "size": 16862
+    },
+    {
+      "word": "毎朝",
+      "reading": "まいあさ",
+      "path": "lib/mp3/毎朝【まいあさ】.mp3",
+      "sha": "56f2b1da067aa5edd5706457d91e45797dad55cf",
+      "size": 32581
+    },
+    {
+      "word": "比べる",
+      "reading": "くらべる",
+      "path": "lib/mp3/比べる【くらべる】.mp3",
+      "sha": "d622d4de441c6f5463bfa59d2590fed78852b719",
+      "size": 33488
+    },
+    {
+      "word": "気",
+      "reading": "き",
+      "path": "lib/mp3/気【き】.mp3",
+      "sha": "00cb00563412bf85b6553b8ff0c98a7d791332cf",
+      "size": 8921
+    },
+    {
+      "word": "気分",
+      "reading": "きぶん",
+      "path": "lib/mp3/気分【きぶん】.mp3",
+      "sha": "fa8b24fd26ab1dd7526d8057e5ed55fa58cce3f9",
+      "size": 11428
+    },
+    {
+      "word": "気持ち",
+      "reading": "きもち",
+      "path": "lib/mp3/気持ち【きもち】.mp3",
+      "sha": "6b041fb4f71853565f384a997a81d12b16c1e128",
+      "size": 16425
+    },
+    {
+      "word": "気温",
+      "reading": "きおん",
+      "path": "lib/mp3/気温【きおん】.mp3",
+      "sha": "4fd205b2d7f37af52233531ad0970dfc5822b272",
+      "size": 21796
+    },
+    {
+      "word": "水",
+      "reading": "みず",
+      "path": "lib/mp3/水【みず】.mp3",
+      "sha": "0daac1453b4a07c66910d7fa9255e6c14f96aab5",
+      "size": 11011
+    },
+    {
+      "word": "水曜日",
+      "reading": "すいようび",
+      "path": "lib/mp3/水曜日【すいようび】.mp3",
+      "sha": "42b70b9f4988400854ba7afc073e027c794a9234",
+      "size": 35160
+    },
+    {
+      "word": "汚い",
+      "reading": "きたない",
+      "path": "lib/mp3/汚い【きたない】.mp3",
+      "sha": "e0d51eb19c80503e33e960d4a73aeff1095741e1",
+      "size": 25139
+    },
+    {
+      "word": "池",
+      "reading": "いけ",
+      "path": "lib/mp3/池【いけ】.mp3",
+      "sha": "795ebeb1eb3ddcc522a90ebbfdb8829a6b76c99a",
+      "size": 12264
+    },
+    {
+      "word": "決める",
+      "reading": "きめる",
+      "path": "lib/mp3/決める【きめる】.mp3",
+      "sha": "ebeaa81992d6fa614e19ac4b60ab14320b8661e5",
+      "size": 12298
+    },
+    {
+      "word": "泊まる",
+      "reading": "とまる",
+      "path": "lib/mp3/泊まる【とまる】.mp3",
+      "sha": "9447f3455708d6df7e7089377f5554e0cc67406f",
+      "size": 23811
+    },
+    {
+      "word": "泣く",
+      "reading": "なく",
+      "path": "lib/mp3/泣く【なく】.mp3",
+      "sha": "5f9f9860ace38af016a44d6642d42e03c0acd2fe",
+      "size": 13014
+    },
+    {
+      "word": "注射",
+      "reading": "ちゅうしゃ",
+      "path": "lib/mp3/注射【ちゅうしゃ】.mp3",
+      "sha": "03f3c70f933c78b5e100ba8ee2b847a69dcf234e",
+      "size": 22140
+    },
+    {
+      "word": "注意",
+      "reading": "ちゅうい",
+      "path": "lib/mp3/注意【ちゅうい】.mp3",
+      "sha": "03a05ee7e9e4038bdeb79afc3038f46915859dd0",
+      "size": 14335
+    },
+    {
+      "word": "注文",
+      "reading": "ちゅうもん",
+      "path": "lib/mp3/注文【ちゅうもん】.mp3",
+      "sha": "94127cb4d2feea015eb571276882f3ed6318c54b",
+      "size": 25483
+    },
+    {
+      "word": "泳ぐ",
+      "reading": "およぐ",
+      "path": "lib/mp3/泳ぐ【およぐ】.mp3",
+      "sha": "0ddf80ca57bffdeb9e0c8af3c234d50fcdd3260a",
+      "size": 13081
+    },
+    {
+      "word": "洗う",
+      "reading": "あらう",
+      "path": "lib/mp3/洗う【あらう】.mp3",
+      "sha": "129fb4a32f17f791c4db9368e58a93b2076efd2a",
+      "size": 31335
+    },
+    {
+      "word": "洗濯機",
+      "reading": "せんたくき",
+      "path": "lib/mp3/洗濯機【せんたくき】.mp3",
+      "sha": "f1fb0d388a3b64b6061ed65d62ad643d4e75d7d5",
+      "size": 50154
+    },
+    {
+      "word": "海",
+      "reading": "うみ",
+      "path": "lib/mp3/海【うみ】.mp3",
+      "sha": "9dcf1d074c8f6df8521208fd73732894d8cba49d",
+      "size": 13076
+    },
+    {
+      "word": "海外",
+      "reading": "かいがい",
+      "path": "lib/mp3/海外【かいがい】.mp3",
+      "sha": "726f61f04e20fa437371f9913de92a9db0d6c7f9",
+      "size": 16420
+    },
+    {
+      "word": "消える",
+      "reading": "きえる",
+      "path": "lib/mp3/消える【きえる】.mp3",
+      "sha": "f2f3e4a3dc2598d88928030119582f0eabca1409",
+      "size": 13850
+    },
+    {
+      "word": "消しゴム",
+      "reading": "けしごむ",
+      "path": "lib/mp3/消しゴム【けしごむ】.mp3",
+      "sha": "2cdcb09384d017d1fb276df1c19b16825811b4df",
+      "size": 14686
+    },
+    {
+      "word": "消す",
+      "reading": "けす",
+      "path": "lib/mp3/消す【けす】.mp3",
+      "sha": "e902449e6bd6bb5ba3f47efd7c5a63c4b5e43190",
+      "size": 10925
+    },
+    {
+      "word": "涼しい",
+      "reading": "すずしい",
+      "path": "lib/mp3/涼しい【すずしい】.mp3",
+      "sha": "297be4d97e9dcb30ea8f277644edfad913693505",
+      "size": 30499
+    },
+    {
+      "word": "混ぜる",
+      "reading": "まぜる",
+      "path": "lib/mp3/混ぜる【まぜる】.mp3",
+      "sha": "cd180c6f69df571773dec817de9afc6c11eb05f3",
+      "size": 31817
+    },
+    {
+      "word": "渡す",
+      "reading": "わたす",
+      "path": "lib/mp3/渡す【わたす】.mp3",
+      "sha": "6b7191ad0ad936113fa9d9ef39673631bdb49be4",
+      "size": 23811
+    },
+    {
+      "word": "渡る",
+      "reading": "わたる",
+      "path": "lib/mp3/渡る【わたる】.mp3",
+      "sha": "e1c4ae077f09719d9331d4591d8f084d27dbfc8a",
+      "size": 23811
+    },
+    {
+      "word": "温かい",
+      "reading": "あたたかい",
+      "path": "lib/mp3/温かい【あたたかい】.mp3",
+      "sha": "9ef5260baa004baad4de377b33d6a415c56fb2ae",
+      "size": 17612
+    },
+    {
+      "word": "温める",
+      "reading": "あたためる",
+      "path": "lib/mp3/温める【あたためる】.mp3",
+      "sha": "4b4f7978c076e27fa97a0820457c7144d2b43668",
+      "size": 15104
+    },
+    {
+      "word": "準備",
+      "reading": "じゅんび",
+      "path": "lib/mp3/準備【じゅんび】.mp3",
+      "sha": "ef2410f927382df89a1243d093dd6411a50ef562",
+      "size": 21304
+    },
+    {
+      "word": "漢字",
+      "reading": "かんじ",
+      "path": "lib/mp3/漢字【かんじ】.mp3",
+      "sha": "ee824db2342bc59944a36bdda96adfe0732510a1",
+      "size": 13499
+    },
+    {
+      "word": "濡れる",
+      "reading": "ぬれる",
+      "path": "lib/mp3/濡れる【ぬれる】.mp3",
+      "sha": "7f1125261503b8e7f9ac514f06a85b18398a53fd",
+      "size": 11212
+    },
+    {
+      "word": "火",
+      "reading": "ひ",
+      "path": "lib/mp3/火【ひ】.mp3",
+      "sha": "533cc0727db92d90667439bb273ac6c9b6122342",
+      "size": 8085
+    },
+    {
+      "word": "火曜日",
+      "reading": "かようび",
+      "path": "lib/mp3/火曜日【かようび】.mp3",
+      "sha": "610086eea0da724842b0fa08d3fb48e61c960ae8",
+      "size": 29309
+    },
+    {
+      "word": "無料",
+      "reading": "むりょう",
+      "path": "lib/mp3/無料【むりょう】.mp3",
+      "sha": "82ab783407fc7f4f96271b7d7ac0baffe7de3f46",
+      "size": 26319
+    },
+    {
+      "word": "熱",
+      "reading": "ねつ",
+      "path": "lib/mp3/熱【ねつ】.mp3",
+      "sha": "598248b33a79faf3f839beca8ac7062aba10c72c",
+      "size": 12178
+    },
+    {
+      "word": "熱い",
+      "reading": "あつい",
+      "path": "lib/mp3/熱い【あつい】.mp3",
+      "sha": "4a8b7017d5cb9fd17282dadc3e181e838f05ef22",
+      "size": 13432
+    },
+    {
+      "word": "父",
+      "reading": "ちち",
+      "path": "lib/mp3/父【ちち】.mp3",
+      "sha": "24ef4c7da413b45552437319b3fe1552e1565fc4",
+      "size": 9339
+    },
+    {
+      "word": "片道",
+      "reading": "かたみち",
+      "path": "lib/mp3/片道【かたみち】.mp3",
+      "sha": "e7e0216b65b56d20efb806d8dd49afe826131fab",
+      "size": 26319
+    },
+    {
+      "word": "牛",
+      "reading": "うし",
+      "path": "lib/mp3/牛【うし】.mp3",
+      "sha": "4f426dfd327a08b4b2598f09aa88c45ec30eab42",
+      "size": 11011
+    },
+    {
+      "word": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "path": "lib/mp3/牛乳【ぎゅうにゅう】.mp3",
+      "sha": "cfa9c2bba7a3ebf58ef1f17f970476b6786528fa",
+      "size": 25483
+    },
+    {
+      "word": "牛肉",
+      "reading": "ぎゅうにく",
+      "path": "lib/mp3/牛肉【ぎゅうにく】.mp3",
+      "sha": "193f9ee2d5e66d385a6be4ef18083d7dcdf44781",
+      "size": 16026
+    },
+    {
+      "word": "物",
+      "reading": "もの",
+      "path": "lib/mp3/物【もの】.mp3",
+      "sha": "524f3fd61fbf1365b1d90a9a60f3274800497108",
+      "size": 11409
+    },
+    {
+      "word": "特に",
+      "reading": "とくに",
+      "path": "lib/mp3/特に【とくに】.mp3",
+      "sha": "89723b028a32a6582da2d8c9417721139a4260b5",
+      "size": 13499
+    },
+    {
+      "word": "犬",
+      "reading": "いぬ",
+      "path": "lib/mp3/犬【いぬ】.mp3",
+      "sha": "fb5dbdbb76f48ca404d1f5e945a5ec2a7ef1c4d4",
+      "size": 12682
+    },
+    {
+      "word": "狭い",
+      "reading": "せまい",
+      "path": "lib/mp3/狭い【せまい】.mp3",
+      "sha": "2d678dce56f9cea5e08060d978459a52eef1bf3b",
+      "size": 22976
+    },
+    {
+      "word": "猫",
+      "reading": "ねこ",
+      "path": "lib/mp3/猫【ねこ】.mp3",
+      "sha": "b32c32ec4acf5a62f9c97668ceb8e7f11ff564b8",
+      "size": 13432
+    },
+    {
+      "word": "玄関",
+      "reading": "げんかん",
+      "path": "lib/mp3/玄関【げんかん】.mp3",
+      "sha": "ea6c028f9449b3783af2fe99756322dee37a66c3",
+      "size": 33435
+    },
+    {
+      "word": "玉ねぎ",
+      "reading": "たまねぎ",
+      "path": "lib/mp3/玉ねぎ【たまねぎ】.mp3",
+      "sha": "f8fe527169b01eeecb10cf006266a0c9d7dc4f02",
+      "size": 15608
+    },
+    {
+      "word": "理由",
+      "reading": "りゆう",
+      "path": "lib/mp3/理由【りゆう】.mp3",
+      "sha": "4ce60a197c8926a3e841e9f8d6ca0593beda729f",
+      "size": 12240
+    },
+    {
+      "word": "甘い",
+      "reading": "あまい",
+      "path": "lib/mp3/甘い【あまい】.mp3",
+      "sha": "00ee0cd0dd3ed1d6eb54e1eaedd738f37029f8b5",
+      "size": 17124
+    },
+    {
+      "word": "生活",
+      "reading": "せいかつ",
+      "path": "lib/mp3/生活【せいかつ】.mp3",
+      "sha": "c537855dfd0c3aaa285712a39a1aac701ea31832",
+      "size": 17674
+    },
+    {
+      "word": "用事",
+      "reading": "ようじ",
+      "path": "lib/mp3/用事【ようじ】.mp3",
+      "sha": "2c79a0fdcc4fa295919ec9d37a1742212f16e5a5",
+      "size": 10574
+    },
+    {
+      "word": "田",
+      "reading": "た",
+      "path": "lib/mp3/田【た】.mp3",
+      "sha": "470fe39863f188dda2367af7120f43ec2749a4cc",
+      "size": 8085
+    },
+    {
+      "word": "男",
+      "reading": "おとこ",
+      "path": "lib/mp3/男【おとこ】.mp3",
+      "sha": "7279d434daf23d27e94d7e6ca66e4b74af1de2c4",
+      "size": 13518
+    },
+    {
+      "word": "男の子",
+      "reading": "おとこのこ",
+      "path": "lib/mp3/男の子【おとこのこ】.mp3",
+      "sha": "e9a7a8235c2bb864c01091024aebda8d084f4598",
+      "size": 17280
+    },
+    {
+      "word": "町",
+      "reading": "まち",
+      "path": "lib/mp3/町【まち】.mp3",
+      "sha": "9fdaca593c2f87125d2f7f4c28f96f84619f6f4f",
+      "size": 11011
+    },
+    {
+      "word": "留学生",
+      "reading": "りゅうがくせい",
+      "path": "lib/mp3/留学生【りゅうがくせい】.mp3",
+      "sha": "8ed8d467ada116fea550857b122349866922c027",
+      "size": 33488
+    },
+    {
+      "word": "番号",
+      "reading": "ばんごう",
+      "path": "lib/mp3/番号【ばんごう】.mp3",
+      "sha": "0b99034d6c976049459330cd586b842260c79853",
+      "size": 16896
+    },
+    {
+      "word": "番号札",
+      "reading": "ばんごうふだ",
+      "path": "lib/mp3/番号札【ばんごうふだ】.mp3",
+      "sha": "81b55133297a0469ffc7a5693a7ab88bbfae41a8",
+      "size": 23820
+    },
+    {
+      "word": "疲れる",
+      "reading": "つかれる",
+      "path": "lib/mp3/疲れる【つかれる】.mp3",
+      "sha": "5a423794488ef29d4d0b3956e221a5f0ade150d6",
+      "size": 27991
+    },
+    {
+      "word": "病気",
+      "reading": "びょうき",
+      "path": "lib/mp3/病気【びょうき】.mp3",
+      "sha": "954288c8684abc4b150392f7aeb43491e0891bd4",
+      "size": 13917
+    },
+    {
+      "word": "病院",
+      "reading": "びょういん",
+      "path": "lib/mp3/病院【びょういん】.mp3",
+      "sha": "8338a8af6eb6702169ae09e6b439d93439a9b625",
+      "size": 14753
+    },
+    {
+      "word": "痛い",
+      "reading": "いたい",
+      "path": "lib/mp3/痛い【いたい】.mp3",
+      "sha": "ab550d124f1d037f66a473a687653bb3f30e4fb6",
+      "size": 23811
+    },
+    {
+      "word": "痛み",
+      "reading": "いたみ",
+      "path": "lib/mp3/痛み【いたみ】.mp3",
+      "sha": "8995e850ccf5582d32aa7ff5d1790015a4496e1f",
+      "size": 21304
+    },
+    {
+      "word": "発表",
+      "reading": "はっぴょう",
+      "path": "lib/mp3/発表【はっぴょう】.mp3",
+      "sha": "06bff56c190d5d3f2c99c3076427f29c68f15455",
+      "size": 31335
+    },
+    {
+      "word": "発音",
+      "reading": "はつおん",
+      "path": "lib/mp3/発音【はつおん】.mp3",
+      "sha": "f6d3bc012fce74e71f7d019cecfaa3c6d783da2b",
+      "size": 16007
+    },
+    {
+      "word": "白",
+      "reading": "しろ",
+      "path": "lib/mp3/白【しろ】.mp3",
+      "sha": "79caa05ee1f641c18e0d4cc21fbd9c1ca47b79a2",
+      "size": 12682
+    },
+    {
+      "word": "白い",
+      "reading": "しろい",
+      "path": "lib/mp3/白い【しろい】.mp3",
+      "sha": "027ef109347e530e48a0c495999695dc8b30dedb",
+      "size": 27774
+    },
+    {
+      "word": "百",
+      "reading": "ひゃく",
+      "path": "lib/mp3/百【ひゃく】.mp3",
+      "sha": "aa011f25ec8e5be4bf44c2faf096e18f73c1ff89",
+      "size": 26102
+    },
+    {
+      "word": "皆さん",
+      "reading": "みなさん",
+      "path": "lib/mp3/皆さん【みなさん】.mp3",
+      "sha": "d8534ad01110e5bed373bd4b90df4101724b2ee4",
+      "size": 13432
+    },
+    {
+      "word": "皿",
+      "reading": "さら",
+      "path": "lib/mp3/皿【さら】.mp3",
+      "sha": "ac9d0679443d12e5907e9242780afe836d5d78a8",
+      "size": 10593
+    },
+    {
+      "word": "目",
+      "reading": "め",
+      "path": "lib/mp3/目【め】.mp3",
+      "sha": "736650cabde61d3255440734647dea354ce77b4c",
+      "size": 10593
+    },
+    {
+      "word": "目的",
+      "reading": "もくてき",
+      "path": "lib/mp3/目的【もくてき】.mp3",
+      "sha": "2c9ec55f4daf63d2d6c852d351fb9cefe181aa8b",
+      "size": 15940
+    },
+    {
+      "word": "直す",
+      "reading": "なおす",
+      "path": "lib/mp3/直す【なおす】.mp3",
+      "sha": "0823cec41b9d2f2f68ca783b3db1de482522cfc9",
+      "size": 16420
+    },
+    {
+      "word": "看護師",
+      "reading": "かんごし",
+      "path": "lib/mp3/看護師【かんごし】.mp3",
+      "sha": "4f212b4a399e34cdd0228e59566b59c377f182c4",
+      "size": 23811
+    },
+    {
+      "word": "眠い",
+      "reading": "ねむい",
+      "path": "lib/mp3/眠い【ねむい】.mp3",
+      "sha": "1f223230be757eadd64316cc6039384091de5111",
+      "size": 22976
+    },
+    {
+      "word": "眼鏡",
+      "reading": "めがね",
+      "path": "lib/mp3/眼鏡【めがね】.mp3",
+      "sha": "d31ea35e30280756fd153134f8c62d83dd9e9645",
+      "size": 24647
+    },
+    {
+      "word": "着く",
+      "reading": "つく",
+      "path": "lib/mp3/着く【つく】.mp3",
+      "sha": "1f31baf71c977cb22bcc3c2aa93540a0d26d61c9",
+      "size": 11760
+    },
+    {
+      "word": "着る",
+      "reading": "きる",
+      "path": "lib/mp3/着る【きる】.mp3",
+      "sha": "e4b61f2162ffef9498967b3bce45d3ba88024c97",
+      "size": 9671
+    },
+    {
+      "word": "知る",
+      "reading": "しる",
+      "path": "lib/mp3/知る【しる】.mp3",
+      "sha": "44ef85a47005e901988877bdaf62f7eab17b3a42",
+      "size": 28401
+    },
+    {
+      "word": "短い",
+      "reading": "みじかい",
+      "path": "lib/mp3/短い【みじかい】.mp3",
+      "sha": "248cf3fce1645cf4823a66866d4feec248555150",
+      "size": 13850
+    },
+    {
+      "word": "砂糖",
+      "reading": "さとう",
+      "path": "lib/mp3/砂糖【さとう】.mp3",
+      "sha": "cef3d90dc9a66e1e431207005a06406cbe103e54",
+      "size": 23811
+    },
+    {
+      "word": "確認",
+      "reading": "かくにん",
+      "path": "lib/mp3/確認【かくにん】.mp3",
+      "sha": "16219967493cf33e3ef1c6195d0d4d6b5dca1921",
+      "size": 27991
+    },
+    {
+      "word": "磨く",
+      "reading": "みがく",
+      "path": "lib/mp3/磨く【みがく】.mp3",
+      "sha": "0228512ff2c112b4a855a1160bc69f879ed3d869",
+      "size": 25483
+    },
+    {
+      "word": "社員",
+      "reading": "しゃいん",
+      "path": "lib/mp3/社員【しゃいん】.mp3",
+      "sha": "405dabec987bbc36ff81688e771a3d51dcbcaa28",
+      "size": 13850
+    },
+    {
+      "word": "祖母",
+      "reading": "そぼ",
+      "path": "lib/mp3/祖母【そぼ】.mp3",
+      "sha": "a9aaebfa339cec0d55deb3e6da881b0e25cc1d64",
+      "size": 21304
+    },
+    {
+      "word": "祖父",
+      "reading": "そふ",
+      "path": "lib/mp3/祖父【そふ】.mp3",
+      "sha": "ccf37ed804136fe5f7c9ce2887f623cb1300af64",
+      "size": 19632
+    },
+    {
+      "word": "禁止",
+      "reading": "きんし",
+      "path": "lib/mp3/禁止【きんし】.mp3",
+      "sha": "59e6c12988d6bc478fa5a07e950028b3fe98c7e5",
+      "size": 30145
+    },
+    {
+      "word": "私",
+      "reading": "わたし",
+      "path": "lib/mp3/私【わたし】.mp3",
+      "sha": "3ee579f3e10298213f923994c5fb5f87504abaeb",
+      "size": 13432
+    },
+    {
+      "word": "秋",
+      "reading": "あき",
+      "path": "lib/mp3/秋【あき】.mp3",
+      "sha": "0d34e2cd7823a8236f8e885ed27d25852fb7fb48",
+      "size": 13014
+    },
+    {
+      "word": "空",
+      "reading": "そら",
+      "path": "lib/mp3/空【そら】.mp3",
+      "sha": "6da54a983e63ebc9dacc1ac72ffb4b6206c86228",
+      "size": 10593
+    },
+    {
+      "word": "空気",
+      "reading": "くうき",
+      "path": "lib/mp3/空気【くうき】.mp3",
+      "sha": "340efef62ff65da70b8c47e26f6f20c23c2d99e4",
+      "size": 12682
+    },
+    {
+      "word": "空港",
+      "reading": "くうこう",
+      "path": "lib/mp3/空港【くうこう】.mp3",
+      "sha": "0a928c7e711d0eef472adffe313d793fe9eb7b31",
+      "size": 14268
+    },
+    {
+      "word": "窓",
+      "reading": "まど",
+      "path": "lib/mp3/窓【まど】.mp3",
+      "sha": "56e5fefb02ad48c1e5bca3f7070f0608700c0bd4",
+      "size": 17960
+    },
+    {
+      "word": "窓口",
+      "reading": "まどぐち",
+      "path": "lib/mp3/窓口【まどぐち】.mp3",
+      "sha": "4fe7fa4e2c8b3b1d9d49bb135eff631d92723a85",
+      "size": 27155
+    },
+    {
+      "word": "立つ",
+      "reading": "たつ",
+      "path": "lib/mp3/立つ【たつ】.mp3",
+      "sha": "fb919eae3a2394d1712a356ed0c4b989484ee39f",
+      "size": 10175
+    },
+    {
+      "word": "立派",
+      "reading": "りっぱ",
+      "path": "lib/mp3/立派【りっぱ】.mp3",
+      "sha": "05304a83a34192dbf15f197b3ddf6c01db1e3b9c",
+      "size": 22140
+    },
+    {
+      "word": "笑う",
+      "reading": "わらう",
+      "path": "lib/mp3/笑う【わらう】.mp3",
+      "sha": "967b529f7cc72e60862b8bf753e21d266faf8c76",
+      "size": 25483
+    },
+    {
+      "word": "筆",
+      "reading": "ふで",
+      "path": "lib/mp3/筆【ふで】.mp3",
+      "sha": "02b588a69579eda3af1244aab458df5ebdd9355a",
+      "size": 19632
+    },
+    {
+      "word": "答え",
+      "reading": "こたえ",
+      "path": "lib/mp3/答え【こたえ】.mp3",
+      "sha": "c26e2fd2d575fbddaeee2d58465117f3f1f1fde5",
+      "size": 16478
+    },
+    {
+      "word": "答える",
+      "reading": "こたえる",
+      "path": "lib/mp3/答える【こたえる】.mp3",
+      "sha": "9c59605d461a3105fa20622ef1b8978b34951fa7",
+      "size": 16896
+    },
+    {
+      "word": "箸",
+      "reading": "はし",
+      "path": "lib/mp3/箸【はし】.mp3",
+      "sha": "71cbbc49b029c7b89678b48f9f8b0a79c1bf0a0a",
+      "size": 22976
+    },
+    {
+      "word": "簡単",
+      "reading": "かんたん",
+      "path": "lib/mp3/簡単【かんたん】.mp3",
+      "sha": "006c3611b2c5c8a91feda36ae89b8c2bed0d329b",
+      "size": 25483
+    },
+    {
+      "word": "約束",
+      "reading": "やくそく",
+      "path": "lib/mp3/約束【やくそく】.mp3",
+      "sha": "f9f4505a717d156619fb560c0fd257ff99b3a894",
+      "size": 15104
+    },
+    {
+      "word": "紅茶",
+      "reading": "こうちゃ",
+      "path": "lib/mp3/紅茶【こうちゃ】.mp3",
+      "sha": "ab2d2b5a2652dd36a3bf9b961c53511f60a4fed0",
+      "size": 22976
+    },
+    {
+      "word": "紙",
+      "reading": "かみ",
+      "path": "lib/mp3/紙【かみ】.mp3",
+      "sha": "efa7f515b4482f5773941b93ef0823eb4c1f208c",
+      "size": 8897
+    },
+    {
+      "word": "細い",
+      "reading": "ほそい",
+      "path": "lib/mp3/細い【ほそい】.mp3",
+      "sha": "54d65cffe4f828977a17b50add12c7eae9211b4a",
+      "size": 25483
+    },
+    {
+      "word": "終わる",
+      "reading": "おわる",
+      "path": "lib/mp3/終わる【おわる】.mp3",
+      "sha": "6c0380cfbf1fbf78593a50e6ba117d83e8f53436",
+      "size": 13499
+    },
+    {
+      "word": "終了",
+      "reading": "しゅうりょう",
+      "path": "lib/mp3/終了【しゅうりょう】.mp3",
+      "sha": "111f99fc907009f074a71b3317090d6ae4921a23",
+      "size": 18515
+    },
+    {
+      "word": "終点",
+      "reading": "しゅうてん",
+      "path": "lib/mp3/終点【しゅうてん】.mp3",
+      "sha": "1801f75a551f40afb2aa23480c4ccfae0d551392",
+      "size": 18515
+    },
+    {
+      "word": "結婚",
+      "reading": "けっこん",
+      "path": "lib/mp3/結婚【けっこん】.mp3",
+      "sha": "815ee79005e863ed6446790cb98e14ea637cdfa9",
+      "size": 23811
+    },
+    {
+      "word": "結構",
+      "reading": "けっこう",
+      "path": "lib/mp3/結構【けっこう】.mp3",
+      "sha": "ab7e6c1f17e7e379d2255b4fa7f94ba2ea0a10c5",
+      "size": 24647
+    },
+    {
+      "word": "絵",
+      "reading": "え",
+      "path": "lib/mp3/絵【え】.mp3",
+      "sha": "7ebbe6272acaef1498e51a28a4c2215fbb2fd8e7",
+      "size": 9791
+    },
+    {
+      "word": "線",
+      "reading": "せん",
+      "path": "lib/mp3/線【せん】.mp3",
+      "sha": "353d869125b92991d1f9f4b6645c6b0b01ca0fbc",
+      "size": 10992
+    },
+    {
+      "word": "練習",
+      "reading": "れんしゅう",
+      "path": "lib/mp3/練習【れんしゅう】.mp3",
+      "sha": "f9eb2ba6b46761b6d7420644d02c8f64d4339f64",
+      "size": 28827
+    },
+    {
+      "word": "置く",
+      "reading": "おく",
+      "path": "lib/mp3/置く【おく】.mp3",
+      "sha": "66d98628c2e2be20fd5227d64009498f881b320b",
+      "size": 18796
+    },
+    {
+      "word": "美味しい",
+      "reading": "おいしい",
+      "path": "lib/mp3/美味しい【おいしい】.mp3",
+      "sha": "526dca8b643030cc7e7858e3f7096fcffbb95131",
+      "size": 31335
+    },
+    {
+      "word": "習う",
+      "reading": "ならう",
+      "path": "lib/mp3/習う【ならう】.mp3",
+      "sha": "2f5125d6a43167ea6283690f2e7927f0eb728eef",
+      "size": 12245
+    },
+    {
+      "word": "習慣",
+      "reading": "しゅうかん",
+      "path": "lib/mp3/習慣【しゅうかん】.mp3",
+      "sha": "90c23a6ccb207ed7538a619c4c5f32bc0a95c3f0",
+      "size": 27991
+    },
+    {
+      "word": "考える",
+      "reading": "かんがえる",
+      "path": "lib/mp3/考える【かんがえる】.mp3",
+      "sha": "b6708e5049a4d2b257bef9200f976e8d3178ad95",
+      "size": 16862
+    },
+    {
+      "word": "耳",
+      "reading": "みみ",
+      "path": "lib/mp3/耳【みみ】.mp3",
+      "sha": "172128c34f88d533a7181f5acf9d9ba2eb6a17e2",
+      "size": 11846
+    },
+    {
+      "word": "聞く",
+      "reading": "きく",
+      "path": "lib/mp3/聞く【きく】.mp3",
+      "sha": "889dff86661468f0186542a4c7f422aff169eee6",
+      "size": 13081
+    },
+    {
+      "word": "聞こえる",
+      "reading": "きこえる",
+      "path": "lib/mp3/聞こえる【きこえる】.mp3",
+      "sha": "43a563b2c1cc13eacd9a9002577d47653a5dca1b",
+      "size": 15104
+    },
+    {
+      "word": "肉",
+      "reading": "にく",
+      "path": "lib/mp3/肉【にく】.mp3",
+      "sha": "a3cc8c66a5d33b232e517f6395d94475fd87e280",
+      "size": 11428
+    },
+    {
+      "word": "肉屋",
+      "reading": "にくや",
+      "path": "lib/mp3/肉屋【にくや】.mp3",
+      "sha": "09c6ca0a136f195614cee09e9d5ab9cc3247410a",
+      "size": 22976
+    },
+    {
+      "word": "肩",
+      "reading": "かた",
+      "path": "lib/mp3/肩【かた】.mp3",
+      "sha": "4970cf5a7d5b79afb1ca78916c49222f6f3cb820",
+      "size": 21304
+    },
+    {
+      "word": "背",
+      "reading": "せ",
+      "path": "lib/mp3/背【せ】.mp3",
+      "sha": "3ae3533ed3734eedfa52774437fe5b340b4e4ac9",
+      "size": 17124
+    },
+    {
+      "word": "背中",
+      "reading": "せなか",
+      "path": "lib/mp3/背中【せなか】.mp3",
+      "sha": "e3ad3fa771f096df86fa3363494e385bb82ef360",
+      "size": 24647
+    },
+    {
+      "word": "背広",
+      "reading": "せびろ",
+      "path": "lib/mp3/背広【せびろ】.mp3",
+      "sha": "00c4281eee9dd1c4c253036b068d1a41754f04bd",
+      "size": 35715
+    },
+    {
+      "word": "脱ぐ",
+      "reading": "ぬぐ",
+      "path": "lib/mp3/脱ぐ【ぬぐ】.mp3",
+      "sha": "b80e1657804f7c564c2d2176565a2273cf2cb3ef",
+      "size": 17960
+    },
+    {
+      "word": "腕",
+      "reading": "うで",
+      "path": "lib/mp3/腕【うで】.mp3",
+      "sha": "fc89c08ece85b684862c9cdf3ad530ed9bfb9767",
+      "size": 17124
+    },
+    {
+      "word": "膝",
+      "reading": "ひざ",
+      "path": "lib/mp3/膝【ひざ】.mp3",
+      "sha": "35f3a6a47d3ce29aab7e567b022fde05349dc6e1",
+      "size": 11247
+    },
+    {
+      "word": "自分",
+      "reading": "じぶん",
+      "path": "lib/mp3/自分【じぶん】.mp3",
+      "sha": "22af55806ff43cf4b8284ce99757adad90896ccb",
+      "size": 15190
+    },
+    {
+      "word": "自転車",
+      "reading": "じてんしゃ",
+      "path": "lib/mp3/自転車【じてんしゃ】.mp3",
+      "sha": "de86c8a116129f7db51f70be215ffc30db759fd6",
+      "size": 17261
+    },
+    {
+      "word": "船",
+      "reading": "ふね",
+      "path": "lib/mp3/船【ふね】.mp3",
+      "sha": "10b662b6132118b8d587b75fd3ab6213fbea98f4",
+      "size": 8479
+    },
+    {
+      "word": "色々",
+      "reading": "いろいろ",
+      "path": "lib/mp3/色々【いろいろ】.mp3",
+      "sha": "ca203c99e78f03f8f1f2b38509aac987dedea40c",
+      "size": 13518
+    },
+    {
+      "word": "色",
+      "reading": "いろ",
+      "path": "lib/mp3/色【いろ】.mp3",
+      "sha": "d17e719d9dbeadd1919632469cc9a8268221e8d2",
+      "size": 10593
+    },
+    {
+      "word": "花",
+      "reading": "はな",
+      "path": "lib/mp3/花【はな】.mp3",
+      "sha": "2fa235cd691ab768d3818dab63eb0d3fb7e5c7b4",
+      "size": 10175
+    },
+    {
+      "word": "若い",
+      "reading": "わかい",
+      "path": "lib/mp3/若い【わかい】.mp3",
+      "sha": "2e0e378725f00ab751d9a0165756a4f26f470996",
+      "size": 28473
+    },
+    {
+      "word": "苦い",
+      "reading": "にがい",
+      "path": "lib/mp3/苦い【にがい】.mp3",
+      "sha": "6cdbcd78436c55da4d705c552a2ca1d25e5f42a7",
+      "size": 13917
+    },
+    {
+      "word": "英語",
+      "reading": "えいご",
+      "path": "lib/mp3/英語【えいご】.mp3",
+      "sha": "9dc7311f3b3e548d2df605664f5f5c98130d171c",
+      "size": 12596
+    },
+    {
+      "word": "葉",
+      "reading": "は",
+      "path": "lib/mp3/葉【は】.mp3",
+      "sha": "75ff950435647a34e6a19cd5638515b86c6717ea",
+      "size": 15862
+    },
+    {
+      "word": "薄い",
+      "reading": "うすい",
+      "path": "lib/mp3/薄い【うすい】.mp3",
+      "sha": "d0430142803dacd54a4ab0c3c266b5299ec1a6c0",
+      "size": 23811
+    },
+    {
+      "word": "薬",
+      "reading": "くすり",
+      "path": "lib/mp3/薬【くすり】.mp3",
+      "sha": "731c3a807c46c8c3601b1f01f029b5f408376ee4",
+      "size": 26319
+    },
+    {
+      "word": "藤",
+      "reading": "ふじ",
+      "path": "lib/mp3/藤【ふじ】.mp3",
+      "sha": "f8659745279e6004f976f451837ee1e81184a7e3",
+      "size": 18796
+    },
+    {
+      "word": "行く",
+      "reading": "いく",
+      "path": "lib/mp3/行く【いく】.mp3",
+      "sha": "7b717ea6bc9247afff8f0e2275cb4c1d374dab0d",
+      "size": 10593
+    },
+    {
+      "word": "西",
+      "reading": "にし",
+      "path": "lib/mp3/西【にし】.mp3",
+      "sha": "ab24bfb7f28539893c63355a96a74a3e52036c7a",
+      "size": 10593
+    },
+    {
+      "word": "要る",
+      "reading": "いる",
+      "path": "lib/mp3/要る【いる】.mp3",
+      "sha": "ac1543e4f9eab89e5f681ae17c4e7f0484ceb0bd",
+      "size": 16288
+    },
+    {
+      "word": "要点",
+      "reading": "ようてん",
+      "path": "lib/mp3/要点【ようてん】.mp3",
+      "sha": "b7c06125477081cf4f7e7d584ec46010f4b8c34c",
+      "size": 15589
+    },
+    {
+      "word": "見える",
+      "reading": "みえる",
+      "path": "lib/mp3/見える【みえる】.mp3",
+      "sha": "ef8e9d9978db209da496d4f880006d8039582709",
+      "size": 13518
+    },
+    {
+      "word": "見せる",
+      "reading": "みせる",
+      "path": "lib/mp3/見せる【みせる】.mp3",
+      "sha": "7310355de9882f213b8f42e06ab53ff2543aec31",
+      "size": 12264
+    },
+    {
+      "word": "見る",
+      "reading": "みる",
+      "path": "lib/mp3/見る【みる】.mp3",
+      "sha": "e3e629afa6ad3663a9b01a36e095c288edcd3f96",
+      "size": 9757
+    },
+    {
+      "word": "覚える",
+      "reading": "おぼえる",
+      "path": "lib/mp3/覚える【おぼえる】.mp3",
+      "sha": "fd93b465d2bd7d6b64b38faa3f485e85d7039f5b",
+      "size": 30282
+    },
+    {
+      "word": "親",
+      "reading": "おや",
+      "path": "lib/mp3/親【おや】.mp3",
+      "sha": "e7afc813f317e07e99fe1ba0996cebd00a602f7d",
+      "size": 9738
+    },
+    {
+      "word": "親切",
+      "reading": "しんせつ",
+      "path": "lib/mp3/親切【しんせつ】.mp3",
+      "sha": "4721d8e53236c4a353f07ffd194eab12803fd14a",
+      "size": 16843
+    },
+    {
+      "word": "角",
+      "reading": "かく",
+      "path": "lib/mp3/角【かく】.mp3",
+      "sha": "e8967dde7e173775848bc9dbd591b52b96e7be16",
+      "size": 12658
+    },
+    {
+      "word": "触る",
+      "reading": "さわる",
+      "path": "lib/mp3/触る【さわる】.mp3",
+      "sha": "9f916ba1b956172a280b8a9fb348d89fbd41312d",
+      "size": 26319
+    },
+    {
+      "word": "言い方",
+      "reading": "いいかた",
+      "path": "lib/mp3/言い方【いいかた】.mp3",
+      "sha": "263002ba8d532782a81bb8b28ad45233215f9e0a",
+      "size": 16444
+    },
+    {
+      "word": "言う",
+      "reading": "いう",
+      "path": "lib/mp3/言う【いう】.mp3",
+      "sha": "84d347bb84520211b31d95c3e897db70e281b4f7",
+      "size": 10175
+    },
+    {
+      "word": "言葉",
+      "reading": "ことば",
+      "path": "lib/mp3/言葉【ことば】.mp3",
+      "sha": "e594d984fbaa146e7eff91ea3ae71feda5082331",
+      "size": 22631
+    },
+    {
+      "word": "試験",
+      "reading": "しけん",
+      "path": "lib/mp3/試験【しけん】.mp3",
+      "sha": "c1450eeab24619cdc10fcaa960363e4bc58ac3f0",
+      "size": 24293
+    },
+    {
+      "word": "話",
+      "reading": "はなし",
+      "path": "lib/mp3/話【はなし】.mp3",
+      "sha": "c49f7ca0930111d891d5ae13c1e79bf2a877caac",
+      "size": 13970
+    },
+    {
+      "word": "話し方",
+      "reading": "はなしかた",
+      "path": "lib/mp3/話し方【はなしかた】.mp3",
+      "sha": "9b9d28567ad224263eda417fce749d1d6967124d",
+      "size": 19822
+    },
+    {
+      "word": "話す",
+      "reading": "はなす",
+      "path": "lib/mp3/話す【はなす】.mp3",
+      "sha": "cdc1f2eda642f15eb77063fb5d495fd67ff60294",
+      "size": 14806
+    },
+    {
+      "word": "誕生日",
+      "reading": "たんじょうび",
+      "path": "lib/mp3/誕生日【たんじょうび】.mp3",
+      "sha": "9f177f0d3a750cc3637431a1463fcbee8615822b",
+      "size": 31335
+    },
+    {
+      "word": "誘う",
+      "reading": "さそう",
+      "path": "lib/mp3/誘う【さそう】.mp3",
+      "sha": "888fa7c2348ef17ac3d403f73d031cf33710d17f",
+      "size": 27991
+    },
+    {
+      "word": "説明",
+      "reading": "せつめい",
+      "path": "lib/mp3/説明【せつめい】.mp3",
+      "sha": "63a9d4ffb76c9253421bc5854902ed98d1441ce6",
+      "size": 33842
+    },
+    {
+      "word": "読み方",
+      "reading": "よみかた",
+      "path": "lib/mp3/読み方【よみかた】.mp3",
+      "sha": "924be67eba809432a64d05bd46e966222234ca06",
+      "size": 13917
+    },
+    {
+      "word": "読む",
+      "reading": "よむ",
+      "path": "lib/mp3/読む【よむ】.mp3",
+      "sha": "56a57b79a9993a8dc473d184fd8fd4c0bf21e3da",
+      "size": 9320
+    },
+    {
+      "word": "誰",
+      "reading": "だれ",
+      "path": "lib/mp3/誰【だれ】.mp3",
+      "sha": "785c4e213998a7cd40a03111afa9bca5a493b2d2",
+      "size": 20468
+    },
+    {
+      "word": "警察官",
+      "reading": "けいさつかん",
+      "path": "lib/mp3/警察官【けいさつかん】.mp3",
+      "sha": "a991075a8c104a390b5c4ade5a9ebbc263cee270",
+      "size": 33007
+    },
+    {
+      "word": "豚",
+      "reading": "ぶた",
+      "path": "lib/mp3/豚【ぶた】.mp3",
+      "sha": "ffd4611e296a7ec3bb7a79cc5ebe3857ce14db1f",
+      "size": 18796
+    },
+    {
+      "word": "豚肉",
+      "reading": "ぶたにく",
+      "path": "lib/mp3/豚肉【ぶたにく】.mp3",
+      "sha": "4a7c353f3440acec38f3df3c7224a5401c0d4a13",
+      "size": 29663
+    },
+    {
+      "word": "財布",
+      "reading": "さいふ",
+      "path": "lib/mp3/財布【さいふ】.mp3",
+      "sha": "4b02ffacf04ac030aa44d59bf4a07559b91e9e49",
+      "size": 35514
+    },
+    {
+      "word": "買い物",
+      "reading": "かいもの",
+      "path": "lib/mp3/買い物【かいもの】.mp3",
+      "sha": "74c821f5adb5e3e8b902408ba174df5c98d9decc",
+      "size": 14335
+    },
+    {
+      "word": "買う",
+      "reading": "かう",
+      "path": "lib/mp3/買う【かう】.mp3",
+      "sha": "fb473cca46b978529c3588f770941650e048dae1",
+      "size": 13134
+    },
+    {
+      "word": "貸す",
+      "reading": "かす",
+      "path": "lib/mp3/貸す【かす】.mp3",
+      "sha": "b8924ac6e204ffa0b5b38ef76326a35f6c1bce61",
+      "size": 21304
+    },
+    {
+      "word": "質",
+      "reading": "しつ",
+      "path": "lib/mp3/質【しつ】.mp3",
+      "sha": "34a9bc316d1de2bd85a3aab9ca968c04bf70a4db",
+      "size": 23811
+    },
+    {
+      "word": "質問",
+      "reading": "しつもん",
+      "path": "lib/mp3/質問【しつもん】.mp3",
+      "sha": "fe47865d3cdd11b352cfb1fad37095ebf52ec6a1",
+      "size": 27155
+    },
+    {
+      "word": "赤",
+      "reading": "あか",
+      "path": "lib/mp3/赤【あか】.mp3",
+      "sha": "12f7d819a6bce4e2b5310b6b2f520e381eccc707",
+      "size": 12682
+    },
+    {
+      "word": "赤い",
+      "reading": "あかい",
+      "path": "lib/mp3/赤い【あかい】.mp3",
+      "sha": "d5093e444f8d3b86a0dbca7b510766cc94ae53c8",
+      "size": 29446
+    },
+    {
+      "word": "走る",
+      "reading": "はしる",
+      "path": "lib/mp3/走る【はしる】.mp3",
+      "sha": "7cb46ccb24504593c027d6e0c873cad21af13e3d",
+      "size": 13100
+    },
+    {
+      "word": "起きる",
+      "reading": "おきる",
+      "path": "lib/mp3/起きる【おきる】.mp3",
+      "sha": "1fe4be255e773b9dab803e1913696ce3d979d97c",
+      "size": 12245
+    },
+    {
+      "word": "趣",
+      "reading": "おもむき",
+      "path": "lib/mp3/趣【おもむき】.mp3",
+      "sha": "60ca98223d663f9da33de01c29f5418a0a34bcc1",
+      "size": 33007
+    },
+    {
+      "word": "趣味",
+      "reading": "しゅみ",
+      "path": "lib/mp3/趣味【しゅみ】.mp3",
+      "sha": "db5bc617513f7d9c56bd0bd7f9d8977804ba6357",
+      "size": 25483
+    },
+    {
+      "word": "足",
+      "reading": "あし",
+      "path": "lib/mp3/足【あし】.mp3",
+      "sha": "1d6dffd26ab7fa26431d5cc6efe79e19332f84eb",
+      "size": 12264
+    },
+    {
+      "word": "踊る",
+      "reading": "おどる",
+      "path": "lib/mp3/踊る【おどる】.mp3",
+      "sha": "7881800041006b97804f0397f5ee466971b3a401",
+      "size": 22140
+    },
+    {
+      "word": "車",
+      "reading": "くるま",
+      "path": "lib/mp3/車【くるま】.mp3",
+      "sha": "fafd685dfd57c657d0df1666f2d124b9448c0756",
+      "size": 14354
+    },
+    {
+      "word": "軽い",
+      "reading": "かるい",
+      "path": "lib/mp3/軽い【かるい】.mp3",
+      "sha": "2af8df7db49aafc7dfb208f61289d84a7c96e4e8",
+      "size": 11409
+    },
+    {
+      "word": "辛い",
+      "reading": "からい",
+      "path": "lib/mp3/辛い【からい】.mp3",
+      "sha": "efb4c0c7c35d32a8c4c8b90bb862763bfef8c011",
+      "size": 20468
+    },
+    {
+      "word": "辞書",
+      "reading": "じしょ",
+      "path": "lib/mp3/辞書【じしょ】.mp3",
+      "sha": "83a743d2d02f1d57e6acb829532f86d0216c3755",
+      "size": 22140
+    },
+    {
+      "word": "辞書形",
+      "reading": "じしょけい",
+      "path": "lib/mp3/辞書形【じしょけい】.mp3",
+      "sha": "ea0957a816203920399335dca8585c923c61d8f7",
+      "size": 40750
+    },
+    {
+      "word": "近い",
+      "reading": "ちかい",
+      "path": "lib/mp3/近い【ちかい】.mp3",
+      "sha": "a4260772750d0e417aa0e18f035797f46b5631fd",
+      "size": 11428
+    },
+    {
+      "word": "近く",
+      "reading": "ちかく",
+      "path": "lib/mp3/近く【ちかく】.mp3",
+      "sha": "472079e41894f2c172595ec371fcc77700cf77f5",
+      "size": 30282
+    },
+    {
+      "word": "近所",
+      "reading": "きんじょ",
+      "path": "lib/mp3/近所【きんじょ】.mp3",
+      "sha": "55b629060c1f1dda823dadd1343e6df0cc39e5a8",
+      "size": 30491
+    },
+    {
+      "word": "返す",
+      "reading": "かえす",
+      "path": "lib/mp3/返す【かえす】.mp3",
+      "sha": "2342614e3ff6687a283dca2fba3afd0e21652bb1",
+      "size": 14806
+    },
+    {
+      "word": "返事",
+      "reading": "へんじ",
+      "path": "lib/mp3/返事【へんじ】.mp3",
+      "sha": "b5c556415bc6a12a058aa3440a9e290ac5dbac93",
+      "size": 10574
+    },
+    {
+      "word": "送る",
+      "reading": "おくる",
+      "path": "lib/mp3/送る【おくる】.mp3",
+      "sha": "231e42110cc0ddd0109f8da80d96af0732c1c79a",
+      "size": 11827
+    },
+    {
+      "word": "途中",
+      "reading": "とちゅう",
+      "path": "lib/mp3/途中【とちゅう】.mp3",
+      "sha": "48f33ab9650d5ca518b98414b7f1536eb1d8e026",
+      "size": 27991
+    },
+    {
+      "word": "通り",
+      "reading": "とおり",
+      "path": "lib/mp3/通り【とおり】.mp3",
+      "sha": "bd3fb8c94684daad9bb02167f176dca88284180e",
+      "size": 10574
+    },
+    {
+      "word": "通る",
+      "reading": "とおる",
+      "path": "lib/mp3/通る【とおる】.mp3",
+      "sha": "43e58d465e7d0930b9cb7986a5eaba8d1840cb72",
+      "size": 11822
+    },
+    {
+      "word": "速い",
+      "reading": "はやい",
+      "path": "lib/mp3/速い【はやい】.mp3",
+      "sha": "72240aa58bfebdb9772e3f4610ff5fd431acf159",
+      "size": 20124
+    },
+    {
+      "word": "遅い",
+      "reading": "おそい",
+      "path": "lib/mp3/遅い【おそい】.mp3",
+      "sha": "e3a279aaba567f5813d8c94b5a8a610fed6a15b1",
+      "size": 17960
+    },
+    {
+      "word": "遅れる",
+      "reading": "おくれる",
+      "path": "lib/mp3/遅れる【おくれる】.mp3",
+      "sha": "4a73a7881a96b90d269bec2c42fecc9347e16171",
+      "size": 23811
+    },
+    {
+      "word": "遅刻",
+      "reading": "ちこく",
+      "path": "lib/mp3/遅刻【ちこく】.mp3",
+      "sha": "ec0a2152f5664c36017aeafd2299ed49805e0b45",
+      "size": 24647
+    },
+    {
+      "word": "遊ぶ",
+      "reading": "あそぶ",
+      "path": "lib/mp3/遊ぶ【あそぶ】.mp3",
+      "sha": "d4354818f472129607be02410d6e33cd450b85bf",
+      "size": 25483
+    },
+    {
+      "word": "遊園地",
+      "reading": "ゆうえんち",
+      "path": "lib/mp3/遊園地【ゆうえんち】.mp3",
+      "sha": "a6c91a367ad8d69a506c13f9d8c925f7e83093e4",
+      "size": 26319
+    },
+    {
+      "word": "運転手",
+      "reading": "うんてんしゅ",
+      "path": "lib/mp3/運転手【うんてんしゅ】.mp3",
+      "sha": "37a0ff297ba02cf4fb24efecae645605d93fcc7d",
+      "size": 17612
+    },
+    {
+      "word": "道",
+      "reading": "みち",
+      "path": "lib/mp3/道【みち】.mp3",
+      "sha": "44983d63c399719be5d042aa0b20dd2ec605f297",
+      "size": 13552
+    },
+    {
+      "word": "道路",
+      "reading": "どうろ",
+      "path": "lib/mp3/道路【どうろ】.mp3",
+      "sha": "79227f6d0c639325dc597b3b79c8f7e80341c039",
+      "size": 14753
+    },
+    {
+      "word": "違う",
+      "reading": "ちがう",
+      "path": "lib/mp3/違う【ちがう】.mp3",
+      "sha": "194793e54ea1e3bc19dd9e217dcd85fd5a4a8b56",
+      "size": 23811
+    },
+    {
+      "word": "遠い",
+      "reading": "とおい",
+      "path": "lib/mp3/遠い【とおい】.mp3",
+      "sha": "b8d8b19f82c02f95c35951ad30702d694a9067af",
+      "size": 22976
+    },
+    {
+      "word": "遠足",
+      "reading": "えんそく",
+      "path": "lib/mp3/遠足【えんそく】.mp3",
+      "sha": "d06149a1f6367acdd3e09d63cc49f89abd5bbbb0",
+      "size": 13297
+    },
+    {
+      "word": "選ぶ",
+      "reading": "えらぶ",
+      "path": "lib/mp3/選ぶ【えらぶ】.mp3",
+      "sha": "300a286ee3ffc12784279dd9922f194fbb68352c",
+      "size": 13432
+    },
+    {
+      "word": "部屋",
+      "reading": "へや",
+      "path": "lib/mp3/部屋【へや】.mp3",
+      "sha": "c9ba990daf63f2eea2df9c7094ec913632b47672",
+      "size": 9738
+    },
+    {
+      "word": "郵便局",
+      "reading": "ゆうびんきょく",
+      "path": "lib/mp3/郵便局【ゆうびんきょく】.mp3",
+      "sha": "0d2834dca17d3c585c03db6abf6621e31787ef26",
+      "size": 33007
+    },
+    {
+      "word": "都合",
+      "reading": "つごう",
+      "path": "lib/mp3/都合【つごう】.mp3",
+      "sha": "898f0edddb8d00a59ee48f91f6ff758e89681109",
+      "size": 13014
+    },
+    {
+      "word": "酸っぱい",
+      "reading": "すっぱい",
+      "path": "lib/mp3/酸っぱい【すっぱい】.mp3",
+      "sha": "60568f921794e6cc0cc7d34931f166ac5cb5fb90",
+      "size": 25483
+    },
+    {
+      "word": "醤油",
+      "reading": "しょうゆ",
+      "path": "lib/mp3/醤油【しょうゆ】.mp3",
+      "sha": "d474a5a3d8543db02624fd335c0dc52bf72fc162",
+      "size": 26319
+    },
+    {
+      "word": "重い",
+      "reading": "おもい",
+      "path": "lib/mp3/重い【おもい】.mp3",
+      "sha": "299f04a9f61cfc819cf68d6ce900ba33f3c8e32a",
+      "size": 13081
+    },
+    {
+      "word": "野球",
+      "reading": "やきゅう",
+      "path": "lib/mp3/野球【やきゅう】.mp3",
+      "sha": "e167eacea7e12d4ba1cc379873d7173640d8a93f",
+      "size": 13850
+    },
+    {
+      "word": "野菜",
+      "reading": "やさい",
+      "path": "lib/mp3/野菜【やさい】.mp3",
+      "sha": "7f96779fb8af8fbe0d112b19b47e75086d7ccb2b",
+      "size": 20468
+    },
+    {
+      "word": "金",
+      "reading": "きん",
+      "path": "lib/mp3/金【きん】.mp3",
+      "sha": "0b70d279ee370cb98c8a258fdd1ec88bd25160ee",
+      "size": 16780
+    },
+    {
+      "word": "金曜日",
+      "reading": "きんようび",
+      "path": "lib/mp3/金曜日【きんようび】.mp3",
+      "sha": "12325bb3605c769923476019d80ab323f459c22e",
+      "size": 31817
+    },
+    {
+      "word": "鉛",
+      "reading": "なまり",
+      "path": "lib/mp3/鉛【なまり】.mp3",
+      "sha": "f7e6e8a41efe921717977d4b00afe6b4ee827350",
+      "size": 21304
+    },
+    {
+      "word": "鉛筆",
+      "reading": "えんぴつ",
+      "path": "lib/mp3/鉛筆【えんぴつ】.mp3",
+      "sha": "dccdb6313f6e5a81f331ab5fa9720294012c52eb",
+      "size": 26319
+    },
+    {
+      "word": "銀",
+      "reading": "ぎん",
+      "path": "lib/mp3/銀【ぎん】.mp3",
+      "sha": "117adb77ba3745a765f8894ee60231ccd717f385",
+      "size": 9671
+    },
+    {
+      "word": "銀行",
+      "reading": "ぎんこう",
+      "path": "lib/mp3/銀行【ぎんこう】.mp3",
+      "sha": "9a9678a9f3bf77a38b3998104c03404f32f6009b",
+      "size": 16358
+    },
+    {
+      "word": "鏡",
+      "reading": "かがみ",
+      "path": "lib/mp3/鏡【かがみ】.mp3",
+      "sha": "995db530a744fcb5576f8a01ea4a03d8512d23d7",
+      "size": 13432
+    },
+    {
+      "word": "長い",
+      "reading": "ながい",
+      "path": "lib/mp3/長い【ながい】.mp3",
+      "sha": "b662fb904db039f383dab2e8ff8962a80e2a0ef7",
+      "size": 13076
+    },
+    {
+      "word": "閉まる",
+      "reading": "しまる",
+      "path": "lib/mp3/閉まる【しまる】.mp3",
+      "sha": "e17047ea8ffce1012a86a6e0fdeb64e0c6e51f97",
+      "size": 22976
+    },
+    {
+      "word": "閉める",
+      "reading": "しめる",
+      "path": "lib/mp3/閉める【しめる】.mp3",
+      "sha": "4e779044239959ea867f07092c015ff6d3ec5e22",
+      "size": 25483
+    },
+    {
+      "word": "閉店",
+      "reading": "へいてん",
+      "path": "lib/mp3/閉店【へいてん】.mp3",
+      "sha": "0b1db097fde7d41870df8b2d4d453813d38223b1",
+      "size": 26319
+    },
+    {
+      "word": "開く",
+      "reading": "あく",
+      "path": "lib/mp3/開く【あく】.mp3",
+      "sha": "343bfc3dbe97a9c138fb80a81d8d6bff7c00d3ea",
+      "size": 21796
+    },
+    {
+      "word": "開ける",
+      "reading": "あける",
+      "path": "lib/mp3/開ける【あける】.mp3",
+      "sha": "248c4027838a9d146e9112b73b3b4cbb2b6f1c4c",
+      "size": 13917
+    },
+    {
+      "word": "開始",
+      "reading": "かいし",
+      "path": "lib/mp3/開始【かいし】.mp3",
+      "sha": "e6224dfb6dfcc92044276fdd583d8b30195a017e",
+      "size": 26319
+    },
+    {
+      "word": "間",
+      "reading": "あいだ",
+      "path": "lib/mp3/間【あいだ】.mp3",
+      "sha": "91c7fb37df292c974146768d621c6b1864190a53",
+      "size": 13552
+    },
+    {
+      "word": "間に合う",
+      "reading": "まにあう",
+      "path": "lib/mp3/間に合う【まにあう】.mp3",
+      "sha": "859a691a7637d5b993df1df0d2f4caea2375077d",
+      "size": 16896
+    },
+    {
+      "word": "降りる",
+      "reading": "おりる",
+      "path": "lib/mp3/降りる【おりる】.mp3",
+      "sha": "79ec58afdfe8b7a007f251643f8094ada558080a",
+      "size": 17124
+    },
+    {
+      "word": "降る",
+      "reading": "ふる",
+      "path": "lib/mp3/降る【ふる】.mp3",
+      "sha": "0f2d1b4e352baaf0e7720a6a99e87d7bcb04055c",
+      "size": 13780
+    },
+    {
+      "word": "階段",
+      "reading": "かいだん",
+      "path": "lib/mp3/階段【かいだん】.mp3",
+      "sha": "c6aa1fc164146bf7d8e5ce8a926f455534a96478",
+      "size": 26319
+    },
+    {
+      "word": "隣",
+      "reading": "となり",
+      "path": "lib/mp3/隣【となり】.mp3",
+      "sha": "5b974fdc5767a6e637f4a92cbfa11d1f15ce720b",
+      "size": 26319
+    },
+    {
+      "word": "集まる",
+      "reading": "あつまる",
+      "path": "lib/mp3/集まる【あつまる】.mp3",
+      "sha": "d3616d317af6b9bbce565210d164771747172b06",
+      "size": 15589
+    },
+    {
+      "word": "集める",
+      "reading": "あつめる",
+      "path": "lib/mp3/集める【あつめる】.mp3",
+      "sha": "e059fc5eb2a28b66af60b9206543ee50a692ff28",
+      "size": 16843
+    },
+    {
+      "word": "雑誌",
+      "reading": "ざっし",
+      "path": "lib/mp3/雑誌【ざっし】.mp3",
+      "sha": "906586d2f2a84039ac349c6676a1a7afe4c02873",
+      "size": 25483
+    },
+    {
+      "word": "難しい",
+      "reading": "むずかしい",
+      "path": "lib/mp3/難しい【むずかしい】.mp3",
+      "sha": "fd66917a5d6a615dabb11cd08b586ca142d838b9",
+      "size": 36832
+    },
+    {
+      "word": "雨",
+      "reading": "あめ",
+      "path": "lib/mp3/雨【あめ】.mp3",
+      "sha": "5f366d0e8e59216d3ed1c8fddfd72815779802ba",
+      "size": 10175
+    },
+    {
+      "word": "雪",
+      "reading": "ゆき",
+      "path": "lib/mp3/雪【ゆき】.mp3",
+      "sha": "8ff1afd321ea832ca5692f5c40af1c38358969e6",
+      "size": 10987
+    },
+    {
+      "word": "雲",
+      "reading": "くも",
+      "path": "lib/mp3/雲【くも】.mp3",
+      "sha": "f3e70fb2b62fb7d513a4bbfee28e40110630bc80",
+      "size": 11462
+    },
+    {
+      "word": "零",
+      "reading": "れい",
+      "path": "lib/mp3/零【れい】.mp3",
+      "sha": "915c81162d473014b21057a4a13daaba24fcd063",
+      "size": 15452
+    },
+    {
+      "word": "雷",
+      "reading": "かみなり",
+      "path": "lib/mp3/雷【かみなり】.mp3",
+      "sha": "0eadb46fd888ee7bacc401fe12ae3685e203030b",
+      "size": 27991
+    },
+    {
+      "word": "電気",
+      "reading": "でんき",
+      "path": "lib/mp3/電気【でんき】.mp3",
+      "sha": "ac742c3eb287c9be147b1424a52c1583ea20b793",
+      "size": 16896
+    },
+    {
+      "word": "電話",
+      "reading": "でんわ",
+      "path": "lib/mp3/電話【でんわ】.mp3",
+      "sha": "690e41dd01a35a47dca5b1d507d948f491b9dc63",
+      "size": 15224
+    },
+    {
+      "word": "電車",
+      "reading": "でんしゃ",
+      "path": "lib/mp3/電車【でんしゃ】.mp3",
+      "sha": "5abcfc908981b64251fa79d1ea14c4cfeb145f51",
+      "size": 16478
+    },
+    {
+      "word": "青い",
+      "reading": "あおい",
+      "path": "lib/mp3/青い【あおい】.mp3",
+      "sha": "33dc14222a989d970b8ad66263313fe7cefb2225",
+      "size": 13518
+    },
+    {
+      "word": "青空",
+      "reading": "あおぞら",
+      "path": "lib/mp3/青空【あおぞら】.mp3",
+      "sha": "0989ff3dc6dce93ea3fbacf0852079a2d2dfaa01",
+      "size": 16420
+    },
+    {
+      "word": "静か",
+      "reading": "しずか",
+      "path": "lib/mp3/静か【しずか】.mp3",
+      "sha": "0ebc4893e4f7c82f79a5e7d85fa420684bfc64fe",
+      "size": 28473
+    },
+    {
+      "word": "面",
+      "reading": "めん",
+      "path": "lib/mp3/面【めん】.mp3",
+      "sha": "062564a614397e748b2c92b241fc189576447087",
+      "size": 17960
+    },
+    {
+      "word": "面白い",
+      "reading": "おもしろい",
+      "path": "lib/mp3/面白い【おもしろい】.mp3",
+      "sha": "ddeb9109d731bcc9c7d5f40e4d1dcbc69435d786",
+      "size": 30499
+    },
+    {
+      "word": "靴",
+      "reading": "くつ",
+      "path": "lib/mp3/靴【くつ】.mp3",
+      "sha": "b154c029b029bbe2c2e703153172113bfb3b9e40",
+      "size": 22140
+    },
+    {
+      "word": "靴下",
+      "reading": "くつした",
+      "path": "lib/mp3/靴下【くつした】.mp3",
+      "sha": "99f3af341f4074cefd642cd68d54f6b181ac9103",
+      "size": 29663
+    },
+    {
+      "word": "韓国",
+      "reading": "かんこく",
+      "path": "lib/mp3/韓国【かんこく】.mp3",
+      "sha": "b76915f921494da533ac39483524d5a5ee86abf6",
+      "size": 24647
+    },
+    {
+      "word": "音",
+      "reading": "おと",
+      "path": "lib/mp3/音【おと】.mp3",
+      "sha": "cfceda64f6528f72c734cc3d63f62bdc47417405",
+      "size": 13100
+    },
+    {
+      "word": "音楽",
+      "reading": "おんがく",
+      "path": "lib/mp3/音楽【おんがく】.mp3",
+      "sha": "22d213081bdd42bf69c23c7948144e762aa7b501",
+      "size": 16478
+    },
+    {
+      "word": "頭",
+      "reading": "あたま",
+      "path": "lib/mp3/頭【あたま】.mp3",
+      "sha": "2ff1bc26adb59962df8e5dc8321bea3bfa1764d6",
+      "size": 13081
+    },
+    {
+      "word": "顔",
+      "reading": "かお",
+      "path": "lib/mp3/顔【かお】.mp3",
+      "sha": "f62b9f0c5ac18815ee7e174eadfa3372ea660a8d",
+      "size": 13081
+    },
+    {
+      "word": "風",
+      "reading": "かぜ",
+      "path": "lib/mp3/風【かぜ】.mp3",
+      "sha": "165d6e686198c0eab3bcef6f956e621d20169924",
+      "size": 11822
+    },
+    {
+      "word": "風邪",
+      "reading": "かぜ",
+      "path": "lib/mp3/風邪【かぜ】.mp3",
+      "sha": "f32f35406ec5cfbac3a16800c4e8ef8e2c528bb3",
+      "size": 22140
+    },
+    {
+      "word": "飛ぶ",
+      "reading": "とぶ",
+      "path": "lib/mp3/飛ぶ【とぶ】.mp3",
+      "sha": "de84a0a98e182d0c520d1ad7a14a15b594ab346a",
+      "size": 28473
+    },
+    {
+      "word": "飛行機",
+      "reading": "ひこうき",
+      "path": "lib/mp3/飛行機【ひこうき】.mp3",
+      "sha": "33147fac85f6408b417b98f196dfc91445ab5552",
+      "size": 32652
+    },
+    {
+      "word": "食べる",
+      "reading": "たべる",
+      "path": "lib/mp3/食べる【たべる】.mp3",
+      "sha": "95abfff64b283075c836df2cb345fd49fbfc6e16",
+      "size": 13076
+    },
+    {
+      "word": "食べ物",
+      "reading": "たべもの",
+      "path": "lib/mp3/食べ物【たべもの】.mp3",
+      "sha": "040c9e93ca0f5cfaf78de6934ee68ad394c5f894",
+      "size": 27991
+    },
+    {
+      "word": "飯",
+      "reading": "めし",
+      "path": "lib/mp3/飯【めし】.mp3",
+      "sha": "3b6e4881f1bb88025174c90c104cadd1c664d69b",
+      "size": 12178
+    },
+    {
+      "word": "飲み物",
+      "reading": "のみもの",
+      "path": "lib/mp3/飲み物【のみもの】.mp3",
+      "sha": "76372a2e84c9a0218b0f2848af6cc1d269d5f8e2",
+      "size": 13014
+    },
+    {
+      "word": "飲む",
+      "reading": "のむ",
+      "path": "lib/mp3/飲む【のむ】.mp3",
+      "sha": "81bc050e956ba517df2a59ae7557496c021b9b67",
+      "size": 10574
+    },
+    {
+      "word": "首",
+      "reading": "くび",
+      "path": "lib/mp3/首【くび】.mp3",
+      "sha": "9cf59975b78c4a02c717a74b26869a4fae7b352a",
+      "size": 9733
+    },
+    {
+      "word": "駅",
+      "reading": "えき",
+      "path": "lib/mp3/駅【えき】.mp3",
+      "sha": "e89c1f31c80f856a08787f41039de77dd1453404",
+      "size": 11342
+    },
+    {
+      "word": "駅員",
+      "reading": "えきいん",
+      "path": "lib/mp3/駅員【えきいん】.mp3",
+      "sha": "2de3ed4d44f7369f5543c0f0d27ba4466e297a40",
+      "size": 15522
+    },
+    {
+      "word": "高い",
+      "reading": "たかい",
+      "path": "lib/mp3/高い【たかい】.mp3",
+      "sha": "72b35ec73b7bc593bf39954dd3a34cee4965a82f",
+      "size": 15166
+    },
+    {
+      "word": "高校",
+      "reading": "こうこう",
+      "path": "lib/mp3/高校【こうこう】.mp3",
+      "sha": "c909021ddd32324e1dafe2a7053e66c027120a91",
+      "size": 15584
+    },
+    {
+      "word": "高校生",
+      "reading": "こうこうせい",
+      "path": "lib/mp3/高校生【こうこうせい】.mp3",
+      "sha": "8cfe2e95be616ebe1b54d1b781ffbe5f52e620a5",
+      "size": 19351
+    },
+    {
+      "word": "髪",
+      "reading": "かみ",
+      "path": "lib/mp3/髪【かみ】.mp3",
+      "sha": "c3e39f4b9edbf1ef2cb05bb58108434f42f5013f",
+      "size": 20468
+    },
+    {
+      "word": "魚",
+      "reading": "さかな",
+      "path": "lib/mp3/魚【さかな】.mp3",
+      "sha": "8925f87ede2ac43616c37ad31a3690c41ecbfeb9",
+      "size": 16838
+    },
+    {
+      "word": "鳥",
+      "reading": "とり",
+      "path": "lib/mp3/鳥【とり】.mp3",
+      "sha": "8b3116afa44db38cac8a0f093158e9558ba202fa",
+      "size": 9733
+    },
+    {
+      "word": "鳴く",
+      "reading": "なく",
+      "path": "lib/mp3/鳴く【なく】.mp3",
+      "sha": "0140db6935de446ee9a8111a297a4e49bf275915",
+      "size": 12663
+    },
+    {
+      "word": "鶏",
+      "reading": "にわとり",
+      "path": "lib/mp3/鶏【にわとり】.mp3",
+      "sha": "06c73071763106836c90ff64227d9282f54b899b",
+      "size": 38660
+    },
+    {
+      "word": "鶏肉",
+      "reading": "とりにく",
+      "path": "lib/mp3/鶏肉【とりにく】.mp3",
+      "sha": "ab596ffef81ed96e79b5cfef898b19d504bd53c9",
+      "size": 36570
+    },
+    {
+      "word": "黄色",
+      "reading": "きいろ",
+      "path": "lib/mp3/黄色【きいろ】.mp3",
+      "sha": "638d1487f7651b1640ae75ba01fdb7a20d1d0e87",
+      "size": 12658
+    },
+    {
+      "word": "黒い",
+      "reading": "くろい",
+      "path": "lib/mp3/黒い【くろい】.mp3",
+      "sha": "698d0c86ae2ae4ecd1a8b73fceb85a3f51f574eb",
+      "size": 11404
+    },
+    {
+      "word": "黒板",
+      "reading": "こくばん",
+      "path": "lib/mp3/黒板【こくばん】.mp3",
+      "sha": "0940e39f1227db55fafac40ae5717116b46543af",
+      "size": 26811
+    },
+    {
+      "word": "鼻",
+      "reading": "はな",
+      "path": "lib/mp3/鼻【はな】.mp3",
+      "sha": "d4eba93cf96b081fac802089b450c98bf220dfef",
+      "size": 22976
+    }
+  ]
+}

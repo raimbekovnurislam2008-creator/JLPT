@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/n5-prep-dashboard.css">
 <link rel="stylesheet" href="css/profile-visit-calendar.css">
 <link rel="stylesheet" href="css/n5-release-polish.css">
+<link rel="stylesheet" href="css/kitsune-room.css">
 </head>
 <body>
 <div class="app-shell">
@@ -322,7 +323,7 @@
           </span>
         </div>
       </section>
-      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices"></div><p id="n5KitsuneNote" class="muted"></p></section>
+      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><button type="button" class="secondary" id="n5KitsuneProfileOpen">Настроить кицунэ</button></section>
       <section id="profileVisitCalendar" class="profile-visit-calendar" aria-labelledby="profileVisitTitle">
         <header class="profile-visit-header">
           <div><h3 id="profileVisitTitle">Календарь активности</h3>
@@ -398,7 +399,25 @@
           <button class="reset-btn profile-reset" type="button" onclick="resetProgress()" data-i18n="reset">Сбросить прогресс</button></div>
         </section>
     </section>
-    <section id="page-writing" class="page"><button class="back-btn" onclick="go('practice')"><span data-i18n="back">Назад</span></button><div class="writing-panel"><span class="eyebrow">KANJI WRITING · 書き取り</span><h2 data-i18n="writeTitle">Тренировка написания кандзи</h2><p class="muted" data-i18n="writeDesc">Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.</p><p class="muted" id="writingStrokeStatus" aria-live="polite"></p><div class="writing-kanji-head"><button class="secondary" onclick="previousKanji()" data-label="previous">←</button><div><div id="writingKanji" class="writing-kanji">日</div><div id="writingReading" class="muted">にち · ひ</div><b id="writingMeaning">sun / day</b></div><button class="secondary" onclick="nextKanji()" data-label="next">→</button></div><div class="writing-mode-controls"><button type="button" class="secondary" id="writingTrace" onclick="setWritingMode('trace')">С подсказкой</button><button type="button" class="secondary" id="writingMemory" onclick="setWritingMode('memory')">По памяти</button><button type="button" class="secondary" id="writingCheckedJump" onclick="nextCheckedKanji()">К проверенным знакам</button></div><div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Kanji handwriting area"></canvas><svg id="writingStrokeGuide" viewBox="0 0 109 109" aria-hidden="true"></svg><div id="kanjiModel" class="kanji-model" hidden></div></div><div class="writing-tools"><button class="secondary" onclick="clearWriting()" data-i18n="clear">Очистить</button><button class="secondary" onclick="undoStroke()" data-i18n="undo">Отменить штрих</button><button class="secondary" onclick="toggleKanjiModel()" aria-pressed="false" data-i18n="showModel">Показать образец</button><button class="secondary" id="writingAnimate" onclick="animateKanjiStrokes()">Показать порядок черт</button><button class="secondary" id="writingHint" onclick="showNextWritingStroke()">Следующая черта</button><button class="primary" id="writingCheck" onclick="markKanjiPracticed()">Сохранить результат</button></div><p class="muted writing-credit"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG · CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">License</a></p><p id="writingFeedback" class="muted" aria-live="polite"></p><div class="writing-progress"><span id="writingCount">0 / 0</span><span id="writingStreak">0 practiced</span></div></div></section>
+    <section id="page-kitsune" class="page" aria-labelledby="kitsuneRoomTitle">
+      <header class="kitsune-room-header"><button type="button" class="back-btn" id="kitsuneRoomBack">← Назад</button><div><span class="kitsune-room-kicker" lang="ja">狐の部屋 · KITSUNE ROOM</span><h2 id="kitsuneRoomTitle" tabindex="-1">Комната кицунэ</h2><p id="kitsuneRoomIntro"></p></div></header>
+      <div class="kitsune-room-grid">
+        <section class="kitsune-room-preview" aria-labelledby="kitsunePreviewName">
+          <div class="kitsune-room-scene" id="kitsuneRoomScene" data-habitat="garden"><span class="kitsune-scene-tag" id="kitsuneSceneTag"></span><div class="kitsune-room-moon" aria-hidden="true"></div><div class="kitsune-room-floor" aria-hidden="true"></div><img id="kitsuneRoomArt" src="assets/kitsune/plain.svg" alt="" width="240" height="240"></div>
+          <div class="kitsune-preview-info"><div><h3 id="kitsunePreviewName">Кицунэ</h3><p id="kitsunePreviewMood"></p></div><span id="kitsunePreviewLevel"></span></div>
+          <progress id="kitsuneRoomProgress" max="100" value="0"></progress><small id="kitsuneRoomNext"></small>
+        </section>
+        <section class="kitsune-room-controls" aria-labelledby="kitsuneCustomizeTitle">
+          <h3 id="kitsuneCustomizeTitle">Создай свой образ</h3>
+          <label class="kitsune-name-label" for="kitsuneRoomName" id="kitsuneNameLabel">Имя спутника</label><input id="kitsuneRoomName" type="text" maxlength="48" autocomplete="off" placeholder="Кицунэ">
+          <h4 id="kitsunePaletteTitle">Цветовая палитра</h4><div id="kitsunePaletteChoices" class="kitsune-room-options"></div>
+          <h4 id="kitsuneHabitatTitle">Фон комнаты</h4><div id="kitsuneHabitatChoices" class="kitsune-room-options"></div>
+          <h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices" class="kitsune-room-options kitsune-accessory-options"></div><p id="n5KitsuneNote" class="muted"></p>
+          <div class="kitsune-room-actions"><button type="button" class="secondary" id="kitsuneRoomReset">Сбросить образ</button><button type="button" class="primary" id="kitsuneRoomSave">Сохранить образ</button></div><p id="kitsuneRoomFeedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+    <section id="page-writing" class="page"><button class="back-btn" onclick="go('practice')"><span data-i18n="back">Назад</span></button><div class="writing-panel"><span class="eyebrow">KANJI WRITING · 書き取り</span><h2 data-i18n="writeTitle">Тренировка написания кандзи</h2><p class="muted" data-i18n="writeDesc">Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.</p><p class="muted" id="writingStrokeStatus" aria-live="polite"></p><div class="writing-kanji-head"><button class="secondary" onclick="previousKanji()" data-label="previous">←</button><div><div id="writingKanji" class="writing-kanji">日</div><div id="writingReading" class="muted">にち · ひ</div><div id="writingReadingAudio" class="n5-reading-audio"></div><b id="writingMeaning">sun / day</b></div><button class="secondary" onclick="nextKanji()" data-label="next">→</button></div><div class="writing-mode-controls"><button type="button" class="secondary" id="writingTrace" onclick="setWritingMode('trace')">С подсказкой</button><button type="button" class="secondary" id="writingMemory" onclick="setWritingMode('memory')">По памяти</button><button type="button" class="secondary" id="writingCheckedJump" onclick="nextCheckedKanji()">К проверенным знакам</button></div><div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Kanji handwriting area"></canvas><svg id="writingStrokeGuide" viewBox="0 0 109 109" aria-hidden="true"></svg><div id="kanjiModel" class="kanji-model" hidden></div></div><div class="writing-tools"><button class="secondary" onclick="clearWriting()" data-i18n="clear">Очистить</button><button class="secondary" onclick="undoStroke()" data-i18n="undo">Отменить штрих</button><button class="secondary" onclick="toggleKanjiModel()" aria-pressed="false" data-i18n="showModel">Показать образец</button><button class="secondary" id="writingAnimate" onclick="animateKanjiStrokes()">Показать порядок черт</button><button class="secondary" id="writingHint" onclick="showNextWritingStroke()">Следующая черта</button><button class="primary" id="writingCheck" onclick="markKanjiPracticed()">Сохранить результат</button></div><p class="muted writing-credit"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG · CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">License</a></p><p id="writingFeedback" class="muted" aria-live="polite"></p><div class="writing-progress"><span id="writingCount">0 / 0</span><span id="writingStreak">0 practiced</span></div></div></section>
     <section id="page-lesson" class="page"><button class="back-btn" onclick="go('learn')"><span data-i18n="back">К программе</span></button><div id="lessonContent"></div></section>
     <section id="page-quiz" class="page"><button class="back-btn" onclick="go(quizReturnPage)"><span data-i18n="back">Назад</span></button><div id="quizContent"></div></section>
     <footer>© 2026 N5 Quest <span>日本語を学ぶ · Learn Japanese · Учим японский</span></footer>
@@ -423,9 +442,15 @@
 <script src="js/n5-vocab-expansion.js"></script>
 <script src="js/n5-lesson-guides.js"></script>
 <script src="js/n5-kanji-dictionary.js"></script>
+<script src="js/n5-recorded-index.js"></script>
+<script src="js/n5-recorded-audio.js"></script>
+<script src="js/n5-word-audio-index.js"></script>
+<script src="js/n5-word-audio.js"></script>
+<script src="js/n5-reading-audio.js"></script>
 <script src="js/japanese-voice.js"></script>
 <script src="js/n5-listening-dialogue.js"></script>
 <script src="js/n5-listening-scenes.js"></script>
+<script src="js/n5-native-listening.js"></script>
 <script src="js/n5-srs.js"></script>
 <script src="js/n5-kanji-stroke-data.js"></script>
 <script src="js/n5-kanji-stroke-data-2.js"></script>

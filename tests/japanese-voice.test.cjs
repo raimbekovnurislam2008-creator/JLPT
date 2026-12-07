@@ -100,7 +100,7 @@ test("Android plugin checks Japanese language support and opens voice settings",
  }
 });
 test("all app speech paths use new native-first service and JS is loaded before main app",()=>{
- assert.match(app,/window\.n5QuestVoice\.speak\(text,currentVoiceRate\)/);
+ assert.match(app,/window\.n5QuestVoice\.speak\(text,currentVoiceRate,reading\)/);
  assert.ok(html.indexOf('src="js/japanese-voice.js"')<html.indexOf('src="js/app.js"'));
  assert.match(cache,/"\.\/js\/japanese-voice\.js"/);
  assert.match(source,/n5VoiceProfileTest/);

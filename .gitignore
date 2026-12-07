@@ -15,3 +15,16 @@
 **/N5_ANDROID_KEYSTORE_BASE64.txt
 **/N5_ANDROID_STORE_PASSWORD.txt
 **/README-SECRET.txt
+
+# Generated native audio packs
+/www/assets/recorded/*.mp3
+/www/assets/recorded/manifest.json
+/www/assets/recorded/NOTICE.txt
+
+/www/assets/recorded/recording-requests.json
+
+/www/assets/recorded/*.wav
+
+# Verified audio recovery workspace
+/.n5-commons-cache/
+/.n5-commons-seed/

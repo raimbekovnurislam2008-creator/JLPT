@@ -48,3 +48,12 @@ html[data-theme="dark"] #st7KanaDialog .st7-kana-audio-card{background:var(--n5-
 html[data-theme="dark"] #st7KanaDialog .st7-kana-audio-card span{color:var(--n5-module-muted)!important}
 html[data-theme="dark"] #st7KanaDialog .st7-kana-speaker{filter:brightness(0) invert(1)}
 @media(prefers-reduced-motion:reduce){#st7KanaDialog .st7-kana-audio-card:active{transform:none}}
+
+/* Accessible individual kanji readings; no external links on study cards. */
+.n5-reading-audio{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;justify-content:center}
+.n5-reading-sound{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 12px;white-space:normal}
+.n5-reading-sound img{width:18px;height:18px;flex:none}
+html[data-theme="dark"] .n5-reading-sound img{filter:brightness(0) invert(1)}
+#n5AudioCredits{margin:12px 0;font-size:13px;line-height:1.5}
+#n5AudioCredits summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+#n5AudioCredits p{font-size:12px;overflow-wrap:anywhere}
