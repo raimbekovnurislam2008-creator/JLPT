@@ -32,7 +32,7 @@ test("generated extra audio pack has complete local files and verifiable provena
  for(const r of records.values()){
   assert.match(r.file,/^[a-f0-9]{64}\.(?:mp3|wav)$/);const b=fs.readFileSync(path.join(dir,r.file));
   assert.equal(b.length,r.size);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256);
-  if(r.source==="Lingua Libre"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(crypto.createHash("sha1").update(b).digest("hex"),r.sourceSHA1);assert.ok(["Higa4","Fukujinzuke"].includes(r.speaker));if(r.reviewedSourceChecksum)assert.equal(crypto.createHash(r.reviewedSourceChecksum.length===64?"sha256":"sha1").update(b).digest("hex"),r.reviewedSourceChecksum);}else if(r.source==="Tatoeba"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(r.nativeLevel,"self-reported 5");assert.ok(r.speaker);assert.match(r.sourceUrl,/^https:\/\/tatoeba\.org\/audio\/download\/\d+$/);}else assert.equal(r.license,r.source==="Tofugu and WaniKani"?"https://creativecommons.org/licenses/by-sa/4.0/":"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);if(r.source==="Tofugu and WaniKani")assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),r.gitBlobSHA1);
+  if(r.source==="Lingua Libre"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(crypto.createHash("sha1").update(b).digest("hex"),r.sourceSHA1);assert.ok(["Higa4","Fukujinzuke"].includes(r.speaker));if(r.reviewedSourceChecksum)assert.equal(crypto.createHash(r.reviewedSourceChecksum.length===64?"sha256":"sha1").update(b).digest("hex"),r.reviewedSourceChecksum);}else if(r.source==="Lingua Libre adaptation"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.ok(["Higa4","Fukujinzuke"].includes(r.speaker));assert.match(r.originalSourceSHA1,/^[a-f0-9]{40}$/);assert.equal(r.adaptationBy,"Kitsunebi");assert.ok(Number.isInteger(r.reviewedPageRevision));assert.match(r.sourceUrl,/^https:\/\/www\.kitsunebi\.study\/audio\/[a-f0-9]{12}\.mp3$/);}else if(r.source==="Tatoeba"){assert.match(r.license,/^https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/|publicdomain\/zero\/)/);assert.equal(r.nativeLevel,"self-reported 5");assert.ok(r.speaker);assert.match(r.sourceUrl,/^https:\/\/tatoeba\.org\/audio\/download\/\d+$/);}else assert.equal(r.license,r.source==="Tofugu and WaniKani"?"https://creativecommons.org/licenses/by-sa/4.0/":"https://creativecommons.org/licenses/by/4.0/");assert.ok(r.attributionUrl);if(r.source==="Tofugu and WaniKani")assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),r.gitBlobSHA1);
  }
  assert.ok(manifest.coverage.additionalWordPairs>0);assert.ok(manifest.coverage.newListeningTasks>=63);
  assert.equal(manifest.coverage.existingWordRecords,745);
@@ -170,6 +170,21 @@ test("build audit distinguishes complete recorded scripts from fully assembled d
  'index={"pairs":{},"sentences":{"full":"x","a。":"y","b。":"z"},"readingSamples":{},"compoundExampleLabels":{}}',
  'r=m["production_coverage"](banks,set(),index)["listening"]',
  'assert r["exactFullScriptRecordings"]==1 and r["assembledScriptRecordings"]==1 and r["fullyRecordedPlaybackScripts"]==2 and r["assembledScripts"]==["dialogue"]'
+ ].join("\n");
+ const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
+ if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
+ assert.equal(p.status,0,p.stderr||String(p.error||""));
+});
+
+test("adapted native recordings require exact kana, approved speaker, licence and original revision",()=>{
+ const child=require("node:child_process"),py=process.platform==="win32"?"python":"python3";
+ const script=[
+ 'import runpy',
+ 'm=runpy.run_path("scripts/prepare-extra-audio.py")',
+ 'base={"source":"lingualibre","speaker":"Fukujinzuke","text":"いつ","reading":"いつ","sourceFile":"LL-Q5287 (jpn)-Fukujinzuke-いつ.wav","revision":"SHA-1 "+"a"*40+", page revision 123","licence":"CC-BY-4.0","file":"abcdef012345.mp3"}',
+ 'rows=[dict(base),dict(base,text="いぬ",reading="いぬ",sourceFile="LL-Q5287 (jpn)-Fukujinzuke-いぬ.wav",licence="CC-BY-NC-4.0"),dict(base,text="いつも",reading="いつも",sourceFile="LL-Q5287 (jpn)-Fukujinzuke-いつも.wav",revision="unknown"),dict(base,text="犬",reading="いぬ",sourceFile="LL-Q5287 (jpn)-Fukujinzuke-犬.wav")]',
+ 'r=m["adapted_lingua_candidates"]({"files":rows},{"いつ","いぬ","いつも","犬"})',
+ 'assert list(r)==["いつ"] and r["いつ"][1]=="a"*40 and r["いつ"][3]=="https://creativecommons.org/licenses/by/4.0/"'
  ].join("\n");
  const p=child.spawnSync(py,["-B","-c",script],{cwd:root,encoding:"utf8"});
  if(p.error?.code==="ENOENT"&&!process.env.N5_REQUIRE_EXTRA_AUDIO)return;
