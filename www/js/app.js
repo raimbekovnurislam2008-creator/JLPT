@@ -84,6 +84,11 @@ const stage3Grammar=[
 ];
 extraVocab.push(...stage3Vocab); extraKanji.push(...stage3Kanji); extraGrammar.push(...stage3Grammar);
 /* Extra everyday N5 words are additive; existing lesson IDs and SRS keys remain stable. */
+const gapCurriculum=window.n5QuestCurriculumGaps;
+if(gapCurriculum){
+ lessons.push(...gapCurriculum.lessons);
+ extraVocab.push(...gapCurriculum.words);
+}
 const previouslyKnownWords=new Set([...lessons.flatMap(lesson=>lesson.words),...extraVocab].map(w=>w[0]));
 const n5VocabBoost=window.n5QuestVocabExpansion?.words||[];
 for(const word of n5VocabBoost){
@@ -148,6 +153,7 @@ if(window.n5QuestMockExtra){
 /* Twenty original conversations, labelled by practice topic. */
 if(window.n5QuestListeningScenes){listeningSets.push(...window.n5QuestListeningScenes.listening);}
 
+if(gapCurriculum){questions.grammar.push(...gapCurriculum.grammar);readingSets.push(...gapCurriculum.reading);}
 /* Stage 4: localization, handwriting practice, exam tracks and diagnostics */
 const stage4LessonText={
 1:{en:['Greetings and introductions','こんにちは · はじめまして','A は B です identifies or describes A. は marks the topic.','わたしは がくせいです。\nI am a student.'],ja:['あいさつと自己紹介','こんにちは · はじめまして','A は B です は、Aについて説明する文型です。は は話題を示します。','わたしは がくせいです。']},
@@ -185,8 +191,8 @@ ja:{writeNav:'漢字を書く',writeTitle:'漢字の書き取り練習',writeDes
 };
 function currentLang(){return document.querySelector('#language')?.value||'ru'}
 function stage4Text(key){return stage4UI[currentLang()][key]||stage4UI.ru[key]||key}
-function localizedLesson(l){const t=stage4LessonText[l.id];const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
-function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
+function localizedLesson(l){const t=stage4LessonText[l.id]||l.localized;const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
+function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp]||window.n5QuestCurriculumGaps?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
 
 
 const grammarEnglish=[
@@ -378,7 +384,7 @@ function lessonGuideHtml(id){
  </section>`;
 }
 function lessonExamStudyHtml(id){
- const samples=window.n5QuestExamPatterns?.get(id)||[];
+ const samples=window.n5QuestCurriculumGaps?.get(id)?.length?window.n5QuestCurriculumGaps.get(id):window.n5QuestExamPatterns?.get(id)||[];
  if(samples.length<2)return "";
  const language=currentLang();
  const texts=language==="en"?["JLPT N5 exam formats","Grammar example","Reading practice","Explanation","Read the passage and find the answer."]:
@@ -460,7 +466,7 @@ function lessonQuizQuestions(lesson){
  }
  // Alongside vocabulary practice, teach the original grammar and short-reading
  // task formats modelled on the structure of the official JLPT N5 example.
- const examStyle=window.n5QuestExamPatterns?.get(lesson.id)||[];
+ const examStyle=window.n5QuestCurriculumGaps?.get(lesson.id)?.length?window.n5QuestCurriculumGaps.get(lesson.id):window.n5QuestExamPatterns?.get(lesson.id)||[];
  const masteryStyle=window.n5QuestMastery?.lessonPractice(lesson.id)||[];
  return shuffledQuizArray([...questions,...examStyle,...masteryStyle]);
 }
