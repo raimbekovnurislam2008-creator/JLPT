@@ -40,7 +40,10 @@ async function play(script,rate=.95,onTurn){
   onTurn?.({speaker:turn.speaker,index:i+1,total:segments.length});
   // Small natural separation, not an artificial second voice.
   const speed=Math.max(.6,Math.min(1.3,Number(rate)||.95));
-  const spoken=await (voice.speakAndWait||voice.speak)(turn.text,speed);
+  const recorded=window.n5QuestRecordedAudio;
+  const pieces=turn.text.match(/[^。！？!?]+[。！？!?]?/gu)?.map(x=>x.trim()).filter(Boolean)||[];
+  const clips=recorded?.lookup(turn.text)?[turn.text]:(pieces.length>1&&pieces.every(x=>recorded?.lookup(x))?pieces:[turn.text]);
+  let spoken=true;for(const clip of clips){if(version!==generation)return false;spoken=await (voice.speakAndWait||voice.speak)(clip,speed);if(spoken===false)break;}
   if(version!==generation||spoken===false)return false;
   if(i<segments.length-1)await new Promise(resolve=>setTimeout(resolve,230));
  }
