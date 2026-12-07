@@ -40,7 +40,7 @@ test("PWA and Android share status bar and saved offline theme",()=>{
   assert.equal(manifest.background_color,"#FFF5E9");
   assert.match(html,/meta name="theme-color" content="#3B1728"/);
   assert.match(sw,/"\.\/css\/theme-sunset-torii\.css"/);
-  assert.match(sw,/n5quest-v52/); // Icon harmony assets require a refreshed offline cache.
+  assert.match(sw,/n5quest-v(?:5[2-9]|[6-9][0-9]|[1-9][0-9]{2,})/); // Icon harmony assets require a refreshed offline cache.
 });
 test("existing learning, profile, cloud and updater remain wired",()=>{
   for(const file of jsFiles) assert.match(html,new RegExp('src="'+file.replace(".","\\.")+'"'));

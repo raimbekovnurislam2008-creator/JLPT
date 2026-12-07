@@ -30,7 +30,7 @@ function selectorBlock(selector){
 }
 test("fix is loaded last on web and precached on Android",()=>{
  assert.ok(html.indexOf('href="css/audio-dark-contrast.css"')>html.indexOf('href="css/typography-readability.css"'));
- assert.match(sw,/const CACHE = "n5quest-v52";/);
+ assert.match(sw,/const CACHE = "n5quest-v(?:5[2-9]|[6-9][0-9]|[1-9][0-9]{2,})";/);
  assert.ok(sw.includes('"./css/audio-dark-contrast.css"'));
 });
 test("audio player is a dark, high-contrast surface in both themes",()=>{
