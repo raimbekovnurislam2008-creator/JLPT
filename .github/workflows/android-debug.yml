@@ -39,6 +39,7 @@ jobs:
 
       - name: Validate JavaScript and web assets
         run: |
+          npm run audio:prepare
           npm test
           node --check www/js/android-updater.js
           node --check www/js/app.js

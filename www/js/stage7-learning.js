@@ -217,8 +217,10 @@
   const kanaSoundText=glyph=>kanaSoundAliases[glyph]||glyph;
   const knownKana=new Set(letters.map(item=>item.glyph));
   function playKana(glyph){
-    if(!knownKana.has(glyph)||typeof speak!=="function")return false;
-    speak(kanaSoundText(glyph));return true;
+    if(!knownKana.has(glyph))return false;
+    const fallback=()=>{if(typeof speak==="function")speak(kanaSoundText(glyph));};
+    if(window.n5QuestKanaAudio){window.n5QuestKanaAudio.play(glyph,fallback);return true;}
+    fallback();return true;
   }
   const kanaAudioCopy={
     ru:{tap:"Нажми на любую карточку, чтобы услышать произношение.",listen:"Послушать",replay:"Послушать ещё раз",close:"Закрыть"},
@@ -239,13 +241,14 @@
       const btn=event.target.closest("button[data-st7-action]");
       if(!btn)return;
       const action=btn.dataset.st7Action;
-      if(action==="close"){dialog.close();return}
+      if(action==="close"){window.n5QuestKanaAudio?.stop();dialog.close();return}
       if(action==="start"){kanaSession.phase="quiz";renderKana();return}
       if(action==="choose"){answerKana(Number(btn.dataset.st7Choice));return}
       if(action==="next"){nextKana();return}
       if(action==="repeat"){openKana(starterGroups.indexOf(kanaSession.group));return}
       if(action==="sound"){playKana(btn.dataset.st7Sound);return}
     });
+    dialog.addEventListener("close",()=>window.n5QuestKanaAudio?.stop());
     document.body.appendChild(dialog);
     return dialog;
   }
@@ -266,7 +269,7 @@
     if(s.phase==="study"){
       body=`<p>${t().subtitle}</p><p class="st7-kana-audio-hint">${audioCopy().tap}</p><div class="st7-kana-study">${group.items.map(item=>`<button type="button" class="st7-kana-study-item st7-kana-audio-card" data-st7-action="sound" data-st7-sound="${item.glyph}" aria-label="${audioCopy().listen} ${item.glyph}">
       <strong lang="ja">${item.glyph}</strong><span>${item.reading}</span>${soundIcon()}
-      </button>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button>`;
+      </button>`).join("")}</div><button type="button" class="primary st7-wide" data-st7-action="start">${t().start}</button><p class="st7-kana-audio-hint"><a href="https://funjapaneselearning.com" target="_blank" rel="noopener noreferrer">FUN Japanese Learning</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>`;
     }else if(s.phase==="quiz"){
       const q=s.questions[s.index];
       body=`<div class="st7-quiz-progress">${s.index+1}/${s.questions.length} · ${t().score}: ${s.score}</div>

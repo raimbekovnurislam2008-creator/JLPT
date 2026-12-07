@@ -30,6 +30,8 @@ jobs:
         run: node scripts/security-check.cjs
       - name: Install dependencies (lockfile not yet committed)
         run: npm install --ignore-scripts
+      - name: Verify and package kana audio
+        run: npm run audio:prepare
       - name: Test core application behavior
         run: npm test
       - name: Audit production dependency vulnerabilities
