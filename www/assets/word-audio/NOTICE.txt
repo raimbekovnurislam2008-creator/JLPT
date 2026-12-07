@@ -1,0 +1,5 @@
+Unmodified Japanese vocabulary pronunciation recordings by WaniKani and Tofugu, CC BY-SA 4.0.
+Source: https://github.com/tofugu/japanese-vocabulary-pronunciation-audio/tree/9725e0e7d628ab616e8b14e126d3daa33eba8d36
+Creators: https://www.tofugu.com/ and https://www.wanikani.com/
+License: https://creativecommons.org/licenses/by-sa/4.0/
+The individual recordings retain their original license. Selected by exact spelling and reading; no claim that all clips have the same speaker.

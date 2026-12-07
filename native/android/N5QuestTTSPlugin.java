@@ -53,6 +53,23 @@ public class N5QuestTTSPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void stop(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            // Cancel queued speech without discarding checkVoice requests.
+            ArrayList<Pending> pending = new ArrayList<>(waiting);
+            for (Pending item : pending) {
+                if (!item.checkOnly) {
+                    waiting.remove(item);
+                    item.call.reject("Japanese speech interrupted", "TTS_INTERRUPTED");
+                }
+            }
+            if (engine != null && ready) engine.stop();
+            for (String id : new ArrayList<>(utterances.keySet())) complete(id, "TTS_INTERRUPTED");
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
     public void checkVoice(PluginCall call) {
         startOrUse(call, true);
     }
