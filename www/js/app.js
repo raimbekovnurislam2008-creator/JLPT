@@ -804,7 +804,7 @@ function notifyPlayer(message){
  clearTimeout(noticeTimer);
  noticeTimer=setTimeout(()=>{target.textContent=""},2600);
 }
-function spokenReadings(value){return String(value??'').split(/[・/／,、]/).map(s=>s.trim()).filter(s=>/^[ぁ-ゖァ-ヶー]+$/u.test(s));}
+function spokenReadings(value){return String(value??'').split(/[・·/／,、;；]/).map(s=>s.trim()).filter(s=>/^[ぁ-ゖァ-ヶー]+$/u.test(s));}
 function speak(text,reading){
   if(window.n5QuestVoice?.speak){
     // Local recording first, then system speech when an exact recording is missing.
