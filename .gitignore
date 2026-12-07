@@ -20,3 +20,5 @@
 /www/assets/recorded/*.mp3
 /www/assets/recorded/manifest.json
 /www/assets/recorded/NOTICE.txt
+
+/www/assets/recorded/recording-requests.json
