@@ -43,11 +43,12 @@ function roomPreview(){
  scene.dataset.lamp=draft.lamp;
  for(const kind of ["mat","plant","lamp","decor"]){const img=q("kitsune-room-"+kind);if(!img)continue;const value=draft[kind];img.hidden=!value||value==="none";if(img.hidden)img.removeAttribute("src");else{const src="assets/kitsune/room-"+kind+"-"+value+".svg";if(img.getAttribute("src")!==src)img.src=src;}}
 }
+function shopLocked(kind,item,s,t){if(api.available(kind,item.id,s.level,state))return "";return item.shop?"Sakura Shop · "+(window.n5QuestSakuraShop?.catalog.find(x=>x.id===item.shop)?.price||0)+" SC":t.locked+" "+item.level;}
 function roomControls(lang,s,t){
  const wc=furnitureCopy[lang]||furnitureCopy.ru;
  for(const [id,value] of Object.entries({kitsuneFurnitureTitle:wc.title,kitsuneFurnitureNote:wc.note,kitsuneFurnitureReset:wc.reset,kitsuneDraftUndo:wc.undo}))text(id,value);
- const all=Object.entries(api.furniture).filter(([k])=>k!=="layout").flatMap(([,v])=>v.filter(x=>x.id!=="none"));text("kitsuneFurnitureCount",wc.count+": "+all.filter(x=>x.level<=s.level).length+" / "+all.length);
- for(const kind of Object.keys(api.furniture)){const host=q("kitsune-room-"+kind+"-choices");if(!host)continue;text("kitsune-room-"+kind+"-title",wc[kind]);host.replaceChildren();for(const item of api.furniture[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,item.level>s.level?t.locked+" "+item.level:"",()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},"room-"+kind);}
+ const all=Object.entries(api.furniture).filter(([k])=>k!=="layout").flatMap(([,v])=>v.filter(x=>x.id!=="none"));text("kitsuneFurnitureCount",wc.count+": "+all.filter(x=>x.shop?window.n5QuestSakuraShop?.owns(state,x.shop):x.level<=s.level).length+" / "+all.length);
+ for(const kind of Object.keys(api.furniture)){const host=q("kitsune-room-"+kind+"-choices");if(!host)continue;text("kitsune-room-"+kind+"-title",wc[kind]);host.replaceChildren();for(const item of api.furniture[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,shopLocked(kind,item,s,t),()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},"room-"+kind);}
 }
 function preview(){
  if(!draft)return;const t=copy[language()]||copy.ru,r=words(),s=api.status(state,day());
@@ -64,8 +65,8 @@ function controls(){
  }
  roomControls(lang,s,t);
  const wc=wardrobeCopy[lang]||wardrobeCopy.ru;
- for(const kind of ["outfit","effect","animation"]){const host=q("kitsune-"+kind+"-choices");text("kitsune-"+kind+"-title",wc[kind]);if(!host)continue;host.replaceChildren();for(const item of api.wardrobe[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,item.level>s.level?t.locked+" "+item.level:"",()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},kind);}
- const all=Object.values(api.wardrobe).flat().filter(x=>!["none","auto","calm"].includes(x.id));text("kitsuneWardrobeCount",wc.count+": "+all.filter(x=>x.level<=s.level).length+" / "+all.length);text("kitsuneWardrobeNote",wc.note);
+ for(const kind of ["outfit","effect","animation"]){const host=q("kitsune-"+kind+"-choices");text("kitsune-"+kind+"-title",wc[kind]);if(!host)continue;host.replaceChildren();for(const item of api.wardrobe[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,shopLocked(kind,item,s,t),()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},kind);}
+ const all=Object.values(api.wardrobe).flat().filter(x=>!["none","auto","calm"].includes(x.id));text("kitsuneWardrobeCount",wc.count+": "+all.filter(x=>x.shop?window.n5QuestSakuraShop?.owns(state,x.shop):x.level<=s.level).length+" / "+all.length);text("kitsuneWardrobeNote",wc.note);
  const host=q("n5KitsuneChoices");host.replaceChildren();
  for(const c of api.cosmetics)option(host,c.id,c[lang]||c.ru,draft.accessory===c.id,c.level>s.level?t.locked+" "+c.level:"",()=>{draft.accessory=c.id;controls();preview();text("kitsuneRoomFeedback","");},"accessory");
 }

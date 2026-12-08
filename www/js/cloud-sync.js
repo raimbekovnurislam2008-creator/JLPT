@@ -207,6 +207,7 @@
     const local = localData && typeof localData === "object" ? localData : {};
     const remote = cloudData && typeof cloudData === "object" ? cloudData : {};
     const merged = { ...local, ...remote };
+    if(local.sakuraShop||remote.sakuraShop)merged.sakuraShop=window.n5QuestSakuraShop?.merge(local.sakuraShop,remote.sakuraShop)||local.sakuraShop||remote.sakuraShop;
     if(local.profileStudio||remote.profileStudio)merged.profileStudio=window.n5QuestProfileStudio?.merge(local.profileStudio,remote.profileStudio)||local.profileStudio||remote.profileStudio;
     if(local.dictionaryPrefs||remote.dictionaryPrefs)merged.dictionaryPrefs=window.n5QuestDictionary?.merge(local.dictionaryPrefs,remote.dictionaryPrefs)||local.dictionaryPrefs||remote.dictionaryPrefs;
     if(local.studyAnalytics||remote.studyAnalytics)merged.studyAnalytics=window.n5QuestAnalytics?.merge(local.studyAnalytics,remote.studyAnalytics)||local.studyAnalytics||remote.studyAnalytics;
@@ -295,7 +296,7 @@
       window.n5QuestStage7?.mountCourse();
       renderStats();
       window.n5QuestPersonalization?.render();
-      window.n5QuestProfileStudioUI?.apply();window.n5QuestProfileStudioUI?.mount();window.n5QuestDictionaryUI?.render();
+      window.n5QuestProfileStudioUI?.apply();window.n5QuestProfileStudioUI?.mount();window.n5QuestDictionaryUI?.render();window.n5QuestSakuraShopUI?.render();
       renderReviewHome();
       renderWeakTopics();
       if (typeof renderKanjiWriter === "function" && document.querySelector("#page-writing.active")) renderKanjiWriter();

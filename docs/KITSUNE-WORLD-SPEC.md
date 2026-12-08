@@ -23,7 +23,9 @@ Implemented: four earned avatar frames, five selectable titles, three banner dec
 
 Avatar frames, achievement titles, banners, reversible home-widget visibility/order, optional local reminder schedule and alternate Android launcher icon feasibility. Personal word collections without changing SRS IDs.
 
-## Stage 5 — Sakura Coins
+## Stage 5 — Sakura Coins (initial implementation)
+Derived reward balance: one coin per ten XP plus one-time milestones (first/5/20 lessons, 50 review cards, 3 dialogues, first daily and weekly achievement). Nine exclusive cosmetics; previous XP items remain free. Explicit purchase confirmation, inventory, deterministic merge of per-item requests, no duplicate charge, ordered pending requests and cancellation tombstones. Concurrent overspend requests wait for sufficient earned coins or cancellation; balances are recomputed, not trusted. Device-local offline state with existing account sync; no server-authoritative anti-cheat, real money or random rewards. Verify concurrent device behavior and UI before release.
+
 Cosmetic-only earned currency; no real-money payments, no randomized paid rewards, idempotent reward ledger, validated ownership, cloud conflict policy and reset/rollback. Avoid awarding duplicate rewards on repeat taps or sync.
 
 ## Stage 6 — release gates
