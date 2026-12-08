@@ -11,7 +11,9 @@ function available(kind,id,level,progress){return !!slots[kind]?.some(x=>x.id===
 function activeLook(pref,level,progress){return Object.fromEntries(Object.keys(slots).map(k=>[k,available(k,pref[k],level,progress)?pref[k]:slots[k][0].id]));}
 function cleanName(value){return Array.from(String(typeof value==="string"?value:"").replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,"").trim()).slice(0,24).join("");}
 function xpOf(p){const x=Number(p?.xp);return Number.isFinite(x)?Math.max(0,Math.floor(x)):0;}
-function normalize(value){const v=value&&typeof value==="object"?value:{},stamp=Number(v.updatedAt);return {accessory:cosmetics.some(c=>c.id===v.accessory)?v.accessory:"plain",name:cleanName(v.name),palette:palettes.includes(v.palette)?v.palette:"sakura",habitat:habitats.includes(v.habitat)?v.habitat:"garden",...Object.fromEntries(Object.keys(slots).map(k=>[k,wardrobeChoice(k,v[k])])),updatedAt:Number.isFinite(stamp)?Math.max(0,stamp):0};}
+const roomLimits={mat:[.035,.025],plant:[.055,.045],lamp:[.045,.05],decor:[.055,.045]};
+function roomPositions(v){const clamp=(n,m)=>Math.max(-m,Math.min(m,Number.isFinite(Number(n))?Number(n):0));return Object.fromEntries(Object.entries(roomLimits).map(([k,[x,y]])=>[k,{x:clamp(v?.[k]?.x,x),y:clamp(v?.[k]?.y,y)}]));}
+function normalize(value){const v=value&&typeof value==="object"?value:{},stamp=Number(v.updatedAt);return {accessory:cosmetics.some(c=>c.id===v.accessory)?v.accessory:"plain",name:cleanName(v.name),palette:palettes.includes(v.palette)?v.palette:"sakura",habitat:habitats.includes(v.habitat)?v.habitat:"garden",...Object.fromEntries(Object.keys(slots).map(k=>[k,wardrobeChoice(k,v[k])])),roomPositions:roomPositions(v.roomPositions),updatedAt:Number.isFinite(stamp)?Math.max(0,stamp):0};}
 function merge(a,b){const l=normalize(a),r=normalize(b);return l.updatedAt>=r.updatedAt?l:r;}
 function status(progress,day){
  const xp=xpOf(progress);let i=0;for(let j=1;j<stages.length;j++)if(xp>=stages[j].xp)i=j;
@@ -30,9 +32,9 @@ function customize(progress,value,now=Date.now()){
  if(!progress||!value||typeof value!=="object")return false;
  const before=normalize(progress.companion),s=status(progress,""),next=normalize({...before,accessory:s.active,...s.look,...value});
  if(!s.unlocked.some(c=>c.id===next.accessory)||Object.keys(slots).some(k=>!available(k,next[k],s.level,progress)))return false;
- if(["accessory","name","palette","habitat",...Object.keys(slots)].every(k=>before[k]===next[k]))return false;
+ if(["accessory","name","palette","habitat",...Object.keys(slots)].every(k=>before[k]===next[k])&&JSON.stringify(before.roomPositions)===JSON.stringify(next.roomPositions))return false;
  progress.companion={...next,updatedAt:Math.max(Number(now)||0,before.updatedAt+1)};
  return true;
 }
-window.n5QuestKitsune=Object.freeze({stages,cosmetics,palettes,habitats,wardrobe,furniture,available,activeLook,normalize,merge,status,select,customize});
+window.n5QuestKitsune=Object.freeze({stages,cosmetics,palettes,habitats,wardrobe,furniture,available,activeLook,roomPositions,normalize,merge,status,select,customize});
 })();

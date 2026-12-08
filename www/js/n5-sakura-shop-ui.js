@@ -13,6 +13,7 @@ function render(message=""){
  const w=t(),s=api.status(state);
  const act=(fn,success)=>{const old=state.sakuraShop;if(!fn()){render(w.error);return;}if(save()===false){if(old===undefined)delete state.sakuraShop;else state.sakuraShop=old;render(w.error);return;}window.n5QuestProfileStudioUI?.apply();window.n5QuestProfileStudioUI?.mount();window.n5QuestKitsuneUI?.render(true);render(success);};
  root.replaceChildren(el("h3",w.title),el("p",w.intro));
+ const hero=window.n5QuestKitsuneArt?.source("fox-ceremonial","");if(hero){const art=document.createElement("img");art.className="sakura-shop-mascot";art.src=hero;art.alt="";root.prepend(art);}
  const wallet=el("div","","sakura-wallet");wallet.append(el("span",w.balance),el("strong",s.balance+" SC"),el("small",w.earned+": "+s.earned+" · "+w.spent+": "+s.spent));root.append(wallet);
  const rewards=el("details"),summary=el("summary",w.rewards);rewards.append(summary);
  for(const r of s.rewards){const row=el("div","","sakura-reward");row.append(el("span",w[r.id]),el("strong","+"+r.coins+" SC"));rewards.append(row);}rewards.append(el("small",w.note));root.append(rewards);
@@ -21,7 +22,7 @@ function render(message=""){
  const list=el("div","","sakura-shop-grid"),items=api.catalog.filter(i=>view==="all"||s.owned.includes(i.id)||s.pending.includes(i.id));
  if(!items.length)list.append(el("p",w.empty));
  for(const i of items){const card=el("article","","sakura-item"),owned=s.owned.includes(i.id),pending=s.pending.includes(i.id);
- if(i.asset){const img=document.createElement("img");img.src="assets/kitsune/"+i.asset+".svg";img.alt="";img.width=100;img.height=75;card.append(img);}
+ if(i.asset){const img=document.createElement("img");img.src=window.n5QuestKitsuneArt?.source(i.asset,"assets/kitsune/"+i.asset+".svg")||"assets/kitsune/"+i.asset+".svg";img.alt="";img.width=100;img.height=75;card.append(img);}
  else{const preview=el("span",i.slot==="title"?"月":i.slot==="frame"?"狐":"波","sakura-item-preview");if(i.slot==="frame")preview.dataset.profileFrame=i.item;if(i.slot==="banner")preview.dataset.profileBanner=i.item;card.append(preview);}
  card.append(el("strong",i[lang()]||i.ru),el("small",owned?w.purchased:pending?w.pending:i.price+" SC"));
  let b;
