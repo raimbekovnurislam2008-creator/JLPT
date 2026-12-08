@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v88";
+const CACHE = "n5quest-v89";
 const ASSETS = [
   "./",
   "./index.html",
@@ -66,6 +66,19 @@ const ASSETS = [
   "./js/n5-learning-studio.js",
   "./css/n5-learning-studio.css",
   "./css/n5-kitsune-wardrobe.css",
+  "./css/n5-kitsune-furniture.css",
+  "./assets/kitsune/room-mat-tatami.svg",
+  "./assets/kitsune/room-mat-zabuton.svg",
+  "./assets/kitsune/room-mat-cloud.svg",
+  "./assets/kitsune/room-plant-bamboo.svg",
+  "./assets/kitsune/room-plant-bonsai.svg",
+  "./assets/kitsune/room-plant-sakura.svg",
+  "./assets/kitsune/room-lamp-chochin.svg",
+  "./assets/kitsune/room-lamp-stone.svg",
+  "./assets/kitsune/room-lamp-moon.svg",
+  "./assets/kitsune/room-decor-tea.svg",
+  "./assets/kitsune/room-decor-books.svg",
+  "./assets/kitsune/room-decor-shrine.svg",
   "./assets/kitsune/outfit-scarf.svg",
   "./assets/kitsune/outfit-haori.svg",
   "./assets/kitsune/outfit-festival.svg",

@@ -30,15 +30,28 @@ function option(host,id,label,selected,locked,action,kind){
  if(!host)return;const b=document.createElement("button"),detail=document.createElement("small");
  b.type="button";b.className="kitsune-room-option";b.disabled=Boolean(locked);b.setAttribute("aria-pressed",String(selected));
  if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
- else if((kind==="outfit"||kind==="effect")&&id!=="none"){const img=document.createElement("img");img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ else if((kind==="outfit"||kind==="effect"||kind.startsWith("room-")&&kind!=="room-layout")&&id!=="none"){const img=document.createElement("img");img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
  else {const swatch=document.createElement("span");swatch.className="kitsune-swatch";swatch.dataset[kind]=id;swatch.setAttribute("aria-hidden","true");b.append(swatch);}
  const title=document.createElement("span");title.textContent=label;b.append(title);
  if(locked){detail.textContent=locked;b.append(detail);}
  b.addEventListener("click",action);host.append(b);
 }
+const furnitureCopy={ru:{title:"Обстановка комнаты",mat:"Место для отдыха",plant:"Растения",lamp:"Освещение",decor:"Мебель и декор",layout:"Расстановка",count:"Открыто предметов",reset:"Убрать только декор",undo:"Отменить изменения",note:"Выбирай предметы и меняй расстановку. Сохрани образ, чтобы сохранить комнату."},en:{title:"Furnish your room",mat:"Resting place",plant:"Plants",lamp:"Lighting",decor:"Furniture and decor",layout:"Arrangement",count:"Items unlocked",reset:"Clear room decorations",undo:"Discard changes",note:"Choose items and arrangement. Save your look to keep the room."},ja:{title:"部屋の模様替え",mat:"休む場所",plant:"植物",lamp:"照明",decor:"家具と飾り",layout:"配置",count:"解放済み",reset:"飾りだけを外す",undo:"変更を取り消す",note:"家具と配置を選び、保存すると部屋に反映されます。"}};
+function roomPreview(){
+ const scene=q("kitsuneRoomScene");if(!scene||!draft)return;
+ scene.dataset.layout=draft.layout;
+ scene.dataset.lamp=draft.lamp;
+ for(const kind of ["mat","plant","lamp","decor"]){const img=q("kitsune-room-"+kind);if(!img)continue;const value=draft[kind];img.hidden=!value||value==="none";if(img.hidden)img.removeAttribute("src");else{const src="assets/kitsune/room-"+kind+"-"+value+".svg";if(img.getAttribute("src")!==src)img.src=src;}}
+}
+function roomControls(lang,s,t){
+ const wc=furnitureCopy[lang]||furnitureCopy.ru;
+ for(const [id,value] of Object.entries({kitsuneFurnitureTitle:wc.title,kitsuneFurnitureNote:wc.note,kitsuneFurnitureReset:wc.reset,kitsuneDraftUndo:wc.undo}))text(id,value);
+ const all=Object.entries(api.furniture).filter(([k])=>k!=="layout").flatMap(([,v])=>v.filter(x=>x.id!=="none"));text("kitsuneFurnitureCount",wc.count+": "+all.filter(x=>x.level<=s.level).length+" / "+all.length);
+ for(const kind of Object.keys(api.furniture)){const host=q("kitsune-room-"+kind+"-choices");if(!host)continue;text("kitsune-room-"+kind+"-title",wc[kind]);host.replaceChildren();for(const item of api.furniture[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,item.level>s.level?t.locked+" "+item.level:"",()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},"room-"+kind);}
+}
 function preview(){
  if(!draft)return;const t=copy[language()]||copy.ru,r=words(),s=api.status(state,day());
- art("kitsuneRoomArt",draft,s.mood);q("kitsuneRoomScene").dataset.habitat=draft.habitat;
+ art("kitsuneRoomArt",draft,s.mood);q("kitsuneRoomScene").dataset.habitat=draft.habitat;roomPreview();
  text("kitsunePreviewName",draft.name.trim()||t.name);text("kitsunePreviewMood",t[s.mood]);text("kitsunePreviewLevel",t.level+" "+s.level);
  text("kitsuneSceneTag",r.habitats[api.habitats.indexOf(draft.habitat)]);q("kitsuneRoomProgress").value=s.percent;text("kitsuneRoomNext",s.next?t.next+": "+s.remaining+" XP":t.max);
 }
@@ -49,6 +62,7 @@ function controls(){
  for(const [kind,ids,labels,hostId] of [["palette",api.palettes,r.palettes,"kitsunePaletteChoices"],["habitat",api.habitats,r.habitats,"kitsuneHabitatChoices"]]){
   const host=q(hostId);host.replaceChildren();ids.forEach((id,i)=>option(host,id,labels[i],draft[kind]===id,"",()=>{draft[kind]=id;controls();preview();text("kitsuneRoomFeedback","");},kind));
  }
+ roomControls(lang,s,t);
  const wc=wardrobeCopy[lang]||wardrobeCopy.ru;
  for(const kind of ["outfit","effect","animation"]){const host=q("kitsune-"+kind+"-choices");text("kitsune-"+kind+"-title",wc[kind]);if(!host)continue;host.replaceChildren();for(const item of api.wardrobe[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,item.level>s.level?t.locked+" "+item.level:"",()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},kind);}
  const all=Object.values(api.wardrobe).flat().filter(x=>!["none","auto","calm"].includes(x.id));text("kitsuneWardrobeCount",wc.count+": "+all.filter(x=>x.level<=s.level).length+" / "+all.length);text("kitsuneWardrobeNote",wc.note);
@@ -81,6 +95,8 @@ function init(){
  q("n5KitsuneOpen")?.addEventListener("click",()=>open("home"));q("n5KitsuneProfileOpen")?.addEventListener("click",()=>open("profile"));
  q("kitsuneRoomBack")?.addEventListener("click",close);q("kitsuneRoomSave")?.addEventListener("click",commit);
  q("kitsuneRoomName")?.addEventListener("input",()=>{if(draft){draft.name=q("kitsuneRoomName").value;preview();text("kitsuneRoomFeedback","");}});
+ q("kitsuneFurnitureReset")?.addEventListener("click",()=>{if(!draft)return;for(const kind of Object.keys(api.furniture))draft[kind]=api.furniture[kind][0].id;controls();preview();text("kitsuneRoomFeedback","");});
+ q("kitsuneDraftUndo")?.addEventListener("click",()=>{if(!draft)return;draft=current();q("kitsuneRoomName").value=draft.name;controls();preview();text("kitsuneRoomFeedback","");});
  q("kitsuneRoomReset")?.addEventListener("click",()=>{draft=api.normalize({});q("kitsuneRoomName").value="";controls();preview();text("kitsuneRoomFeedback","");});
  document.querySelector("#language")?.addEventListener("change",()=>render(true));
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});

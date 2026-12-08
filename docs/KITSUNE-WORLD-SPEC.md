@@ -14,7 +14,7 @@ Implemented: device-local presets, reviewed whole-word furigana, kana/romaji on 
 Furigana/romaji on applicable content, optional auto-pronunciation respecting recorded audio availability, study presets, audio repetition/speed; no leakage of hints into exam mode. Verify accessibility and offline behavior.
 
 ## Stage 3 — Kitsune wardrobe and habitat (wardrobe implementation)
-Added four original SVG costume layers, four effect layers, four motion settings, independent equipment and existing XP-based unlocks. Saved companion migration and cloud merge use existing timestamp policy. Base chibi asset remains unchanged; movement reactions do not replace facial artwork. Habitat decoration and device visual verification remain pending.
+Added four original SVG costume layers, four effect layers, four motion settings, independent equipment and existing XP-based unlocks. Saved companion migration and cloud merge use existing timestamp policy. Base chibi asset remains unchanged; movement reactions do not replace facial artwork. Habitat decoration now includes twelve original vector items in four independent slots, mirrored arrangement, lamp glow, live preview, decor-only reset and draft cancellation. Existing XP unlock thresholds apply, no purchases or XP deduction. Device visual verification remains pending; placement is slot-based, not free drag-and-drop.
 
 Original or licensed costumes, accessories, expression states, room objects and effects, preview and unlock rules; maintain existing companion state and assets. Reduced-motion support.
 

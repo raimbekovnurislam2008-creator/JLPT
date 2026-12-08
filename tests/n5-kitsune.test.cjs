@@ -85,3 +85,20 @@ test("all eight original layered cosmetics are packaged and cached; motion is op
  for(const id of ["kitsuneRoomArt","n5KitsuneArt","n5KitsuneHomeArt"])assert.match(h,new RegExp('data-avatar="'+id+'"'));
  assert.match(css,/prefers-reduced-motion/);assert.match(sw,/n5-kitsune-wardrobe\.css/);
 });
+
+test("room furniture is independently selected, validated, and migrated with old wardrobe",()=>{
+ const p={xp:500,done:[1],companion:{accessory:"bell",outfit:"haori",effect:"moonfire",habitat:"fuji",updatedAt:10}};
+ assert.equal(api.normalize(p.companion).mat,"none");
+ assert.equal(api.customize(p,{mat:"tatami",plant:"bonsai",lamp:"stone",decor:"books",layout:"mirror"},11),true);
+ assert.equal(p.companion.outfit,"haori");assert.equal(p.companion.habitat,"fuji");assert.equal(p.companion.plant,"bonsai");assert.equal(p.companion.layout,"mirror");assert.equal(p.xp,500);
+ const old=JSON.stringify(p);assert.equal(api.customize(p,{plant:"sakura"},12),false);assert.equal(JSON.stringify(p),old);
+ assert.equal(api.status({xp:0,companion:p.companion},"").look.plant,"none");
+ assert.equal(api.merge({updatedAt:1},p.companion).decor,"books");
+ assert.equal(api.normalize({lamp:"../../bad"}).lamp,"none");
+ assert.equal(api.customize(p,{mat:"none",plant:"none",lamp:"none",decor:"none",layout:"normal"},13),true);assert.equal(p.companion.effect,"moonfire");
+});
+test("all twelve furniture assets are local, cached and have independent room slots",()=>{
+ const sw=read("sw.js"),h=read("index.html"),css=read("css/n5-kitsune-furniture.css");
+ for(const kind of ["mat","plant","lamp","decor"]){assert.match(h,new RegExp('id="kitsune-room-'+kind+'"'));for(const item of api.furniture[kind].filter(x=>x.id!=="none")){const f="assets/kitsune/room-"+kind+"-"+item.id+".svg";assert.match(read(f),/<svg /);assert.ok(sw.includes('"./'+f+'"'));assert.doesNotMatch(read(f),/<script|https?:\/\/(?!www\.w3\.org)/);}}
+ assert.match(h,/id="kitsuneDraftUndo"/);assert.match(h,/id="kitsuneFurnitureReset"/);assert.match(css,/data-layout="mirror"/);assert.match(sw,/n5-kitsune-furniture\.css/);
+});
