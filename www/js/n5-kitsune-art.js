@@ -16,6 +16,13 @@ function paintAvatar(wrap,p){
  if(!enabled||!wrap)return false;
  const img=wrap.querySelector(":scope > img[id]");if(!img)return false;
  wrap.dataset.artV2="true";wrap.dataset.accessory=p.accessory;wrap.dataset.outfit=p.outfit;wrap.dataset.effect=p.effect;
+ const chibi=window.n5QuestKitsuneChibi;
+ if(chibi?.paint(wrap,p)){
+  const layer=wrap.querySelector('[data-kitsune-layer="effect"]'),item=p.effect;
+  setImage(layer,item&&item!=="none"?source("effect-"+item,"assets/kitsune/effect-"+item+".svg"):"");
+  return true;
+ }
+
  setImage(img,source("fox"));img.dataset.palette=p.palette;
  let accessory=wrap.querySelector('[data-kitsune-layer="accessory"]');
  if(!accessory){accessory=document.createElement("img");accessory.className="kitsune-avatar-layer kitsune-raster-accessory";accessory.dataset.kitsuneLayer="accessory";accessory.alt="";wrap.append(accessory);}
@@ -39,7 +46,11 @@ function paintScene(scene,p,move,label){
  if(!enabled||!scene)return false;
  scene.dataset.artV2="true";scene.dataset.habitat=p.habitat;scene.dataset.layout=p.layout;scene.dataset.lamp=p.lamp;scene.dataset.mat=p.mat;
  scene.style.backgroundImage='url("'+source("habitat-"+p.habitat)+'")';
- for(const kind of slots){const img=scene.querySelector("#kitsune-room-"+kind);if(!img)continue;const item=p[kind],url=item&&item!=="none"?source("room-"+kind+"-"+item,"assets/kitsune/room-"+kind+"-"+item+".svg"):"";setImage(img,url);
+ const chibi=window.n5QuestKitsuneChibi,whole=Boolean(chibi?.ready());
+ scene.toggleAttribute("data-chibi-scene",whole);
+ if(whole){const mat=scene.querySelector("#kitsune-room-mat");setImage(mat,"");if(mat){mat.tabIndex=-1;mat.removeAttribute("role");}chibi.place(scene.querySelector('[data-avatar="kitsuneRoomArt"]'),p,move,label);}
+
+ for(const kind of slots){if(whole&&kind==="mat")continue;const img=scene.querySelector("#kitsune-room-"+kind);if(!img)continue;const item=p[kind],url=item&&item!=="none"?source("room-"+kind+"-"+item,"assets/kitsune/room-"+kind+"-"+item+".svg"):"";setImage(img,url);
  if(!url){img.tabIndex=-1;continue;}const pos=offset(kind,p.roomPositions?.[kind]);const a=anchor(kind,p.layout,item,pos);img.style.left=a.x*100+"%";img.style.top=a.y*100+"%";img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label",label(kind,item));img.draggable=false;
  const h=bindDrag(img,kind);h.context={layout:p.layout,item,position:pos,move:(k,next)=>{h.context.position=next;move(k,next);}};
  }
@@ -59,7 +70,8 @@ async function enable(){
  const response=await fetch(base+"manifest.json",{cache:"no-store"});if(!response.ok)return false;const manifest=await response.json();
  if(manifest.version!==2||!names.every(k=>manifest.files?.[k]===k+".webp"))return false;
  await Promise.all(names.map(k=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src=base+k+".webp";})));
- enabled=true;document.documentElement.dataset.kitsuneArt="v2";window.n5QuestKitsuneUI?.render(true);window.n5QuestSakuraShopUI?.render();return true;
+ await window.n5QuestKitsuneChibi?.load();
+ enabled=true;document.documentElement.dataset.kitsuneArt="v2";if(window.n5QuestKitsuneChibi?.ready())document.documentElement.dataset.kitsuneChibi="v3";window.n5QuestKitsuneUI?.render(true);window.n5QuestSakuraShopUI?.render();return true;
  }catch{return false;}finally{loading=null;}})();return loading;
 }
 window.n5QuestKitsuneArt=Object.freeze({names,positions,offset,anchor,source,thumbnail,paintAvatar,paintScene,bindCompanion,enable,ready:()=>enabled});

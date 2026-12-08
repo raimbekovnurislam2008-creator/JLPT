@@ -1,0 +1,19 @@
+/* Each cell is a single complete illustration, never a clothing overlay. */
+.kitsune-chibi-sprite{display:block;aspect-ratio:1;background-repeat:no-repeat;background-size:500% 500%;background-color:transparent;flex-shrink:0}
+.kitsune-chibi-character{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px #44213c38)}
+.kitsune-avatar-stack[data-art-v3] > img[id][hidden],.kitsune-avatar-stack[data-art-v3] > [data-kitsune-layer="outfit"],.kitsune-avatar-stack[data-art-v3] > [data-kitsune-layer="accessory"]{display:none!important}
+.kitsune-avatar-stack[data-art-v3] [data-kitsune-layer="effect"]:not([hidden]){z-index:5}
+.kitsune-chibi-sprite[data-palette="gold"]{filter:hue-rotate(55deg) saturate(1.2)}
+.kitsune-chibi-sprite[data-palette="moon"]{filter:hue-rotate(288deg) saturate(.85)}
+.kitsune-chibi-sprite[data-palette="snow"]{filter:saturate(.22) brightness(1.04)}
+html[data-kitsune-chibi="v3"] #page-kitsune .kitsune-room-scene[data-chibi-scene]{aspect-ratio:16/9;min-height:0!important;height:auto!important;background-size:100% 100%;background-position:center;overflow:hidden}
+html[data-kitsune-chibi="v3"] #page-kitsune .kitsune-room-scene[data-chibi-scene] .kitsune-avatar-stack[data-avatar="kitsuneRoomArt"]{position:absolute;width:min(48%,275px);height:auto;max-width:none;max-height:none;aspect-ratio:1;left:calc(50% + var(--seat-x,0%));bottom:calc(12% - var(--seat-y,0%));translate:-50% var(--kitsune-lift,0px);z-index:3;touch-action:none;cursor:grab;transform-origin:50% 94%;user-select:none}
+#page-kitsune .kitsune-room-scene[data-chibi-scene] #kitsune-room-mat{display:none!important}
+#page-kitsune .kitsune-room-scene[data-chibi-scene] .kitsune-avatar-stack:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:12px}
+#page-kitsune .kitsune-room-scene[data-chibi-scene] .kitsune-avatar-stack::before{bottom:2%;height:5%;left:18%;right:18%}
+#page-kitsune .kitsune-room-option .kitsune-chibi-thumbnail{width:min(100%,100px);height:auto;max-width:100%;background-color:transparent}
+#page-kitsune .kitsune-room-option:disabled .kitsune-chibi-thumbnail{opacity:.55}
+#n5SakuraShop .kitsune-chibi-thumbnail{width:min(100%,114px);height:auto}
+html[data-kitsune-chibi="v3"] #page-kitsune :is(#kitsune-outfit-choices,#n5KitsuneChoices,#kitsune-room-mat-choices){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:360px){html[data-kitsune-chibi="v3"] #page-kitsune :is(#kitsune-outfit-choices,#n5KitsuneChoices,#kitsune-room-mat-choices){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.kitsune-avatar-stack[data-art-v3]{animation:none!important}}
