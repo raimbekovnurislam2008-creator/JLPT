@@ -5,7 +5,7 @@ const root=path.join(__dirname,"../www"),read=p=>fs.readFileSync(path.join(root,
 function actualBanks(){
  const language={value:"ru",addEventListener(){}},ctx={window:{},document:{querySelector:()=>language}};
  vm.createContext(ctx);
- for(const file of ["n5-exam-patterns","n5-mastery-bank","n5-mock-exam","n5-exam-prep","n5-mock-extra","n5-vocab-expansion","n5-lesson-guides","n5-kanji-dictionary","n5-listening-scenes","n5-srs"])vm.runInContext(read("js/"+file+".js"),ctx,{filename:file});
+ for(const file of ["n5-exam-patterns","n5-mastery-bank","n5-mock-exam","n5-exam-prep","n5-mock-extra","n5-vocab-expansion","n5-open-vocabulary","n5-lesson-guides","n5-kanji-dictionary","n5-listening-scenes","n5-srs"])vm.runInContext(read("js/"+file+".js"),ctx,{filename:file});
  const slice=(a,b)=>{const start=app.indexOf(a),end=app.indexOf(b,start);assert.ok(start>=0&&end>start,a);return app.slice(start,end);};
  // Execute production data declarations and the real builders, without a browser DOM.
  vm.runInContext(app.slice(0,app.indexOf("let state=load()")),ctx);

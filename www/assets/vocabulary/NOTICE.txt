@@ -1,0 +1,7 @@
+OpenJLPT N5 vocabulary reference and supplemental selection
+Source: https://github.com/evanclan/OpenJLPT/tree/0d1d3410bec90bd4098a7c72de820543cb4f707c
+License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Credit: OpenJLPT contributors; Jonathan Waller's JLPT Resources (https://www.tanos.co.uk/jlpt/); JMdict, KANJIDIC2 (Electronic Dictionary Research and Development Group, https://www.edrdg.org/edrdg/licence.html); Tatoeba (https://tatoeba.org). 
+Original upstream notices: https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/NOTICE.md
+Changes: selected N5 entries, removed example sentences, added Russian translations and corrected selected English glosses, conservative spelling-alias comparison. The reference and supplemental dataset in n5-open-vocabulary.js are CC BY-SA 4.0.
+JLPT level assignment is unofficial. No exam coverage guarantee.
