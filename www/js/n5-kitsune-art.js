@@ -49,7 +49,7 @@ const moving=new WeakMap();
 function bounce(wrap){
  if(!enabled||!wrap||matchMedia("(prefers-reduced-motion: reduce)").matches||moving.has(wrap))return;
  let y=0,v=-130,last=performance.now(),elapsed=0;moving.set(wrap,true);wrap.dataset.bouncing="true";
- function tick(now){const dt=Math.min(.025,Math.max(.001,(now-last)/1000));last=now;elapsed+=dt;v+=(-115*y-15*v)*dt;y+=v*dt;y=Math.max(-26,Math.min(0,y));if(y===0&&v>0)v=-v*.28;wrap.style.translate="0 "+y.toFixed(2)+"px";if(elapsed>1.1||elapsed>.28&&Math.abs(y)<.15&&Math.abs(v)<1){wrap.style.removeProperty("translate");delete wrap.dataset.bouncing;moving.delete(wrap);return;}requestAnimationFrame(tick);}
+ function tick(now){const dt=Math.min(.025,Math.max(.001,(now-last)/1000));last=now;elapsed+=dt;v+=(-115*y-15*v)*dt;y+=v*dt;y=Math.max(-26,Math.min(0,y));if(y===0&&v>0)v=-v*.28;wrap.style.setProperty("--kitsune-lift",y.toFixed(2)+"px");if(elapsed>1.1||elapsed>.28&&Math.abs(y)<.15&&Math.abs(v)<1){wrap.style.removeProperty("--kitsune-lift");delete wrap.dataset.bouncing;moving.delete(wrap);return;}requestAnimationFrame(tick);}
  requestAnimationFrame(tick);
 }
 function bindCompanion(wrap){if(!wrap||wrap.dataset.tapBound)return;wrap.dataset.tapBound="true";wrap.addEventListener("click",()=>bounce(wrap));}

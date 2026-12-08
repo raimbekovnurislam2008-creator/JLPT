@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feat/vocab-readings-10048
+      - feat/kitsune-art-10049
       - stage-6-android-mvp
   workflow_dispatch:
 permissions:
