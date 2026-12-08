@@ -18,7 +18,9 @@ Added four original SVG costume layers, four effect layers, four motion settings
 
 Original or licensed costumes, accessories, expression states, room objects and effects, preview and unlock rules; maintain existing companion state and assets. Reduced-motion support.
 
-## Stage 4 — profile and dashboard
+## Stage 4 — profile and dashboard (initial implementation)
+Implemented: four earned avatar frames, five selectable titles, three banner decorations, visibility of five optional home widgets, reversible ordering of companion and daily quest cards, named dictionary collections with stable entry IDs and per-collection timestamp merge/deletion tombstones. Existing profile photo, cover and learning records untouched. Collections sync through existing account progress; concurrent changes to the same collection use last-write-wins. Reminders, alternate Android launcher icons and full free-form dashboard layout remain pending.
+
 Avatar frames, achievement titles, banners, reversible home-widget visibility/order, optional local reminder schedule and alternate Android launcher icon feasibility. Personal word collections without changing SRS IDs.
 
 ## Stage 5 — Sakura Coins

@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="css/n5-learning-studio.css">
 <link rel="stylesheet" href="css/n5-kitsune-wardrobe.css">
 <link rel="stylesheet" href="css/n5-kitsune-furniture.css">
+<link rel="stylesheet" href="css/n5-profile-studio.css">
 </head>
 <body>
 <div class="app-shell">
@@ -65,8 +66,8 @@
     <section id="page-home" class="page active">
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
-      <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneHomeArt" data-motion="calm"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
-      <section class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
+      <section data-profile-widget="kitsune" class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneHomeArt" data-motion="calm"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
+      <section data-profile-widget="challenges" class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
           <article class="quest-overview-card quest-mastery">
@@ -80,13 +81,13 @@
               </div>
             </div>
           </article>
-          <article class="quest-overview-card quest-rank">
+          <article data-profile-widget="rank" class="quest-overview-card quest-rank">
             <div class="quest-rank-top"><span class="quest-rank-medal" aria-hidden="true">🏅</span><div><small data-quest-l10n="rank">Ранг ученика</small><strong id="questLevelLabel">Ученик N5</strong></div><span class="quest-stars" aria-hidden="true">✦ ✦ ✦</span></div>
             <div class="quest-rank-track"><div id="questRankFill"></div></div>
             <small class="quest-rank-caption" id="questRankCaption">0 / 500 XP</small>
             <div class="quest-rank-tiles"><div><span>🔥</span><strong id="questStreakStat">0</strong><small data-quest-l10n="days">дней подряд</small></div><div><span>🎯</span><strong><span id="questDailyDone">0</span>/20 XP</strong><small data-quest-l10n="dailyGoal">цель сегодня</small></div></div>
           </article>
-          <article class="quest-overview-card quest-account-preview">
+          <article data-profile-widget="account" class="quest-overview-card quest-account-preview">
             <div class="quest-account-cover"><img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true"></div><div class="quest-account-main"><img src="assets/anime/mentor-portrait.webp" alt="" width="64" height="64"><div><strong data-quest-l10n="traveler">Японский путешественник</strong><span>N5 · JLPT / NAT-TEST</span></div></div>
             <button type="button" class="quest-inline-link" onclick="go('profile')"><span data-quest-l10n="myProfile">Мой профиль</span><span aria-hidden="true">→</span></button>
           </article>
@@ -116,7 +117,7 @@
                 <button onclick="startMockExam('jlpt')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/exam.svg" alt="" width="24" height="24"></span><strong data-quest-l10n="mock">Экзамен</strong><small>N5 / NAT</small></button>
               </div>
             </section>
-            <section class="quest-rewards">
+            <section data-profile-widget="rewards" class="quest-rewards">
               <div class="quest-panel-heading"><span>🏆</span><h3 data-quest-l10n="achievements">Достижения</h3><button type="button" onclick="go('progress')" data-quest-l10n="viewAll">Все →</button></div>
               <div class="quest-reward-items"><span>🌸 <small data-quest-l10n="firstSteps">Первые шаги</small></span><span>📗 <small data-quest-l10n="learner">Ученик</small></span><span>🔥 <small data-quest-l10n="streak">Серия дней</small></span></div>
             </section>
@@ -205,7 +206,7 @@
 <section class="card n5-prep-practice-tile" aria-labelledby="n5ConversationTitle"><div><h3 id="n5ConversationTitle">Японские диалоги</h3><p id="n5ConversationIntro">8 ситуаций · 24 реплики</p></div><button type="button" class="primary" id="n5ConversationOpen" aria-expanded="false" aria-controls="n5ConversationSection">Начать разговор</button></section>
 <section class="card n5-conversation-section" id="n5ConversationSection" hidden><div id="n5ConversationBody"></div><p id="n5ConversationNote" class="muted"></p></section>
 <section class="card n5-prep-practice-tile" aria-labelledby="n5DictionaryTitle"><div><h3 id="n5DictionaryTitle">Японский словарь N5</h3><p id="n5DictionaryIntro"></p></div><button type="button" class="primary" id="n5DictionaryOpen" aria-expanded="false" aria-controls="n5DictionarySection">Открыть словарь</button></section>
-<section class="card n5-dictionary-section" id="n5DictionarySection" hidden><div class="n5-dictionary-controls"><input type="search" id="n5DictionarySearch" placeholder="ねこ, neko, кошка"><select id="n5DictionaryKind" aria-label="Word type"><option id="n5DictionaryAll" value="all">Все</option><option id="n5DictionaryVocab" value="vocab">Слова</option><option id="n5DictionaryKanji" value="kanji">Кандзи</option></select><label><input type="checkbox" id="n5DictionaryFavorites"> <span id="n5DictionaryFavoritesLabel">Только избранное</span></label></div><p id="n5DictionaryCount" aria-live="polite"></p><div id="n5DictionaryResults"></div><p id="n5DictionaryExplain" class="muted"></p><button type="button" class="secondary" id="n5DictionaryReview">Открыть повторение</button></section>
+<section class="card n5-dictionary-section" id="n5DictionarySection" hidden><details id="n5CollectionsEditor"><summary id="n5CollectionsSummary">Мои коллекции</summary><div id="n5CollectionsHost"></div></details><div class="n5-dictionary-controls"><input type="search" id="n5DictionarySearch" placeholder="ねこ, neko, кошка"><select id="n5DictionaryKind" aria-label="Word type"><option id="n5DictionaryAll" value="all">Все</option><option id="n5DictionaryVocab" value="vocab">Слова</option><option id="n5DictionaryKanji" value="kanji">Кандзи</option></select><label><input type="checkbox" id="n5DictionaryFavorites"> <span id="n5DictionaryFavoritesLabel">Только избранное</span></label></div><p id="n5DictionaryCount" aria-live="polite"></p><div id="n5DictionaryResults"></div><p id="n5DictionaryExplain" class="muted"></p><button type="button" class="secondary" id="n5DictionaryReview">Открыть повторение</button></section>
 </div></section>
 <section id="n5PracticeLibrary" class="n5-practice-group"><details class="card n5-library-fold"><summary data-polish-text="library">Справочник по грамматике</summary><div id="grammarGuide" class="grammar-guide"></div></details></section>
     </section>
@@ -309,7 +310,7 @@
           <span class="eyebrow" data-profile-i18n="memberTag">ПРОФИЛЬ УЧЕНИКА</span>
           <h2 id="profileHeading" tabindex="-1" data-profile-i18n="heading">Мой профиль</h2>
           <p data-profile-i18n="subtitle">Твой аккаунт, настройки и сохранение путешествия по японскому языку.</p>
-          <span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
+          <span id="n5ProfileTitleBadge" class="profile-title-badge" hidden></span><span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
         </div>
       </div>
       
@@ -356,6 +357,7 @@
             <span aria-hidden="true">→</span>
           </button>
         </section>
+        <section id="n5ProfileStudio" class="profile-settings-card"></section>
         <section id="n5StudioSettings" class="profile-settings-card"></section>
         <section id="n5LearningSettings" class="profile-settings-card"></section>
         <section class="profile-settings-card profile-card-account" aria-labelledby="profileAccountTitle">
@@ -452,6 +454,7 @@
 <script src="js/profile.js"></script>
 <script src="js/android-updater.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/n5-profile-studio.js"></script>
 <script src="js/cloud-sync.js"></script>
 <script src="js/quest-next.js"></script>
 <script src="js/profile-personalize.js"></script>
@@ -479,4 +482,5 @@
 <script src="js/n5-a1a2.js"></script>
 <script src="js/n5-customization-studio.js"></script>
 <script src="js/n5-learning-studio.js"></script>
+<script src="js/n5-profile-studio-ui.js"></script>
 </body></html>

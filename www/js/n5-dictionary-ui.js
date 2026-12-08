@@ -7,7 +7,7 @@ en:{title:"N5 Japanese dictionary",intro:"Search words, readings, romaji and tra
 ja:{title:"N5 日本語辞書",intro:"単語・読み方・ローマ字・翻訳で検索",open:"辞書を開く",search:"例：ねこ、neko、cat",all:"すべて",vocab:"単語",kanji:"漢字",favorites:"お気に入りのみ",results:"検索結果",empty:"見つかりません",more:"もっと見る",listen:"聞く",favorite:"お気に入りに追加",unfavorite:"お気に入りを解除",pin:"新規カードを優先",unpin:"優先を解除",note:"個人メモ（300文字まで）",save:"メモを保存",saved:"保存しました",back:"検索結果へ",review:"復習を開く",explain:"新規カードのみ優先します。復習間隔と1日の上限は変わりません。",missing:"英語訳は未登録"}
 };
 const q=id=>document.getElementById(id),lang=()=>document.querySelector("#language")?.value||"ru",labels=()=>copy[lang()]||copy.ru;
-let bank=null,limit=24,selected=null;
+let bank=null,limit=24,selected=null,collection="";
 function build(){
  if(bank)return bank;
  if(typeof reviewDeck!=="function")return [];
@@ -25,7 +25,11 @@ function render(){
  const t=labels(),host=q("n5DictionaryResults");if(!host||typeof state==="undefined")return;
  for(const [id,v] of Object.entries({n5DictionaryTitle:t.title,n5DictionaryIntro:t.intro,n5DictionaryOpen:t.open,n5DictionaryAll:t.all,n5DictionaryVocab:t.vocab,n5DictionaryKanji:t.kanji,n5DictionaryFavoritesLabel:t.favorites,n5DictionaryExplain:t.explain,n5DictionaryReview:t.review})){q(id).textContent=v;}
  q("n5DictionarySearch").placeholder=t.search;q("n5DictionarySearch").setAttribute("aria-label",t.search);
- const prefs=api.clean(state.dictionaryPrefs),results=api.search(build(),q("n5DictionarySearch").value,q("n5DictionaryKind").value,prefs,q("n5DictionaryFavorites").checked);
+ const studio=window.n5QuestProfileStudio,studioUI=window.n5QuestProfileStudioUI;
+ if(!studio?.list(state).some(c=>c.id===collection))collection="";
+ const collectionHost=q("n5CollectionsHost");const summary=q("n5CollectionsSummary");if(summary)summary.textContent=lang()==="en"?"My collections":lang()==="ja"?"マイコレクション":"Мои коллекции";
+ studioUI?.collectionControls(collectionHost,collection,id=>{collection=id;selected=null;limit=24;render();},id=>{collection=id;selected=null;limit=24;render();});
+ const prefs=api.clean(state.dictionaryPrefs),results=api.search(studio?.filter(state,collection,build())||build(),q("n5DictionarySearch").value,q("n5DictionaryKind").value,prefs,q("n5DictionaryFavorites").checked);
  q("n5DictionaryCount").textContent=t.results+": "+results.length+" / "+build().length;
  host.replaceChildren();
  if(selected){
@@ -35,6 +39,7 @@ function render(){
  const readings=el("div","","n5-reading-audio");window.n5QuestReadingAudio?.mount(readings,w.jp,w.reading);if(readings.children.length)card.append(readings);else card.append(btn(t.listen,()=>speak(w.jp,w.reading)));
  card.append(btn(pref.favorite?t.unfavorite:t.favorite,()=>{if(api.update(state,w.id,{favorite:!pref.favorite})){save();render();}}),btn(pref.pinned?t.unpin:t.pin,()=>{if(api.update(state,w.id,{pinned:!pref.pinned})){save();renderReviewHome();render();}}));
  if(w.kind==="vocab"&&window.n5QuestVisual?.get(w.jp)){const v=window.n5QuestVisual.get(w.jp);card.append(el("p",v.example),el("p",lang()==="en"?v.exampleEn:lang()==="ja"?"":v.exampleRu),btn(t.listen+" · 文",()=>speak(v.example)));}
+ const collectionBox=el("div","","n5-word-collections");studioUI?.wordControls(collectionBox,w.id,render);card.append(collectionBox);
  const note=el("textarea","");note.maxLength=300;note.rows=3;note.value=pref.note||"";note.placeholder=t.note;note.setAttribute("aria-label",t.note);
  const status=el("p","");status.setAttribute("role","status");card.append(note,btn(t.save,()=>{if(api.update(state,w.id,{note:note.value}))save();status.textContent=t.saved;}),status);
  if(lang()==="en"&&!w.en)card.append(el("small",t.missing));
