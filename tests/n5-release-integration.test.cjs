@@ -6,3 +6,5 @@ test("paid items pending after conflict do not prevent unrelated cosmetic change
 test("browser smoke is separate from live accounts and verifies navigation, purchase and reload",()=>{const s=read("scripts/kitsune-browser-smoke.cjs");new vm.Script(s);assert.match(s,/serviceWorkers:"block"/);assert.match(s,/route\.abort\(\)/);assert.match(s,/page\.reload/);assert.match(read(".github/workflows/kitsune-browser-smoke.yml"),/Kitsune-World-browser-screenshots/);});
 
 test("furniture swatches support hyphenated data attributes and frame previews are decorative",()=>{const k=read("www/js/n5-kitsune-ui.js"),p=read("www/js/n5-profile-studio-ui.js");assert.match(k,/swatch.setAttribute\("data-"\+kind,id\)/);assert.doesNotMatch(k,/swatch.dataset\[kind\]/);assert.match(p,/preview.setAttribute\("aria-hidden","true"\)/);});
+
+test("handwriting feedback is below the canvas to preserve stable drawing coordinates",()=>{const h=read("www/index.html");assert.ok(h.indexOf('id="writingCanvas"')<h.indexOf('id="writingAssessment"'));assert.ok(h.indexOf('id="writingCanvas"')<h.indexOf('id="writingStrokeStatus"'));});

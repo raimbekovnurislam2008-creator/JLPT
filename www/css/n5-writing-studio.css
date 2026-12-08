@@ -56,3 +56,6 @@ html[data-theme="dark"] #page-writing .writing-assessment[data-status="error"]{b
 #page-writing .writing-assessment-steps .error{background:#b62f45;color:#fff;border-color:#b62f45}
 #page-writing #writingErrorCount{font-size:13px;color:inherit}
 #page-writing .writing-board-wrap canvas{touch-action:none}
+
+/* Feedback follows the board so a new message cannot move the drawing target. */
+#page-writing #writingStrokeStatus{margin-top:12px}
