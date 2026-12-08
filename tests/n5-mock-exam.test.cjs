@@ -115,11 +115,13 @@ test("listening transcripts are withheld during timed exam but become available 
  const engine=env(),elements={"#quizContent":{innerHTML:""},".listen-btn":{onclick:null},"#voiceRate":{value:""}};
  const quiz={qs:[["きょうは何時ですか。","三時",["三時","四時","五時","六時"],0,"三時",{audio:"男：今日は三時に会います。"}, {section:"listening"}]],index:0,exam:true,title:"JLPT N5",lessonId:null,skill:"exam"};
  const ctx={quiz,window:{n5QuestMock:engine},$:(s)=>elements[s],questText:()=>"Listen",stage4Text:()=>"Choose",currentLang:()=>"ru",
-  currentVoiceRate:.95,formatClock:()=>"90:00",playQuestionAudio(){},interactiveKanjiHtml:x=>x,examSeconds:5400};
+  currentVoiceRate:.82,examVoiceRate:1.08,formatClock:()=>"90:00",playQuestionAudio(){},interactiveKanjiHtml:x=>x,examSeconds:5400};
  vm.createContext(ctx);vm.runInContext(app.slice(begin,end),ctx);vm.runInContext("renderQuestion()",ctx);
  assert.ok(elements["#quizContent"].innerHTML.includes("n5-mock-audio-rule"));
+ assert.equal(elements["#voiceRate"].value,"1.08");
  assert.ok(!elements["#quizContent"].innerHTML.includes('id="listeningScript"'));
  quiz.exam=false;vm.runInContext("renderQuestion()",ctx);
+ assert.equal(elements["#voiceRate"].value,"0.82");
  assert.ok(elements["#quizContent"].innerHTML.includes('id="listeningScript"'));
  assert.match(elements["#quizContent"].innerHTML,/class="script-toggle" hidden/);
 });

@@ -1,0 +1,25 @@
+/* Original layered SVG cosmetics preserve the approved base mascot. */
+.kitsune-avatar-stack{position:relative;isolation:isolate;aspect-ratio:1;flex-shrink:0;transform-origin:bottom center}
+.kitsune-avatar-stack[data-avatar="n5KitsuneHomeArt"]{width:100px;max-width:36%}
+.kitsune-avatar-stack[data-avatar="n5KitsuneArt"]{width:clamp(90px,28vw,160px);max-width:42%}
+#page-kitsune .kitsune-avatar-stack[data-avatar="kitsuneRoomArt"]{width:min(66%,270px);max-width:86%;max-height:86%;align-self:end}
+.kitsune-avatar-stack :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt){display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;animation:none!important;margin:0!important}
+.kitsune-avatar-stack .kitsune-avatar-layer{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;pointer-events:none;animation:none!important;filter:none!important;margin:0!important}
+.kitsune-avatar-stack .kitsune-avatar-layer[hidden]{display:none!important}
+.kitsune-avatar-stack[data-motion="calm"]{animation:kitsune-breathe 4s ease-in-out infinite}
+.kitsune-avatar-stack[data-motion="playful"]{animation:kitsune-playful 2.8s ease-in-out infinite}
+.kitsune-avatar-stack[data-motion="float"]{animation:kitsune-float 3.6s ease-in-out infinite}
+@keyframes kitsune-playful{0%,65%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-5px) rotate(-3deg)}40%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes kitsune-float{0%,100%{transform:translateY(-3px)}50%{transform:translateY(-12px)}}
+#page-kitsune .kitsune-room-preview,#page-kitsune .kitsune-room-controls{background:var(--refresh-paper);color:var(--refresh-ink);border-color:var(--refresh-edge)}
+#page-kitsune .kitsune-wardrobe{border-top:1px solid var(--refresh-edge);margin-top:18px;padding-top:16px}
+#page-kitsune .kitsune-wardrobe .kitsune-room-option{background:var(--refresh-soft);color:var(--refresh-ink);border-color:var(--refresh-edge);min-height:92px}
+#page-kitsune .kitsune-wardrobe .kitsune-room-option[aria-pressed=true]{background:var(--refresh-paper);border:2px solid var(--refresh-action);box-shadow:none}
+#page-kitsune .kitsune-wardrobe .kitsune-room-option:disabled{opacity:.7}
+#page-kitsune .kitsune-wardrobe .kitsune-room-option img{width:64px;height:64px;object-fit:contain;background:var(--refresh-paper);border-radius:10px}
+#page-kitsune .kitsune-wardrobe .kitsune-room-option small{color:var(--refresh-muted)}
+#page-kitsune #kitsune-animation-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-kitsune #kitsune-animation-choices .kitsune-swatch{display:none}
+#page-kitsune #kitsune-animation-choices .kitsune-room-option{min-height:52px}
+@media(min-width:761px){#page-kitsune .kitsune-room-preview{position:sticky;top:16px}}
+@media(prefers-reduced-motion:reduce){.kitsune-avatar-stack{animation:none!important}}

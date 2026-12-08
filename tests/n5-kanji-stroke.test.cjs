@@ -30,3 +30,24 @@ test("stroke guide, scripts and licence work offline; manual mode remains explic
  for(const name of ["n5-kanji-stroke-data","n5-kanji-stroke-data-2","n5-kanji-stroke-data-3","n5-kanji-stroke"]){assert.ok(html.indexOf('src="js/'+name+'.js"')<html.indexOf('src="js/app.js"'));assert.ok(sw.includes('"./js/'+name+'.js"'));}
  assert.match(app,/checkedWriting\(\)&&writingStrokes.length!==writingReferences.length/);assert.match(read("js/n5-kanji-stroke.js"),/manual practice only/);
 });
+
+test("automatic feedback distinguishes direction, length, start, end, shape and order",()=>{
+ const horizontal=[{x:20,y:40},{x:50,y:40},{x:90,y:40}],vertical=[{x:50,y:10},{x:50,y:50},{x:50,y:90}];
+ assert.equal(api.assess(horizontal,horizontal).reason,"accepted");
+ assert.equal(api.assess([...horizontal].reverse(),horizontal).reason,"direction");
+ assert.equal(api.assess([{x:20,y:40},{x:22,y:40}],horizontal).reason,"short");
+ assert.equal(api.assess(horizontal.map(p=>({x:p.x,y:p.y+25})),horizontal).reason,"start");
+ assert.equal(api.assess([{x:20,y:40},{x:50,y:40},{x:90,y:65}],horizontal).reason,"end");
+ assert.equal(api.assess([{x:20,y:40},{x:55,y:75},{x:90,y:40}],horizontal).reason,"shape");
+ assert.equal(api.assessNext(vertical,[horizontal,vertical],0).reason,"order");
+ assert.equal(api.assessNext(vertical,[horizontal,vertical],1).ok,true);
+ for(const lang of ["ru","en","ja"]){assert.ok(api.feedback(lang).direction);assert.ok(api.feedback(lang).accepted(1));}
+});
+test("rejected stroke is retained visibly without incrementing accepted strokes; UI includes live feedback",()=>{
+ const app=read("js/app.js"),html=read("index.html"),css=read("css/n5-writing-studio.css");
+ assert.match(app,/writingErrors\+\+;writingRejected=stroke;writingHint=true;redrawWriting\(\);writingFeedback\(""\);renderStrokeGuide\(\);return;/);
+ assert.match(app,/writingStrokes.push\(stroke\);writingRejected=null/);
+ assert.match(app,/assessNext\(normalized,writingReferences,writingStrokes.length,/);
+ assert.match(html,/id="writingAssessmentText" role="status" aria-live="polite"/);
+ assert.match(css,/data-status="error"/);
+});

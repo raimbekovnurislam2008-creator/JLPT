@@ -37,6 +37,12 @@
 <link rel="stylesheet" href="css/n5-japanese-font.css">
 <link rel="stylesheet" href="css/n5-writing-studio.css">
 <link rel="stylesheet" href="css/n5-a1a2.css">
+<link rel="stylesheet" href="css/n5-customization-studio.css">
+<link rel="stylesheet" href="css/n5-learning-studio.css">
+<link rel="stylesheet" href="css/n5-kitsune-wardrobe.css">
+<link rel="stylesheet" href="css/n5-kitsune-furniture.css">
+<link rel="stylesheet" href="css/n5-profile-studio.css">
+<link rel="stylesheet" href="css/n5-sakura-shop.css">
 </head>
 <body>
 <div class="app-shell">
@@ -61,8 +67,8 @@
     <section id="page-home" class="page active">
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
-      <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
-      <section class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
+      <section data-profile-widget="kitsune" class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneHomeArt" data-motion="calm"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
+      <section data-profile-widget="challenges" class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
           <article class="quest-overview-card quest-mastery">
@@ -76,13 +82,13 @@
               </div>
             </div>
           </article>
-          <article class="quest-overview-card quest-rank">
+          <article data-profile-widget="rank" class="quest-overview-card quest-rank">
             <div class="quest-rank-top"><span class="quest-rank-medal" aria-hidden="true">🏅</span><div><small data-quest-l10n="rank">Ранг ученика</small><strong id="questLevelLabel">Ученик N5</strong></div><span class="quest-stars" aria-hidden="true">✦ ✦ ✦</span></div>
             <div class="quest-rank-track"><div id="questRankFill"></div></div>
             <small class="quest-rank-caption" id="questRankCaption">0 / 500 XP</small>
             <div class="quest-rank-tiles"><div><span>🔥</span><strong id="questStreakStat">0</strong><small data-quest-l10n="days">дней подряд</small></div><div><span>🎯</span><strong><span id="questDailyDone">0</span>/20 XP</strong><small data-quest-l10n="dailyGoal">цель сегодня</small></div></div>
           </article>
-          <article class="quest-overview-card quest-account-preview">
+          <article data-profile-widget="account" class="quest-overview-card quest-account-preview">
             <div class="quest-account-cover"><img class="profile-cover-photo" src="assets/anime/journey-fuji-sakura.webp" alt="" aria-hidden="true"></div><div class="quest-account-main"><img src="assets/anime/mentor-portrait.webp" alt="" width="64" height="64"><div><strong data-quest-l10n="traveler">Японский путешественник</strong><span>N5 · JLPT / NAT-TEST</span></div></div>
             <button type="button" class="quest-inline-link" onclick="go('profile')"><span data-quest-l10n="myProfile">Мой профиль</span><span aria-hidden="true">→</span></button>
           </article>
@@ -112,7 +118,7 @@
                 <button onclick="startMockExam('jlpt')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/exam.svg" alt="" width="24" height="24"></span><strong data-quest-l10n="mock">Экзамен</strong><small>N5 / NAT</small></button>
               </div>
             </section>
-            <section class="quest-rewards">
+            <section data-profile-widget="rewards" class="quest-rewards">
               <div class="quest-panel-heading"><span>🏆</span><h3 data-quest-l10n="achievements">Достижения</h3><button type="button" onclick="go('progress')" data-quest-l10n="viewAll">Все →</button></div>
               <div class="quest-reward-items"><span>🌸 <small data-quest-l10n="firstSteps">Первые шаги</small></span><span>📗 <small data-quest-l10n="learner">Ученик</small></span><span>🔥 <small data-quest-l10n="streak">Серия дней</small></span></div>
             </section>
@@ -201,7 +207,7 @@
 <section class="card n5-prep-practice-tile" aria-labelledby="n5ConversationTitle"><div><h3 id="n5ConversationTitle">Японские диалоги</h3><p id="n5ConversationIntro">8 ситуаций · 24 реплики</p></div><button type="button" class="primary" id="n5ConversationOpen" aria-expanded="false" aria-controls="n5ConversationSection">Начать разговор</button></section>
 <section class="card n5-conversation-section" id="n5ConversationSection" hidden><div id="n5ConversationBody"></div><p id="n5ConversationNote" class="muted"></p></section>
 <section class="card n5-prep-practice-tile" aria-labelledby="n5DictionaryTitle"><div><h3 id="n5DictionaryTitle">Японский словарь N5</h3><p id="n5DictionaryIntro"></p></div><button type="button" class="primary" id="n5DictionaryOpen" aria-expanded="false" aria-controls="n5DictionarySection">Открыть словарь</button></section>
-<section class="card n5-dictionary-section" id="n5DictionarySection" hidden><div class="n5-dictionary-controls"><input type="search" id="n5DictionarySearch" placeholder="ねこ, neko, кошка"><select id="n5DictionaryKind" aria-label="Word type"><option id="n5DictionaryAll" value="all">Все</option><option id="n5DictionaryVocab" value="vocab">Слова</option><option id="n5DictionaryKanji" value="kanji">Кандзи</option></select><label><input type="checkbox" id="n5DictionaryFavorites"> <span id="n5DictionaryFavoritesLabel">Только избранное</span></label></div><p id="n5DictionaryCount" aria-live="polite"></p><div id="n5DictionaryResults"></div><p id="n5DictionaryExplain" class="muted"></p><button type="button" class="secondary" id="n5DictionaryReview">Открыть повторение</button></section>
+<section class="card n5-dictionary-section" id="n5DictionarySection" hidden><details id="n5CollectionsEditor"><summary id="n5CollectionsSummary">Мои коллекции</summary><div id="n5CollectionsHost"></div></details><div class="n5-dictionary-controls"><input type="search" id="n5DictionarySearch" placeholder="ねこ, neko, кошка"><select id="n5DictionaryKind" aria-label="Word type"><option id="n5DictionaryAll" value="all">Все</option><option id="n5DictionaryVocab" value="vocab">Слова</option><option id="n5DictionaryKanji" value="kanji">Кандзи</option></select><label><input type="checkbox" id="n5DictionaryFavorites"> <span id="n5DictionaryFavoritesLabel">Только избранное</span></label></div><p id="n5DictionaryCount" aria-live="polite"></p><div id="n5DictionaryResults"></div><p id="n5DictionaryExplain" class="muted"></p><button type="button" class="secondary" id="n5DictionaryReview">Открыть повторение</button></section>
 </div></section>
 <section id="n5PracticeLibrary" class="n5-practice-group"><details class="card n5-library-fold"><summary data-polish-text="library">Справочник по грамматике</summary><div id="grammarGuide" class="grammar-guide"></div></details></section>
     </section>
@@ -305,7 +311,7 @@
           <span class="eyebrow" data-profile-i18n="memberTag">ПРОФИЛЬ УЧЕНИКА</span>
           <h2 id="profileHeading" tabindex="-1" data-profile-i18n="heading">Мой профиль</h2>
           <p data-profile-i18n="subtitle">Твой аккаунт, настройки и сохранение путешествия по японскому языку.</p>
-          <span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
+          <span id="n5ProfileTitleBadge" class="profile-title-badge" hidden></span><span class="profile-identity-caption">N5 Quest <span aria-hidden="true">·</span> 日本語</span>
         </div>
       </div>
       
@@ -329,7 +335,7 @@
           </span>
         </div>
       </section>
-      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><button type="button" class="secondary" id="n5KitsuneProfileOpen">Настроить кицунэ</button></section>
+      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneArt" data-motion="calm"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><button type="button" class="secondary" id="n5KitsuneProfileOpen">Настроить кицунэ</button></section>
       <div class="profile-management-heading">
         <h3 data-profile-i18n="manageTitle">Управление профилем</h3>
         <p data-profile-i18n="manageIntro">Настрой приложение под себя и управляй данными обучения.</p>
@@ -352,6 +358,10 @@
             <span aria-hidden="true">→</span>
           </button>
         </section>
+        <section id="n5ProfileStudio" class="profile-settings-card"></section>
+        <section id="n5SakuraShop" class="profile-settings-card"></section>
+        <section id="n5StudioSettings" class="profile-settings-card"></section>
+        <section id="n5LearningSettings" class="profile-settings-card"></section>
         <section class="profile-settings-card profile-card-account" aria-labelledby="profileAccountTitle">
           <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/iconly/profile.svg" alt="" width="28" height="28"></span><div class="profile-card-heading"><h3 id="profileAccountTitle" data-profile-i18n="account">Аккаунт и облако</h3><p data-profile-i18n="accountIntro">Синхронизация прогресса</p></div></div>
           <p class="muted" data-profile-i18n="cloudHelp">Войди, чтобы сохранять прогресс между телефоном и сайтом.</p>
@@ -375,7 +385,7 @@
       <header class="kitsune-room-header"><button type="button" class="back-btn" id="kitsuneRoomBack">← Назад</button><div><span class="kitsune-room-kicker" lang="ja">狐の部屋 · KITSUNE ROOM</span><h2 id="kitsuneRoomTitle" tabindex="-1">Комната кицунэ</h2><p id="kitsuneRoomIntro"></p></div></header>
       <div class="kitsune-room-grid">
         <section class="kitsune-room-preview" aria-labelledby="kitsunePreviewName">
-          <div class="kitsune-room-scene" id="kitsuneRoomScene" data-habitat="garden"><span class="kitsune-scene-tag" id="kitsuneSceneTag"></span><div class="kitsune-room-moon" aria-hidden="true"></div><div class="kitsune-room-floor" aria-hidden="true"></div><img id="kitsuneRoomArt" src="assets/kitsune/plain.svg" alt="" width="240" height="240"></div>
+          <div class="kitsune-room-scene" id="kitsuneRoomScene" data-habitat="garden"><span class="kitsune-scene-tag" id="kitsuneSceneTag"></span><div class="kitsune-room-moon" aria-hidden="true"></div><div class="kitsune-room-floor" aria-hidden="true"></div><div class="kitsune-room-furniture" aria-hidden="true"><img id="kitsune-room-mat" class="kitsune-furniture-mat" alt="" hidden><img id="kitsune-room-plant" class="kitsune-furniture-plant" alt="" hidden><img id="kitsune-room-lamp" class="kitsune-furniture-lamp" alt="" hidden><img id="kitsune-room-decor" class="kitsune-furniture-decor" alt="" hidden></div><div class="kitsune-avatar-stack" data-avatar="kitsuneRoomArt" data-motion="calm"><img id="kitsuneRoomArt" src="assets/kitsune/plain.svg" alt="" width="240" height="240"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div></div>
           <div class="kitsune-preview-info"><div><h3 id="kitsunePreviewName">Кицунэ</h3><p id="kitsunePreviewMood"></p></div><span id="kitsunePreviewLevel"></span></div>
           <progress id="kitsuneRoomProgress" max="100" value="0"></progress><small id="kitsuneRoomNext"></small>
         </section>
@@ -384,8 +394,8 @@
           <label class="kitsune-name-label" for="kitsuneRoomName" id="kitsuneNameLabel">Имя спутника</label><input id="kitsuneRoomName" type="text" maxlength="48" autocomplete="off" placeholder="Кицунэ">
           <h4 id="kitsunePaletteTitle">Цветовая палитра</h4><div id="kitsunePaletteChoices" class="kitsune-room-options"></div>
           <h4 id="kitsuneHabitatTitle">Фон комнаты</h4><div id="kitsuneHabitatChoices" class="kitsune-room-options"></div>
-          <h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices" class="kitsune-room-options kitsune-accessory-options"></div><p id="n5KitsuneNote" class="muted"></p>
-          <div class="kitsune-room-actions"><button type="button" class="secondary" id="kitsuneRoomReset">Сбросить образ</button><button type="button" class="primary" id="kitsuneRoomSave">Сохранить образ</button></div><p id="kitsuneRoomFeedback" role="status" aria-live="polite"></p>
+          <h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices" class="kitsune-room-options kitsune-accessory-options"></div><p id="n5KitsuneNote" class="muted"></p><section class="kitsune-wardrobe" aria-labelledby="kitsune-outfit-title"><p id="kitsuneWardrobeCount" class="muted" aria-live="polite"></p><h4 id="kitsune-outfit-title">Гардероб</h4><div id="kitsune-outfit-choices" class="kitsune-room-options kitsune-accessory-options"></div><h4 id="kitsune-effect-title">Магические эффекты</h4><div id="kitsune-effect-choices" class="kitsune-room-options kitsune-accessory-options"></div><h4 id="kitsune-animation-title">Анимация</h4><div id="kitsune-animation-choices" class="kitsune-room-options"></div><p id="kitsuneWardrobeNote" class="muted"></p></section>
+          <details class="kitsune-furniture-editor" open><summary id="kitsuneFurnitureTitle">Обстановка комнаты</summary><p id="kitsuneFurnitureCount" class="muted"></p><h4 id="kitsune-room-mat-title"></h4><div id="kitsune-room-mat-choices" class="kitsune-room-options kitsune-furniture-options"></div><h4 id="kitsune-room-plant-title"></h4><div id="kitsune-room-plant-choices" class="kitsune-room-options kitsune-furniture-options"></div><h4 id="kitsune-room-lamp-title"></h4><div id="kitsune-room-lamp-choices" class="kitsune-room-options kitsune-furniture-options"></div><h4 id="kitsune-room-decor-title"></h4><div id="kitsune-room-decor-choices" class="kitsune-room-options kitsune-furniture-options"></div><h4 id="kitsune-room-layout-title"></h4><div id="kitsune-room-layout-choices" class="kitsune-room-options kitsune-furniture-options"></div><p id="kitsuneFurnitureNote" class="muted"></p><button type="button" class="secondary" id="kitsuneFurnitureReset">Убрать только декор</button></details><button type="button" class="secondary" id="kitsuneDraftUndo">Отменить изменения</button><div class="kitsune-room-actions"><button type="button" class="secondary" id="kitsuneRoomReset">Сбросить образ</button><button type="button" class="primary" id="kitsuneRoomSave">Сохранить образ</button></div><p id="kitsuneRoomFeedback" role="status" aria-live="polite"></p>
         </section>
       </div>
     </section>
@@ -393,8 +403,8 @@
 <div class="writing-panel writing-studio"><header class="writing-studio-header"><span class="eyebrow" lang="ja">書き取り</span><h2 id="writingStudioTitle">Японская пропись</h2><div class="writing-scripts" role="group" aria-label="Writing system"><button type="button" data-writing-script="kanji" onclick="setWritingScript('kanji')" aria-pressed="true">Кандзи</button><button type="button" data-writing-script="hiragana" onclick="setWritingScript('hiragana')" aria-pressed="false">Хирагана</button><button type="button" data-writing-script="katakana" onclick="setWritingScript('katakana')" aria-pressed="false">Катакана</button></div></header>
 <div class="writing-character-nav"><button type="button" class="secondary" id="writingPrev" onclick="previousKanji()">←</button><div><label id="writingChooseLabel" for="writingCharacterSelect">Выбери знак</label><select id="writingCharacterSelect" onchange="chooseWritingCharacter(this.value)"></select></div><button type="button" class="secondary" id="writingNext" onclick="nextKanji()">→</button></div>
 <div class="writing-studio-grid"><section class="writing-example-card"><div id="writingKanji" class="writing-kanji"><svg id="writingExample" viewBox="0 0 109 109" aria-hidden="true"></svg><span id="writingExampleFallback" lang="ja" hidden></span><span id="writingMemoryPrompt" hidden></span></div><div id="writingReading" class="muted" lang="ja"></div><div id="writingReadingAudio" class="n5-reading-audio"></div><b id="writingMeaning"></b><button type="button" class="secondary" id="writingAnimate" onclick="animateKanjiStrokes()">Порядок черт</button></section>
-<section class="writing-workspace"><div class="writing-mode-controls"><button type="button" class="secondary" id="writingTrace" onclick="setWritingMode('trace')">С подсказкой</button><button type="button" class="secondary" id="writingMemory" onclick="setWritingMode('memory')">По памяти</button></div><p class="muted" id="writingStrokeStatus" aria-live="polite"></p>
-<div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Japanese handwriting area"></canvas><svg id="writingStrokeGuide" viewBox="0 0 109 109" aria-hidden="true"></svg><svg id="writingStrokeMarkers" viewBox="0 0 109 109" aria-hidden="true"></svg><div id="kanjiModel" class="kanji-model" hidden></div></div>
+<section class="writing-workspace"><div class="writing-mode-controls"><button type="button" class="secondary" id="writingTrace" onclick="setWritingMode('trace')">С подсказкой</button><button type="button" class="secondary" id="writingMemory" onclick="setWritingMode('memory')">По памяти</button></div><div class="writing-board-wrap"><canvas id="writingCanvas" width="600" height="600" data-label="board" aria-label="Japanese handwriting area"></canvas><svg id="writingStrokeGuide" viewBox="0 0 109 109" aria-hidden="true"></svg><svg id="writingStrokeMarkers" viewBox="0 0 109 109" aria-hidden="true"></svg><div id="kanjiModel" class="kanji-model" hidden></div></div>
+<p class="muted" id="writingStrokeStatus" aria-live="polite"></p><div id="writingAssessment" class="writing-assessment" data-status="ready"><strong id="writingAssessmentText" role="status" aria-live="polite" aria-atomic="true"></strong><progress id="writingAssessmentProgress" max="1" value="0" aria-label="Accepted strokes"></progress><div id="writingAssessmentSteps" class="writing-assessment-steps" aria-hidden="true"></div><small id="writingErrorCount"></small></div>
 <div class="writing-tools"><button type="button" class="secondary" id="writingClear" onclick="clearWriting()" data-i18n="clear">Очистить</button><button type="button" class="secondary" id="writingUndo" onclick="undoStroke()" data-i18n="undo">Отменить штрих</button><button type="button" class="secondary" id="writingHint" onclick="showNextWritingStroke()">Следующая черта</button><button type="button" class="primary" id="writingCheck" onclick="markKanjiPracticed()">Сохранить результат</button></div><p id="writingFeedback" class="muted" aria-live="polite"></p></section></div>
 <div class="writing-progress"><span id="writingCount">0 / 0</span><span id="writingStreak"></span></div><p class="muted writing-credit"><a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG · CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">License</a></p></div></section>
     <section id="page-lesson" class="page"><button class="back-btn" onclick="go('learn')"><span data-i18n="back">К программе</span></button><div id="lessonContent"></div></section>
@@ -446,6 +456,8 @@
 <script src="js/profile.js"></script>
 <script src="js/android-updater.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/n5-sakura-shop.js"></script>
+<script src="js/n5-profile-studio.js"></script>
 <script src="js/cloud-sync.js"></script>
 <script src="js/quest-next.js"></script>
 <script src="js/profile-personalize.js"></script>
@@ -471,4 +483,8 @@
 <script src="js/n5-course-browser.js"></script>
 <script src="js/n5-a1a2-data.js"></script>
 <script src="js/n5-a1a2.js"></script>
+<script src="js/n5-customization-studio.js"></script>
+<script src="js/n5-learning-studio.js"></script>
+<script src="js/n5-profile-studio-ui.js"></script>
+<script src="js/n5-sakura-shop-ui.js"></script>
 </body></html>

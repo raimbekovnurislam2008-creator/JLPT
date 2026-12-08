@@ -19,7 +19,9 @@ test("review overview counts only real words and caps today's new cards",()=>{
 });
 test("dashboard and audio are wired and cached",()=>{
  for(const id of ["reviewOverview","reviewDueKnown","reviewNew","reviewScheduled","reviewVocabProgress","reviewSession"])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
- assert.match(app,/onclick="speakReviewWord\(\)"/);
+ assert.match(app,/id="reviewReadingAudio"/);
+ assert.match(app,/n5QuestReadingAudio\?\.mount\(host,w.jp,w.reading\)/);
+ assert.match(app,/b.onclick=speakReviewWord/);
  assert.match(app,/s\.earnedXP/);
  assert.match(read("sw.js"),/review-refresh\.css/);
  assert.match(read("css/review-refresh.css"),/html\[data-theme="dark"\]/);
