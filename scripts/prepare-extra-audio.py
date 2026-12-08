@@ -884,10 +884,14 @@ def main():
     seed=(ROOT/"www/js/n5-native-listening.js").read_text(encoding="utf-8")
     tasks=json.loads(seed.split("const rows=",1)[1].split(";\n",1)[0])
     targets.update(r[1] for r in tasks)
+    a1a2_data=(ROOT/"www/js/n5-a1a2-data.js").read_text(encoding="utf-8")
+    a1a2_rows=json.loads(a1a2_data.split("const rows=",1)[1].split(";\n",1)[0])
+    a1a2_targets={r["text"] for r in a1a2_rows}
+    targets.update(a1a2_targets)
     lock=json.loads((ROOT/"data/word-audio-lock.json").read_text(encoding="utf-8"))
     existing={(r["word"],kana(r["reading"])) for r in lock["records"]}
     sentence_records,tufs=tufs_import(targets,tasks,index)
-    tatoeba,tatoeba_meta=tatoeba_import(set(banks['listening'])|dialogue_targets|{r[1] for r in tasks},index)
+    tatoeba,tatoeba_meta=tatoeba_import(set(banks['listening'])|dialogue_targets|{r[1] for r in tasks}|a1a2_targets,index)
     sentence_records.extend(tatoeba)
     source_targets=supplemental_targets(words,banks)
     word_records,ka=kanji_alive(source_targets,existing,index)
@@ -916,7 +920,7 @@ def main():
     combined=existing|{(r["word"],r["reading"]) for r in word_records}
     coverage={"existingWordRecords":len(lock["records"]),"additionalWordPairs":len(word_records),"reviewedSpellingAliasPairs":len(aliases),"supplementalExampleTargets":sum(len(rs) for rs in source_targets.values())-sum(len(rs) for rs in words.values()),"supplementalExampleRecords":sum((r["word"],r["reading"]) not in actual for r in word_records),
               "curriculumReadingPairs":len(actual),"coveredCurriculumReadingPairs":len(actual&combined),
-              "linguaLibrePairs":len(ll_exact),"adaptedLinguaLibreRecordings":len(adapted),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks)}
+              "linguaLibrePairs":len(ll_exact),"adaptedLinguaLibreRecordings":len(adapted),"additionalKanjiReadingSamples":len(index["readingSamples"]),"compoundReadingExamples":len(index["compoundExampleLabels"]),"tofuguAdditionalPairs":len(tofugu),"tufsVocabularyPairs":len(additional),"legacyCurriculumPairs":len(legacy_pairs),"coveredLegacyPairs":len(legacy_pairs&combined),"tatoebaRecordedSentences":len(tatoeba),"recordedSentences":len(sentence_records),"newListeningTasks":sum(r[1] in index["sentences"] for r in tasks),"a1a2PracticeTasks":len(a1a2_rows),"a1a2RecordedTasks":sum(r["text"] in index["sentences"] for r in a1a2_rows)}
     manifest={"coverage":coverage,"wordSource":ka,"tufsVocabulary":tv,"tofuguAdditional":tf,"productionCoverage":production_coverage(banks,existing,index),"sentenceSource":tufs,"tatoebaSource":tatoeba_meta,"adaptedLinguaLibre":adapted_meta,"records":word_records+sentence_records+[r for r in ll if r.get("readingSampleOnly")]+sample_records,
               "unmatchedCurriculumReadingPairs":sorted(actual-combined)}
     INDEX.write_text("window.n5QuestRecordedIndex="+json.dumps(index,ensure_ascii=False).replace("<","\\u003c")+";\n",encoding="utf-8")

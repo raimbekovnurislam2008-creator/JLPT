@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="css/n5-visual-refresh.css">
 <link rel="stylesheet" href="css/n5-japanese-font.css">
 <link rel="stylesheet" href="css/n5-writing-studio.css">
+<link rel="stylesheet" href="css/n5-a1a2.css">
 </head>
 <body>
 <div class="app-shell">
@@ -144,6 +145,7 @@
         <progress id="studyLearnMeter" value="0" max="20" aria-label="Course progress"></progress>
         <div class="study-route-foot"><span data-study-t="nextStep">Следующий шаг</span><b id="studyLearnNext" aria-live="polite">Урок 1</b></div>
       </section>
+      <section id="n5A1A2" class="card a1a2-panel" aria-labelledby="a1a2Title"><h3 id="a1a2Title">Японский для жизни · A1–A2</h3><p id="a1a2Intro"></p><div id="a1a2Tabs" class="a1a2-tabs" role="group" aria-label="A1–A2"></div><p id="a1a2Progress" aria-live="polite"></p><div id="a1a2Topics" class="a1a2-topics"></div><div id="a1a2Exercise" class="a1a2-exercise" hidden></div><details class="a1a2-resources"><summary>Marugoto · Audio resources</summary><div id="a1a2Sources"></div></details><p id="a1a2Note" class="muted"></p></section>
       <section class="course-browser" aria-labelledby="courseBrowserTitle"><div class="course-browser-head"><h2 id="courseBrowserTitle">Все уроки</h2><span id="courseResultCount" aria-live="polite"></span></div><label for="courseSearch" id="courseSearchLabel">Найти урок</label><input id="courseSearch" type="search" autocomplete="off" placeholder="Название или номер"><div id="courseFilters" class="course-filters" role="group" aria-label="Фильтр уроков"><button type="button" data-course-filter="all" aria-pressed="true">Все</button><button type="button" data-course-filter="available" aria-pressed="false">Доступные</button><button type="button" data-course-filter="done" aria-pressed="false">Пройденные</button></div><p id="courseEmpty" hidden></p></section>
       <div id="lessonList" class="lesson-list"></div>
     </section>
@@ -466,4 +468,6 @@
 <script src="js/n5-release-polish.js"></script>
 <script src="js/profile-visit-calendar.js"></script>
 <script src="js/n5-course-browser.js"></script>
+<script src="js/n5-a1a2-data.js"></script>
+<script src="js/n5-a1a2.js"></script>
 </body></html>
