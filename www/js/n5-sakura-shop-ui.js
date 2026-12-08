@@ -22,7 +22,9 @@ function render(message=""){
  const list=el("div","","sakura-shop-grid"),items=api.catalog.filter(i=>view==="all"||s.owned.includes(i.id)||s.pending.includes(i.id));
  if(!items.length)list.append(el("p",w.empty));
  for(const i of items){const card=el("article","","sakura-item"),owned=s.owned.includes(i.id),pending=s.pending.includes(i.id);
- if(i.asset){const img=document.createElement("img");img.src=window.n5QuestKitsuneArt?.source(i.asset,"assets/kitsune/"+i.asset+".svg")||"assets/kitsune/"+i.asset+".svg";img.alt="";img.width=100;img.height=75;card.append(img);}
+ const whole=["outfit","mat","accessory"].includes(i.slot)?window.n5QuestKitsuneChibi?.preview({outfit:"none",accessory:"plain",mat:"none",[i.slot]:i.item}):null;
+ if(whole)card.append(whole);
+ else if(i.asset){const img=document.createElement("img");img.src=window.n5QuestKitsuneArt?.source(i.asset,"assets/kitsune/"+i.asset+".svg")||"assets/kitsune/"+i.asset+".svg";img.alt="";img.width=100;img.height=75;card.append(img);}
  else{const preview=el("span",i.slot==="title"?"月":i.slot==="frame"?"狐":"波","sakura-item-preview");if(i.slot==="frame")preview.dataset.profileFrame=i.item;if(i.slot==="banner")preview.dataset.profileBanner=i.item;card.append(preview);}
  card.append(el("strong",i[lang()]||i.ru),el("small",owned?w.purchased:pending?w.pending:i.price+" SC"));
  let b;
