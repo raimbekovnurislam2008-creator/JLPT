@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="css/n5-a1a2.css">
 <link rel="stylesheet" href="css/n5-customization-studio.css">
 <link rel="stylesheet" href="css/n5-learning-studio.css">
+<link rel="stylesheet" href="css/n5-kitsune-wardrobe.css">
 </head>
 <body>
 <div class="app-shell">
@@ -63,7 +64,7 @@
     <section id="page-home" class="page active">
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
-      <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
+      <section class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneHomeArt" data-motion="calm"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
       <section class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
@@ -331,7 +332,7 @@
           </span>
         </div>
       </section>
-      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><button type="button" class="secondary" id="n5KitsuneProfileOpen">Настроить кицунэ</button></section>
+      <section class="card n5-kitsune-panel" id="n5KitsunePanel" aria-labelledby="n5KitsuneTitle"><h3 id="n5KitsuneTitle">Твой спутник</h3><div class="n5-kitsune-stage"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneArt" data-motion="calm"><img id="n5KitsuneArt" src="assets/kitsune/plain.svg" alt="" width="200" height="200"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><h4 id="n5KitsuneName">Кицунэ</h4><strong id="n5KitsuneLevel"></strong><p id="n5KitsuneMood"></p></div></div><progress id="n5KitsuneProgress" max="100" value="0"></progress><small id="n5KitsuneNext"></small><button type="button" class="secondary" id="n5KitsuneProfileOpen">Настроить кицунэ</button></section>
       <div class="profile-management-heading">
         <h3 data-profile-i18n="manageTitle">Управление профилем</h3>
         <p data-profile-i18n="manageIntro">Настрой приложение под себя и управляй данными обучения.</p>
@@ -379,7 +380,7 @@
       <header class="kitsune-room-header"><button type="button" class="back-btn" id="kitsuneRoomBack">← Назад</button><div><span class="kitsune-room-kicker" lang="ja">狐の部屋 · KITSUNE ROOM</span><h2 id="kitsuneRoomTitle" tabindex="-1">Комната кицунэ</h2><p id="kitsuneRoomIntro"></p></div></header>
       <div class="kitsune-room-grid">
         <section class="kitsune-room-preview" aria-labelledby="kitsunePreviewName">
-          <div class="kitsune-room-scene" id="kitsuneRoomScene" data-habitat="garden"><span class="kitsune-scene-tag" id="kitsuneSceneTag"></span><div class="kitsune-room-moon" aria-hidden="true"></div><div class="kitsune-room-floor" aria-hidden="true"></div><img id="kitsuneRoomArt" src="assets/kitsune/plain.svg" alt="" width="240" height="240"></div>
+          <div class="kitsune-room-scene" id="kitsuneRoomScene" data-habitat="garden"><span class="kitsune-scene-tag" id="kitsuneSceneTag"></span><div class="kitsune-room-moon" aria-hidden="true"></div><div class="kitsune-room-floor" aria-hidden="true"></div><div class="kitsune-avatar-stack" data-avatar="kitsuneRoomArt" data-motion="calm"><img id="kitsuneRoomArt" src="assets/kitsune/plain.svg" alt="" width="240" height="240"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div></div>
           <div class="kitsune-preview-info"><div><h3 id="kitsunePreviewName">Кицунэ</h3><p id="kitsunePreviewMood"></p></div><span id="kitsunePreviewLevel"></span></div>
           <progress id="kitsuneRoomProgress" max="100" value="0"></progress><small id="kitsuneRoomNext"></small>
         </section>
@@ -388,7 +389,7 @@
           <label class="kitsune-name-label" for="kitsuneRoomName" id="kitsuneNameLabel">Имя спутника</label><input id="kitsuneRoomName" type="text" maxlength="48" autocomplete="off" placeholder="Кицунэ">
           <h4 id="kitsunePaletteTitle">Цветовая палитра</h4><div id="kitsunePaletteChoices" class="kitsune-room-options"></div>
           <h4 id="kitsuneHabitatTitle">Фон комнаты</h4><div id="kitsuneHabitatChoices" class="kitsune-room-options"></div>
-          <h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices" class="kitsune-room-options kitsune-accessory-options"></div><p id="n5KitsuneNote" class="muted"></p>
+          <h4 id="n5KitsuneAccessories">Аксессуары</h4><div id="n5KitsuneChoices" class="kitsune-room-options kitsune-accessory-options"></div><p id="n5KitsuneNote" class="muted"></p><section class="kitsune-wardrobe" aria-labelledby="kitsune-outfit-title"><p id="kitsuneWardrobeCount" class="muted" aria-live="polite"></p><h4 id="kitsune-outfit-title">Гардероб</h4><div id="kitsune-outfit-choices" class="kitsune-room-options kitsune-accessory-options"></div><h4 id="kitsune-effect-title">Магические эффекты</h4><div id="kitsune-effect-choices" class="kitsune-room-options kitsune-accessory-options"></div><h4 id="kitsune-animation-title">Анимация</h4><div id="kitsune-animation-choices" class="kitsune-room-options"></div><p id="kitsuneWardrobeNote" class="muted"></p></section>
           <div class="kitsune-room-actions"><button type="button" class="secondary" id="kitsuneRoomReset">Сбросить образ</button><button type="button" class="primary" id="kitsuneRoomSave">Сохранить образ</button></div><p id="kitsuneRoomFeedback" role="status" aria-live="polite"></p>
         </section>
       </div>

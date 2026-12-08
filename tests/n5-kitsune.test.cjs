@@ -66,3 +66,22 @@ test("every companion outfit uses the approved transparent chibi base image offl
  }
  assert.ok(read("sw.js").includes('"./assets/kitsune/chibi-base.webp"'));
 });
+
+test("wardrobe independently unlocks layers, preserves previous state and rejects locked choices",()=>{
+ const p={xp:500,done:[1],companion:{accessory:"bell",name:"雪",palette:"moon",habitat:"fuji",updatedAt:10}};
+ assert.equal(api.normalize(p.companion).outfit,"none");
+ assert.equal(api.customize(p,{outfit:"haori",effect:"moonfire",animation:"playful"},11),true);
+ assert.equal(p.companion.accessory,"bell");assert.equal(p.companion.name,"雪");assert.equal(p.companion.habitat,"fuji");
+ assert.equal(p.companion.outfit,"haori");assert.equal(p.companion.effect,"moonfire");
+ const old=JSON.stringify(p);assert.equal(api.customize(p,{outfit:"celestial"},12),false);assert.equal(JSON.stringify(p),old);
+ assert.equal(api.select(p,"ribbon",13),true);assert.equal(p.companion.outfit,"haori");assert.equal(p.xp,500);
+ assert.equal(api.status({xp:0,companion:p.companion},"").look.effect,"none");
+ assert.equal(api.merge({updatedAt:1},p.companion).outfit,"haori");
+ assert.equal(api.normalize({effect:"../../bad"}).effect,"none");
+});
+test("all eight original layered cosmetics are packaged and cached; motion is optional",()=>{
+ const sw=read("sw.js"),h=read("index.html"),css=read("css/n5-kitsune-wardrobe.css");
+ for(const kind of ["outfit","effect"])for(const item of api.wardrobe[kind].filter(x=>x.id!=="none")){const f="assets/kitsune/"+kind+"-"+item.id+".svg";assert.match(read(f),/<svg /);assert.ok(sw.includes('"./'+f+'"'));assert.doesNotMatch(read(f),/<script|https?:\/\/(?!www\.w3\.org)/);}
+ for(const id of ["kitsuneRoomArt","n5KitsuneArt","n5KitsuneHomeArt"])assert.match(h,new RegExp('data-avatar="'+id+'"'));
+ assert.match(css,/prefers-reduced-motion/);assert.match(sw,/n5-kitsune-wardrobe\.css/);
+});

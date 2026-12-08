@@ -17,12 +17,20 @@ const words=()=>roomCopy[language()]||roomCopy.ru;
 let last="",draft=null,returnPage="home";
 function text(id,value){const el=q(id);if(el)el.textContent=value;}
 function day(){return typeof today==="function"?today():new Date().toISOString().slice(0,10);}
-function art(id,p,mood){const img=q(id);if(!img)return;img.src="assets/kitsune/"+p.accessory+".svg";img.dataset.palette=p.palette;img.dataset.mood=mood;}
-function current(){const p=api.normalize(state.companion),s=api.status(state,day());return {...p,accessory:s.active};}
+const wardrobeCopy={ru:{outfit:"Гардероб",effect:"Магические эффекты",animation:"Анимация",count:"Открыто предметов",note:"Одежда, аксессуары и эффекты сочетаются. Все предметы открываются за учебный XP."},en:{outfit:"Wardrobe",effect:"Magic effects",animation:"Animation",count:"Items unlocked",note:"Combine outfits, accessories and effects. All items unlock with learning XP."},ja:{outfit:"衣装",effect:"魔法の効果",animation:"アニメーション",count:"解放済み",note:"衣装と装飾と効果を組み合わせられます。学習XPで解放します。"}};
+function art(id,p,mood){
+ const img=q(id);if(!img)return;
+ const wrap=img.closest(".kitsune-avatar-stack");if(!wrap)return;
+ const source="assets/kitsune/"+p.accessory+".svg";if(img.getAttribute("src")!==source)img.src=source;
+ img.dataset.palette=p.palette;img.dataset.mood=mood;wrap.dataset.motion=p.animation==="auto"?(mood==="celebrate"?"playful":mood==="encourage"?"calm":"calm"):p.animation;
+ for(const kind of ["outfit","effect"]){const layer=wrap.querySelector("[data-kitsune-layer="+kind+"]");if(!layer)continue;const item=p[kind];layer.hidden=!item||item==="none";if(!layer.hidden){const src="assets/kitsune/"+kind+"-"+item+".svg";if(layer.getAttribute("src")!==src)layer.src=src;}else layer.removeAttribute("src");}
+}
+function current(){const p=api.normalize(state.companion),s=api.status(state,day());return {...p,accessory:s.active,...s.look};}
 function option(host,id,label,selected,locked,action,kind){
  if(!host)return;const b=document.createElement("button"),detail=document.createElement("small");
  b.type="button";b.className="kitsune-room-option";b.disabled=Boolean(locked);b.setAttribute("aria-pressed",String(selected));
  if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ else if((kind==="outfit"||kind==="effect")&&id!=="none"){const img=document.createElement("img");img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
  else {const swatch=document.createElement("span");swatch.className="kitsune-swatch";swatch.dataset[kind]=id;swatch.setAttribute("aria-hidden","true");b.append(swatch);}
  const title=document.createElement("span");title.textContent=label;b.append(title);
  if(locked){detail.textContent=locked;b.append(detail);}
@@ -41,6 +49,9 @@ function controls(){
  for(const [kind,ids,labels,hostId] of [["palette",api.palettes,r.palettes,"kitsunePaletteChoices"],["habitat",api.habitats,r.habitats,"kitsuneHabitatChoices"]]){
   const host=q(hostId);host.replaceChildren();ids.forEach((id,i)=>option(host,id,labels[i],draft[kind]===id,"",()=>{draft[kind]=id;controls();preview();text("kitsuneRoomFeedback","");},kind));
  }
+ const wc=wardrobeCopy[lang]||wardrobeCopy.ru;
+ for(const kind of ["outfit","effect","animation"]){const host=q("kitsune-"+kind+"-choices");text("kitsune-"+kind+"-title",wc[kind]);if(!host)continue;host.replaceChildren();for(const item of api.wardrobe[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,item.level>s.level?t.locked+" "+item.level:"",()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},kind);}
+ const all=Object.values(api.wardrobe).flat().filter(x=>!["none","auto","calm"].includes(x.id));text("kitsuneWardrobeCount",wc.count+": "+all.filter(x=>x.level<=s.level).length+" / "+all.length);text("kitsuneWardrobeNote",wc.note);
  const host=q("n5KitsuneChoices");host.replaceChildren();
  for(const c of api.cosmetics)option(host,c.id,c[lang]||c.ru,draft.accessory===c.id,c.level>s.level?t.locked+" "+c.level:"",()=>{draft.accessory=c.id;controls();preview();text("kitsuneRoomFeedback","");},"accessory");
 }
