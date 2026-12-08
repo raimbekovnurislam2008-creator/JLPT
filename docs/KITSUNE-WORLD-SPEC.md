@@ -8,7 +8,9 @@ Goal: additive personalization, practical study settings and cosmetic progressio
 - Pen ink, width, grid and real checking tolerance; accepted/rejected feedback remains green/red.
 - Daily new-card limit when an intensive exam plan is inactive; active plan retains priority.
 
-## Stage 2 — learning options
+## Stage 2 — learning options (initial implementation)
+Implemented: device-local presets, reviewed whole-word furigana, kana/romaji on lesson and dictionary words and revealed SRS cards, opt-in exact-recorded audio after revealing a single-reading card, 1–3 playback repetitions in ordinary listening and A1–A2, three playback speeds, cancellation on navigation. Exam controls remain independent. Sentence-level furigana and device verification remain pending.
+
 Furigana/romaji on applicable content, optional auto-pronunciation respecting recorded audio availability, study presets, audio repetition/speed; no leakage of hints into exam mode. Verify accessibility and offline behavior.
 
 ## Stage 3 — Kitsune wardrobe and habitat

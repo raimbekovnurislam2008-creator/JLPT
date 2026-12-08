@@ -16,7 +16,7 @@ function el(tag,text="",cls=""){const e=document.createElement(tag);e.textConten
 function button(text,fn,cls="secondary"){const e=el("button",text,cls);e.type="button";e.onclick=fn;return e;}
 function link(text,url){const e=el("a",text,"a1a2-link");e.href=url;e.target="_blank";e.rel="noopener noreferrer";return e;}
 function shuffle(options){const a=[...options];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function stop(){void window.n5QuestVoice?.stop?.();}
+function stop(){window.n5QuestLearningStudio?.stop();void window.n5QuestVoice?.stop?.();}
 function select(row){stop();selected=row.id;show=!native(row);feedback="";sessionOptions=shuffle(row.options);render();q("a1a2Exercise")?.scrollIntoView?.({block:"nearest"});}
 function answer(row,option){if(option!==row.options[row.correct]){feedback="wrong";render();return;}feedback="right";completed=validProgress([...completed,row.id]);try{localStorage.setItem(key,JSON.stringify(completed));}catch{}render();}
 function render(){
@@ -29,7 +29,7 @@ function render(){
  for(const r of [...rows].sort((a,b)=>a.topic-b.topic||Number(!!a.supplement)-Number(!!b.supplement))){const b=button("",()=>select(r),"a1a2-topic");b.setAttribute("aria-pressed",String(selected===r.id));b.append(el("strong",String(r.topic).padStart(2,"0")+" · "+(r.title[lang()]||r.title.ru)+(r.supplement?" · "+w.extra:"")),el("small",w.lessons+" "+(r.topic*2-1)+"–"+r.topic*2+" · "+(native(r)?w.native:w.reading)+(completed.includes(r.id)?" · ✓ "+w.done:"")));list.append(b);}
  const host=q("a1a2Exercise"),row=rows.find(r=>r.id===selected);host.replaceChildren();host.hidden=!row;if(!row)return;
  host.append(el("h4",row.title[lang()]||row.title.ru),el("small",native(row)?w.native:w.pending+" · "+w.reading));
- if(native(row)){host.append(button(w.listen,async()=>{const id=selected;const ok=await window.n5QuestVoice?.speakRecorded(row.text);if(!ok&&selected===id){const status=q("a1a2Feedback");if(status)status.textContent=w.audioError;}},"primary"),button(show?w.hide:w.show,()=>{show=!show;render();}));}
+ if(native(row)){host.append(button(w.listen,async()=>{const id=selected;const study=window.n5QuestLearningStudio;const valid=()=>selected===id&&!!document.querySelector("#page-learn.active");const ok=study?await study.repeat(()=>window.n5QuestVoice?.speakRecorded(row.text,study.current().rate),valid):await window.n5QuestVoice?.speakRecorded(row.text);if(!ok&&selected===id){const status=q("a1a2Feedback");if(status)status.textContent=w.audioError;}},"primary"),button(show?w.hide:w.show,()=>{show=!show;render();}));}
  if(show||feedback==="right"||!native(row)){const p=el("p",row.text,"a1a2-passage");p.lang="ja";host.append(p);}
  const question=el("strong",row.question);question.lang="ja";host.append(question);
  for(const option of sessionOptions){const b=button(option,()=>answer(row,option));b.lang="ja";b.disabled=feedback==="right";if(feedback==="right"&&option===row.options[row.correct])b.classList.add("a1a2-correct");host.append(b);}

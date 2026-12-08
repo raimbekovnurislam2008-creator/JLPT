@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v86";
+const CACHE = "n5quest-v87";
 const ASSETS = [
   "./",
   "./index.html",
@@ -63,6 +63,8 @@ const ASSETS = [
   "./css/n5-a1a2.css",
   "./css/n5-customization-studio.css",
   "./js/n5-customization-studio.js",
+  "./js/n5-learning-studio.js",
+  "./css/n5-learning-studio.css",
   "./assets/kitsune/moon-garden.svg",
   "./assets/kitsune/chibi-base.webp",
   "./assets/kitsune/plain.svg",

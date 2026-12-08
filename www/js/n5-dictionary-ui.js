@@ -31,7 +31,7 @@ function render(){
  if(selected){
  const w=build().find(x=>x.id===selected);if(!w){selected=null;render();return;}
  const pref=prefs[w.id]||{},card=el("article","","n5-dictionary-detail");
- card.append(btn(t.back,()=>{selected=null;render();}),el("h3",w.jp),el("p",w.reading),el("p",meaning(w)),el("small",api.roman(w.reading)));
+ const reading=el("p",w.reading,"study-reading");window.n5QuestLearningStudio?.annotate(reading,w.jp,w.reading,"dictionary");card.append(btn(t.back,()=>{selected=null;render();}),el("h3",w.jp),reading,el("p",meaning(w)));
  const readings=el("div","","n5-reading-audio");window.n5QuestReadingAudio?.mount(readings,w.jp,w.reading);if(readings.children.length)card.append(readings);else card.append(btn(t.listen,()=>speak(w.jp,w.reading)));
  card.append(btn(pref.favorite?t.unfavorite:t.favorite,()=>{if(api.update(state,w.id,{favorite:!pref.favorite})){save();render();}}),btn(pref.pinned?t.unpin:t.pin,()=>{if(api.update(state,w.id,{pinned:!pref.pinned})){save();renderReviewHome();render();}}));
  if(w.kind==="vocab"&&window.n5QuestVisual?.get(w.jp)){const v=window.n5QuestVisual.get(w.jp);card.append(el("p",v.example),el("p",lang()==="en"?v.exampleEn:lang()==="ja"?"":v.exampleRu),btn(t.listen+" · 文",()=>speak(v.example)));}
@@ -43,7 +43,7 @@ function render(){
  if(!results.length){host.append(el("p",t.empty));return;}
  for(const w of results.slice(0,limit)){
  const b=btn("",()=>{selected=w.id;render();},"secondary n5-dictionary-entry");
- b.append(el("strong",w.jp+(prefs[w.id]?.favorite?" ★":"")),el("span",w.reading),el("small",meaning(w)));host.append(b);
+ const reading=el("span",w.reading,"study-reading");window.n5QuestLearningStudio?.annotate(reading,w.jp,w.reading,"dictionary");b.append(el("strong",w.jp+(prefs[w.id]?.favorite?" ★":"")),reading,el("small",meaning(w)));host.append(b);
  }
  if(results.length>limit)host.append(btn(t.more,()=>{limit+=24;render();}));
 }
