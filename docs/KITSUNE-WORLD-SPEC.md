@@ -1,0 +1,26 @@
+# Kitsune World — Global Update / ТЗ 01
+
+Goal: additive personalization, practical study settings and cosmetic progression; no paid gate for learning. Preserve Android signing, existing SRS IDs, XP, accounts, offline data and rollback.
+
+## Stage 1 — personalization foundation (implemented in this branch)
+- Six palettes plus original, independent light/dark settings, contrast-tested tokens. Device-local preferences, reset to defaults.
+- Existing Sazanami Mincho or Gothic system font; Japanese text size controls on study surfaces. Handwritten font pending licensed schoolbook typeface.
+- Pen ink, width, grid and real checking tolerance; accepted/rejected feedback remains green/red.
+- Daily new-card limit when an intensive exam plan is inactive; active plan retains priority.
+
+## Stage 2 — learning options
+Furigana/romaji on applicable content, optional auto-pronunciation respecting recorded audio availability, study presets, audio repetition/speed; no leakage of hints into exam mode. Verify accessibility and offline behavior.
+
+## Stage 3 — Kitsune wardrobe and habitat
+Original or licensed costumes, accessories, expression states, room objects and effects, preview and unlock rules; maintain existing companion state and assets. Reduced-motion support.
+
+## Stage 4 — profile and dashboard
+Avatar frames, achievement titles, banners, reversible home-widget visibility/order, optional local reminder schedule and alternate Android launcher icon feasibility. Personal word collections without changing SRS IDs.
+
+## Stage 5 — Sakura Coins
+Cosmetic-only earned currency; no real-money payments, no randomized paid rewards, idempotent reward ledger, validated ownership, cloud conflict policy and reset/rollback. Avoid awarding duplicate rewards on repeat taps or sync.
+
+## Stage 6 — release gates
+Unit tests, device screenshots in both modes, contrast, touch targets, layout/overflow checks, offline and migration tests, cloud conflict tests, security scan, signed APK and update manifest. Release in small reversible increments. No claimed phone verification without testing.
+
+Current stage: initial foundation, not full global release. Remaining features are planned, not yet implemented.

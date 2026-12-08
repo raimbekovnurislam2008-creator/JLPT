@@ -13,7 +13,7 @@ function normalize(value){
  const v=value&&typeof value==="object"?value:{};
  return {enabled:v.enabled===true&&dayNumber(v.date)!==null,type:v.type==="jlpt"?"jlpt":"nat",date:dayNumber(v.date)!==null?v.date:"",minutes:DURATIONS.includes(Number(v.minutes))?Number(v.minutes):120,newLimit:LIMITS.includes(Number(v.newLimit))?Number(v.newLimit):10,updatedAt:Math.max(0,Number(v.updatedAt)||0)};
 }
-function newLimit(progress){return normalize(progress?.examPlan).newLimit;}
+function newLimit(progress){const p=normalize(progress?.examPlan);return p.enabled?p.newLimit:window.n5QuestStudio?.newLimit()??p.newLimit;}
 function remainingDays(date,now=Date.now()){const d=dayNumber(date),n=dayNumber(today(now));return d===null||n===null?null:d-n;}
 function mergeSettings(a,b){const l=normalize(a),r=normalize(b);return l.updatedAt>=r.updatedAt?l:r;}
 function priorities(progress,type){

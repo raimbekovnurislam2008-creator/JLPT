@@ -976,7 +976,7 @@ function renderKanjiWriter(){
  if(writingScript==="kanji")window.n5QuestReadingAudio?.mount(audio,d.char,d.reading);else{const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=t.play;b.onclick=()=>window.n5QuestKanaAudio?window.n5QuestKanaAudio.play(d.char,()=>speak(d.reading)):speak(d.reading);audio.append(b);}
  const model=$("#kanjiModel");if(model){model.textContent=d.char;model.hidden=window.n5QuestStroke.paths(d.char).length>0;}
  writingCanvas=$("#writingCanvas");if(writingCanvas){
-  writingCtx=writingCanvas.getContext("2d");writingCtx.lineCap="round";writingCtx.lineJoin="round";writingCtx.lineWidth=13;writingCtx.strokeStyle="#352b38";
+  writingCtx=writingCanvas.getContext("2d");writingCtx.lineCap="round";writingCtx.lineJoin="round";writingCtx.lineWidth=window.n5QuestStudio?.current().width||13;writingCtx.strokeStyle=window.n5QuestStudio?.ink()||"#352b38";
   writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;
   writingCanvas.onpointercancel=cancelWritingStroke;writingCanvas.onlostpointercapture=cancelWritingStroke;redrawWriting();
  }
@@ -994,7 +994,7 @@ function endStroke(e){
  activeStroke.push(canvasPoint(e));const stroke=activeStroke;writingDrawing=false;writingPointer=null;activeStroke=[];
  const normalized=stroke.map(p=>({x:p.x*109/writingCanvas.width,y:p.y*109/writingCanvas.height}));
  if(checkedWriting()){
-  const result=window.n5QuestStroke.assessNext(normalized,writingReferences,writingStrokes.length);
+  const result=window.n5QuestStroke.assessNext(normalized,writingReferences,writingStrokes.length,window.n5QuestStudio?.current().strict||"normal");
   writingLastResult=result;
   if(!result.ok){writingErrors++;writingRejected=stroke;redrawWriting();writingFeedback("");renderStrokeGuide();return;}
  }else if(window.n5QuestStroke.length(normalized)<2){redrawWriting();writingFeedback(strokeText().empty);return;}
@@ -1002,7 +1002,7 @@ function endStroke(e){
  writingFeedback("");
 }
 function cancelWritingStroke(){if(!writingDrawing)return;writingDrawing=false;writingPointer=null;activeStroke=[];redrawWriting();}
-function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);const draw=(st,color)=>{if(!st?.length)return;writingCtx.strokeStyle=color;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));if(st.length===1)writingCtx.lineTo(st[0].x+.1,st[0].y);writingCtx.stroke();};writingStrokes.forEach(st=>draw(st,checkedWriting()?"#246b4d":"#352b38"));if(writingRejected)draw(writingRejected,"#b62f45");writingCtx.strokeStyle="#352b38";}
+function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);const draw=(st,color)=>{if(!st?.length)return;writingCtx.strokeStyle=color;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));if(st.length===1)writingCtx.lineTo(st[0].x+.1,st[0].y);writingCtx.stroke();};writingStrokes.forEach(st=>draw(st,checkedWriting()?"#246b4d":window.n5QuestStudio?.ink()||"#352b38"));if(writingRejected)draw(writingRejected,"#b62f45");writingCtx.strokeStyle=window.n5QuestStudio?.ink()||"#352b38";
 function resetWritingAttempt(){writingDrawing=false;writingPointer=null;writingStrokes=[];activeStroke=[];writingSaved=false;writingHint=false;writingRejected=null;writingErrors=0;writingLastResult=null;stopWritingAnimation();}
 function clearWriting(){resetWritingAttempt();redrawWriting();renderStrokeGuide();writingFeedback("");}
 function undoStroke(){if(writingSaved)return;cancelWritingStroke();if(writingRejected){writingRejected=null;}else writingStrokes.pop();writingLastResult=null;writingHint=false;redrawWriting();renderStrokeGuide();writingFeedback("");}

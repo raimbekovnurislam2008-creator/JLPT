@@ -12,12 +12,13 @@ function sample(points,count=24){
  const span=cumulative[j]-cumulative[j-1],t=span?(at-cumulative[j-1])/span:0,a=points[j-1],b=points[j];out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});}
  return out;
 }
-function assess(points,reference){
+function assess(points,reference,mode="normal"){
  const a=sample(points,32),b=sample(reference,32);if(!a.length||!b.length)return {ok:false,reason:"short"};
  const actual=length(points),expected=length(reference),ratio=actual/expected;
  const start=dist(a[0],b[0]),end=dist(a.at(-1),b.at(-1)),mean=a.reduce((sum,p,i)=>sum+dist(p,b[i]),0)/a.length;
  const reversed=a.reduce((sum,p,i)=>sum+dist(p,b[b.length-1-i]),0)/a.length;
- const endpoint=Math.min(19,Math.max(7,expected*.25)),tolerance=Math.min(13,Math.max(5,expected*.18));
+ const scale=mode==="easy"?1.24:mode==="hard"?.82:1;
+ const endpoint=Math.min(19,Math.max(7,expected*.25))*scale,tolerance=Math.min(13,Math.max(5,expected*.18))*scale;
  const peak=Math.max(...a.map((p,i)=>dist(p,b[i])));
  const metrics={mean,start,end,ratio,peak};
  if(actual<2||ratio<.45)return {ok:false,reason:"short",...metrics};
@@ -28,11 +29,11 @@ function assess(points,reference){
  if(mean>tolerance||peak>Math.max(14,tolerance*2.1))return {ok:false,reason:"shape",...metrics};
  return {ok:true,reason:"accepted",...metrics};
 }
-function assessNext(points,references,index){
+function assessNext(points,references,index,mode="normal"){
  const reference=references[index];if(!reference)return {ok:false,reason:"order"};
- const result=assess(points,reference);
+ const result=assess(points,reference,mode);
  if(!result.ok&&result.reason!=="short"){
-  for(let i=0;i<references.length;i++){if(i===index)continue;const other=assess(points,references[i]);if(other.ok)return {...result,reason:"order",matched:i};}
+  for(let i=0;i<references.length;i++){if(i===index)continue;const other=assess(points,references[i],mode);if(other.ok)return {...result,reason:"order",matched:i};}
  }
  return result;
 }
