@@ -28,7 +28,7 @@ test("storage denial warns without crashing the learning flow or mutating progre
 test("offline worker serves only current cache and falls back for app navigation; ignores POST and foreign origins",async()=>{
  const handlers={},matched=[],shell={body:"app shell"};
  const cache={match:async req=>{matched.push(typeof req==="string"?req:req.url);return req==="https://example.test/JLPT/index.html"?shell:undefined;},addAll:async()=>{}};
- const ctx={URL,self:{location:{origin:"https://example.test"},registration:{scope:"https://example.test/JLPT/"},addEventListener:(name,fn)=>handlers[name]=fn},caches:{open:async name=>{assert.equal(name,"n5quest-v80");return cache;},keys:async()=>[]},fetch:async()=>{throw Error("offline");}};
+ const ctx={URL,self:{location:{origin:"https://example.test"},registration:{scope:"https://example.test/JLPT/"},addEventListener:(name,fn)=>handlers[name]=fn},caches:{open:async name=>{assert.equal(name,"n5quest-v81");return cache;},keys:async()=>[]},fetch:async()=>{throw Error("offline");}};
  vm.runInNewContext(read("sw.js"),ctx);
  function request(url,method="GET",mode="navigate"){let p;handlers.fetch({request:{url,method,mode},respondWith:x=>p=x});return p;}
  assert.equal(request("https://example.test/JLPT/","POST"),undefined);assert.equal(request("https://other.test/"),undefined);

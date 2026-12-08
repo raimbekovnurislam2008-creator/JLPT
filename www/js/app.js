@@ -205,9 +205,9 @@ const stage4KanjiHints={
 '買':['かう・ばい','buy','to buy'],'旅':['りょ・たび','travel','journey'],'時':['じ・とき','time','time'],'天':['てん','heaven / sky','sky'],'体':['たい・からだ','body','body'],'町':['まち','town','town'],'話':['わ・はなす','talk','speech'],'長':['ちょう・ながい','long / leader','long'],'言':['げん・いう','say','to say'],'食':['しょく・たべる','eat / food','food'],'校':['こう','school','school'],'店':['みせ・てん','shop','shop'],'雨':['あめ','rain','rain'],'電':['でん','electricity','electricity'],'車':['くるま','car','vehicle']
 };
 const stage4UI={
-ru:{writeNav:'Письмо кандзи',writeTitle:'Тренировка написания кандзи',writeDesc:'Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.',clear:'Очистить',undo:'Отменить штрих',showModel:'Показать образец',hideModel:'Скрыть образец',selfCheck:'Я написал правильно',nextKanji:'Следующий знак →',writingDone:'Знак отмечен как изученный',jlptExam:'Экзамен JLPT N5',natExam:'Экзамен NAT-TEST 5Q',jlptDesc:'25 заданий · 20 минут · тренировочный формат',natDesc:'30 заданий · 30 минут · тренировочный формат',weakTitle:'Слабые темы и план повторения',weakEmpty:'Пока недостаточно ответов для анализа. Пройди несколько тренировок.',weakAction:'Повторить тему',weakAccuracy:'Точность',weakAttempts:'ответов',studyPlan:'Твой план на сегодня',listeningScript:'Показать текст диалога',hideScript:'Скрыть текст',speed:'Скорость озвучки',section:'Раздел',examDisclaimer:'Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.',quizPrompt:'Проверь свои знания',quizListenPrompt:'Сначала прослушай аудио, затем выбери ответ.',quizChoose:'Выбери правильный ответ.',quizNext:'Далее →',quizFinish:'Завершить',resultHeading:'Отличная работа!',timeUp:'Время вышло!',breakdown:'Разбор по разделам',reviewMistakes:'Что повторить',noMistakes:'Ошибок нет — отлично!',correctAnswer:'Правильный ответ',resultGoLessons:'К урокам',resultPractice:'Ещё практика',correctFeedback:'Правильно!',wrongFeedback:'Пока не совсем.',correctConcept:'Review the correct answer and compare it with the Japanese text.'},
-en:{writeNav:'Kanji writing',writeTitle:'Kanji handwriting practice',writeDesc:'Draw with your finger or mouse. Compare the shape with the guide, then self-rate your writing.',clear:'Clear',undo:'Undo stroke',showModel:'Show model',hideModel:'Hide model',selfCheck:'I wrote it correctly',nextKanji:'Next kanji →',writingDone:'Kanji marked as practiced',jlptExam:'JLPT N5 exam',natExam:'NAT-TEST 5Q exam',jlptDesc:'25 questions · 20 minutes · practice format',natDesc:'30 questions · 30 minutes · practice format',weakTitle:'Weak topics and review plan',weakEmpty:'Not enough answers for analysis yet. Complete a few practice sessions.',weakAction:'Practice topic',weakAccuracy:'Accuracy',weakAttempts:'answers',studyPlan:'Your plan for today',listeningScript:'Show dialogue script',hideScript:'Hide script',speed:'Speech speed',section:'Section',examDisclaimer:'A practice simulation, not an official exam paper.',quizPrompt:'Check your knowledge',quizListenPrompt:'Listen to the audio first, then choose an answer.',quizChoose:'Choose the correct answer.',quizNext:'Next →',quizFinish:'Finish',resultHeading:'Great work!',timeUp:'Time is up!',breakdown:'Section breakdown',reviewMistakes:'Review these items',noMistakes:'No mistakes — excellent!',correctAnswer:'Correct answer',resultGoLessons:'Lessons',resultPractice:'More practice',correctFeedback:'Correct!',wrongFeedback:'Not quite.',correctConcept:'Review the correct answer and compare it with the Japanese text.'},
-ja:{writeNav:'漢字を書く',writeTitle:'漢字の書き取り練習',writeDesc:'指やマウスで漢字を書きましょう。見本と比べて、自分で評価してください。',clear:'消去',undo:'一画戻す',showModel:'見本を見る',hideModel:'見本を隠す',selfCheck:'正しく書けました',nextKanji:'次の漢字 →',writingDone:'練習済みにしました',jlptExam:'JLPT N5 模擬試験',natExam:'NAT-TEST 5Q 模擬試験',jlptDesc:'25問 · 20分 · 練習形式',natDesc:'30問 · 30分 · 練習形式',weakTitle:'苦手な分野と復習プラン',weakEmpty:'分析にはまだ回答が足りません。いくつか練習してください。',weakAction:'この分野を練習',weakAccuracy:'正答率',weakAttempts:'回答',studyPlan:'今日の学習プラン',listeningScript:'会話のスクリプトを見る',hideScript:'スクリプトを隠す',speed:'読み上げ速度',section:'分野',examDisclaimer:'公式試験問題ではなく、練習用の模擬テストです。',quizPrompt:'知識を確認しましょう',quizListenPrompt:'音声を聞いてから答えを選んでください。',quizChoose:'正しい答えを選んでください。',quizNext:'次へ →',quizFinish:'終了',resultHeading:'よくできました！',timeUp:'時間切れです！',breakdown:'分野別の結果',reviewMistakes:'復習する項目',noMistakes:'間違いはありません。すばらしい！',correctAnswer:'正解',resultGoLessons:'レッスンへ',resultPractice:'もう一度練習',correctFeedback:'正解！',wrongFeedback:'もう少し！',correctConcept:'正しい答えを確認し、日本語の文章と比べてみましょう。'}
+ru:{writeNav:'Японская пропись',writeTitle:'Тренировка написания кандзи',writeDesc:'Рисуй знак пальцем или мышью. Сверяй порядок и форму со шпаргалкой, затем оцени себя.',clear:'Очистить',undo:'Отменить штрих',showModel:'Показать образец',hideModel:'Скрыть образец',selfCheck:'Я написал правильно',nextKanji:'Следующий знак →',writingDone:'Знак отмечен как изученный',jlptExam:'Экзамен JLPT N5',natExam:'Экзамен NAT-TEST 5Q',jlptDesc:'25 заданий · 20 минут · тренировочный формат',natDesc:'30 заданий · 30 минут · тренировочный формат',weakTitle:'Слабые темы и план повторения',weakEmpty:'Пока недостаточно ответов для анализа. Пройди несколько тренировок.',weakAction:'Повторить тему',weakAccuracy:'Точность',weakAttempts:'ответов',studyPlan:'Твой план на сегодня',listeningScript:'Показать текст диалога',hideScript:'Скрыть текст',speed:'Скорость озвучки',section:'Раздел',examDisclaimer:'Тренировочная симуляция для подготовки, не официальный экзаменационный бланк.',quizPrompt:'Проверь свои знания',quizListenPrompt:'Сначала прослушай аудио, затем выбери ответ.',quizChoose:'Выбери правильный ответ.',quizNext:'Далее →',quizFinish:'Завершить',resultHeading:'Отличная работа!',timeUp:'Время вышло!',breakdown:'Разбор по разделам',reviewMistakes:'Что повторить',noMistakes:'Ошибок нет — отлично!',correctAnswer:'Правильный ответ',resultGoLessons:'К урокам',resultPractice:'Ещё практика',correctFeedback:'Правильно!',wrongFeedback:'Пока не совсем.',correctConcept:'Review the correct answer and compare it with the Japanese text.'},
+en:{writeNav:'Japanese handwriting',writeTitle:'Kanji handwriting practice',writeDesc:'Draw with your finger or mouse. Compare the shape with the guide, then self-rate your writing.',clear:'Clear',undo:'Undo stroke',showModel:'Show model',hideModel:'Hide model',selfCheck:'I wrote it correctly',nextKanji:'Next kanji →',writingDone:'Kanji marked as practiced',jlptExam:'JLPT N5 exam',natExam:'NAT-TEST 5Q exam',jlptDesc:'25 questions · 20 minutes · practice format',natDesc:'30 questions · 30 minutes · practice format',weakTitle:'Weak topics and review plan',weakEmpty:'Not enough answers for analysis yet. Complete a few practice sessions.',weakAction:'Practice topic',weakAccuracy:'Accuracy',weakAttempts:'answers',studyPlan:'Your plan for today',listeningScript:'Show dialogue script',hideScript:'Hide script',speed:'Speech speed',section:'Section',examDisclaimer:'A practice simulation, not an official exam paper.',quizPrompt:'Check your knowledge',quizListenPrompt:'Listen to the audio first, then choose an answer.',quizChoose:'Choose the correct answer.',quizNext:'Next →',quizFinish:'Finish',resultHeading:'Great work!',timeUp:'Time is up!',breakdown:'Section breakdown',reviewMistakes:'Review these items',noMistakes:'No mistakes — excellent!',correctAnswer:'Correct answer',resultGoLessons:'Lessons',resultPractice:'More practice',correctFeedback:'Correct!',wrongFeedback:'Not quite.',correctConcept:'Review the correct answer and compare it with the Japanese text.'},
+ja:{writeNav:'日本語の書き取り',writeTitle:'漢字の書き取り練習',writeDesc:'指やマウスで漢字を書きましょう。見本と比べて、自分で評価してください。',clear:'消去',undo:'一画戻す',showModel:'見本を見る',hideModel:'見本を隠す',selfCheck:'正しく書けました',nextKanji:'次の漢字 →',writingDone:'練習済みにしました',jlptExam:'JLPT N5 模擬試験',natExam:'NAT-TEST 5Q 模擬試験',jlptDesc:'25問 · 20分 · 練習形式',natDesc:'30問 · 30分 · 練習形式',weakTitle:'苦手な分野と復習プラン',weakEmpty:'分析にはまだ回答が足りません。いくつか練習してください。',weakAction:'この分野を練習',weakAccuracy:'正答率',weakAttempts:'回答',studyPlan:'今日の学習プラン',listeningScript:'会話のスクリプトを見る',hideScript:'スクリプトを隠す',speed:'読み上げ速度',section:'分野',examDisclaimer:'公式試験問題ではなく、練習用の模擬テストです。',quizPrompt:'知識を確認しましょう',quizListenPrompt:'音声を聞いてから答えを選んでください。',quizChoose:'正しい答えを選んでください。',quizNext:'次へ →',quizFinish:'終了',resultHeading:'よくできました！',timeUp:'時間切れです！',breakdown:'分野別の結果',reviewMistakes:'復習する項目',noMistakes:'間違いはありません。すばらしい！',correctAnswer:'正解',resultGoLessons:'レッスンへ',resultPractice:'もう一度練習',correctFeedback:'正解！',wrongFeedback:'もう少し！',correctConcept:'正しい答えを確認し、日本語の文章と比べてみましょう。'}
 };
 function currentLang(){return document.querySelector('#language')?.value||'ru'}
 function stage4Text(key){return stage4UI[currentLang()][key]||stage4UI.ru[key]||key}
@@ -894,8 +894,26 @@ function closeReview(){reviewSession=null;$("#reviewSession").hidden=true;$("#re
 /* Stage 4 handwriting and personal weak-topic planner */
 const allKanjiForWriting=(()=>{const m=new Map();[...extraKanji,...stage3Kanji].forEach(k=>{if(!m.has(k[0]))m.set(k[0],k)});Object.keys(stage4KanjiHints).forEach(k=>{if(!m.has(k))m.set(k,[k,stage4KanjiHints[k][0],stage4KanjiHints[k][1]])});return [...m.values()]})();
 let writingIndex=0,writingCanvas=null,writingCtx=null,writingDrawing=false,writingStrokes=[],activeStroke=[];
+let writingScript="kanji";
 let writingPointer=null,writingMode="trace",writingReferences=[],writingSaved=false,writingHint=false,writingAnimating=false;
-function writingData(){const k=allKanjiForWriting[writingIndex]||allKanjiForWriting[0],hint=stage4KanjiHints[k[0]];return {char:k[0],reading:hint?.[0]||k[1],meaning:localizedMeaning(k[0],k[2]),en:hint?.[1]||k[2]}}
+function writingBank(){return window.n5QuestWritingStudio?.bank(writingScript,allKanjiForWriting)||allKanjiForWriting;}
+function writingLabels(){return window.n5QuestWritingStudio.copy(currentLang());}
+function writingData(){const bank=writingBank(),k=bank[writingIndex]||bank[0],hint=stage4KanjiHints[k[0]];return {char:k[0],reading:hint?.[0]||k[1],meaning:writingScript==="kanji"?localizedMeaning(k[0],k[2]):writingLabels()[writingScript],en:hint?.[1]||k[2]}}
+function setWritingScript(script){if(!["kanji","hiragana","katakana"].includes(script)||script===writingScript)return;resetWritingAttempt();writingScript=script;writingIndex=0;writingMode="trace";renderKanjiWriter();}
+function chooseWritingCharacter(char){const i=writingBank().findIndex(k=>k[0]===char);if(i<0||i===writingIndex)return;resetWritingAttempt();writingIndex=i;renderKanjiWriter();}
+function writingSvg(tag,attributes){const p=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attributes))p.setAttribute(k,String(v));return p;}
+function renderWritingExample(paths){
+ const svg=$("#writingExample"),fallback=$("#writingExampleFallback");if(!svg||!fallback)return;
+ svg.replaceChildren();svg.hidden=!paths.length;fallback.hidden=!!paths.length;fallback.textContent=writingData().char;
+ for(const [i,d] of paths.entries()){const p=writingSvg("path",{d,pathLength:1});p.style.setProperty("--stroke-index",i);svg.append(p);}
+ for(const [i,p] of [...svg.querySelectorAll("path")].entries()){const r=window.n5QuestStroke.reference(p)[0];if(!r)continue;const label=writingSvg("text",{x:Math.max(4,r.x-4),y:Math.max(6,r.y-4),class:"writing-order-number"});label.textContent=i+1;svg.append(label);}
+}
+function renderWritingMarkers(){
+ const svg=$("#writingStrokeMarkers");if(!svg)return;svg.replaceChildren();
+ if(writingSaved||writingAnimating||!checkedWriting()||!(writingMode==="trace"||writingHint))return;
+ const r=writingReferences[writingStrokes.length]?.[0];if(!r)return;
+ svg.append(writingSvg("circle",{cx:r.x,cy:r.y,r:3.1,class:"writing-start-dot"}));
+}
 function strokeText(){return window.n5QuestStroke.messages(currentLang());}
 function writingFeedback(message){const el=$("#writingFeedback");if(el)el.textContent=message;}
 function checkedWriting(){return writingReferences.length>0&&writingReferences.every(r=>r.length>0);}
@@ -905,6 +923,7 @@ function renderStrokeGuide(rebuild=false){
   svg.replaceChildren();
   for(const d of paths){const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("pathLength","1");svg.append(p);}
   writingReferences=Array.from(svg.children,p=>window.n5QuestStroke.reference(p));
+  renderWritingExample(paths);
  }
  const checked=checkedWriting();
  svg.classList.toggle("is-animating",writingAnimating&&checked);
@@ -915,15 +934,26 @@ function renderStrokeGuide(rebuild=false){
  }
  for(const [id,label] of Object.entries({writingTrace:t.trace,writingMemory:t.memory,writingAnimate:t.animate,writingHint:t.hint,writingCheck:checked?t.check:t.self,writingCheckedJump:t.next})){const el=$("#"+id);if(el)el.textContent=label;}
  for(const id of ["writingTrace","writingMemory","writingAnimate","writingHint"]){const el=$("#"+id);if(el)el.disabled=!checked||writingSaved;}
+ for(const id of ["writingTrace","writingMemory","writingAnimate"]){const el=$("#"+id);if(el)el.hidden=!checked;}
+ const hint=$("#writingHint");if(hint)hint.hidden=!checked||writingMode!=="memory"||writingSaved||writingStrokes.length>=paths.length;
+ const undo=$("#writingUndo");if(undo)undo.disabled=writingSaved||!writingStrokes.length;
+ const clear=$("#writingClear");if(clear)clear.disabled=!writingStrokes.length&&!writingDrawing&&!writingSaved;
+ const example=$("#writingExample");if(example)example.classList.toggle("is-animating",writingAnimating&&checked);
+ renderWritingMarkers();
  $("#writingTrace")?.setAttribute("aria-pressed",String(writingMode==="trace"));
  $("#writingMemory")?.setAttribute("aria-pressed",String(writingMode==="memory"));
  const status=$("#writingStrokeStatus");if(status)status.textContent=checked?t.verified+": "+writingStrokes.length+" / "+paths.length+" · "+t.instruction:paths.length?t.unavailable:t.manual;
  const check=$("#writingCheck");if(check)check.disabled=writingSaved||(checked?writingStrokes.length!==paths.length:writingStrokes.length===0);
 }
 function renderKanjiWriter(){
- const d=writingData();$("#writingKanji").textContent=d.char;$("#writingReading").textContent=d.reading;$("#writingMeaning").textContent=d.meaning;$("#writingCount").textContent=(writingIndex+1)+" / "+allKanjiForWriting.length;$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats||{}).length+" "+questText("practiced");
- window.n5QuestReadingAudio?.mount($("#writingReadingAudio"),d.char,d.reading);
- const model=$("#kanjiModel");if(model){model.textContent=d.char;model.hidden=true;}
+ const d=writingData(),bank=writingBank(),t=writingLabels();$("#writingReading").textContent=d.reading;$("#writingMeaning").textContent=d.meaning;$("#writingCount").textContent=(writingIndex+1)+" / "+bank.length;$("#writingStreak").textContent=bank.filter(k=>state.kanjiWriteStats?.[k[0]]?.count>0).length+" / "+bank.length+" · "+t.practiced;
+ $("#writingStudioTitle").textContent=t.title;$("#writingChooseLabel").textContent=t.choose;
+ for(const btn of document.querySelectorAll("[data-writing-script]")){btn.textContent=t[btn.dataset.writingScript];btn.setAttribute("aria-pressed",String(btn.dataset.writingScript===writingScript));}
+ $("#writingPrev").setAttribute("aria-label",t.previous);$("#writingNext").setAttribute("aria-label",t.next);
+ const select=$("#writingCharacterSelect");select.replaceChildren();for(const k of bank){const option=document.createElement("option");option.value=k[0];option.textContent=k[0]+(state.kanjiWriteStats?.[k[0]]?.count>0?" ✓":"");select.append(option);}select.value=d.char;
+ const audio=$("#writingReadingAudio");audio.replaceChildren();
+ if(writingScript==="kanji")window.n5QuestReadingAudio?.mount(audio,d.char,d.reading);else{const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=t.play;b.onclick=()=>window.n5QuestKanaAudio?window.n5QuestKanaAudio.play(d.char,()=>speak(d.reading)):speak(d.reading);audio.append(b);}
+ const model=$("#kanjiModel");if(model){model.textContent=d.char;model.hidden=window.n5QuestStroke.paths(d.char).length>0;}
  writingCanvas=$("#writingCanvas");if(writingCanvas){
   writingCtx=writingCanvas.getContext("2d");writingCtx.lineCap="round";writingCtx.lineJoin="round";writingCtx.lineWidth=13;writingCtx.strokeStyle="#3b315c";
   writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;
@@ -932,7 +962,7 @@ function renderKanjiWriter(){
  writingAnimating=false;writingHint=false;renderStrokeGuide(true);writingFeedback("");
 }
 function canvasPoint(e){const r=writingCanvas.getBoundingClientRect();return {x:Math.max(0,Math.min(writingCanvas.width,(e.clientX-r.left)*writingCanvas.width/r.width)),y:Math.max(0,Math.min(writingCanvas.height,(e.clientY-r.top)*writingCanvas.height/r.height))};}
-function stopWritingAnimation(){writingAnimating=false;$("#writingStrokeGuide")?.classList.remove("is-animating");}
+function stopWritingAnimation(){writingAnimating=false;$("#writingStrokeGuide")?.classList.remove("is-animating");$("#writingExample")?.classList.remove("is-animating");}
 function beginStroke(e){
  if(!writingCanvas||writingSaved||writingDrawing||e.button>0||checkedWriting()&&writingStrokes.length>=writingReferences.length)return;
  e.preventDefault();stopWritingAnimation();writingDrawing=true;writingPointer=e.pointerId;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId);
@@ -955,7 +985,7 @@ function resetWritingAttempt(){writingDrawing=false;writingPointer=null;writingS
 function clearWriting(){resetWritingAttempt();redrawWriting();renderStrokeGuide();writingFeedback("");}
 function undoStroke(){if(writingSaved)return;cancelWritingStroke();writingStrokes.pop();writingHint=false;redrawWriting();renderStrokeGuide();writingFeedback("");}
 function setWritingMode(mode){if(!["trace","memory"].includes(mode)||!checkedWriting())return;writingMode=mode;clearWriting();}
-function animateKanjiStrokes(){if(!checkedWriting())return;const svg=$("#writingStrokeGuide");stopWritingAnimation();void svg.getBoundingClientRect();writingAnimating=true;renderStrokeGuide();}
+function animateKanjiStrokes(){if(!checkedWriting())return;const svg=$("#writingExample");stopWritingAnimation();void svg.getBoundingClientRect();writingAnimating=true;renderStrokeGuide();}
 function showNextWritingStroke(){if(!checkedWriting()||writingStrokes.length>=writingReferences.length)return;stopWritingAnimation();writingHint=true;renderStrokeGuide();}
 function toggleKanjiModel(){const el=$("#kanjiModel");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector('[data-i18n="showModel"]');if(b){b.textContent=el.hidden?stage4Text("showModel"):stage4Text("hideModel");b.setAttribute("aria-pressed",String(!el.hidden));}}
 function markKanjiPracticed(){
@@ -965,11 +995,11 @@ function markKanjiPracticed(){
  const d=writingData(),old=state.kanjiWriteStats[d.char]||{};
  writingSaved=true;state.kanjiWriteStats[d.char]={...old,count:(old.count||0)+1,last:today()};
  if(typeof window!=="undefined"){window.n5QuestChallenges?.record(state,"writing",d.char);window.n5QuestAnalytics?.track(state,"writing");}
- addXP(3,"Kanji writing: "+d.char);
- writingFeedback(strokeText().saved+" · "+d.char+" ✓");$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");renderStrokeGuide();
+ addXP(3,"Japanese writing: "+d.char);
+ writingFeedback(strokeText().saved+" · "+d.char+" ✓");$("#writingStreak").textContent=Object.keys(state.kanjiWriteStats).length+" "+questText("practiced");if(typeof writingBank==="function"&&typeof writingLabels==="function")$("#writingStreak").textContent=writingBank().filter(k=>state.kanjiWriteStats[k[0]]?.count>0).length+" / "+writingBank().length+" · "+writingLabels().practiced;renderStrokeGuide();
 }
-function nextKanji(){resetWritingAttempt();writingIndex=(writingIndex+1)%allKanjiForWriting.length;renderKanjiWriter();}
-function previousKanji(){resetWritingAttempt();writingIndex=(writingIndex-1+allKanjiForWriting.length)%allKanjiForWriting.length;renderKanjiWriter();}
+function nextKanji(){resetWritingAttempt();writingIndex=(writingIndex+1)%writingBank().length;renderKanjiWriter();}
+function previousKanji(){resetWritingAttempt();writingIndex=(writingIndex-1+writingBank().length)%writingBank().length;renderKanjiWriter();}
 function nextCheckedKanji(){resetWritingAttempt();let i=allKanjiForWriting.findIndex((k,i)=>i>writingIndex&&window.n5QuestStroke.paths(k[0]).length);if(i<0)i=allKanjiForWriting.findIndex(k=>window.n5QuestStroke.paths(k[0]).length);if(i>=0)writingIndex=i;renderKanjiWriter();}
 function renderWeakTopics(){const el=$('#weakTopics');if(!el)return;const stats=state.skillStats||{},items=Object.entries(stats).filter(([,v])=>v.total>=1).map(([k,v])=>({key:k,total:v.total,correct:v.correct||0,pct:Math.round((v.correct||0)/v.total*100)})).sort((a,b)=>a.pct-b.pct);if(!items.length){el.innerHTML=`<p class="muted">${stage4Text('weakEmpty')}</p>`;return}const plan=items.slice(0,3);el.innerHTML=plan.map(x=>`<div class="weak-topic"><span>${sectionName(x.key)}</span><b>${stage4Text('weakAccuracy')}: ${x.pct}% · ${x.total} ${stage4Text('weakAttempts')}</b><div class="progress-track"><div class="progress-fill" style="width:${x.pct}%"></div></div><button onclick="startQuiz('${x.key==='exam'?'mixed':x.key}')">${stage4Text('weakAction')} →</button></div>`).join('')+`<p class="muted">${stage4Text('studyPlan')}: ${plan.map(x=>sectionName(x.key)).join(' · ')}</p>`}
 

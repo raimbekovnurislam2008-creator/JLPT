@@ -26,7 +26,7 @@ for(const file of files){
  const rel=path.relative(root,file).replace(/\\/g,"/");
  const ext=path.extname(file).toLowerCase();
  if(blockedExtensions.has(ext))errors.push("Executable/private signing material in app sources: "+rel);
- else if(!allowedExtensions.has(ext)&&rel!=="scripts/prepare-extra-audio.py"&&rel!=="scripts/prepare-japanese-font.py")errors.push("Review unexpected file type: "+rel);
+ else if(!allowedExtensions.has(ext)&&rel!=="scripts/prepare-extra-audio.py"&&rel!=="scripts/prepare-japanese-font.py"&&rel!=="scripts/prepare-writing-data.py")errors.push("Review unexpected file type: "+rel);
  if(![".html",".js",".cjs",".json",".webmanifest",".svg",".xml",".java",".md",".css",".ps1",".sh",".sql",".txt",".py"].includes(ext))continue;
  const contents=fs.readFileSync(file,"utf8");
  if(/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/.test(contents))

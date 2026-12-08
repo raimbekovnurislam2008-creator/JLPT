@@ -20,7 +20,7 @@ function assess(points,reference){
  const endpoint=Math.min(17,Math.max(7,expected*.24)),tolerance=Math.min(12,Math.max(5,expected*.17));
  return {ok:start<=endpoint&&end<=endpoint&&mean<=tolerance,reason:start>endpoint||end>endpoint?"direction":"shape",mean,start,end};
 }
-function paths(char){return window.n5QuestStrokeData?.[char]||[];}
+function paths(char){return window.n5QuestWritingKanjiExtra?.[char]||window.n5QuestWritingStrokeData?.[char]||window.n5QuestStrokeData?.[char]||[];}
 function reference(path){
  try{const len=path.getTotalLength();if(!Number.isFinite(len)||len<=0)return [];
  return Array.from({length:41},(_,i)=>{const p=path.getPointAtLength(len*i/40);return {x:p.x,y:p.y};});}catch{return [];}

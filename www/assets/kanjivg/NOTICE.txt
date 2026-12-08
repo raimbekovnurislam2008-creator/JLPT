@@ -7,3 +7,5 @@ https://creativecommons.org/licenses/by-sa/3.0/
 Modifications: extracted ordered path d attributes in original 109x109
 coordinates; removed SVG metadata, grouping and numbers. Adapted data in
 js/n5-kanji-stroke-data*.js remains CC BY-SA 3.0.
+
+Additional kana paths via https://github.com/funclosure/kanakana-strokes (revision 5b2fa5a10c8b28c0d47f3f5ce49b0492bd534f49), extracted from KanjiVG. Full curriculum kanji paths generated from https://github.com/KanjiVG/kanjivg/tree/9b39713b8901dbd8ac7fc69d27935168e3e44553/kanji. Derived paths remain CC BY-SA 3.0; original coordinate system preserved.

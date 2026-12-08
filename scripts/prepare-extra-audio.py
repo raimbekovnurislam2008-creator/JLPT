@@ -945,4 +945,5 @@ def main():
 if __name__=="__main__":
     import sys
     subprocess.run([sys.executable,str(ROOT/"scripts/prepare-japanese-font.py")],check=True)
+    subprocess.run([sys.executable,str(ROOT/"scripts/prepare-writing-data.py")],check=True)
     main()
