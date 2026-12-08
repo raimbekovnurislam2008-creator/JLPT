@@ -21,6 +21,8 @@ const wardrobeCopy={ru:{outfit:"Гардероб",effect:"Магические �
 function art(id,p,mood){
  const img=q(id);if(!img)return;
  const wrap=img.closest(".kitsune-avatar-stack");if(!wrap)return;
+ const painter=window.n5QuestKitsuneArt;
+ if(painter?.paintAvatar(wrap,p)){img.dataset.mood=mood;wrap.dataset.motion=p.animation==="auto"?(mood==="celebrate"?"playful":"calm"):p.animation;painter.bindCompanion(wrap);return;}
  const source="assets/kitsune/"+p.accessory+".svg";if(img.getAttribute("src")!==source)img.src=source;
  img.dataset.palette=p.palette;img.dataset.mood=mood;wrap.dataset.motion=p.animation==="auto"?(mood==="celebrate"?"playful":mood==="encourage"?"calm":"calm"):p.animation;
  for(const kind of ["outfit","effect"]){const layer=wrap.querySelector("[data-kitsune-layer="+kind+"]");if(!layer)continue;const item=p[kind];layer.hidden=!item||item==="none";if(!layer.hidden){const src="assets/kitsune/"+kind+"-"+item+".svg";if(layer.getAttribute("src")!==src)layer.src=src;}else layer.removeAttribute("src");}
@@ -29,16 +31,19 @@ function current(){const p=api.normalize(state.companion),s=api.status(state,day
 function option(host,id,label,selected,locked,action,kind){
  if(!host)return;const b=document.createElement("button"),detail=document.createElement("small");
  b.type="button";b.className="kitsune-room-option";b.dataset.kitsuneItem=id;b.disabled=Boolean(locked);b.setAttribute("aria-pressed",String(selected));
- if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ const raster=window.n5QuestKitsuneArt?.thumbnail(kind,id,"");if(raster){const img=document.createElement("img");img.src=raster;img.dataset.raster="true";img.alt="";img.width=96;img.height=80;b.append(img);}
+ else if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
  else if((kind==="outfit"||kind==="effect"||kind.startsWith("room-")&&kind!=="room-layout")&&id!=="none"){const img=document.createElement("img");img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
  else {const swatch=document.createElement("span");swatch.className="kitsune-swatch";swatch.setAttribute("data-"+kind,id);swatch.setAttribute("aria-hidden","true");b.append(swatch);}
  const title=document.createElement("span");title.textContent=label;b.append(title);
  if(locked){detail.textContent=locked;b.append(detail);}
  b.addEventListener("click",action);host.append(b);
 }
-const furnitureCopy={ru:{title:"Обстановка комнаты",mat:"Место для отдыха",plant:"Растения",lamp:"Освещение",decor:"Мебель и декор",layout:"Расстановка",count:"Открыто предметов",reset:"Убрать только декор",undo:"Отменить изменения",note:"Выбирай предметы и меняй расстановку. Сохрани образ, чтобы сохранить комнату."},en:{title:"Furnish your room",mat:"Resting place",plant:"Plants",lamp:"Lighting",decor:"Furniture and decor",layout:"Arrangement",count:"Items unlocked",reset:"Clear room decorations",undo:"Discard changes",note:"Choose items and arrangement. Save your look to keep the room."},ja:{title:"部屋の模様替え",mat:"休む場所",plant:"植物",lamp:"照明",decor:"家具と飾り",layout:"配置",count:"解放済み",reset:"飾りだけを外す",undo:"変更を取り消す",note:"家具と配置を選び、保存すると部屋に反映されます。"}};
+const furnitureCopy={ru:{title:"Обстановка комнаты",mat:"Место для отдыха",plant:"Растения",lamp:"Освещение",decor:"Мебель и декор",layout:"Расстановка",count:"Открыто предметов",reset:"Убрать только декор",undo:"Отменить изменения",note:"Выбирай предметы. В новом оформлении можно немного сдвигать их пальцем или стрелками. Сохрани образ, чтобы сохранить комнату."},en:{title:"Furnish your room",mat:"Resting place",plant:"Plants",lamp:"Lighting",decor:"Furniture and decor",layout:"Arrangement",count:"Items unlocked",reset:"Clear room decorations",undo:"Discard changes",note:"Choose items. In the illustrated room, drag or use arrow keys to reposition within each slot. Save your look to keep the room."},ja:{title:"部屋の模様替え",mat:"休む場所",plant:"植物",lamp:"照明",decor:"家具と飾り",layout:"配置",count:"解放済み",reset:"飾りだけを外す",undo:"変更を取り消す",note:"家具を選び、イラストの部屋ではドラッグや矢印キーで位置を調整できます。保存すると部屋に反映されます。"}};
 function roomPreview(){
  const scene=q("kitsuneRoomScene");if(!scene||!draft)return;
+ const painter=window.n5QuestKitsuneArt;
+ if(painter?.paintScene(scene,draft,(kind,next)=>{draft.roomPositions={...api.roomPositions(draft.roomPositions),[kind]:next};text("kitsuneRoomFeedback","");},(kind,item)=>{const entry=api.furniture[kind]?.find(x=>x.id===item),lang=language();return (entry?.[lang]||entry?.ru||item)+" · "+(lang==="en"?"Move with arrows or drag":lang==="ja"?"矢印キーまたはドラッグで移動":"Перем動ение: перетащи или используй стрелки").replace("Перем動ение","Перемещение");})){return;}
  scene.dataset.layout=draft.layout;
  scene.dataset.lamp=draft.lamp;
  for(const kind of ["mat","plant","lamp","decor"]){const img=q("kitsune-room-"+kind);if(!img)continue;const value=draft[kind];img.hidden=!value||value==="none";if(img.hidden)img.removeAttribute("src");else{const src="assets/kitsune/room-"+kind+"-"+value+".svg";if(img.getAttribute("src")!==src)img.src=src;}}
@@ -96,7 +101,7 @@ function init(){
  q("n5KitsuneOpen")?.addEventListener("click",()=>open("home"));q("n5KitsuneProfileOpen")?.addEventListener("click",()=>open("profile"));
  q("kitsuneRoomBack")?.addEventListener("click",close);q("kitsuneRoomSave")?.addEventListener("click",commit);
  q("kitsuneRoomName")?.addEventListener("input",()=>{if(draft){draft.name=q("kitsuneRoomName").value;preview();text("kitsuneRoomFeedback","");}});
- q("kitsuneFurnitureReset")?.addEventListener("click",()=>{if(!draft)return;for(const kind of Object.keys(api.furniture))draft[kind]=api.furniture[kind][0].id;controls();preview();text("kitsuneRoomFeedback","");});
+ q("kitsuneFurnitureReset")?.addEventListener("click",()=>{if(!draft)return;for(const kind of Object.keys(api.furniture))draft[kind]=api.furniture[kind][0].id;draft.roomPositions=api.roomPositions(null);controls();preview();text("kitsuneRoomFeedback","");});
  q("kitsuneDraftUndo")?.addEventListener("click",()=>{if(!draft)return;draft=current();q("kitsuneRoomName").value=draft.name;controls();preview();text("kitsuneRoomFeedback","");});
  q("kitsuneRoomReset")?.addEventListener("click",()=>{draft=api.normalize({});q("kitsuneRoomName").value="";controls();preview();text("kitsuneRoomFeedback","");});
  document.querySelector("#language")?.addEventListener("change",()=>render(true));

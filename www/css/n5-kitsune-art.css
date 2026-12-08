@@ -1,0 +1,37 @@
+/* Illustrated scene: ground anchors, independently fitted costume layers and accessible slots. */
+html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-scene[data-art-v2]{display:block;position:relative;aspect-ratio:16/10;height:auto;min-height:220px;max-height:none;padding:0;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid #d8a99b;box-shadow:inset 0 0 24px #3a183b30}
+#page-kitsune .kitsune-room-scene[data-art-v2]::before,#page-kitsune .kitsune-room-scene[data-art-v2]::after,#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-room-moon,#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-room-floor{display:none!important}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-avatar-stack[data-avatar="kitsuneRoomArt"]{position:absolute;left:50%;bottom:19%;width:min(43%,250px);max-width:50%;max-height:none;aspect-ratio:1;translate:-50% 0;z-index:3;transform-origin:50% 94%}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-avatar-stack[data-avatar="kitsuneRoomArt"][data-bouncing]{left:calc(50% - min(21.5%,125px));translate:0 0}
+#page-kitsune .kitsune-room-scene[data-art-v2][data-mat="cloud"] .kitsune-avatar-stack[data-avatar="kitsuneRoomArt"]{bottom:20%;left:45%;width:min(37%,225px)}
+.kitsune-avatar-stack[data-art-v2]::before{content:"";position:absolute;left:21%;right:21%;height:7%;bottom:1%;background:#41223e55;filter:blur(6px);border-radius:50%;z-index:-1}
+.kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt){object-fit:contain;filter:drop-shadow(0 5px 7px #4a203340)}
+.kitsune-avatar-stack[data-art-v2] .kitsune-avatar-layer[data-raster="true"]{inset:auto;left:50%;translate:-50% 0;width:45%!important;height:auto!important;max-height:none!important;object-fit:contain;z-index:2;filter:drop-shadow(0 1px 2px #582b4944)!important}
+.kitsune-avatar-stack[data-art-v2] [data-kitsune-layer="outfit"][data-raster="true"]{top:62%;width:42%!important;height:29%!important}
+.kitsune-avatar-stack[data-art-v2] [data-kitsune-layer="accessory"][data-raster="true"]{top:60%;width:24%!important;height:21%!important;z-index:4}
+.kitsune-avatar-stack[data-art-v2][data-accessory="bell"] [data-kitsune-layer="accessory"]{top:59%;width:24%!important;height:20%!important}
+.kitsune-avatar-stack[data-art-v2][data-accessory="flower"] [data-kitsune-layer="accessory"]{top:13%;left:66%;width:28%!important;height:28%!important}
+.kitsune-avatar-stack[data-art-v2][data-accessory="halo"] [data-kitsune-layer="accessory"]{top:0%;left:50%;width:64%!important;height:28%!important;z-index:1;opacity:.88}
+.kitsune-avatar-stack[data-art-v2] [data-kitsune-layer="effect"][data-raster="true"]{top:67%;width:112%!important;height:38%!important;z-index:5;animation:kitsune-magic-glow 3.4s ease-in-out infinite!important}
+.kitsune-avatar-stack[data-art-v2][data-effect="petals"] [data-kitsune-layer="effect"],.kitsune-avatar-stack[data-art-v2][data-effect="starlight"] [data-kitsune-layer="effect"]{top:37%;height:60%!important;width:118%!important}
+@keyframes kitsune-magic-glow{0%,100%{opacity:.83;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-room-furniture{z-index:2;pointer-events:none}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-room-furniture img{right:auto!important;bottom:auto!important;transform:translate(-50%,-100%);object-fit:contain;object-position:bottom;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 4px #44233650)}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-room-furniture img[data-dragging]{cursor:grabbing;filter:drop-shadow(0 6px 5px #44233670)}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-room-furniture img:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-furniture-mat{width:48%;height:24%}
+#page-kitsune .kitsune-room-scene[data-art-v2][data-mat="cloud"] .kitsune-furniture-mat{width:40%;height:38%;margin-left:13%}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-furniture-plant{width:24%;height:40%}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-furniture-lamp{width:17%;height:32%;filter:drop-shadow(0 0 7px #ffc56a95)}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-furniture-decor{width:25%;height:31%}
+#page-kitsune .kitsune-room-scene[data-art-v2] .kitsune-scene-tag{z-index:6;background:#fff2e5ef;color:#593246;box-shadow:0 2px 10px #3b183b22}
+html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-option{min-height:106px;gap:7px;border-radius:15px;padding:8px 5px}
+html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-option img[data-raster]{width:100%;height:76px;max-width:125px;object-fit:contain;background:transparent;filter:drop-shadow(0 2px 3px #41233918)}
+html[data-kitsune-art="v2"] #kitsuneHabitatChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-kitsune-art="v2"] #kitsuneHabitatChoices .kitsune-room-option img[data-raster]{height:auto;aspect-ratio:16/9;max-width:none;object-fit:cover;border-radius:9px}
+html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-option[aria-pressed=true]{border-color:var(--refresh-action);box-shadow:0 0 0 2px var(--refresh-action) inset}
+html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-option:disabled img{opacity:.57;filter:saturate(.6)}
+html[data-kitsune-art="v2"] #n5SakuraShop .sakura-item img{height:108px;background:transparent;filter:drop-shadow(0 3px 4px #422b3820)}
+.sakura-shop-mascot{width:130px;height:130px;object-fit:contain;justify-self:center;filter:drop-shadow(0 5px 6px #8a4d7933)}
+@media(max-width:760px){html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-preview{position:static}html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-scene[data-art-v2]{min-height:210px}html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-option{min-height:94px}}
+@media(prefers-reduced-motion:reduce){.kitsune-avatar-stack[data-art-v2],.kitsune-avatar-stack[data-art-v2] .kitsune-avatar-layer{animation:none!important}}

@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v94";
+const CACHE = "n5quest-v95";
 const ASSETS = [
   "./",
   "./index.html",
@@ -46,6 +46,8 @@ const ASSETS = [
   "./js/n5-conversation-ui.js",
   "./js/n5-kitsune.js",
   "./js/n5-kitsune-ui.js",
+  "./js/n5-kitsune-art.js",
+  "./css/n5-kitsune-art.css",
   "./js/n5-challenges.js",
   "./js/n5-challenges-ui.js",
   "./js/n5-analytics.js",
@@ -253,7 +255,10 @@ const ASSETS = [
 // before activating, so an older page never receives a mixture of JS versions.
 const FONT_ASSETS=["./assets/fonts/sazanami-mincho.ttf","./assets/fonts/SAZANAMI-LICENSE.txt","./assets/fonts/SAZANAMI-PROVENANCE.json"];
 // Generated assets are present in the packaged app. A source-only preview can still install its shell.
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(ASSETS);try{await cache.addAll(FONT_ASSETS);}catch(error){console.warn("Optional source-preview font cache:",error);}})));
+const ART_NAMES=["habitat-garden","habitat-torii","habitat-moon","habitat-fuji","fox","fox-ceremonial","accessory-ribbon","accessory-bell","accessory-flower","outfit-festival","outfit-haori","outfit-celestial","effect-aura","effect-petals","room-mat-tatami","room-mat-zabuton","room-mat-cloud","room-plant-bamboo","room-plant-bonsai","room-plant-sakura","room-lamp-chochin","room-lamp-stone","room-lamp-moon","room-decor-tea","room-decor-books","room-decor-shrine","effect-moonfire","effect-starlight","outfit-indigo"];
+const ART_BASE="./assets/kitsune/art-v2/";
+async function cacheArt(cache){try{const response=await fetch(ART_BASE+"manifest.json",{cache:"no-store"});if(!response.ok)return;const m=await response.clone().json();if(m.version!==2||!ART_NAMES.every(k=>m.files?.[k]===k+".webp"))return;await cache.addAll(ART_NAMES.map(k=>ART_BASE+k+".webp"));await cache.put(new Request(new URL(ART_BASE+"manifest.json",self.registration.scope).href),response);}catch(error){console.warn("Optional illustrated art pack:",error);}}
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(ASSETS);await cacheArt(cache);try{await cache.addAll(FONT_ASSETS);}catch(error){console.warn("Optional source-preview font cache:",error);}})));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("n5quest-")&&key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
