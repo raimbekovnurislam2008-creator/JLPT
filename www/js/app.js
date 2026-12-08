@@ -97,6 +97,10 @@ for(const word of n5VocabBoost){
  extraVocab.push([word[0],word[1],word[2]]);
  previouslyKnownWords.add(word[0]);
 }
+// Compare with the full live vocabulary after all original modules are merged.
+const n5OpenVocabAdded=window.n5QuestOpenVocabulary?.additions([...lessons.flatMap(l=>l.words),...extraVocab])||[];
+for(const row of n5OpenVocabAdded){extraVocab.push(row.slice(0,3));previouslyKnownWords.add(row[0]);}
+
 
 
 
@@ -212,7 +216,7 @@ ja:{writeNav:'日本語の書き取り',writeTitle:'日本語の書き取り練�
 function currentLang(){return document.querySelector('#language')?.value||'ru'}
 function stage4Text(key){return stage4UI[currentLang()][key]||stage4UI.ru[key]||key}
 function localizedLesson(l){const t=stage4LessonText[l.id]||l.localized;const lang=currentLang();return lang==='ru'?{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}:t?{title:t[lang][0],desc:t[lang][1],grammar:t[lang][2],example:t[lang][3].replace(/\\n/g,'<br>') }:{title:l.title,desc:l.desc,grammar:l.grammar,example:l.example}}
-function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp]||window.n5QuestCurriculumGaps?.gloss?.[jp]||window.n5QuestCoreAudit?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
+function localizedMeaning(jp,ru){const lang=currentLang();const g=stage4Gloss[jp]||glossBook[jp]||window.n5QuestVocabExpansion?.gloss?.[jp]||window.n5QuestCurriculumGaps?.gloss?.[jp]||window.n5QuestCoreAudit?.gloss?.[jp]||window.n5QuestOpenVocabulary?.gloss?.[jp];if(lang==='en')return g?g[0]:ru;if(lang==='ja')return g?g[1]:jp;return ru}
 
 
 const grammarEnglish=[
