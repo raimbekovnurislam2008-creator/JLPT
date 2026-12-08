@@ -28,12 +28,13 @@ async function repeat(play,valid=()=>true,count=prefs.repeat){
 }
 function auto(word,reading,surface,revealed=false){
  if(!prefs.autoVoice||!hintsAllowed(surface,revealed))return false;
- const api=window.n5QuestVoice,parts=readingParts(word,reading);
+ const parts=readingParts(word,reading);
  // Do not guess a homograph. Automatic speech is opt-in and uses exact recordings only.
  if(!parts.kana||parts.kana.includes(" / "))return false;
- if(!window.n5QuestWordAudio?.find(word,parts.kana)&&!window.n5QuestRecordedAudio?.lookup(word,parts.kana))return false;
- if(!api?.speakAndWait)return false;
- void repeat(()=>api.speakAndWait(word,prefs.rate,parts.kana),()=>typeof document==="undefined"||!!document.querySelector("#page-"+(surface==="dictionary"?"practice":surface)+".active"),1);
+ const locked=window.n5QuestWordAudio,extra=window.n5QuestRecordedAudio,sha=locked?.find(word,parts.kana),clip=extra?.lookup(word,parts.kana);
+ const play=sha&&locked?.play?async()=>await locked.play(sha,prefs.rate)===true:clip&&extra?.play?async()=>await extra.play(word,prefs.rate,parts.kana)==="ended":null;
+ if(!play)return false;
+ void repeat(play,()=>typeof document==="undefined"||!!document.querySelector("#page-"+(surface==="dictionary"?"practice":surface)+".active"),1);
  return true;
 }
 function annotate(host,word,reading,surface,revealed=false){
