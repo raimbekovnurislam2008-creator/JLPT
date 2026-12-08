@@ -39,3 +39,6 @@ html[data-kitsune-art="v2"] #n5SakuraShop .sakura-item img{height:108px;backgrou
 .kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt)[data-palette="gold"]{filter:hue-rotate(55deg) saturate(1.2) drop-shadow(0 5px 7px #4a203340)}
 .kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt)[data-palette="moon"]{filter:hue-rotate(288deg) saturate(.85) drop-shadow(0 5px 7px #4a203340)}
 .kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt)[data-palette="snow"]{filter:saturate(.22) brightness(1.04) drop-shadow(0 5px 7px #4a203340)}
+
+/* Keep mobile navigation readable without mid-word breaks. */
+@media(max-width:760px){.rpg-mobile-nav .nav-btn .nav-label{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:clamp(9px,2.65vw,12px)!important;line-height:1.2!important}.rpg-mobile-nav .nav-btn{min-width:0!important;padding-inline:2px!important}}

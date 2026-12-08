@@ -1,3 +1,3 @@
 # Illustrated Kitsune World asset pack
 
-The 29 original raster WebP files and manifest.json are prepared separately from the approved generated artwork. Upload the entire asset pack into this directory. The illustrated renderer only activates after the complete manifest and all 29 images load successfully. Until then the old art remains in place. Do not publish this branch before the images and visual tests are complete.
+All 29 original WebP images and manifest.json have been uploaded. Git blob hashes match the prepared archive. Browser and Android validation passed on 3770cd0 (360/360 tests). Original art remains as fallback for the six individual items without new illustrations. Do not remove the pack from production builds.

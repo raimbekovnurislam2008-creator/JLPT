@@ -15,7 +15,7 @@ async function main(){
  const click=async selector=>page.locator(selector).click({timeout:10000});
  const screen=async name=>page.screenshot({path:path.join(out,name+".png"),animations:"disabled"});
  await page.goto(base+"/",{waitUntil:"load"});await page.locator("#page-home.active").waitFor();
- const illustrated=fs.existsSync(path.join(root,"assets/kitsune/art-v2/manifest.json"));
+ const illustrated=fs.existsSync(path.join(root,"assets/kitsune/art-v2/manifest.json"));assert.ok(illustrated,"Required illustrated art pack missing");
  if(illustrated){await page.waitForFunction(()=>window.n5QuestKitsuneArt?.ready(),{},{timeout:30000});assert.equal(await page.locator("html").getAttribute("data-kitsune-art"),"v2");assert.match(await page.locator("#n5KitsuneHomeArt").getAttribute("src"),/art-v2\/fox\.webp$/);}
 
  assert.equal(await page.evaluate(()=>typeof window.n5QuestSakuraShopUI?.render),"function");
@@ -36,7 +36,10 @@ async function main(){
  await item.getByRole("button").click();await page.locator("#page-kitsune.active").waitFor();
  await page.locator('#kitsune-outfit-choices [data-kitsune-item="indigo"]').click();
  await page.locator('#kitsune-room-plant-choices [data-kitsune-item="bonsai"]').click();
- if(illustrated){assert.match(await page.locator("#kitsuneRoomScene").evaluate(e=>e.style.backgroundImage),/habitat-garden\.webp/);assert.match(await page.locator("#kitsune-room-plant").getAttribute("src"),/room-plant-bonsai\.webp$/);const plant=page.locator("#kitsune-room-plant");await plant.focus();await plant.press("ArrowRight");assert.equal(await plant.evaluate(e=>parseFloat(e.style.left)),18);await screen("mobile-illustrated-room");}
+ if(illustrated){assert.match(await page.locator("#kitsuneRoomScene").evaluate(e=>e.style.backgroundImage),/habitat-garden\.webp/);assert.match(await page.locator("#kitsune-room-plant").getAttribute("src"),/room-plant-bonsai\.webp$/);const plant=page.locator("#kitsune-room-plant");await plant.focus();await plant.press("ArrowRight");assert.equal(await plant.evaluate(e=>parseFloat(e.style.left)),18);await screen("mobile-illustrated-room");
+ for(const id of ["torii","moon","fuji","garden"]){await page.locator('#kitsuneHabitatChoices [data-kitsune-item="'+id+'"]').click();assert.ok((await page.locator("#kitsuneRoomScene").evaluate(e=>e.style.backgroundImage)).includes("habitat-"+id+".webp"));assert.equal(await page.locator('#kitsuneHabitatChoices [data-kitsune-item="'+id+'"] img').evaluate(e=>e.complete&&e.naturalWidth>0),true);}
+ const companion=page.locator('[data-avatar="kitsuneRoomArt"]');await page.emulateMedia({reducedMotion:"no-preference"});await companion.click();await companion.locator('xpath=self::*[@data-bouncing="true"]').waitFor({state:"attached",timeout:3000});await companion.locator('xpath=self::*[@data-bouncing="true"]').waitFor({state:"detached",timeout:3000});await page.emulateMedia({reducedMotion:"reduce"});
+ console.log("All four illustrated backgrounds, saved position and spring reaction checked");}
  await click("#kitsuneRoomSave");assert.equal(await page.evaluate(()=>state.companion.outfit),"indigo");
  if(illustrated)assert.equal(await page.evaluate(()=>state.companion.roomPositions.plant.x),.01);assert.equal(await page.evaluate(()=>state.companion.plant),"bonsai");
  await screen("mobile-room");console.log("Shop purchase and room equipment saved");
@@ -54,7 +57,7 @@ async function main(){
  await route("learn");assert.equal(await page.locator("#a1a2Topics .a1a2-topic").count(),12);await page.locator("#a1a2Tabs button").last().click();assert.equal(await page.locator("#a1a2Topics .a1a2-topic").count(),12);
  await route("profile");await page.locator('[data-profile-theme="dark"]').click();assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");await page.locator("#n5SakuraShop").scrollIntoViewIfNeeded();await screen("mobile-dark-shop");
  await page.reload({waitUntil:"load"});
- assert.equal(await page.evaluate(()=>window.n5QuestSakuraShop.owns(state,"indigo")),true);assert.equal(await page.evaluate(()=>state.companion.outfit),"indigo");assert.equal(await page.evaluate(()=>window.n5QuestProfileStudio.list(state)[0].words.length),1);assert.ok(await page.evaluate(()=>state.kanjiWriteStats["一"]?.count>0));assert.equal(await page.locator("html").getAttribute("data-studio-palette"),"matcha");
+ assert.equal(await page.evaluate(()=>window.n5QuestSakuraShop.owns(state,"indigo")),true);assert.equal(await page.evaluate(()=>state.companion.outfit),"indigo");assert.equal(await page.evaluate(()=>state.companion.roomPositions.plant.x),.01);assert.equal(await page.evaluate(()=>window.n5QuestProfileStudio.list(state)[0].words.length),1);assert.ok(await page.evaluate(()=>state.kanjiWriteStats["一"]?.count>0));assert.equal(await page.locator("html").getAttribute("data-studio-palette"),"matcha");
  await page.setViewportSize({width:1280,height:900});await route("profile");await screen("desktop-dark-profile");await page.setViewportSize({width:360,height:780});await route("home");assert.equal(await page.locator("html").evaluate(e=>e.scrollWidth<=window.innerWidth+2),true,"mobile horizontal overflow");
  assert.deepEqual(errors,[],"uncaught browser errors");
  console.log("Kitsune browser smoke passed: profile, palette, settings, widgets, purchase, room, collections, handwriting, review, A1–A2, reload and viewport checks");
