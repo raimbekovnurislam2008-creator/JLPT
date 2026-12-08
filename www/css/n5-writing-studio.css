@@ -41,3 +41,18 @@ html[data-theme="dark"] #page-writing .writing-studio{--paper:#fffdfa;--ink:#352
 
 #page-writing #writingMemoryPrompt{font-family:system-ui,sans-serif;font-size:14px;line-height:1.45;color:var(--sub);padding:10px;text-align:center;overflow-wrap:anywhere}
 #page-writing #writingExampleFallback{font-size:clamp(48px,12vw,100px)}
+
+/* Clear, immediate trajectory feedback; color is backed by text and numbered progress. */
+#page-writing .writing-assessment{padding:12px;margin:0 0 12px;border:1px solid var(--refresh-edge);border-radius:12px;background:var(--refresh-soft);color:var(--refresh-ink);display:grid;gap:8px;line-height:1.5}
+#page-writing .writing-assessment strong{font-size:15px;line-height:1.5;color:inherit}
+#page-writing .writing-assessment[data-status="accepted"],#page-writing .writing-assessment[data-status="complete"]{background:var(--refresh-success-bg);color:var(--refresh-success);border-color:currentColor}
+#page-writing .writing-assessment[data-status="error"]{background:#fff0f2;color:#8c243a;border-color:#b62f45}
+html[data-theme="dark"] #page-writing .writing-assessment[data-status="error"]{background:#482632;color:#ffd1d9;border-color:#e695a7}
+#page-writing .writing-assessment progress{width:100%;height:8px;accent-color:var(--refresh-success)}
+#page-writing .writing-assessment-steps{display:flex;gap:5px;flex-wrap:wrap}
+#page-writing .writing-assessment-steps span{display:grid;place-items:center;min-width:24px;height:24px;border:1px solid var(--refresh-edge);border-radius:6px;font:600 12px system-ui,sans-serif;background:var(--refresh-paper);color:var(--refresh-ink)}
+#page-writing .writing-assessment-steps .accepted{background:#246b4d;color:#fff;border-color:#246b4d}
+#page-writing .writing-assessment-steps .current{outline:2px solid var(--refresh-action);outline-offset:1px}
+#page-writing .writing-assessment-steps .error{background:#b62f45;color:#fff;border-color:#b62f45}
+#page-writing #writingErrorCount{font-size:13px;color:inherit}
+#page-writing .writing-board-wrap canvas{touch-action:none}

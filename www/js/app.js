@@ -900,6 +900,7 @@ function closeReview(){reviewSession=null;$("#reviewSession").hidden=true;$("#re
 const allKanjiForWriting=(()=>{const m=new Map();[...extraKanji,...stage3Kanji].forEach(k=>{if(!m.has(k[0]))m.set(k[0],k)});Object.keys(stage4KanjiHints).forEach(k=>{if(!m.has(k))m.set(k,[k,stage4KanjiHints[k][0],stage4KanjiHints[k][1]])});return [...m.values()]})();
 let writingIndex=0,writingCanvas=null,writingCtx=null,writingDrawing=false,writingStrokes=[],activeStroke=[];
 let writingScript="kanji",writingAnimationTimer=null;
+let writingRejected=null,writingErrors=0,writingLastResult=null;
 let writingPointer=null,writingMode="trace",writingReferences=[],writingSaved=false,writingHint=false,writingAnimating=false;
 function writingBank(){return window.n5QuestWritingStudio?.bank(writingScript,allKanjiForWriting)||allKanjiForWriting;}
 function writingLabels(){return window.n5QuestWritingStudio.copy(currentLang());}
@@ -928,6 +929,14 @@ function renderWritingMarkers(){
 }
 function strokeText(){return window.n5QuestStroke.messages(currentLang());}
 function writingFeedback(message){const el=$("#writingFeedback");if(el)el.textContent=message;}
+function renderWritingAssessment(){
+ const host=$("#writingAssessment"),summary=$("#writingAssessmentText"),errors=$("#writingErrorCount"),bar=$("#writingAssessmentProgress"),steps=$("#writingAssessmentSteps");if(!host||!summary||!errors||!bar||!steps)return;
+ const checked=checkedWriting(),t=window.n5QuestStroke.feedback(currentLang()),total=writingReferences.length,n=writingStrokes.length;
+ host.dataset.status=!checked?"manual":writingLastResult?.ok===false?"error":n===total?"complete":n?"accepted":"ready";
+ summary.textContent=!checked?t.manual:writingLastResult?.ok===false?t.retry(n+1)+": "+(t[writingLastResult.reason]||t.shape):n===total?t.complete:n?t.accepted(n):t.ready;
+ errors.textContent=checked?t.errors(writingErrors):"";bar.hidden=!checked;bar.max=Math.max(1,total);bar.value=checked?n:0;steps.hidden=!checked;steps.replaceChildren();
+ if(checked)for(let i=0;i<total;i++){const dot=document.createElement("span");dot.textContent=String(i+1);dot.className=i<n?"accepted":i===n?writingLastResult?.ok===false?"error":"current":"pending";steps.append(dot);}
+}
 function checkedWriting(){return writingReferences.length>0&&writingReferences.every(r=>r.length>0);}
 function renderStrokeGuide(rebuild=false){
  const svg=$("#writingStrokeGuide"),t=strokeText(),paths=window.n5QuestStroke.paths(writingData().char);if(!svg)return;
@@ -948,10 +957,10 @@ function renderStrokeGuide(rebuild=false){
  for(const id of ["writingTrace","writingMemory","writingAnimate","writingHint"]){const el=$("#"+id);if(el)el.disabled=!checked||writingSaved;}
  for(const id of ["writingTrace","writingMemory","writingAnimate"]){const el=$("#"+id);if(el)el.hidden=!checked;}
  const hint=$("#writingHint");if(hint)hint.hidden=!checked||writingMode!=="memory"||writingSaved||writingStrokes.length>=paths.length;
- const undo=$("#writingUndo");if(undo)undo.disabled=writingSaved||!writingStrokes.length;
- const clear=$("#writingClear");if(clear)clear.disabled=!writingStrokes.length&&!writingDrawing&&!writingSaved;
+ const undo=$("#writingUndo");if(undo)undo.disabled=writingSaved||(!writingStrokes.length&&!writingRejected);
+ const clear=$("#writingClear");if(clear)clear.disabled=!writingStrokes.length&&!writingRejected&&!writingDrawing&&!writingSaved;
  const example=$("#writingExample");if(example)example.classList.toggle("is-animating",writingAnimating&&checked);
- renderWritingVisibility();renderWritingMarkers();
+ renderWritingVisibility();renderWritingMarkers();renderWritingAssessment();
  $("#writingTrace")?.setAttribute("aria-pressed",String(writingMode==="trace"));
  $("#writingMemory")?.setAttribute("aria-pressed",String(writingMode==="memory"));
  const status=$("#writingStrokeStatus");if(status)status.textContent=checked?t.verified+": "+writingStrokes.length+" / "+paths.length+" · "+t.instruction:paths.length?t.unavailable:t.manual;
@@ -971,13 +980,13 @@ function renderKanjiWriter(){
   writingCanvas.onpointerdown=beginStroke;writingCanvas.onpointermove=moveStroke;writingCanvas.onpointerup=endStroke;
   writingCanvas.onpointercancel=cancelWritingStroke;writingCanvas.onlostpointercapture=cancelWritingStroke;redrawWriting();
  }
- writingAnimating=false;writingHint=false;renderStrokeGuide(true);writingFeedback("");
+ writingAnimating=false;writingHint=false;renderStrokeGuide(true);redrawWriting();writingFeedback("");
 }
 function canvasPoint(e){const r=writingCanvas.getBoundingClientRect();return {x:Math.max(0,Math.min(writingCanvas.width,(e.clientX-r.left)*writingCanvas.width/r.width)),y:Math.max(0,Math.min(writingCanvas.height,(e.clientY-r.top)*writingCanvas.height/r.height))};}
 function stopWritingAnimation(){clearTimeout(writingAnimationTimer);writingAnimationTimer=null;writingAnimating=false;$("#writingStrokeGuide")?.classList.remove("is-animating");$("#writingExample")?.classList.remove("is-animating");}
 function beginStroke(e){
  if(!writingCanvas||writingSaved||writingDrawing||e.button>0||checkedWriting()&&writingStrokes.length>=writingReferences.length)return;
- e.preventDefault();stopWritingAnimation();renderWritingVisibility();renderWritingMarkers();writingDrawing=true;writingPointer=e.pointerId;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId);
+ e.preventDefault();stopWritingAnimation();writingRejected=null;redrawWriting();renderWritingVisibility();renderWritingMarkers();writingDrawing=true;writingPointer=e.pointerId;activeStroke=[canvasPoint(e)];writingCanvas.setPointerCapture?.(e.pointerId);
 }
 function moveStroke(e){if(!writingDrawing||e.pointerId!==writingPointer)return;e.preventDefault();const p=canvasPoint(e),last=activeStroke.at(-1);activeStroke.push(p);writingCtx.beginPath();writingCtx.moveTo(last.x,last.y);writingCtx.lineTo(p.x,p.y);writingCtx.stroke();}
 function endStroke(e){
@@ -985,17 +994,18 @@ function endStroke(e){
  activeStroke.push(canvasPoint(e));const stroke=activeStroke;writingDrawing=false;writingPointer=null;activeStroke=[];
  const normalized=stroke.map(p=>({x:p.x*109/writingCanvas.width,y:p.y*109/writingCanvas.height}));
  if(checkedWriting()){
-  const ref=writingReferences[writingStrokes.length],result=window.n5QuestStroke.assess(normalized,ref);
-  if(!result.ok){redrawWriting();writingFeedback(strokeText().wrong);renderStrokeGuide();return;}
+  const result=window.n5QuestStroke.assessNext(normalized,writingReferences,writingStrokes.length);
+  writingLastResult=result;
+  if(!result.ok){writingErrors++;writingRejected=stroke;redrawWriting();writingFeedback("");renderStrokeGuide();return;}
  }else if(window.n5QuestStroke.length(normalized)<2){redrawWriting();writingFeedback(strokeText().empty);return;}
- writingStrokes.push(stroke);writingHint=false;redrawWriting();renderStrokeGuide();
- writingFeedback(checkedWriting()&&writingStrokes.length===writingReferences.length?strokeText().done:"");
+ writingStrokes.push(stroke);writingRejected=null;writingHint=false;redrawWriting();renderStrokeGuide();
+ writingFeedback("");
 }
 function cancelWritingStroke(){if(!writingDrawing)return;writingDrawing=false;writingPointer=null;activeStroke=[];redrawWriting();}
-function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);writingStrokes.forEach(st=>{if(!st.length)return;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));writingCtx.stroke();});}
-function resetWritingAttempt(){writingDrawing=false;writingPointer=null;writingStrokes=[];activeStroke=[];writingSaved=false;writingHint=false;stopWritingAnimation();}
+function redrawWriting(){if(!writingCtx)return;writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);const draw=(st,color)=>{if(!st?.length)return;writingCtx.strokeStyle=color;writingCtx.beginPath();writingCtx.moveTo(st[0].x,st[0].y);st.slice(1).forEach(p=>writingCtx.lineTo(p.x,p.y));if(st.length===1)writingCtx.lineTo(st[0].x+.1,st[0].y);writingCtx.stroke();};writingStrokes.forEach(st=>draw(st,checkedWriting()?"#246b4d":"#352b38"));if(writingRejected)draw(writingRejected,"#b62f45");writingCtx.strokeStyle="#352b38";}
+function resetWritingAttempt(){writingDrawing=false;writingPointer=null;writingStrokes=[];activeStroke=[];writingSaved=false;writingHint=false;writingRejected=null;writingErrors=0;writingLastResult=null;stopWritingAnimation();}
 function clearWriting(){resetWritingAttempt();redrawWriting();renderStrokeGuide();writingFeedback("");}
-function undoStroke(){if(writingSaved)return;cancelWritingStroke();writingStrokes.pop();writingHint=false;redrawWriting();renderStrokeGuide();writingFeedback("");}
+function undoStroke(){if(writingSaved)return;cancelWritingStroke();if(writingRejected){writingRejected=null;}else writingStrokes.pop();writingLastResult=null;writingHint=false;redrawWriting();renderStrokeGuide();writingFeedback("");}
 function setWritingMode(mode){if(!["trace","memory"].includes(mode)||!checkedWriting())return;if(writingMode===mode)return;writingMode=mode;clearWriting();}
 function animateKanjiStrokes(){if(!checkedWriting())return;const svg=$("#writingExample");stopWritingAnimation();void svg.getBoundingClientRect();writingAnimating=true;renderStrokeGuide();writingAnimationTimer=setTimeout(()=>{stopWritingAnimation();renderStrokeGuide();},window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?1800:writingReferences.length*740+650);}
 function showNextWritingStroke(){if(!checkedWriting()||writingStrokes.length>=writingReferences.length)return;stopWritingAnimation();writingHint=true;renderStrokeGuide();}
