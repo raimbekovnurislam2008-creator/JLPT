@@ -1,0 +1,65 @@
+
+/* Final reading-first visual refresh. Specific surfaces keep paired foreground/background colors. */
+:root{--refresh-paper:#fffaf6;--refresh-ink:#382737;--refresh-muted:#62515d;--refresh-edge:#d9c8d0;--refresh-action:#873c60;--refresh-action-ink:#fff;--refresh-soft:#f4e6ed;--refresh-success:#245d48;--refresh-success-bg:#e2f2e8;--refresh-error:#963347;--refresh-error-bg:#fce6eb}
+html[data-theme="dark"]{--refresh-paper:#2b2334;--refresh-ink:#f8edf3;--refresh-muted:#d3c1cc;--refresh-edge:#705c70;--refresh-action:#f0b6d0;--refresh-action-ink:#352033;--refresh-soft:#45364b;--refresh-success:#b6ebd0;--refresh-success-bg:#213f36;--refresh-error:#ffc4ce;--refresh-error-bg:#522d3a}
+#page-kitsune .kitsune-room-scene{background-size:cover!important;background-position:center!important;height:clamp(285px,42vw,420px);border:1px solid var(--refresh-edge);align-items:end;padding-bottom:20px}
+#page-kitsune .kitsune-room-scene[data-habitat="garden"]{background-image:linear-gradient(180deg,#251b3710,#30203436),url("../assets/anime/chapter-sakura.webp")!important}
+#page-kitsune .kitsune-room-scene[data-habitat="torii"]{background-image:linear-gradient(180deg,#251b3710,#30203440),url("../assets/anime/chapter-torii.webp")!important}
+#page-kitsune .kitsune-room-scene[data-habitat="fuji"]{background-image:linear-gradient(180deg,#251b3708,#30203435),url("../assets/anime/chapter-fuji.webp")!important}
+#page-kitsune .kitsune-room-scene[data-habitat="moon"]{background-image:url("../assets/kitsune/moon-garden.svg")!important}
+#page-kitsune .kitsune-room-scene::before,#page-kitsune .kitsune-room-scene::after,#page-kitsune .kitsune-room-moon,#page-kitsune .kitsune-room-floor{display:none!important}
+#page-kitsune #kitsuneRoomArt{width:min(66%,270px);max-height:86%;object-fit:contain;filter:drop-shadow(0 8px 9px #21192d65)}
+#page-kitsune #kitsuneRoomArt[data-palette="gold"]{filter:hue-rotate(55deg) saturate(1.24) drop-shadow(0 8px 9px #21192d65)}
+#page-kitsune #kitsuneRoomArt[data-palette="moon"]{filter:hue-rotate(288deg) saturate(.83) drop-shadow(0 8px 9px #21192d65)}
+#page-kitsune #kitsuneRoomArt[data-palette="snow"]{filter:saturate(.25) brightness(1.06) drop-shadow(0 8px 9px #21192d65)}
+#page-kitsune .kitsune-scene-tag{background:#fff9f2;color:#493041;font-size:13px}
+#page-kitsune .kitsune-room-option{font-size:14px;line-height:1.4;padding:10px 6px;min-height:96px}
+#page-kitsune .kitsune-room-option:disabled{opacity:1;background:var(--refresh-soft);color:var(--refresh-muted)}
+#page-kitsune .kitsune-swatch[data-habitat]{width:100%;height:55px;border-radius:9px;background-size:cover;background-position:center}
+#page-kitsune .kitsune-swatch[data-habitat="garden"]{background-image:url("../assets/anime/chapter-sakura.webp")}
+#page-kitsune .kitsune-swatch[data-habitat="torii"]{background-image:url("../assets/anime/chapter-torii.webp")}
+#page-kitsune .kitsune-swatch[data-habitat="fuji"]{background-image:url("../assets/anime/chapter-fuji.webp")}
+#page-kitsune .kitsune-swatch[data-habitat="moon"]{background-image:url("../assets/kitsune/moon-garden.svg")}
+#page-kitsune #kitsuneHabitatChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-kitsune .kitsune-preview-info{flex-wrap:wrap}
+#page-kitsune .kitsune-preview-info p,#page-kitsune #kitsuneRoomNext,#page-kitsune .kitsune-room-kicker{font-size:14px;line-height:1.6;color:var(--refresh-muted)}
+/* Learning browser: readable states, compact chapter sections, search and filtering. */
+#page-learn .course-browser{margin:20px 0 14px;padding:18px;border:1px solid var(--refresh-edge);border-radius:18px;background:var(--refresh-paper);color:var(--refresh-ink)}
+#page-learn .course-browser-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#page-learn .course-browser h2{font-size:22px;margin:0 0 12px;color:var(--refresh-ink)}
+#page-learn #courseResultCount,#page-learn #courseSearchLabel,#page-learn #courseEmpty{font-size:14px;color:var(--refresh-muted)}
+#page-learn #courseSearchLabel{display:block;margin-bottom:6px;font-weight:650}
+#page-learn #courseSearch{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid var(--refresh-edge);border-radius:12px;background:var(--refresh-paper);color:var(--refresh-ink);font-size:16px}
+#page-learn #courseSearch::placeholder{color:var(--refresh-muted)}
+.course-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#page-learn .course-filters button{flex:1;min-height:44px;padding:8px 10px;border-radius:10px;background:var(--refresh-soft);color:var(--refresh-ink);border:1px solid var(--refresh-edge);font-size:14px;font-weight:650}
+#page-learn .course-filters button[aria-pressed="true"]{background:var(--refresh-action);color:var(--refresh-action-ink);border-color:var(--refresh-action)}
+#page-learn .path-chapter{padding:0!important;border:1px solid var(--refresh-edge)!important;border-radius:16px!important;background:var(--refresh-paper)!important;margin:0 0 12px!important;overflow:hidden}
+#page-learn .path-chapter h3{margin:0!important;padding:0!important;background:none!important}
+#page-learn .course-unit-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;padding:16px;background:var(--refresh-soft);color:var(--refresh-ink);border:0;min-height:54px;font-size:17px;font-weight:750;line-height:1.4}
+.course-unit-meta{flex-shrink:0;color:var(--refresh-muted);font-size:14px;font-variant-numeric:tabular-nums}
+#page-learn .path-lessons{padding:12px;display:grid;gap:10px}
+#page-learn :is(.path-chapter,.path-lessons,.lesson-card)[hidden]{display:none!important}
+#page-learn .lesson-card{background:var(--refresh-paper)!important;color:var(--refresh-ink)!important;border:1px solid var(--refresh-edge)!important;min-height:76px;opacity:1!important;text-align:start}
+#page-learn .lesson-card .lesson-copy strong{font-size:16px!important;color:var(--refresh-ink)!important;line-height:1.45}
+#page-learn .lesson-card :is(.lesson-copy>span,.lesson-state){font-size:14px!important;color:var(--refresh-muted)!important;line-height:1.6}
+#page-learn .lesson-card.done{border-color:var(--refresh-success)!important}
+#page-learn .lesson-card.done .lesson-state{color:var(--refresh-success)!important}
+#page-learn .lesson-card.available{border:2px solid var(--refresh-action)!important}
+#page-learn .lesson-card.locked{background:var(--refresh-soft)!important}
+#page-learn .st7-kana-group{min-height:96px}
+#page-learn .st7-kana-group :is(strong,small){line-height:1.5}
+#page-learn .st7-kana-sample{font-size:23px!important;line-height:1.5}
+/* Safer typography and control color pairing on common content surfaces, not photo overlays. */
+body :is(.quiz-panel,.lesson-panel,.writing-panel,.grammar-card,.review-intro,.profile-settings-card,.n5-kitsune-panel,.n5-kitsune-home,.kitsune-room-controls,.kitsune-room-preview) {color:var(--refresh-ink)}
+body :is(.quiz-panel,.lesson-panel,.writing-panel,.grammar-card,.review-intro,.profile-settings-card,.kitsune-room-controls,.kitsune-room-preview) :is(p,label,small){line-height:1.65;overflow-wrap:anywhere}
+body :is(.quiz-panel,.lesson-panel,.writing-panel,.grammar-card,.review-intro,.profile-settings-card,.kitsune-room-controls,.kitsune-room-preview) :is(.muted,small){color:var(--refresh-muted)!important;font-size:14px!important}
+body :is(.quiz-panel,.lesson-panel,.writing-panel,.review-intro,.profile-settings-card,.kitsune-room-controls,.course-browser) :is(input,select,textarea){font-size:16px!important;line-height:1.5}
+body :is(.quiz-panel,.lesson-panel,.writing-panel,.review-intro,.profile-settings-card,.kitsune-room-controls,.course-browser) .primary{background:var(--refresh-action)!important;color:var(--refresh-action-ink)!important;min-height:46px;font-size:15px!important}
+body :is(.quiz-panel,.lesson-panel,.writing-panel,.review-intro,.profile-settings-card,.kitsune-room-controls) .secondary{background:var(--refresh-soft)!important;color:var(--refresh-ink)!important;border:1px solid var(--refresh-edge)!important;min-height:44px}
+body #page-quiz .quiz-options .option{font-size:16px!important;line-height:1.65}
+body :is(.reading-passage,.lesson-jlpt-passage){font-size:18px!important;line-height:1.95}
+body .feedback.success{background:var(--refresh-success-bg)!important;color:var(--refresh-success)!important}
+body .feedback.error{background:var(--refresh-error-bg)!important;color:var(--refresh-error)!important}
+body :is(#page-learn,#page-kitsune) :is(button,input,select):focus-visible{outline:3px solid var(--refresh-action)!important;outline-offset:2px}
+@media(max-width:640px){#page-learn .course-browser{padding:14px}#page-learn .course-unit-toggle{font-size:16px;padding:12px}#page-kitsune .kitsune-room-scene{height:300px}#page-kitsune .kitsune-room-options{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v78";
+const CACHE = "n5quest-v96";
 const ASSETS = [
   "./",
   "./index.html",
@@ -46,6 +46,8 @@ const ASSETS = [
   "./js/n5-conversation-ui.js",
   "./js/n5-kitsune.js",
   "./js/n5-kitsune-ui.js",
+  "./js/n5-kitsune-art.js",
+  "./css/n5-kitsune-art.css",
   "./js/n5-challenges.js",
   "./js/n5-challenges-ui.js",
   "./js/n5-analytics.js",
@@ -55,6 +57,51 @@ const ASSETS = [
   "./js/n5-release-polish.js",
   "./css/n5-release-polish.css",
   "./css/kitsune-room.css",
+  "./css/n5-visual-refresh.css",
+  "./css/n5-japanese-font.css",
+  "./js/n5-course-browser.js",
+  "./js/n5-a1a2-data.js",
+  "./js/n5-a1a2.js",
+  "./css/n5-a1a2.css",
+  "./css/n5-customization-studio.css",
+  "./js/n5-customization-studio.js",
+  "./js/n5-learning-studio.js",
+  "./css/n5-learning-studio.css",
+  "./css/n5-kitsune-wardrobe.css",
+  "./css/n5-kitsune-furniture.css",
+  "./css/n5-profile-studio.css",
+  "./css/n5-sakura-shop.css",
+  "./js/n5-sakura-shop.js",
+  "./js/n5-sakura-shop-ui.js",
+  "./assets/kitsune/outfit-indigo.svg",
+  "./assets/kitsune/effect-fireflies.svg",
+  "./assets/kitsune/room-mat-lotus.svg",
+  "./assets/kitsune/room-plant-maple.svg",
+  "./assets/kitsune/room-lamp-star.svg",
+  "./assets/kitsune/room-decor-daruma.svg",
+  "./js/n5-profile-studio.js",
+  "./js/n5-profile-studio-ui.js",
+  "./assets/kitsune/room-mat-tatami.svg",
+  "./assets/kitsune/room-mat-zabuton.svg",
+  "./assets/kitsune/room-mat-cloud.svg",
+  "./assets/kitsune/room-plant-bamboo.svg",
+  "./assets/kitsune/room-plant-bonsai.svg",
+  "./assets/kitsune/room-plant-sakura.svg",
+  "./assets/kitsune/room-lamp-chochin.svg",
+  "./assets/kitsune/room-lamp-stone.svg",
+  "./assets/kitsune/room-lamp-moon.svg",
+  "./assets/kitsune/room-decor-tea.svg",
+  "./assets/kitsune/room-decor-books.svg",
+  "./assets/kitsune/room-decor-shrine.svg",
+  "./assets/kitsune/outfit-scarf.svg",
+  "./assets/kitsune/outfit-haori.svg",
+  "./assets/kitsune/outfit-festival.svg",
+  "./assets/kitsune/outfit-celestial.svg",
+  "./assets/kitsune/effect-petals.svg",
+  "./assets/kitsune/effect-moonfire.svg",
+  "./assets/kitsune/effect-starlight.svg",
+  "./assets/kitsune/effect-aura.svg",
+  "./assets/kitsune/moon-garden.svg",
   "./assets/kitsune/chibi-base.webp",
   "./assets/kitsune/plain.svg",
   "./assets/kitsune/ribbon.svg",
@@ -63,6 +110,8 @@ const ASSETS = [
   "./assets/kitsune/halo.svg",
   "./js/profile-visit-calendar.js",
   "./js/n5-vocab-expansion.js",
+  "./js/n5-open-vocabulary.js",
+  "./assets/vocabulary/NOTICE.txt",
   "./js/n5-readiness.js",
   "./js/n5-lesson-guides.js",
   "./js/n5-kanji-dictionary.js",
@@ -78,6 +127,10 @@ const ASSETS = [
   "./js/n5-kanji-stroke-data-2.js",
   "./js/n5-kanji-stroke-data-3.js",
   "./js/n5-kanji-stroke.js",
+  "./js/n5-writing-stroke-data.js",
+  "./js/n5-writing-kanji-extra.js",
+  "./js/n5-writing-studio.js",
+  "./css/n5-writing-studio.css",
   "./assets/kanjivg/NOTICE.txt",
   "./js/app.js",
   "./js/stage7-learning.js",
@@ -200,7 +253,12 @@ const ASSETS = [
 ];
 // Install the entire app shell atomically. Wait for existing tabs to close
 // before activating, so an older page never receives a mixture of JS versions.
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
+const FONT_ASSETS=["./assets/fonts/sazanami-mincho.ttf","./assets/fonts/SAZANAMI-LICENSE.txt","./assets/fonts/SAZANAMI-PROVENANCE.json"];
+// Generated assets are present in the packaged app. A source-only preview can still install its shell.
+const ART_NAMES=["habitat-garden","habitat-torii","habitat-moon","habitat-fuji","fox","fox-ceremonial","accessory-ribbon","accessory-bell","accessory-flower","outfit-festival","outfit-haori","outfit-celestial","effect-aura","effect-petals","room-mat-tatami","room-mat-zabuton","room-mat-cloud","room-plant-bamboo","room-plant-bonsai","room-plant-sakura","room-lamp-chochin","room-lamp-stone","room-lamp-moon","room-decor-tea","room-decor-books","room-decor-shrine","effect-moonfire","effect-starlight","outfit-indigo"];
+const ART_BASE="./assets/kitsune/art-v2/";
+async function cacheArt(cache){try{const response=await fetch(ART_BASE+"manifest.json",{cache:"no-store"});if(!response.ok)return;const m=await response.clone().json();if(m.version!==2||!ART_NAMES.every(k=>m.files?.[k]===k+".webp"))return;await cache.addAll(ART_NAMES.map(k=>ART_BASE+k+".webp"));await cache.put(new Request(new URL(ART_BASE+"manifest.json",self.registration.scope).href),response);}catch(error){console.warn("Optional illustrated art pack:",error);}}
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(ASSETS);await cacheArt(cache);try{await cache.addAll(FONT_ASSETS);}catch(error){console.warn("Optional source-preview font cache:",error);}})));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("n5quest-")&&key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);

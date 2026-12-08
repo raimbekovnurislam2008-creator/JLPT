@@ -76,6 +76,8 @@
       if (title) title.textContent = copy.title;
     }
     window.n5QuestPersonalization?.render();
+    window.n5QuestProfileStudioUI?.apply();
+    if(document.querySelector("#page-profile.active")){window.n5QuestProfileStudioUI?.mount();window.n5QuestSakuraShopUI?.render();}
     window.n5QuestVisitCalendar?.render();
     // Read only existing progress state. Never write localStorage from the profile.
     if (typeof state !== "undefined" && state) {

@@ -1,0 +1,29 @@
+/* Fixed independent furnishing slots with mirrored arrangement; no drag precision required. */
+#page-kitsune .kitsune-room-scene{position:relative;isolation:isolate}
+#page-kitsune .kitsune-room-furniture{position:absolute;inset:0;pointer-events:none;z-index:0}
+#page-kitsune .kitsune-room-furniture img{position:absolute;object-fit:contain;filter:drop-shadow(0 4px 3px #22162744)}
+#page-kitsune .kitsune-room-furniture img[hidden]{display:none!important}
+#page-kitsune .kitsune-furniture-mat{width:67%;height:32%;left:16.5%;bottom:1%}
+#page-kitsune .kitsune-furniture-plant{width:29%;height:34%;left:1%;bottom:9%}
+#page-kitsune .kitsune-furniture-lamp{width:23%;height:29%;right:3%;top:14%}
+#page-kitsune .kitsune-furniture-decor{width:30%;height:28%;right:1%;bottom:8%}
+#page-kitsune .kitsune-room-scene[data-layout="mirror"] .kitsune-furniture-plant{left:auto;right:1%}
+#page-kitsune .kitsune-room-scene[data-layout="mirror"] .kitsune-furniture-lamp{right:auto;left:3%}
+#page-kitsune .kitsune-room-scene[data-layout="mirror"] .kitsune-furniture-decor{right:auto;left:1%}
+#page-kitsune .kitsune-room-scene[data-lamp="chochin"] .kitsune-furniture-lamp{filter:drop-shadow(0 0 12px #ffcd7980)}
+#page-kitsune .kitsune-room-scene[data-lamp="moon"] .kitsune-furniture-lamp{filter:drop-shadow(0 0 15px #fff0bcb0)}
+#page-kitsune .kitsune-room-scene[data-lamp="stone"] .kitsune-furniture-lamp{filter:drop-shadow(0 0 8px #ffcf7e90)}
+#page-kitsune .kitsune-avatar-stack[data-avatar="kitsuneRoomArt"]{z-index:1;position:relative}
+#page-kitsune .kitsune-scene-tag{z-index:3}
+#page-kitsune .kitsune-furniture-editor{border-top:1px solid var(--refresh-edge);margin-top:18px;padding-top:12px}
+#page-kitsune .kitsune-furniture-editor summary{font-size:17px;font-weight:750;cursor:pointer;padding:10px 0;min-height:44px}
+#page-kitsune .kitsune-furniture-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-kitsune .kitsune-furniture-options .kitsune-room-option{min-height:90px;background:var(--refresh-soft);color:var(--refresh-ink);border-color:var(--refresh-edge)}
+#page-kitsune .kitsune-furniture-options .kitsune-room-option[aria-pressed=true]{border:2px solid var(--refresh-action);background:var(--refresh-paper);box-shadow:none}
+#page-kitsune .kitsune-furniture-options .kitsune-room-option img{width:88px;height:56px;object-fit:contain}
+#page-kitsune .kitsune-furniture-options .kitsune-room-option:disabled{opacity:1;color:var(--refresh-muted)}
+#page-kitsune #kitsune-room-layout-choices .kitsune-swatch{display:none}
+#page-kitsune #kitsune-room-layout-choices .kitsune-room-option{min-height:48px}
+#page-kitsune :is(#kitsuneFurnitureReset,#kitsuneDraftUndo){width:100%;min-height:44px;margin-top:12px}
+@media(max-width:760px){#page-kitsune .kitsune-room-preview{position:sticky;top:0;z-index:5;padding:9px}#page-kitsune .kitsune-room-preview .kitsune-room-scene{height:clamp(170px,32dvh,260px);padding-bottom:9px}#page-kitsune .kitsune-preview-info{margin:8px 0 4px}#page-kitsune #kitsunePreviewMood{display:none}#page-kitsune #kitsuneRoomNext{margin-top:2px}}
+@media(max-height:580px){#page-kitsune .kitsune-room-preview{position:static}}

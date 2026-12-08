@@ -1,0 +1,14 @@
+/* Reading aids are authored for study surfaces, never injected into exam questions. */
+#n5LearningSettings{display:grid;gap:12px;padding:16px;border:1px solid var(--refresh-edge);border-radius:16px;background:var(--refresh-paper);color:var(--refresh-ink)}
+#n5LearningSettings h3,#n5LearningSettings p{margin:0}
+#n5LearningSettings label{display:grid;gap:6px;font-size:14px}
+#n5LearningSettings .study-toggle{display:flex;align-items:center;gap:12px;min-height:44px}
+#n5LearningSettings .study-toggle input{width:20px;height:20px;accent-color:var(--refresh-action);flex-shrink:0}
+#n5LearningSettings select{min-height:46px;padding:8px;border-radius:10px;background:var(--refresh-paper);color:var(--refresh-ink);border:1px solid var(--refresh-edge)}
+.study-reading,.flash-reading{overflow-wrap:anywhere}
+.study-kana,.study-romaji{display:block;line-height:1.6}
+.study-romaji{font-family:system-ui,sans-serif;font-size:13px!important;color:var(--refresh-muted)}
+.study-furigana{font-size:.48em!important;line-height:1.4;letter-spacing:0}
+html[data-study-furigana="false"] :is(.study-furigana,.study-kana){display:none!important}
+html[data-study-romaji="false"] .study-romaji{display:none!important}
+html[data-study-furigana="false"][data-study-romaji="false"] .study-reading{min-height:0}

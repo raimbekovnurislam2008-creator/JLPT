@@ -13,7 +13,8 @@
     "test": "node --test tests/*.test.cjs",
     "audio:prepare": "node scripts/prepare-kana-audio.cjs && node scripts/prepare-word-audio.cjs",
     "audio:extra": "python scripts/prepare-extra-audio.py",
-    "audio:full": "npm run audio:prepare && npm run audio:extra"
+    "audio:full": "npm run audio:prepare && npm run audio:extra",
+    "font:prepare": "python scripts/prepare-japanese-font.py"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",

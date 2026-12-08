@@ -1,0 +1,3 @@
+## Kitsune World illustration refresh
+
+Replaces the available outfit, accessory, furniture and habitat art with the user's approved illustrated raster asset pack. Includes clean layered base mascot, ceremonial shop illustration, four backgrounds, independent previews, constrained furniture repositioning with saved normalized offsets and keyboard support, bounded spring motion and reduced-motion handling. Old account state and ownership remain unchanged. Missing new illustrations for scarf, fireflies, lotus, maple, star and daruma retain the prior artwork; frames and banners are not redesigned in this change. The illustrated pack must be uploaded before publishing. Visual and Android verification pending.

@@ -9,7 +9,7 @@ function mount(host,word,reading){
   const exact=item.recorded||window.n5QuestRecordedAudio?.lookup(word,item.reading);
   const sample=!exact&&window.n5QuestRecordedAudio?.sample?.(word,item.reading);
   b.type="button";b.className="secondary n5-reading-sound";b.setAttribute("aria-label",t.listen+" "+item.reading);b.title=exact?t.recorded:sample?t.sample+" · "+sample.label:t.synthetic;
-  icon.src="assets/icons/volume.svg";icon.alt="";icon.width=18;icon.height=18;label.lang="ja";label.textContent=item.reading+(sample&&sample.label!==item.reading?" · "+sample.label:"");b.append(icon,label);
+  icon.src="assets/icons/volume.svg";icon.alt="";icon.width=18;icon.height=18;label.lang="ja";const hint=window.n5QuestOpenVocabulary?.hint?.(word,item.reading,document.querySelector("#language")?.value||"ru");label.textContent=item.reading+(hint?" · "+hint:"")+(sample&&sample.label!==item.reading?" · "+sample.label:"");b.append(icon,label);
   b.addEventListener("click",()=>{if(sample&&window.n5QuestVoice?.speakReading)void window.n5QuestVoice.speakReading(word,typeof currentVoiceRate==="number"?currentVoiceRate:.95,item.reading);else speak(word,item.reading);});host.append(b);
   const example=window.n5QuestRecordedAudio?.compound?.(word,item.reading);
   if(example){const e=document.createElement("button");e.type="button";e.className="secondary n5-reading-sound";e.title=t.compound+" · "+item.reading;e.setAttribute("aria-label",t.compound+" "+example.word+" "+example.reading);e.lang="ja";e.textContent="♪ "+example.word+"（"+example.reading+"）";e.addEventListener("click",()=>speak(example.word,example.reading));host.append(e);}
