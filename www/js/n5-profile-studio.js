@@ -33,7 +33,7 @@ function available(kind,id,p){return !!catalog[kind]?.some(c=>c.id===id&&(c.shop
 function active(p){const n=normalize(p?.profileStudio);return Object.fromEntries(Object.keys(catalog).map(k=>[k,available(k,n[k],p)?n[k]:"none"]));}
 function update(p,patch,now=Date.now()){
  if(!p||!patch||typeof patch!=="object")return false;
- const old=normalize(p.profileStudio),next=normalize({...old,...patch,collections:old.collections});
+ const old=normalize(p.profileStudio),next=normalize({...old,...active(p),...patch,collections:old.collections});
  if(Object.keys(catalog).some(k=>!available(k,next[k],p)))return false;
  if(JSON.stringify({...old,updatedAt:0})===JSON.stringify({...next,updatedAt:0}))return false;
  p.profileStudio={...next,updatedAt:Math.max(stamp(now),old.updatedAt+1)};return true;

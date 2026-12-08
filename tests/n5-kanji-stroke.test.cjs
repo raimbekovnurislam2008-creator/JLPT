@@ -45,7 +45,7 @@ test("automatic feedback distinguishes direction, length, start, end, shape and 
 });
 test("rejected stroke is retained visibly without incrementing accepted strokes; UI includes live feedback",()=>{
  const app=read("js/app.js"),html=read("index.html"),css=read("css/n5-writing-studio.css");
- assert.match(app,/writingErrors\+\+;writingRejected=stroke;redrawWriting\(\);writingFeedback\(""\);renderStrokeGuide\(\);return;/);
+ assert.match(app,/writingErrors\+\+;writingRejected=stroke;writingHint=true;redrawWriting\(\);writingFeedback\(""\);renderStrokeGuide\(\);return;/);
  assert.match(app,/writingStrokes.push\(stroke\);writingRejected=null/);
  assert.match(app,/assessNext\(normalized,writingReferences,writingStrokes.length,/);
  assert.match(html,/id="writingAssessmentText" role="status" aria-live="polite"/);

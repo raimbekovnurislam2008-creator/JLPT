@@ -571,7 +571,7 @@ function renderQuestion(){
  </div>`;
  if(extra.audio){
    $(".listen-btn").onclick=()=>playQuestionAudio();
-   $("#voiceRate").value=String(currentVoiceRate);
+   $("#voiceRate").value=String(quiz.exam?examVoiceRate:currentVoiceRate);
  }
 }
 function sectionName(k){const names={vocab:{ru:'Словарь',en:'Vocabulary',ja:'語彙'},kanji:{ru:'Кандзи',en:'Kanji',ja:'漢字'},grammar:{ru:'Грамматика',en:'Grammar',ja:'文法'},reading:{ru:'Чтение',en:'Reading',ja:'読解'},listening:{ru:'Аудирование',en:'Listening',ja:'聴解'}};return names[k]?.[currentLang()]||k}
@@ -788,22 +788,22 @@ function startDiagnosticN5(){
 
 function startExamClock(){clearInterval(examTimer);examTimer=setInterval(()=>{if(!quiz||!quiz.exam||quiz.finished){clearInterval(examTimer);return}examSeconds=quiz.examDeadline?window.n5QuestMock.remaining(quiz.examDeadline,Date.now()):Math.max(0,examSeconds-1);const el=$("#examClock");if(el){el.textContent=formatClock(examSeconds);el.classList.toggle("warning",examSeconds<=60)}if(examSeconds<=0){if(quiz.examPhases)advanceExamPhase(true);else{clearInterval(examTimer);finishQuiz(true)}}},250)}
 function formatClock(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-let currentVoiceRate=.95;function setVoiceRate(v){currentVoiceRate=[.82,.95,1.08].includes(Number(v))?Number(v):.95;if(!quiz?.exam)window.n5QuestLearningStudio?.set({rate:currentVoiceRate,preset:"custom"});}function toggleListeningScript(){if(quiz?.exam&&!quiz.finished)return;const el=$("#listeningScript");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector(".script-toggle");if(b){b.textContent=el.hidden?stage4Text("listeningScript"):stage4Text("hideScript");b.setAttribute("aria-expanded",String(!el.hidden));}}
+let currentVoiceRate=.95,examVoiceRate=.95;function setVoiceRate(v){const rate=[.82,.95,1.08].includes(Number(v))?Number(v):.95;if(quiz?.exam){examVoiceRate=rate;return;}currentVoiceRate=rate;window.n5QuestLearningStudio?.set({rate,preset:"custom"});}function toggleListeningScript(){if(quiz?.exam&&!quiz.finished)return;const el=$("#listeningScript");if(!el)return;el.hidden=!el.hidden;const b=document.querySelector(".script-toggle");if(b){b.textContent=el.hidden?stage4Text("listeningScript"):stage4Text("hideScript");b.setAttribute("aria-expanded",String(!el.hidden));}}
 function playQuestionAudio(){
  const text=quiz?.qs?.[quiz.index]?.[5]?.audio;
  if(!text)return;
  if(!quiz.exam&&window.n5QuestLearningStudio){const session=quiz,index=quiz.index,extra=quiz.qs[index][5],valid=()=>quiz===session&&quiz.index===index&&!quiz.finished&&!!$("#page-quiz.active");const voice=window.n5QuestVoice,player=window.n5QuestListening;const turn=({speaker,index,total,done})=>{if(!valid())return;const el=$("#n5DialogueSpeaker");if(el)el.textContent=done?"":index+"/"+total+(speaker?" · "+speaker:"");};void window.n5QuestLearningStudio.repeat(async()=>{if(!valid())return false;const count=(session.listenPlays?.[index]||0)+1;session.listenPlays=session.listenPlays||{};session.listenPlays[index]=count;const counter=$("#n5AudioPlayCount");if(counter)counter.textContent=(currentLang()==="ru"?"Прослушиваний":currentLang()==="en"?"Played":"再生回数")+": "+count;if(extra.recordingKind==="assembled")return player?.playRecorded(text,currentVoiceRate,turn);if(extra.recorded)return voice?.speakRecorded(text,currentVoiceRate);if(player?.hasRoles(text))return player.play(text,currentVoiceRate,turn);return voice?.speakAndWait(player?.spokenText(text)||text,currentVoiceRate);},valid);return;}
  const player=window.n5QuestListening;
  if(quiz?.qs?.[quiz.index]?.[5]?.recordingKind==="assembled"&&player?.playRecorded){
-  void player.playRecorded(text,currentVoiceRate,({speaker,index,total,done})=>{const el=$("#n5DialogueSpeaker");if(el)el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");});
+  void player.playRecorded(text,quiz.exam?examVoiceRate:currentVoiceRate,({speaker,index,total,done})=>{const el=$("#n5DialogueSpeaker");if(el)el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");});
  }else if(quiz?.qs?.[quiz.index]?.[5]?.recorded&&window.n5QuestVoice?.speakRecorded){
-  void window.n5QuestVoice.speakRecorded(text,currentVoiceRate);
+  void window.n5QuestVoice.speakRecorded(text,quiz.exam?examVoiceRate:currentVoiceRate);
  }else if(player?.hasRoles(text)&&window.n5QuestVoice?.speak){
-  void player.play(text,currentVoiceRate,({speaker,index,total,done})=>{
+  void player.play(text,quiz.exam?examVoiceRate:currentVoiceRate,({speaker,index,total,done})=>{
    const el=$("#n5DialogueSpeaker");if(!el)return;
    el.textContent=done?"":(currentLang()==="ru"?"Реплика ":currentLang()==="en"?"Turn ":"発話 ")+index+"/"+total+(speaker?" · "+speaker:"");
   });
- }else speak(player?.spokenText(text)||text);
+ }else if(quiz.exam&&window.n5QuestVoice?.speak)void window.n5QuestVoice.speak(player?.spokenText(text)||text,examVoiceRate);else speak(player?.spokenText(text)||text);
  quiz.listenPlays=quiz.listenPlays||{};
  const count=(quiz.listenPlays[quiz.index]||0)+1;
  quiz.listenPlays[quiz.index]=count;
@@ -997,7 +997,7 @@ function endStroke(e){
  if(checkedWriting()){
   const result=window.n5QuestStroke.assessNext(normalized,writingReferences,writingStrokes.length,window.n5QuestStudio?.current().strict||"normal");
   writingLastResult=result;
-  if(!result.ok){writingErrors++;writingRejected=stroke;redrawWriting();writingFeedback("");renderStrokeGuide();return;}
+  if(!result.ok){writingErrors++;writingRejected=stroke;writingHint=true;redrawWriting();writingFeedback("");renderStrokeGuide();return;}
  }else if(window.n5QuestStroke.length(normalized)<2){redrawWriting();writingFeedback(strokeText().empty);return;}
  writingStrokes.push(stroke);writingRejected=null;writingHint=false;redrawWriting();renderStrokeGuide();
  writingFeedback("");

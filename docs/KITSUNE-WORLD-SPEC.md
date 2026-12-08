@@ -31,4 +31,4 @@ Cosmetic-only earned currency; no real-money payments, no randomized paid reward
 ## Stage 6 — release gates
 Unit tests, device screenshots in both modes, contrast, touch targets, layout/overflow checks, offline and migration tests, cloud conflict tests, security scan, signed APK and update manifest. Release in small reversible increments. No claimed phone verification without testing.
 
-Current stage: initial foundation, not full global release. Remaining features are planned, not yet implemented.
+Current stage: core implementation complete; 352/352 tests and Android debug build succeeded at f4901a65. Additional release hardening: browser smoke workflow with isolated local-only test account, screenshots for mobile/desktop, all JavaScript syntax validation, memory-mode error guidance, separated exam/practice rate, stale cosmetic fallback. Final browser and new Android build pending. Physical-device and live cloud verification, notifications, alternate launcher icons, sentence-level furigana and free-form room/widget positioning remain pending.
