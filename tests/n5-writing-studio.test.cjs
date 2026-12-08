@@ -20,3 +20,14 @@ test("writing studio removes redundant controls and caches all local assets",()=
  assert.match(app,/writingMode!=="memory"/);assert.match(app,/writingBank\(\)\.length/);
  for(const f of ["js/n5-writing-stroke-data.js","js/n5-writing-kanji-extra.js","js/n5-writing-studio.js","css/n5-writing-studio.css"])assert.ok(sw.includes('"./'+f+'"'));
 });
+
+test("memory mode hides the exemplar until explicitly requested or completed, and kana readings differ from their glyph",()=>{
+ const api=window.n5QuestWritingStudio;
+ assert.equal(api.exampleVisible("memory",false,false),false);
+ assert.equal(api.exampleVisible("memory",true,false),true);
+ assert.equal(api.exampleVisible("memory",false,true),true);
+ assert.equal(api.exampleVisible("trace",false,false),true);
+ assert.equal(api.bank("hiragana",[])[0][2],"a");
+ assert.equal(api.bank("katakana",[])[45][2],"n");
+ assert.match(read("js/app.js"),/check\.onclick=writingSaved\?nextKanji:markKanjiPracticed/);
+});
