@@ -33,3 +33,6 @@ html[data-studio-grid="none"] #page-writing .writing-board-wrap canvas{backgroun
 html[data-studio-grid="cross"] #page-writing .writing-board-wrap canvas{background-image:linear-gradient(90deg,transparent 49.8%,#d0bdc6 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#d0bdc6 50%,transparent 50.2%)!important;background-size:100% 100%!important}
 html[data-studio-grid="square"] #page-writing .writing-board-wrap canvas{background-image:linear-gradient(#eadfe4 1px,transparent 1px),linear-gradient(90deg,#eadfe4 1px,transparent 1px)!important;background-size:25% 25%!important}
 @media(max-width:390px){.studio-palettes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html[data-studio-palette]:not([data-studio-palette="classic"]) .sidebar :is(.brand b,.brand small,.side-bottom small){color:var(--refresh-ink)!important}
+html[data-studio-palette]:not([data-studio-palette="classic"]) .sidebar .level-pill{background:var(--refresh-paper)!important;color:var(--refresh-ink)!important;border-color:var(--refresh-edge)!important}
