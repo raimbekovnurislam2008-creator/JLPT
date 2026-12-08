@@ -8,3 +8,5 @@ test("difficulty changes real assessment thresholds",()=>{const stroke=window.n5
 function lum(h){const a=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722;}
 test("all palette text and button pairs satisfy 4.5:1 contrast",()=>{for(const [name,p] of Object.entries(api.palettes))for(const [bg,ink,muted,edge,action,onAction,soft] of p)for(const [a,b] of [[bg,ink],[bg,muted],[action,onAction],[soft,ink]]){const r=(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);assert.ok(r>=4.5,name+" "+a+" "+b+" "+r);}});
 test("studio is loaded locally and connected to writing and daily review",()=>{assert.match(read("index.html"),/id="n5StudioSettings"/);assert.match(read("sw.js"),/n5-customization-studio\.js/);assert.match(read("js/app.js"),/n5QuestStudio\?\.current\(\)\.strict/);assert.match(read("js/n5-intensive.js"),/p.enabled\?p.newLimit:window.n5QuestStudio/);});
+
+test("main application JavaScript parses as a complete script",()=>{new vm.Script(read("js/app.js"));});
