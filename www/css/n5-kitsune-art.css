@@ -35,3 +35,7 @@ html[data-kitsune-art="v2"] #n5SakuraShop .sakura-item img{height:108px;backgrou
 .sakura-shop-mascot{width:130px;height:130px;object-fit:contain;justify-self:center;filter:drop-shadow(0 5px 6px #8a4d7933)}
 @media(max-width:760px){html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-preview{position:static}html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-scene[data-art-v2]{min-height:210px}html[data-kitsune-art="v2"] #page-kitsune .kitsune-room-option{min-height:94px}}
 @media(prefers-reduced-motion:reduce){.kitsune-avatar-stack[data-art-v2],.kitsune-avatar-stack[data-art-v2] .kitsune-avatar-layer{animation:none!important}}
+
+.kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt)[data-palette="gold"]{filter:hue-rotate(55deg) saturate(1.2) drop-shadow(0 5px 7px #4a203340)}
+.kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt)[data-palette="moon"]{filter:hue-rotate(288deg) saturate(.85) drop-shadow(0 5px 7px #4a203340)}
+.kitsune-avatar-stack[data-art-v2] :is(#kitsuneRoomArt,#n5KitsuneArt,#n5KitsuneHomeArt)[data-palette="snow"]{filter:saturate(.22) brightness(1.04) drop-shadow(0 5px 7px #4a203340)}

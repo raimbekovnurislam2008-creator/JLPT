@@ -15,6 +15,9 @@ async function main(){
  const click=async selector=>page.locator(selector).click({timeout:10000});
  const screen=async name=>page.screenshot({path:path.join(out,name+".png"),animations:"disabled"});
  await page.goto(base+"/",{waitUntil:"load"});await page.locator("#page-home.active").waitFor();
+ const illustrated=fs.existsSync(path.join(root,"assets/kitsune/art-v2/manifest.json"));
+ if(illustrated){await page.waitForFunction(()=>window.n5QuestKitsuneArt?.ready(),{},{timeout:30000});assert.equal(await page.locator("html").getAttribute("data-kitsune-art"),"v2");assert.match(await page.locator("#n5KitsuneHomeArt").getAttribute("src"),/art-v2\/fox\.webp$/);}
+
  assert.equal(await page.evaluate(()=>typeof window.n5QuestSakuraShopUI?.render),"function");
  await page.evaluate(()=>{state.xp=1200;state.done=[1,2,3,4,5];save();});
  await route("profile");console.log("Profile controls loaded");
@@ -33,7 +36,9 @@ async function main(){
  await item.getByRole("button").click();await page.locator("#page-kitsune.active").waitFor();
  await page.locator('#kitsune-outfit-choices [data-kitsune-item="indigo"]').click();
  await page.locator('#kitsune-room-plant-choices [data-kitsune-item="bonsai"]').click();
- await click("#kitsuneRoomSave");assert.equal(await page.evaluate(()=>state.companion.outfit),"indigo");assert.equal(await page.evaluate(()=>state.companion.plant),"bonsai");
+ if(illustrated){assert.match(await page.locator("#kitsuneRoomScene").evaluate(e=>e.style.backgroundImage),/habitat-garden\.webp/);assert.match(await page.locator("#kitsune-room-plant").getAttribute("src"),/room-plant-bonsai\.webp$/);const plant=page.locator("#kitsune-room-plant");await plant.focus();await plant.press("ArrowRight");assert.equal(await plant.evaluate(e=>parseFloat(e.style.left)),18);await screen("mobile-illustrated-room");}
+ await click("#kitsuneRoomSave");assert.equal(await page.evaluate(()=>state.companion.outfit),"indigo");
+ if(illustrated)assert.equal(await page.evaluate(()=>state.companion.roomPositions.plant.x),.01);assert.equal(await page.evaluate(()=>state.companion.plant),"bonsai");
  await screen("mobile-room");console.log("Shop purchase and room equipment saved");
  await route("practice");await click("#n5DictionaryOpen");await click("#n5CollectionsSummary");await page.locator("#n5CollectionsHost input").fill("Smoke collection");await page.locator("#n5CollectionsHost").getByRole("button",{name:"Создать",exact:true}).click();
  await page.locator("#n5CollectionsHost select").selectOption("");await page.locator("#n5DictionarySearch").fill("猫");await page.locator("#n5DictionaryResults .n5-dictionary-entry").first().click();

@@ -43,7 +43,7 @@ const furnitureCopy={ru:{title:"Обстановка комнаты",mat:"Мес
 function roomPreview(){
  const scene=q("kitsuneRoomScene");if(!scene||!draft)return;
  const painter=window.n5QuestKitsuneArt;
- if(painter?.paintScene(scene,draft,(kind,next)=>{draft.roomPositions={...api.roomPositions(draft.roomPositions),[kind]:next};text("kitsuneRoomFeedback","");},(kind,item)=>{const entry=api.furniture[kind]?.find(x=>x.id===item),lang=language();return (entry?.[lang]||entry?.ru||item)+" · "+(lang==="en"?"Move with arrows or drag":lang==="ja"?"矢印キーまたはドラッグで移動":"Перем動ение: перетащи или используй стрелки").replace("Перем動ение","Перемещение");})){return;}
+ if(painter?.paintScene(scene,draft,(kind,next)=>{draft.roomPositions={...api.roomPositions(draft.roomPositions),[kind]:next};text("kitsuneRoomFeedback","");},(kind,item)=>{const entry=api.furniture[kind]?.find(x=>x.id===item),lang=language();return (entry?.[lang]||entry?.ru||item)+" · "+(lang==="en"?"Move with arrows or drag":lang==="ja"?"矢印キーまたはドラッグで移動":"Перемещение: перетащи или используй стрелки");})){return;}
  scene.dataset.layout=draft.layout;
  scene.dataset.lamp=draft.lamp;
  for(const kind of ["mat","plant","lamp","decor"]){const img=q("kitsune-room-"+kind);if(!img)continue;const value=draft[kind];img.hidden=!value||value==="none";if(img.hidden)img.removeAttribute("src");else{const src="assets/kitsune/room-"+kind+"-"+value+".svg";if(img.getAttribute("src")!==src)img.src=src;}}
