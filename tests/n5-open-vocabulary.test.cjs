@@ -23,6 +23,7 @@ test("compare complete production SRS bank with the reference; report missing sp
  const audit=api.coverage(rows);
  console.log("OpenJLPT N5 audit:",JSON.stringify({totalWords:bank.length,source:audit.source,exactSpelling:audit.matched,reviewedVariants:audit.variants.length,missing:audit.missing,readingReview:audit.readingReview}));
  assert.equal(audit.missing.length,0,JSON.stringify(audit.missing));
+ assert.equal(audit.readingReview.length,0,JSON.stringify(audit.readingReview));
  assert.equal(new Set(bank.map(w=>w.word)).size,bank.length);
 });
 test("vocabulary module loads before main app and is cached offline",()=>{
@@ -30,4 +31,12 @@ test("vocabulary module loads before main app and is cached offline",()=>{
  assert.ok(h.indexOf('src="js/n5-open-vocabulary.js"')<h.indexOf('src="js/app.js"'));
  assert.match(sw,/n5-open-vocabulary\.js/);
  assert.match(app,/n5OpenVocabAdded/);assert.match(app,/n5QuestOpenVocabulary\?\.gloss/);
+});
+
+test("reviewed readings preserve IDs and distinguish date and duration",()=>{
+ const original=["一日","ついたち","первое число месяца"],row=api.corrected(original);
+ assert.equal(row[0],original[0]);assert.equal(row[1],"ついたち / いちにち");assert.equal(original[1],"ついたち");
+ assert.equal(api.hint("一月","ひとつき","ru"),"один месяц");
+ assert.equal(api.hint("一月","いちがつ","en"),"January");
+ assert.equal(api.corrected(["ありがとう","arigatou","спасибо"])[1],"ありがとう");
 });

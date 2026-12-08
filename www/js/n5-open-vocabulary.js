@@ -20,5 +20,10 @@ function coverage(existing){
 }
 function additions(existing){const ids=new Set(coverage(existing).missing.map(r=>r[2]));const seen=new Set(existing.map(r=>norm(r[0])));return candidates.filter(r=>ids.has(r[4])&&!seen.has(norm(r[0]))&&(seen.add(norm(r[0])),true));}
 const gloss=Object.fromEntries(candidates.map(r=>[r[0],[r[3],r[0]]]));
-window.n5QuestOpenVocabulary=Object.freeze({reference,candidates,aliases,coverage,additions,gloss});
+const fixes={"ありがとう":["ありがとう","спасибо"],"こんにちは":["こんにちは","здравствуйте"],"一日":["ついたち / いちにち","первое число месяца / один день"],"七":["なな / しち","семь"],"年":["とし / ねん","год; возраст / счёт лет"],"何":["なに / なん","что"],"一月":["いちがつ / ひとつき","январь / один месяц"],"毎月":["まいつき / まいげつ","каждый месяц"],"毎年":["まいとし / まいねん","каждый год"],"私":["わたし / わたくし","я (нейтрально / формально)"]};
+const revisedGloss={"一日":["first day of the month / one day","一日"],"一月":["January / one month","一月"],"年":["year; age / year counter","年"],"私":["I (neutral / formal)","私"]};
+const readingHints={"一日":{"ついたち":["первое число месяца","first day of the month","月の最初の日"],"いちにち":["один день","one day","一日間"]},"一月":{"いちがつ":["январь","January","1月"],"ひとつき":["один месяц","one month","一か月"]},"年":{"とし":["год; возраст","year; age","年齢・年"],"ねん":["счёт лет; год","year counter","年の数え方"]},"私":{"わたし":["нейтральное «я»","neutral I","一般的な一人称"],"わたくし":["формальное «я»","formal I","丁寧な一人称"]}};
+function corrected(row){const f=Object.prototype.hasOwnProperty.call(fixes,row[0])?fixes[row[0]]:null;return f?[row[0],f[0],f[1],...row.slice(3)]:row;}
+function hint(word,reading,lang){const a=readingHints[word]?.[reading];return a?.[lang==="en"?1:lang==="ja"?2:0]||"";}
+window.n5QuestOpenVocabulary=Object.freeze({reference,candidates,aliases,coverage,additions,gloss,corrected,revisedGloss,readingHints,hint});
 })();

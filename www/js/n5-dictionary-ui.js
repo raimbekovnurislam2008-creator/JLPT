@@ -12,7 +12,7 @@ function build(){
  if(bank)return bank;
  if(typeof reviewDeck!=="function")return [];
  const entries=reviewDeck().map(w=>{
- const gloss=typeof stage4Gloss!=="undefined"?(stage4Gloss[w.jp]||glossBook[w.jp]||window.n5QuestVocabExpansion?.gloss?.[w.jp]||window.n5QuestCurriculumGaps?.gloss?.[w.jp]||window.n5QuestCoreAudit?.gloss?.[w.jp]):null;
+ const gloss=(w.kind==="vocab"?window.n5QuestOpenVocabulary?.revisedGloss?.[w.jp]:null)||(typeof stage4Gloss!=="undefined"?(stage4Gloss[w.jp]||glossBook[w.jp]||window.n5QuestVocabExpansion?.gloss?.[w.jp]||window.n5QuestCurriculumGaps?.gloss?.[w.jp]||window.n5QuestCoreAudit?.gloss?.[w.jp]||window.n5QuestOpenVocabulary?.gloss?.[w.jp]):null);
  const kanji=w.kind==="kanji"?window.n5QuestKanjiDictionary?.get(w.jp,"en"):null;
  return {...w,en:kanji?.meaning||gloss?.[0]||window.n5QuestVisual?.get(w.jp)?.en||""};
  });
@@ -32,7 +32,7 @@ function render(){
  const w=build().find(x=>x.id===selected);if(!w){selected=null;render();return;}
  const pref=prefs[w.id]||{},card=el("article","","n5-dictionary-detail");
  card.append(btn(t.back,()=>{selected=null;render();}),el("h3",w.jp),el("p",w.reading),el("p",meaning(w)),el("small",api.roman(w.reading)));
- if(w.kind==="kanji"){const readings=el("div","","n5-reading-audio");window.n5QuestReadingAudio?.mount(readings,w.jp,w.reading);card.append(readings);}else card.append(btn(t.listen,()=>speak(w.jp,w.reading)));
+ const readings=el("div","","n5-reading-audio");window.n5QuestReadingAudio?.mount(readings,w.jp,w.reading);if(readings.children.length)card.append(readings);else card.append(btn(t.listen,()=>speak(w.jp,w.reading)));
  card.append(btn(pref.favorite?t.unfavorite:t.favorite,()=>{if(api.update(state,w.id,{favorite:!pref.favorite})){save();render();}}),btn(pref.pinned?t.unpin:t.pin,()=>{if(api.update(state,w.id,{pinned:!pref.pinned})){save();renderReviewHome();render();}}));
  if(w.kind==="vocab"&&window.n5QuestVisual?.get(w.jp)){const v=window.n5QuestVisual.get(w.jp);card.append(el("p",v.example),el("p",lang()==="en"?v.exampleEn:lang()==="ja"?"":v.exampleRu),btn(t.listen+" · 文",()=>speak(v.example)));}
  const note=el("textarea","");note.maxLength=300;note.rows=3;note.value=pref.note||"";note.placeholder=t.note;note.setAttribute("aria-label",t.note);
