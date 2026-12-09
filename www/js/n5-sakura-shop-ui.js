@@ -28,7 +28,7 @@ function render(message=""){
  else{const preview=el("span",i.slot==="title"?"月":i.slot==="frame"?"狐":"波","sakura-item-preview");if(i.slot==="frame")preview.dataset.profileFrame=i.item;if(i.slot==="banner")preview.dataset.profileBanner=i.item;card.append(preview);}
  card.append(el("strong",i[lang()]||i.ru),el("small",owned?w.purchased:pending?w.pending:i.price+" SC"));
  let b;
- if(owned){b=btn(["frame","banner","title"].includes(i.slot)?w.profile:w.equip,()=>{if(["frame","banner","title"].includes(i.slot))q("n5ProfileStudio")?.scrollIntoView({block:"start"});else window.n5QuestKitsuneUI?.open("profile");});}
+ if(owned){b=btn(["frame","banner","title"].includes(i.slot)?w.profile:w.equip,()=>{if(["frame","banner","title"].includes(i.slot))window.n5QuestCompactUI?.reveal("n5ProfileStudio");else window.n5QuestKitsuneUI?.open("profile");});}
  else if(pending)b=btn(w.cancel,()=>act(()=>api.cancelPending(state,i.id),w.cancelled));
  else{b=btn(w.buy+" "+i.price+" SC",()=>{if(window.confirm(w.confirm+" "+i.price+" SC?"))act(()=>api.buy(state,i.id),w.saved);});b.disabled=s.pending.length>0||s.balance<i.price;if(b.disabled)b.textContent=w.unavailable;}
  card.append(b);list.append(card);}
