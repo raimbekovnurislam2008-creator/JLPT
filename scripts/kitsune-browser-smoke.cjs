@@ -32,7 +32,7 @@ async function main(){
  await page.locator("#n5ProfileStudio .profile-widget-setting").filter({hasText:"Кицунэ"}).locator("input").uncheck();
  await route("home");assert.equal(await page.locator('[data-profile-widget="kitsune"]').isVisible(),false);await screen("mobile-matcha-home");
  await route("profile");
- await expand("shop");const item=page.locator("#n5SakuraShop .sakura-item").filter({hasText:"Хаори индиго"});await item.getByRole("button").click();
+ assert.equal(await page.locator("#n5SakuraShop .sakura-item").count(),0);await expand("shop");const item=page.locator("#n5SakuraShop .sakura-item").filter({hasText:"Хаори индиго"});await item.getByRole("button").click();
  assert.equal(await page.evaluate(()=>window.n5QuestSakuraShop.owns(state,"indigo")),true);
  await item.getByRole("button").click();await page.locator("#page-kitsune.active").waitFor();
  await page.locator('#kitsune-outfit-choices [data-kitsune-item="indigo"]').click();
