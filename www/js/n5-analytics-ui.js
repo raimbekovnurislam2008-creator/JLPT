@@ -10,7 +10,7 @@ const q=id=>document.getElementById(id);
 function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text??"";if(cls)n.className=cls;return n;}
 let selected="",last="";
 function render(force=false){
- if(typeof state==="undefined"||!q("n5AnalyticsPanel"))return;
+ if(typeof state==="undefined"||!q("n5AnalyticsPanel")||!q("n5AnalyticsDisclosure")?.open||!q("page-progress")?.classList.contains("active"))return;
  const lang=document.querySelector("#language")?.value||"ru",t=copy[lang]||copy.ru,span=Number(q("n5AnalyticsRange").value)||7,s=api.snapshot(state,Date.now(),span),key=JSON.stringify([lang,s,selected]);
  if(!force&&key===last)return;last=key;
  for(const [id,value] of Object.entries({n5AnalyticsTitle:t.title,n5AnalyticsIntro:t.intro,n5AnalyticsPeriod:t.period,n5AnalyticsCalendarTitle:t.activity,n5AnalyticsSkillsTitle:t.skills,n5AnalyticsMemoryTitle:t.memory,n5AnalyticsExamTitle:t.exam,n5AnalyticsNote:t.note,n5AnalyticsStart:s.start?t.start+" "+s.start:t.notStarted,n5AnalyticsOption7:t.days7,n5AnalyticsOption28:t.days28})){q(id).textContent=value;}
@@ -41,6 +41,8 @@ function render(force=false){
  exams.append(box);}
 }
 function init(){
+ q("n5AnalyticsDisclosure")?.addEventListener("toggle",()=>{if(q("n5AnalyticsDisclosure").open)render(true);});
+ const progress=q("page-progress");if(progress&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{if(progress.classList.contains("active"))render(true);}).observe(progress,{attributes:true,attributeFilter:["class"]});
  q("n5AnalyticsRange")?.addEventListener("change",()=>{selected="";render(true);});
  document.querySelector("#language")?.addEventListener("change",()=>render(true));
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});

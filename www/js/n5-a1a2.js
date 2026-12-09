@@ -21,7 +21,8 @@ function select(row){stop();selected=row.id;show=!native(row);feedback="";sessio
 function answer(row,option){if(option!==row.options[row.correct]){feedback="wrong";render();return;}feedback="right";completed=validProgress([...completed,row.id]);try{localStorage.setItem(key,JSON.stringify(completed));}catch{}render();}
 function render(){
  const root=q("n5A1A2");if(!root)return;const w=t(),l=data.levels.find(x=>x.id===level),rows=data.rows.filter(x=>x.level===level);
- q("a1a2Title").textContent=w.title;const count=q("a1a2SummaryCount");if(count)count.textContent=completed.length+"/"+data.rows.length;q("a1a2Intro").textContent=w.intro;q("a1a2Note").textContent=w.note+" "+w.local;
+ q("a1a2Title").textContent=w.title;const count=q("a1a2SummaryCount");if(count)count.textContent=completed.length+"/"+data.rows.length;if(!q("a1a2Disclosure")?.open)return;
+ q("a1a2Intro").textContent=w.intro;q("a1a2Note").textContent=w.note+" "+w.local;
  const tabs=q("a1a2Tabs");tabs.replaceChildren();for(const v of data.levels){const b=button(v.label,()=>{stop();level=v.id;selected=null;feedback="";render();});b.setAttribute("aria-pressed",String(level===v.id));tabs.append(b);}
  q("a1a2Progress").textContent=rows.filter(r=>completed.includes(r.id)).length+"/"+rows.length+" · "+w.progress;
  const source=q("a1a2Sources");source.replaceChildren(el("h4",w.sources),link(w.activity,official(l,"a")),link(w.competence,official(l,"c")));if(l.plus)source.append(link(w.official,l.plus));
@@ -36,5 +37,5 @@ function render(){
  const status=el("p",feedback?w[feedback]:"");status.id="a1a2Feedback";status.setAttribute("role","status");host.append(status);if(feedback==="right"&&row.explain)host.append(el("p",row.explain[lang()]||row.explain.ru));
 }
 window.n5QuestA1A2=Object.freeze({validProgress,native,official,render});
-if(typeof document!=="undefined"){completed=load();const disclosure=q("a1a2Disclosure");if(disclosure){try{disclosure.open=localStorage.getItem("n5quest-a1a2-open")==="1";}catch{}disclosure.addEventListener("toggle",()=>{try{localStorage.setItem("n5quest-a1a2-open",disclosure.open?"1":"0");}catch{}if(!disclosure.open&&document.querySelector("#page-learn.active"))stop();});}q("language")?.addEventListener("change",render);render();}
+if(typeof document!=="undefined"){completed=load();const disclosure=q("a1a2Disclosure");if(disclosure){try{disclosure.open=localStorage.getItem("n5quest-a1a2-open")==="1";}catch{}disclosure.addEventListener("toggle",()=>{try{localStorage.setItem("n5quest-a1a2-open",disclosure.open?"1":"0");}catch{}if(!disclosure.open&&document.querySelector("#page-learn.active"))stop();if(disclosure.open)render();});}q("language")?.addEventListener("change",render);render();}
 })();
