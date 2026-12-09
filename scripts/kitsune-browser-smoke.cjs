@@ -13,6 +13,7 @@ async function main(){
  page=await context.newPage();page.on("pageerror",e=>{errors.push(e.message);console.error("Browser error:",e.message);});page.on("dialog",d=>d.accept());
  const route=async name=>{await page.evaluate(name=>go(name),name);await page.locator("#page-"+name+".active").waitFor({state:"visible"});};
  const click=async selector=>page.locator(selector).click({timeout:10000});
+ const expand=async key=>{const d=page.locator('details[data-compact-panel="'+key+'"]');if(!await d.evaluate(e=>e.open))await d.locator(":scope > summary").click();};
  const screen=async name=>page.screenshot({path:path.join(out,name+".png"),animations:"disabled"});
  await page.goto(base+"/",{waitUntil:"load"});await page.locator("#page-home.active").waitFor();
  const illustrated=fs.existsSync(path.join(root,"assets/kitsune/art-v2/manifest.json"));assert.ok(illustrated,"Required illustrated art pack missing");
@@ -20,7 +21,7 @@ async function main(){
 
  assert.equal(await page.evaluate(()=>typeof window.n5QuestSakuraShopUI?.render),"function");
  await page.evaluate(()=>{state.xp=1200;state.done=[1,2,3,4,5];save();});
- await route("profile");console.log("Profile controls loaded");
+ await route("profile");console.log("Profile controls loaded");assert.equal(await page.locator('[data-compact-panel="profile"]').evaluate(e=>e.open),false);await expand("profile");await expand("appearance");await expand("learning");
  await page.locator('#n5ProfileStudio [data-studio-kind="frame"][data-studio-item="moon"]').click();
  assert.equal(await page.locator(".profile-avatar").getAttribute("data-profile-frame"),"moon");
  await page.locator("#n5StudioSettings").getByRole("button",{name:"日本語Matcha"}).count().then(async n=>{if(n)await page.locator("#n5StudioSettings").getByRole("button",{name:"日本語Matcha"}).click();else await page.locator("#n5StudioSettings .studio-palettes button").filter({hasText:"Matcha"}).click();});
@@ -31,11 +32,11 @@ async function main(){
  await page.locator("#n5ProfileStudio .profile-widget-setting").filter({hasText:"Кицунэ"}).locator("input").uncheck();
  await route("home");assert.equal(await page.locator('[data-profile-widget="kitsune"]').isVisible(),false);await screen("mobile-matcha-home");
  await route("profile");
- const item=page.locator("#n5SakuraShop .sakura-item").filter({hasText:"Хаори индиго"});await item.getByRole("button").click();
+ await expand("shop");const item=page.locator("#n5SakuraShop .sakura-item").filter({hasText:"Хаори индиго"});await item.getByRole("button").click();
  assert.equal(await page.evaluate(()=>window.n5QuestSakuraShop.owns(state,"indigo")),true);
  await item.getByRole("button").click();await page.locator("#page-kitsune.active").waitFor();
  await page.locator('#kitsune-outfit-choices [data-kitsune-item="indigo"]').click();
- await page.locator('#kitsune-room-plant-choices [data-kitsune-item="bonsai"]').click();
+ await expand("furniture");await expand("accessories");await expand("scene");await page.locator('#kitsune-room-plant-choices [data-kitsune-item="bonsai"]').click();
  await page.locator('#n5KitsuneChoices [data-kitsune-item="bell"]').click();
  await page.locator('#kitsune-room-mat-choices [data-kitsune-item="cloud"]').click();
  const sprite=page.locator('[data-avatar="kitsuneRoomArt"] .kitsune-chibi-character');
@@ -65,8 +66,8 @@ async function main(){
  async function draw(a){await page.mouse.move(a[0].x,a[0].y);await page.mouse.down();for(const p of a.slice(1))await page.mouse.move(p.x,p.y);await page.mouse.up();}
  await draw((await points()).reverse());assert.equal(await page.locator("#writingAssessment").getAttribute("data-status"),"error");await screen("mobile-writing-error");await page.locator("#writingCanvas").scrollIntoViewIfNeeded();await draw(await points());assert.equal(await page.locator("#writingAssessment").getAttribute("data-status"),"complete",await page.locator("#writingAssessmentText").textContent());await click("#writingCheck");assert.ok(await page.evaluate(()=>state.kanjiWriteStats["一"]?.count>0));
  console.log("Writing checked");await route("review");await click("#startReviewBtn");assert.equal(await page.locator(".flash-reading").count(),0);await page.locator('[onclick="revealReviewAnswer()"]').click();assert.equal(await page.locator(".flash-reading").count(),1);await click(".flash-actions .good");
- await route("learn");assert.equal(await page.locator("#a1a2Topics .a1a2-topic").count(),12);await page.locator("#a1a2Tabs button").last().click();assert.equal(await page.locator("#a1a2Topics .a1a2-topic").count(),12);
- await route("profile");await page.locator('[data-profile-theme="dark"]').click();assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");await page.locator("#n5SakuraShop").scrollIntoViewIfNeeded();await screen("mobile-dark-shop");
+ await route("learn");const disclosure=page.locator("#a1a2Disclosure"),summary=disclosure.locator(":scope > summary");assert.equal(await disclosure.evaluate(e=>e.open),false);assert.equal(await page.locator("#a1a2Topics").isVisible(),false);assert.equal(await page.locator("#a1a2SummaryCount").textContent(),"0/36");await screen("mobile-compact-learn");await summary.click();assert.equal(await page.locator("#a1a2Topics").isVisible(),true);assert.equal(await page.locator("#a1a2Topics .a1a2-topic").count(),12);await page.locator("#a1a2Topics .a1a2-topic").first().click();await summary.click();assert.equal(await page.locator("#a1a2Exercise").isVisible(),false);await summary.click();assert.equal(await page.locator("#a1a2Exercise").isVisible(),true);await page.locator("#a1a2Tabs button").last().click();assert.equal(await page.locator("#a1a2Topics .a1a2-topic").count(),12);
+ await route("profile");await page.locator('[data-profile-theme="dark"]').click();assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");await expand("shop");await page.locator("#n5SakuraShop").scrollIntoViewIfNeeded();await screen("mobile-dark-shop");
  await page.reload({waitUntil:"load"});
  assert.equal(await page.evaluate(()=>window.n5QuestSakuraShop.owns(state,"indigo")),true);assert.equal(await page.evaluate(()=>state.companion.outfit),"indigo");assert.equal(await page.evaluate(()=>state.companion.accessory),"bell");assert.equal(await page.evaluate(()=>state.companion.mat),"cloud");assert.equal(await page.evaluate(()=>state.companion.roomPositions.mat.x),.01);assert.equal(await page.evaluate(()=>state.companion.roomPositions.plant.x),.01);assert.equal(await page.evaluate(()=>window.n5QuestProfileStudio.list(state)[0].words.length),1);assert.ok(await page.evaluate(()=>state.kanjiWriteStats["一"]?.count>0));assert.equal(await page.locator("html").getAttribute("data-studio-palette"),"matcha");
  await page.setViewportSize({width:1280,height:900});await route("profile");await screen("desktop-dark-profile");await page.setViewportSize({width:360,height:780});await route("home");assert.equal(await page.locator("html").evaluate(e=>e.scrollWidth<=window.innerWidth+2),true,"mobile horizontal overflow");

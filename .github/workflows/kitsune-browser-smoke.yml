@@ -5,6 +5,7 @@ on:
       - feat/vocab-readings-10048
       - feat/kitsune-art-10049
       - feat/kitsune-chibi-10050
+      - feat/compact-ui-10051
       - stage-6-android-mvp
   workflow_dispatch:
 permissions:
