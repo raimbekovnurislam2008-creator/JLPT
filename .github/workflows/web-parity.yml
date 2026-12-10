@@ -1,10 +1,11 @@
 name: N5 Quest Web parity and distribution
 on:
   push:
-    branches: [feat/web-parity-10053, main]
+    branches: [feat/web-parity-10053, fix/web-pages-audio-10053, main]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: web-pages-${{ github.ref }}
   cancel-in-progress: false
@@ -19,10 +20,43 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Prepare the same recorded audio as Android
+      - name: Identify identical previously tested web package
+        id: seed
+        shell: bash
         run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD:www)" == "94503265d6b3de4cec54003d038e9e41d54eefc8" &&
+                "$(git rev-parse HEAD:data)" == "ff699697a8590550017222564c09975d9905eda4" &&
+                "$(git rev-parse HEAD:scripts)" == "0e4dd01fef8a0093d856517da03e958e3189a424" &&
+                "$(git rev-parse HEAD:tests)" == "2048a0bd10d9aecc5b491dac5809a19664c8592f" &&
+                "$(git rev-parse HEAD:package.json)" == "9b125f747ac79030907500bd931583aea6774c84" ]]; then
+            echo "matched=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore verified package from successful run 48516768202
+        if: steps.seed.outputs.matched == 'true'
+        id: restore
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: N5-Quest-Web-10053
+          run-id: '48516768202'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified-web
+      - name: Prepare the same recorded audio as Android
+        env:
+          N5_GITHUB_API_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.restore.outcome }}
+        run: |
+          set -euo pipefail
           npm install --ignore-scripts
-          npm run audio:full
+          if [[ "$RESTORED" == "success" ]]; then
+            test -s "$RUNNER_TEMP/verified-web/index.html"
+            test -s "$RUNNER_TEMP/verified-web/js/n5-recorded-index.js"
+            cp -a "$RUNNER_TEMP/verified-web/." www/
+            echo "Reusing the exact tested web package, including prepared audio."
+          else
+            npm run audio:full
+          fi
           N5_REQUIRE_EXTRA_AUDIO=1 npm test
           node scripts/security-check.cjs
           npm audit --omit=dev --audit-level=high
