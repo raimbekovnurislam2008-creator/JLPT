@@ -156,3 +156,10 @@ html body .page :is(.quiz-task,.quiz-option-row,.profile-setting-copy,.study-foc
  html body #page-writing .writing-character-nav{grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
  html body #page-writing .writing-character-nav select{min-width:0}
 }
+
+/* Dark QA legacy cards had higher specificity than the shared surface layer. */
+html[data-theme="dark"] body #page-practice .practice-grid .practice-tile{
+ background:var(--n5-ui-surface)!important;
+ border-color:var(--n5-ui-border)!important;
+ color:var(--n5-ui-text)!important;
+}
