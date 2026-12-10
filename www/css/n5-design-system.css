@@ -123,3 +123,36 @@ html body :is(#page-home,#page-learn,#page-practice,#page-progress,#page-profile
 @media(prefers-reduced-motion:reduce){
  html body .page :is(button.primary,button.secondary),.rpg-mobile-nav .nav-btn{transition:none!important}
 }
+
+/* Visual QA: actual screenshots from browser run 48494629061. */
+#page-home:has(#homePersonalGreeting:not(:empty)) .quest-mobile-greeting{display:none!important}
+html body #page-writing .writing-character-nav :is(#writingPrev,#writingNext){
+ display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;
+ width:48px;min-height:48px;padding:0!important;font-size:22px!important;line-height:1;
+}
+html body #page-writing .writing-character-nav :is(#writingPrev,#writingNext)::before{content:none!important;display:none!important}
+html body #page-quiz .quiz-panel .listening-box::before{content:none!important;display:none!important}
+html body #page-quiz .quiz-panel .listening-box > .listen-btn{
+ grid-column:1/-1;display:flex!important;align-items:center;justify-content:center;
+ min-height:48px;padding:10px 12px!important;overflow-wrap:normal;word-break:normal;white-space:normal;
+}
+html body #page-quiz .quiz-panel .listening-box > .audio-stop-btn{
+ grid-column:1/-1;min-height:48px;
+}
+html body #page-quiz .quiz-panel .listening-box > label::before{display:none!important;content:none!important}
+html body #page-quiz .quiz-panel .listening-box > label{font-size:14px;line-height:1.45;min-width:0}
+html body #page-quiz .quiz-panel .listening-box select{max-width:100%;min-width:88px;font-size:16px!important}
+html[data-studio-palette][data-theme] .rpg-mobile-nav .nav-btn.active,
+html[data-studio-palette]:not([data-theme]) .rpg-mobile-nav .nav-btn.active{
+ background:var(--n5-ui-soft)!important;color:var(--n5-ui-text)!important;box-shadow:inset 0 -2px var(--n5-ui-accent)!important;
+}
+html[data-studio-palette][data-theme] .rpg-mobile-nav .nav-btn .nav-label,
+html[data-studio-palette]:not([data-theme]) .rpg-mobile-nav .nav-btn .nav-label{color:inherit!important}
+html body .page :is(.quiz-task,.quiz-option-row,.profile-setting-copy,.study-focus-copy,.course-browser,.path-lessons,.kitsune-room-controls,.writing-example-card){min-width:0;max-width:100%}
+@media(max-width:700px){
+ html body #page-quiz .quiz-panel .listening-box{grid-template-columns:minmax(0,1fr)}
+ html body #page-quiz .quiz-panel .listening-box > .listen-btn{width:100%}
+ html body #page-quiz .quiz-panel .listening-box > .audio-stop-btn{width:100%}
+ html body #page-writing .writing-character-nav{grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
+ html body #page-writing .writing-character-nav select{min-width:0}
+}
