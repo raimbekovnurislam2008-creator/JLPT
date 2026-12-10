@@ -25,6 +25,7 @@ function render(){
  const t=labels(),host=q("n5DictionaryResults");if(!host||typeof state==="undefined")return;
  for(const [id,v] of Object.entries({n5DictionaryTitle:t.title,n5DictionaryIntro:t.intro,n5DictionaryOpen:t.open,n5DictionaryAll:t.all,n5DictionaryVocab:t.vocab,n5DictionaryKanji:t.kanji,n5DictionaryFavoritesLabel:t.favorites,n5DictionaryExplain:t.explain,n5DictionaryReview:t.review})){q(id).textContent=v;}
  q("n5DictionarySearch").placeholder=t.search;q("n5DictionarySearch").setAttribute("aria-label",t.search);
+ if(q("n5DictionarySection")?.hidden)return;
  const studio=window.n5QuestProfileStudio,studioUI=window.n5QuestProfileStudioUI;
  if(!studio?.list(state).some(c=>c.id===collection))collection="";
  const collectionHost=q("n5CollectionsHost");const summary=q("n5CollectionsSummary");if(summary)summary.textContent=lang()==="en"?"My collections":lang()==="ja"?"マイコレクション":"Мои коллекции";

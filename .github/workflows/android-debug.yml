@@ -8,6 +8,10 @@ on:
       - feat/audio-10045-coverage
       - feat/vocab-readings-10048
       - feat/kitsune-art-10049
+      - feat/kitsune-chibi-10050
+      - feat/compact-ui-10051
+      - feat/performance-10052
+      - feat/ux-10053
   workflow_dispatch:
 
 permissions:

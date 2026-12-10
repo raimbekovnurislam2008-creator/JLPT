@@ -1,0 +1,34 @@
+{
+  "version": 3,
+  "cellSize": 256,
+  "rows": [
+    "plain",
+    "ribbon",
+    "bell",
+    "flower",
+    "halo"
+  ],
+  "columns": [
+    "none",
+    "tatami",
+    "zabuton",
+    "cloud",
+    "lotus"
+  ],
+  "files": {
+    "none": "none.webp",
+    "scarf": "scarf.webp",
+    "haori": "haori.webp",
+    "festival": "festival.webp",
+    "celestial": "celestial.webp",
+    "indigo": "indigo.webp"
+  },
+  "sha256": {
+    "none": "874508c184f27848ad18a7fccbc24e51dee0981515ae4f3d6afa5513b46d9de3",
+    "scarf": "da486a5cb94084f0aa92dda1566f41ecea27dedf4ad10d2d487588dc63a0cea9",
+    "haori": "9999f35b8d96cb5b79fa6ec4656594a44f08df9f36604bba922fa4479438c42e",
+    "festival": "4f205d0e05474fcdb237555f9647d7c9eb9902e1d3940067cf0dda1b4c3ff6d4",
+    "celestial": "e0bfc84cc91e9524831108fda2477f56a663f24bd63aa0ecbb988a222d0491a0",
+    "indigo": "52b6a30a9ab27ff7aa21160182c538e04dd286c2f932e534b2385ba92aa58586"
+  }
+}

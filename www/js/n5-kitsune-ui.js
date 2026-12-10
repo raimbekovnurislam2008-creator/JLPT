@@ -31,19 +31,20 @@ function current(){const p=api.normalize(state.companion),s=api.status(state,day
 function option(host,id,label,selected,locked,action,kind){
  if(!host)return;const b=document.createElement("button"),detail=document.createElement("small");
  b.type="button";b.className="kitsune-room-option";b.dataset.kitsuneItem=id;b.disabled=Boolean(locked);b.setAttribute("aria-pressed",String(selected));
- const raster=window.n5QuestKitsuneArt?.thumbnail(kind,id,"");if(raster){const img=document.createElement("img");img.src=raster;img.dataset.raster="true";img.alt="";img.width=96;img.height=80;b.append(img);}
- else if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
- else if((kind==="outfit"||kind==="effect"||kind.startsWith("room-")&&kind!=="room-layout")&&id!=="none"){const img=document.createElement("img");img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ const slot=kind==="room-mat"?"mat":kind,whole=["outfit","accessory","mat"].includes(slot)?window.n5QuestKitsuneChibi?.preview({...draft,[slot]:id}):null;
+ const raster=window.n5QuestKitsuneArt?.thumbnail(kind,id,"");if(whole){b.append(whole);}else if(raster){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=raster;img.dataset.raster="true";img.alt="";img.width=96;img.height=80;b.append(img);}
+ else if(kind==="accessory"){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ else if((kind==="outfit"||kind==="effect"||kind.startsWith("room-")&&kind!=="room-layout")&&id!=="none"){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
  else {const swatch=document.createElement("span");swatch.className="kitsune-swatch";swatch.setAttribute("data-"+kind,id);swatch.setAttribute("aria-hidden","true");b.append(swatch);}
  const title=document.createElement("span");title.textContent=label;b.append(title);
  if(locked){detail.textContent=locked;b.append(detail);}
  b.addEventListener("click",action);host.append(b);
 }
-const furnitureCopy={ru:{title:"Обстановка комнаты",mat:"Место для отдыха",plant:"Растения",lamp:"Освещение",decor:"Мебель и декор",layout:"Расстановка",count:"Открыто предметов",reset:"Убрать только декор",undo:"Отменить изменения",note:"Выбирай предметы. В новом оформлении можно немного сдвигать их пальцем или стрелками. Сохрани образ, чтобы сохранить комнату."},en:{title:"Furnish your room",mat:"Resting place",plant:"Plants",lamp:"Lighting",decor:"Furniture and decor",layout:"Arrangement",count:"Items unlocked",reset:"Clear room decorations",undo:"Discard changes",note:"Choose items. In the illustrated room, drag or use arrow keys to reposition within each slot. Save your look to keep the room."},ja:{title:"部屋の模様替え",mat:"休む場所",plant:"植物",lamp:"照明",decor:"家具と飾り",layout:"配置",count:"解放済み",reset:"飾りだけを外す",undo:"変更を取り消す",note:"家具を選び、イラストの部屋ではドラッグや矢印キーで位置を調整できます。保存すると部屋に反映されます。"}};
+const furnitureCopy={ru:{title:"Обстановка комнаты",mat:"Место для отдыха",plant:"Растения",lamp:"Освещение",decor:"Мебель и декор",layout:"Расстановка",count:"Открыто предметов",reset:"Убрать только декор",undo:"Отменить изменения",note:"Выбирай место отдыха: кицунэ будет сидеть на нём в выбранной одежде. Перемещай его вместе с местом отдыха, а растения, фонари и декор — отдельно. Сохрани образ, чтобы сохранить комнату."},en:{title:"Furnish your room",mat:"Resting place",plant:"Plants",lamp:"Lighting",decor:"Furniture and decor",layout:"Arrangement",count:"Items unlocked",reset:"Clear room decorations",undo:"Discard changes",note:"Choose a resting place: Kitsune sits on it in the selected outfit. Move Kitsune and the seat together, and other furnishings separately. Save your look to keep the room."},ja:{title:"部屋の模様替え",mat:"休む場所",plant:"植物",lamp:"照明",decor:"家具と飾り",layout:"配置",count:"解放済み",reset:"飾りだけを外す",undo:"変更を取り消す",note:"衣装と座る場所を選びます。狐と座る場所は一緒に、ほかの家具は別々に動かせます。保存すると部屋に反映されます。"}};
 function roomPreview(){
  const scene=q("kitsuneRoomScene");if(!scene||!draft)return;
  const painter=window.n5QuestKitsuneArt;
- if(painter?.paintScene(scene,draft,(kind,next)=>{draft.roomPositions={...api.roomPositions(draft.roomPositions),[kind]:next};text("kitsuneRoomFeedback","");},(kind,item)=>{const entry=api.furniture[kind]?.find(x=>x.id===item),lang=language();return (entry?.[lang]||entry?.ru||item)+" · "+(lang==="en"?"Move with arrows or drag":lang==="ja"?"矢印キーまたはドラッグで移動":"Перемещение: перетащи или используй стрелки");})){return;}
+ if(painter?.paintScene(scene,draft,(kind,next)=>{draft.roomPositions={...api.roomPositions(draft.roomPositions),[kind]:next};draftStatus();text("kitsuneRoomFeedback","");},(kind,item)=>{const entry=api.furniture[kind]?.find(x=>x.id===item),lang=language();return (entry?.[lang]||entry?.ru||item)+" · "+(lang==="en"?"Move with arrows or drag":lang==="ja"?"矢印キーまたはドラッグで移動":"Перемещение: перетащи или используй стрелки");})){return;}
  scene.dataset.layout=draft.layout;
  scene.dataset.lamp=draft.lamp;
  for(const kind of ["mat","plant","lamp","decor"]){const img=q("kitsune-room-"+kind);if(!img)continue;const value=draft[kind];img.hidden=!value||value==="none";if(img.hidden)img.removeAttribute("src");else{const src="assets/kitsune/room-"+kind+"-"+value+".svg";if(img.getAttribute("src")!==src)img.src=src;}}
@@ -55,14 +56,20 @@ function roomControls(lang,s,t){
  const all=Object.entries(api.furniture).filter(([k])=>k!=="layout").flatMap(([,v])=>v.filter(x=>x.id!=="none"));text("kitsuneFurnitureCount",wc.count+": "+all.filter(x=>x.shop?window.n5QuestSakuraShop?.owns(state,x.shop):x.level<=s.level).length+" / "+all.length);
  for(const kind of Object.keys(api.furniture)){const host=q("kitsune-room-"+kind+"-choices");if(!host)continue;text("kitsune-room-"+kind+"-title",wc[kind]);host.replaceChildren();for(const item of api.furniture[kind])option(host,item.id,item[lang]||item.ru,draft[kind]===item.id,shopLocked(kind,item,s,t),()=>{draft[kind]=item.id;controls();preview();text("kitsuneRoomFeedback","");},"room-"+kind);}
 }
+function lookKey(value){const normalized=api.normalize(value);delete normalized.updatedAt;return JSON.stringify(normalized);}
+function draftStatus(){if(!draft)return;const status=q("kitsuneDraftStatus");if(!status)return;const dirty=lookKey(draft)!==lookKey(current()),lang=language(),labels=lang==="en"?["Saved look","Unsaved changes"]:lang==="ja"?["保存済み","未保存の変更"]:["Образ сохранён","Есть несохранённые изменения"];status.textContent=labels[Number(dirty)];status.dataset.dirty=String(dirty);}
+function selectedLabel(items,id,lang){const item=items.find(x=>x.id===id);return item?.[lang]||item?.ru||"";}
 function preview(){
  if(!draft)return;const t=copy[language()]||copy.ru,r=words(),s=api.status(state,day());
  art("kitsuneRoomArt",draft,s.mood);q("kitsuneRoomScene").dataset.habitat=draft.habitat;roomPreview();
  text("kitsunePreviewName",draft.name.trim()||t.name);text("kitsunePreviewMood",t[s.mood]);text("kitsunePreviewLevel",t.level+" "+s.level);
  text("kitsuneSceneTag",r.habitats[api.habitats.indexOf(draft.habitat)]);q("kitsuneRoomProgress").value=s.percent;text("kitsuneRoomNext",s.next?t.next+": "+s.remaining+" XP":t.max);
+ text("kitsuneSceneSelection",[r.palettes[api.palettes.indexOf(draft.palette)],r.habitats[api.habitats.indexOf(draft.habitat)]].filter(Boolean).join(" · "));
+ text("kitsuneAccessorySelection",selectedLabel(api.cosmetics,draft.accessory,language()));text("kitsuneWardrobeSelection",selectedLabel(api.wardrobe.outfit,draft.outfit,language()));text("kitsuneFurnitureSelection",selectedLabel(api.furniture.mat,draft.mat,language()));draftStatus();
 }
 function controls(){
  if(!draft)return;const lang=language(),t=copy[lang]||copy.ru,r=words(),s=api.status(state,day());
+ const focused=document.activeElement?.closest?.(".kitsune-room-option"),focusHost=focused?.parentElement?.id,focusItem=focused?.dataset.kitsuneItem;
  for(const [id,value] of Object.entries({kitsuneRoomTitle:r.title,kitsuneRoomIntro:r.intro,kitsuneCustomizeTitle:r.custom,kitsuneNameLabel:r.name,kitsunePaletteTitle:r.palette,kitsuneHabitatTitle:r.habitat,kitsuneRoomSave:r.save,kitsuneRoomReset:r.reset,kitsuneRoomBack:r.back,n5KitsuneAccessories:t.look,n5KitsuneNote:t.note}))text(id,value);
  q("kitsuneRoomName").placeholder=t.name;
  for(const [kind,ids,labels,hostId] of [["palette",api.palettes,r.palettes,"kitsunePaletteChoices"],["habitat",api.habitats,r.habitats,"kitsuneHabitatChoices"]]){
@@ -74,6 +81,7 @@ function controls(){
  const all=Object.values(api.wardrobe).flat().filter(x=>!["none","auto","calm"].includes(x.id));text("kitsuneWardrobeCount",wc.count+": "+all.filter(x=>x.shop?window.n5QuestSakuraShop?.owns(state,x.shop):x.level<=s.level).length+" / "+all.length);text("kitsuneWardrobeNote",wc.note);
  const host=q("n5KitsuneChoices");host.replaceChildren();
  for(const c of api.cosmetics)option(host,c.id,c[lang]||c.ru,draft.accessory===c.id,c.level>s.level?t.locked+" "+c.level:"",()=>{draft.accessory=c.id;controls();preview();text("kitsuneRoomFeedback","");},"accessory");
+ if(focusHost&&focusItem){const next=[...q(focusHost)?.querySelectorAll("button[data-kitsune-item]")||[]].find(b=>b.dataset.kitsuneItem===focusItem&&!b.disabled);next?.focus({preventScroll:true});}
 }
 function render(force=false){
  if(typeof state==="undefined"||!q("n5KitsunePanel"))return;

@@ -1,0 +1,1 @@
+Upload the seven files from Kitsune-10050-Chibi-Pack.zip here: six WebP atlases and manifest.json. Each 1280×1280 atlas contains 25 whole-character illustrations. No individual costume or seat overlays are used once the complete pack is loaded. Release tests require the complete, checksum-verified pack.

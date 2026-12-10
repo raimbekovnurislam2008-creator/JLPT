@@ -10,10 +10,11 @@ const btn=(text,fn)=>{const b=el("button",text,"secondary");b.type="button";b.on
 let view="all";
 function render(message=""){
  const root=q("n5SakuraShop");if(!root||typeof state==="undefined")return;
+ if(root.closest("details")&&!root.closest("details").open)return;
  const w=t(),s=api.status(state);
  const act=(fn,success)=>{const old=state.sakuraShop;if(!fn()){render(w.error);return;}if(save()===false){if(old===undefined)delete state.sakuraShop;else state.sakuraShop=old;render(w.error);return;}window.n5QuestProfileStudioUI?.apply();window.n5QuestProfileStudioUI?.mount();window.n5QuestKitsuneUI?.render(true);render(success);};
  root.replaceChildren(el("h3",w.title),el("p",w.intro));
- const hero=window.n5QuestKitsuneArt?.source("fox-ceremonial","");if(hero){const art=document.createElement("img");art.className="sakura-shop-mascot";art.src=hero;art.alt="";root.prepend(art);}
+ const hero=window.n5QuestKitsuneArt?.source("fox-ceremonial","");if(hero){const art=document.createElement("img");art.className="sakura-shop-mascot";art.loading="lazy";art.decoding="async";art.src=hero;art.alt="";root.prepend(art);}
  const wallet=el("div","","sakura-wallet");wallet.append(el("span",w.balance),el("strong",s.balance+" SC"),el("small",w.earned+": "+s.earned+" · "+w.spent+": "+s.spent));root.append(wallet);
  const rewards=el("details"),summary=el("summary",w.rewards);rewards.append(summary);
  for(const r of s.rewards){const row=el("div","","sakura-reward");row.append(el("span",w[r.id]),el("strong","+"+r.coins+" SC"));rewards.append(row);}rewards.append(el("small",w.note));root.append(rewards);
@@ -22,16 +23,18 @@ function render(message=""){
  const list=el("div","","sakura-shop-grid"),items=api.catalog.filter(i=>view==="all"||s.owned.includes(i.id)||s.pending.includes(i.id));
  if(!items.length)list.append(el("p",w.empty));
  for(const i of items){const card=el("article","","sakura-item"),owned=s.owned.includes(i.id),pending=s.pending.includes(i.id);
- if(i.asset){const img=document.createElement("img");img.src=window.n5QuestKitsuneArt?.source(i.asset,"assets/kitsune/"+i.asset+".svg")||"assets/kitsune/"+i.asset+".svg";img.alt="";img.width=100;img.height=75;card.append(img);}
+ const whole=["outfit","mat","accessory"].includes(i.slot)?window.n5QuestKitsuneChibi?.preview({outfit:"none",accessory:"plain",mat:"none",[i.slot]:i.item}):null;
+ if(whole)card.append(whole);
+ else if(i.asset){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=window.n5QuestKitsuneArt?.source(i.asset,"assets/kitsune/"+i.asset+".svg")||"assets/kitsune/"+i.asset+".svg";img.alt="";img.width=100;img.height=75;card.append(img);}
  else{const preview=el("span",i.slot==="title"?"月":i.slot==="frame"?"狐":"波","sakura-item-preview");if(i.slot==="frame")preview.dataset.profileFrame=i.item;if(i.slot==="banner")preview.dataset.profileBanner=i.item;card.append(preview);}
  card.append(el("strong",i[lang()]||i.ru),el("small",owned?w.purchased:pending?w.pending:i.price+" SC"));
  let b;
- if(owned){b=btn(["frame","banner","title"].includes(i.slot)?w.profile:w.equip,()=>{if(["frame","banner","title"].includes(i.slot))q("n5ProfileStudio")?.scrollIntoView({block:"start"});else window.n5QuestKitsuneUI?.open("profile");});}
+ if(owned){b=btn(["frame","banner","title"].includes(i.slot)?w.profile:w.equip,()=>{if(["frame","banner","title"].includes(i.slot))window.n5QuestCompactUI?.reveal("n5ProfileStudio");else window.n5QuestKitsuneUI?.open("profile");});}
  else if(pending)b=btn(w.cancel,()=>act(()=>api.cancelPending(state,i.id),w.cancelled));
  else{b=btn(w.buy+" "+i.price+" SC",()=>{if(window.confirm(w.confirm+" "+i.price+" SC?"))act(()=>api.buy(state,i.id),w.saved);});b.disabled=s.pending.length>0||s.balance<i.price;if(b.disabled)b.textContent=w.unavailable;}
  card.append(b);list.append(card);}
  root.append(list);const status=el("p",message);status.setAttribute("role","status");root.append(status);
 }
 window.n5QuestSakuraShopUI={render};
-if(typeof document!=="undefined"){render();q("language")?.addEventListener("change",()=>render());window.addEventListener("pageshow",()=>render());}
+if(typeof document!=="undefined"){q("n5SakuraShop")?.closest("details")?.addEventListener("toggle",()=>{if(q("n5SakuraShop")?.closest("details")?.open)render();});render();q("language")?.addEventListener("change",()=>render());window.addEventListener("pageshow",()=>render());}
 })();
