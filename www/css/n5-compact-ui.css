@@ -88,3 +88,10 @@ html[data-kitsune-art="v2"] #page-kitsune #kitsuneHabitatChoices img[data-raster
  .rpg-mobile-nav .nav-btn{gap:3px!important;min-width:0!important}
 }
 @media(max-width:350px){#page-profile .profile-studio-options,#page-profile .studio-palettes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Less scroll: secondary tools and detailed stats use the native disclosure pattern. */
+#n5ToolsDisclosure,#n5AnalyticsDisclosure{padding:0!important;margin-block:8px;border-radius:12px;min-width:0}
+#n5ToolsDisclosure>.compact-disclosure-body{padding:8px 10px 10px}
+#n5AnalyticsDisclosure>.n5-analytics-panel{padding:10px!important;box-shadow:none;border:0;margin:0!important}
+#n5AnalyticsDisclosure #n5AnalyticsTitle{margin-top:0}
+@media(prefers-reduced-motion:reduce){.kitsune-avatar-stack,.kitsune-chibi-sprite{animation:none!important}}

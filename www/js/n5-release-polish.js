@@ -10,7 +10,8 @@ function render(){const t=copy[document.querySelector("#language")?.value]||copy
  document.querySelectorAll("[data-polish-nav]").forEach(n=>n.setAttribute("aria-label",t[n.dataset.polishNav+"Nav"]));
 }
 function jump(id){const section=document.getElementById(id);if(!section||!section.closest(".page.active"))return false;
- const details=section.querySelector("details");if(id==="n5PracticeLibrary"&&details)details.open=true;
+ const details=section.querySelector("details");if(["n5PracticeLibrary","n5PracticeTools"].includes(id)&&details)details.open=true;
+ const enclosing=section.closest("details");if(enclosing)enclosing.open=true;
  const heading=section.querySelector("h2,h3,summary")||section;if(!heading.hasAttribute("tabindex"))heading.setAttribute("tabindex","-1");
  heading.focus({preventScroll:true});section.scrollIntoView({block:"start"});return true;
 }

@@ -32,9 +32,9 @@ function option(host,id,label,selected,locked,action,kind){
  if(!host)return;const b=document.createElement("button"),detail=document.createElement("small");
  b.type="button";b.className="kitsune-room-option";b.dataset.kitsuneItem=id;b.disabled=Boolean(locked);b.setAttribute("aria-pressed",String(selected));
  const slot=kind==="room-mat"?"mat":kind,whole=["outfit","accessory","mat"].includes(slot)?window.n5QuestKitsuneChibi?.preview({...draft,[slot]:id}):null;
- const raster=window.n5QuestKitsuneArt?.thumbnail(kind,id,"");if(whole){b.append(whole);}else if(raster){const img=document.createElement("img");img.src=raster;img.dataset.raster="true";img.alt="";img.width=96;img.height=80;b.append(img);}
- else if(kind==="accessory"){const img=document.createElement("img");img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
- else if((kind==="outfit"||kind==="effect"||kind.startsWith("room-")&&kind!=="room-layout")&&id!=="none"){const img=document.createElement("img");img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ const raster=window.n5QuestKitsuneArt?.thumbnail(kind,id,"");if(whole){b.append(whole);}else if(raster){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=raster;img.dataset.raster="true";img.alt="";img.width=96;img.height=80;b.append(img);}
+ else if(kind==="accessory"){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src="assets/kitsune/"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
+ else if((kind==="outfit"||kind==="effect"||kind.startsWith("room-")&&kind!=="room-layout")&&id!=="none"){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src="assets/kitsune/"+kind+"-"+id+".svg";img.alt="";img.width=56;img.height=56;b.append(img);}
  else {const swatch=document.createElement("span");swatch.className="kitsune-swatch";swatch.setAttribute("data-"+kind,id);swatch.setAttribute("aria-hidden","true");b.append(swatch);}
  const title=document.createElement("span");title.textContent=label;b.append(title);
  if(locked){detail.textContent=locked;b.append(detail);}

@@ -34,7 +34,7 @@ function mount(){
  const launch=btn(w.collections,()=>openDictionary());root.append(launch);
 }
 function openDictionary(){
- go("practice");const section=q("n5DictionarySection");if(section?.hidden)q("n5DictionaryOpen")?.click();window.n5QuestDictionaryUI?.render();section?.scrollIntoView({block:"start"});
+ go("practice");const disclosure=q("n5ToolsDisclosure");if(disclosure)disclosure.open=true;const section=q("n5DictionarySection");if(section?.hidden)q("n5DictionaryOpen")?.click();window.n5QuestDictionaryUI?.render();section?.scrollIntoView({block:"start"});
 }
 function collectionControls(host,selected,onSelect,onUpdate){
  if(!host)return;const w=t(),rows=api.list(state),id=rows.some(x=>x.id===selected)?selected:"",current=rows.find(x=>x.id===id);
