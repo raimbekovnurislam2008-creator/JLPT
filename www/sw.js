@@ -50,6 +50,7 @@ const ASSETS = [
   "./js/n5-kitsune-chibi.js",
   "./css/n5-kitsune-chibi.css",
   "./css/n5-compact-ui.css",
+  "./css/n5-design-system.css",
   "./js/n5-compact-ui.js",
   "./assets/kitsune/chibi-v3/manifest.json",
   "./assets/kitsune/chibi-v3/none.webp",

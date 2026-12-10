@@ -1,0 +1,125 @@
+/* N5 Quest 10053 — shared semantic component layer.
+   Palette values remain in visual-refresh/customization-studio.
+   Do not override answer correctness, uploaded photos, Japanese font size or artwork. */
+:root{
+ --n5-ui-surface:var(--refresh-paper);
+ --n5-ui-text:var(--refresh-ink);
+ --n5-ui-muted:var(--refresh-muted);
+ --n5-ui-border:var(--refresh-edge);
+ --n5-ui-accent:var(--refresh-action);
+ --n5-ui-on-accent:var(--refresh-action-ink);
+ --n5-ui-soft:var(--refresh-soft);
+ --n5-ui-radius-control:12px;
+ --n5-ui-radius-panel:14px;
+ --n5-ui-space:8px;
+ --n5-ui-target:44px;
+ --n5-module-surface:var(--n5-ui-surface);
+ --n5-module-ink:var(--n5-ui-text);
+ --n5-module-muted:var(--n5-ui-muted);
+ --n5-module-border:var(--n5-ui-border);
+ --n5-module-accent:var(--n5-ui-accent);
+ --n5-module-track:var(--n5-ui-soft);
+}
+html[data-theme="dark"]{color-scheme:dark;--n5-module-surface:var(--n5-ui-surface);--n5-module-ink:var(--n5-ui-text);--n5-module-muted:var(--n5-ui-muted);--n5-module-border:var(--n5-ui-border);--n5-module-accent:var(--n5-ui-accent);--n5-module-track:var(--n5-ui-soft)}
+/* Local study tokens used to bypass the selected palette. */
+html body :is(#page-learn,#page-practice,#page-progress){
+ --study-surface:var(--n5-ui-surface);
+ --study-surface-soft:var(--n5-ui-soft);
+ --study-ink:var(--n5-ui-text);
+ --study-muted:var(--n5-ui-muted);
+ --study-stroke:var(--n5-ui-border);
+ --study-accent:var(--n5-ui-accent);
+ --study-track:var(--n5-ui-soft);
+ --study-shadow:none;
+}
+html body #page-kitsune{
+ --room-surface:var(--n5-ui-surface);
+ --room-ink:var(--n5-ui-text);
+ --room-border:var(--n5-ui-border);
+ --room-muted:var(--n5-ui-muted);
+}
+html body :is(#page-home,#page-learn,#page-practice,#page-review,#page-profile,#page-progress,#page-kitsune,#page-writing,#page-lesson,#page-quiz) button.primary:not(.reset-btn):not(.danger){
+ background:var(--n5-ui-accent)!important;
+ background-image:none!important;
+ color:var(--n5-ui-on-accent)!important;
+ border:1px solid var(--n5-ui-accent)!important;
+ border-radius:var(--n5-ui-radius-control)!important;
+ box-shadow:none!important;
+ min-height:var(--n5-ui-target);
+ line-height:1.4;
+ white-space:normal;
+}
+html body :is(#page-home,#page-learn,#page-practice,#page-review,#page-profile,#page-progress,#page-kitsune,#page-writing,#page-lesson,#page-quiz) button.secondary:not(.reset-btn):not(.danger){
+ background:var(--n5-ui-soft)!important;
+ background-image:none!important;
+ color:var(--n5-ui-text)!important;
+ border:1px solid var(--n5-ui-border)!important;
+ border-radius:var(--n5-ui-radius-control)!important;
+ box-shadow:none!important;
+ min-height:var(--n5-ui-target);
+ line-height:1.4;
+ white-space:normal;
+}
+html body :is(#page-home,#page-learn,#page-practice,#page-review,#page-profile,#page-progress,#page-kitsune,#page-writing,#page-lesson,#page-quiz) :is(button.primary,button.secondary):disabled{opacity:.62;cursor:not-allowed;transform:none!important}
+@media(hover:hover) and (pointer:fine){
+ html body :is(#page-home,#page-learn,#page-practice,#page-review,#page-profile,#page-progress,#page-kitsune,#page-writing,#page-lesson,#page-quiz) :is(button.primary,button.secondary):not(:disabled):hover{filter:brightness(.95);transform:none!important}
+}
+/* Common panels only: do not recolor profile cover, companion scene or reading answer states. */
+html body :is(#page-home,#page-learn,#page-practice,#page-review,#page-profile,#page-progress,#page-kitsune,#page-writing,#page-lesson,#page-quiz) :is(.quest-overview-card,.quest-story-panel,.quest-next-lesson,.quest-study-skills,.quest-rewards,.study-route-card,.study-daily-focus,.study-tracker,.profile-settings-card,.kitsune-room-preview,.kitsune-room-controls,.course-browser,.practice-tile,.n5-prep-practice-tile,.review-intro,.quiz-panel,.lesson-panel,.writing-panel,.grammar-card,.n5-kitsune-panel,.n5-kitsune-home,.n5-challenge-home){
+ background-color:var(--n5-ui-surface)!important;
+ color:var(--n5-ui-text)!important;
+ border-color:var(--n5-ui-border)!important;
+ border-radius:var(--n5-ui-radius-panel);
+ box-shadow:none!important;
+}
+html body #page-home :is(.quest-continue-tile,.quest-story-step,.quest-rank-tiles>div,.quest-inline-link){
+ color:var(--n5-ui-text)!important;
+ border-color:var(--n5-ui-border)!important;
+}
+html body #page-home .quest-continue-tile{
+ background:var(--n5-ui-soft)!important;
+ border-radius:var(--n5-ui-radius-control);
+}
+html body #page-home :is(.quest-continue-copy,.quest-story-step,.quest-mastery-list,.quest-rank-top,.quest-account-main,.quest-skills-grid,.quest-panel-heading) strong{color:var(--n5-ui-text)!important}
+html body #page-home :is(.quest-continue-copy small,.quest-continue-copy>span,.quest-story-step small,.quest-rank-caption,.quest-rank-tiles small,.quest-skills-grid small,.quest-account-main span,.quest-reward-items small){color:var(--n5-ui-muted)!important}
+html body #page-home .quest-play{background:var(--n5-ui-accent)!important;color:var(--n5-ui-on-accent)!important;box-shadow:none!important}
+html body #page-home .quest-skills-grid button{color:var(--n5-ui-text)!important}
+html body :is(#page-learn,#page-practice,#page-progress,#page-profile,#page-kitsune) :is(.course-filters button,.a1a2-tabs button,.studio-palettes button,.profile-studio-options button,.kitsune-room-option)[aria-pressed="true"]{
+ border-color:var(--n5-ui-accent)!important;
+ outline:2px solid var(--n5-ui-accent);
+ outline-offset:-2px;
+}
+/* Keep label/icon contrast predictable on selected mobile navigation. */
+html[data-theme] .rpg-mobile-nav,html:not([data-theme]) .rpg-mobile-nav{
+ background:var(--n5-ui-surface)!important;
+ border-top-color:var(--n5-ui-border)!important;
+}
+html[data-theme] .rpg-mobile-nav .nav-btn,html:not([data-theme]) .rpg-mobile-nav .nav-btn{
+ color:var(--n5-ui-text)!important;
+ border-radius:var(--n5-ui-radius-control)!important;
+}
+html[data-theme] .rpg-mobile-nav .nav-btn.active,html:not([data-theme]) .rpg-mobile-nav .nav-btn.active{
+ background:var(--n5-ui-soft)!important;
+ color:var(--n5-ui-text)!important;
+ box-shadow:inset 0 -2px var(--n5-ui-accent)!important;
+}
+html[data-studio-palette] .rpg-mobile-nav .nav-btn .rpg-nav-icon{width:24px;height:24px;flex-basis:24px}
+html[data-studio-palette]:not([data-theme="dark"]) .rpg-mobile-nav .nav-btn .rpg-nav-icon{filter:brightness(0)!important}
+html[data-studio-palette][data-theme="dark"] .rpg-mobile-nav .nav-btn .rpg-nav-icon{filter:brightness(0) invert(1)!important}
+html[data-studio-palette]:not([data-studio-palette="classic"]) .sidebar .nav-btn.active{
+ background:var(--n5-ui-soft)!important;color:var(--n5-ui-text)!important;border-color:var(--n5-ui-border)!important;
+ box-shadow:inset 3px 0 var(--n5-ui-accent)!important;
+}
+html[data-studio-palette]:not([data-studio-palette="classic"]):not([data-theme="dark"]) .sidebar .nav-btn .rpg-nav-icon{filter:brightness(0)!important}
+html[data-studio-palette]:not([data-studio-palette="classic"])[data-theme="dark"] .sidebar .nav-btn .rpg-nav-icon{filter:brightness(0) invert(1)!important}
+html body :is(#page-home,#page-learn,#page-practice,#page-review,#page-profile,#page-progress,#page-kitsune,#page-writing,#page-lesson,#page-quiz) :is(button.primary,button.secondary,input[type="search"],input[type="text"],select,.compact-disclosure>summary):focus-visible{
+ outline:3px solid var(--n5-ui-accent)!important;
+ outline-offset:2px;
+}
+html body :is(#page-learn,#page-practice,#page-progress,#page-profile,#page-kitsune) :is(input[type="search"],input[type="text"],select){
+ accent-color:var(--n5-ui-accent);
+}
+html body :is(#page-home,#page-learn,#page-practice,#page-progress,#page-profile,#page-kitsune) progress{accent-color:var(--n5-ui-accent)}
+@media(prefers-reduced-motion:reduce){
+ html body .page :is(button.primary,button.secondary),.rpg-mobile-nav .nav-btn{transition:none!important}
+}
