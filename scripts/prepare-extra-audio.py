@@ -1,5 +1,5 @@
 """Build-time import of exact, openly licensed Japanese recordings. No remote playback."""
-import bz2, csv, hashlib, io, json, re, unicodedata, zipfile, subprocess
+import bz2, csv, hashlib, io, json, re, unicodedata, zipfile, subprocess, os
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
@@ -38,12 +38,20 @@ class Redirect(HTTPRedirectHandler):
         u = urlparse(newurl)
         if u.scheme != "https" or u.hostname not in HOSTS:
             raise ValueError("Unapproved redirect: " + newurl)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is not None:
+            redirected.remove_header("Authorization")
+        return redirected
 def fetch(url, max_bytes):
     u = urlparse(url)
     if u.scheme != "https" or u.hostname not in HOSTS:
         raise ValueError("Unapproved host")
-    with build_opener(Redirect()).open(Request(url, headers={"User-Agent":"N5-Quest-Audio-Pack/1.0"}), timeout=60) as r:
+    request = Request(url, headers={"User-Agent":"N5-Quest-Audio-Pack/1.0"})
+    # CI token is used only for the fixed GitHub API origin, never for media hosts or redirected requests.
+    token = os.environ.get("N5_GITHUB_API_TOKEN")
+    if token and u.netloc == "api.github.com":
+        request.add_unredirected_header("Authorization", "Bearer " + token)
+    with build_opener(Redirect()).open(request, timeout=60) as r:
         b = r.read(max_bytes + 1)
         if len(b) > max_bytes:
             raise ValueError("Oversized response")
