@@ -7,6 +7,7 @@ on:
       - feat/kitsune-chibi-10050
       - feat/compact-ui-10051
       - feat/performance-10052
+      - feat/ux-10053
       - stage-6-android-mvp
   workflow_dispatch:
 permissions:

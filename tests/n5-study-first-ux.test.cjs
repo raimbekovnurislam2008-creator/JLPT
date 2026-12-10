@@ -1,0 +1,5 @@
+"use strict";
+const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const read=f=>fs.readFileSync(path.join(__dirname,"../www",f),"utf8");
+test("primary study actions precede progress and optional widgets in DOM order",()=>{const h=read("index.html");const home=h.slice(h.indexOf('id="page-home"'),h.indexOf('id="page-learn"'));const positions=['class="home-study-first"','id="questContinueButton"','class="quest-skills-grid"','id="questDashboard"','class="home-optional-widgets"','id="homeWidgetEnd"'].map(s=>home.indexOf(s));assert.ok(positions.every((v,i)=>v>=0&&(!i||v>positions[i-1])));assert.match(read("js/n5-profile-studio-ui.js"),/const anchor=q\("homeWidgetEnd"\)/);});
+test("reset remains confirmed by original handler but is not exposed by default",()=>{const h=read("index.html");assert.match(h,/<details class="compact-disclosure profile-security-disclosure" id="profileSecurityDisclosure">[\s\S]*?onclick="resetProgress\(\)"/);assert.match(read("js/n5-compact-ui.js"),/security:"Data & security"/);});

@@ -16,12 +16,13 @@ async function main(){
  const expand=async key=>{const d=page.locator('details[data-compact-panel="'+key+'"]');if(!await d.evaluate(e=>e.open))await d.locator(":scope > summary").click();};
  const screen=async name=>page.screenshot({path:path.join(out,name+".png"),animations:"disabled"});
  await page.goto(base+"/",{waitUntil:"load"});await page.locator("#page-home.active").waitFor();
+ assert.equal(await page.locator(".home-study-first").evaluate(e=>!!(e.compareDocumentPosition(document.getElementById("questDashboard"))&Node.DOCUMENT_POSITION_FOLLOWING)),true);assert.equal(await page.locator("#questContinueButton").isVisible(),true);await page.locator("#questContinueButton").click();await page.locator("#page-lesson.active").waitFor();await route("home");
  const illustrated=fs.existsSync(path.join(root,"assets/kitsune/art-v2/manifest.json"));assert.ok(illustrated,"Required illustrated art pack missing");
  if(illustrated){await page.waitForFunction(()=>window.n5QuestKitsuneArt?.ready(),{},{timeout:30000});assert.equal(await page.locator("html").getAttribute("data-kitsune-art"),"v2");assert.equal(await page.locator("html").getAttribute("data-kitsune-chibi"),"v3");assert.equal(await page.locator('[data-avatar="n5KitsuneHomeArt"] .kitsune-chibi-character').getAttribute("data-sprite-key"),"none-plain-none");assert.equal(await page.locator("#n5KitsuneHomeArt").isVisible(),false);}
 
  assert.equal(await page.evaluate(()=>typeof window.n5QuestSakuraShopUI?.render),"function");
  await page.evaluate(()=>{state.xp=1200;state.done=[1,2,3,4,5];save();});
- await route("profile");console.log("Profile controls loaded");assert.equal(await page.locator('[data-compact-panel="profile"]').evaluate(e=>e.open),false);await expand("profile");await expand("appearance");await expand("learning");
+ await route("profile");console.log("Profile controls loaded");assert.equal(await page.locator("#profileSecurityDisclosure").evaluate(e=>e.open),false);assert.equal(await page.locator(".profile-reset").isVisible(),false);await page.locator("#profileSecurityDisclosure > summary").click();assert.equal(await page.locator(".profile-reset").isVisible(),true);await page.locator("#profileSecurityDisclosure > summary").click();assert.equal(await page.locator('[data-compact-panel="profile"]').evaluate(e=>e.open),false);await expand("profile");await expand("appearance");await expand("learning");
  await page.locator('#n5ProfileStudio [data-studio-kind="frame"][data-studio-item="moon"]').click();
  assert.equal(await page.locator(".profile-avatar").getAttribute("data-profile-frame"),"moon");
  await page.locator("#n5StudioSettings").getByRole("button",{name:"日本語Matcha"}).count().then(async n=>{if(n)await page.locator("#n5StudioSettings").getByRole("button",{name:"日本語Matcha"}).click();else await page.locator("#n5StudioSettings .studio-palettes button").filter({hasText:"Matcha"}).click();});

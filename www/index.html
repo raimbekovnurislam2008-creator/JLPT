@@ -70,8 +70,22 @@
     <section id="page-home" class="page active">
       <div class="quest-mobile-greeting"><span class="quest-small-label" data-quest-l10n="hello">おはよう！ · Добро пожаловать</span><span class="quest-greeting-flower" aria-hidden="true">🌸</span></div>
       <div class="hero"><div class="hero-copy"><p id="homePersonalGreeting" aria-live="polite"></p><span class="tag" data-i18n="homeChapter">ГЛАВА 1 · ПРИКЛЮЧЕНИЕ N5</span><h2 data-i18n="heroTitle">Каждый день —<br>шаг к свободному японскому.</h2><p data-i18n="heroText">Учись в своём темпе: слова, кандзи, грамматика и реальные экзаменационные задания.</p><p id="heroProgress" class="hero-progress"></p><button class="primary" onclick="go('learn')" data-i18n="continue">Продолжить обучение →</button></div></div>
-      <section data-profile-widget="kitsune" class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneHomeArt" data-motion="calm"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
-      <section data-profile-widget="challenges" class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
+      <div class="home-study-first"><section class="quest-next-lesson">
+              <div class="quest-panel-heading"><span>📚</span><h3 data-quest-l10n="continue">Продолжить обучение</h3></div>
+              <button class="quest-continue-tile" type="button" id="questContinueButton" onclick="go('learn')"><span class="quest-continue-art" aria-hidden="true"></span><span class="quest-continue-copy"><small id="questContinueEyebrow">JLPT N5 · Урок 1</small><strong id="questContinueTitle">Начни своё путешествие</strong><span id="questContinueDescription" data-quest-l10n="continueHint">Продолжить путь к N5</span></span><span class="quest-play" aria-hidden="true">▶</span></button>
+            </section>
+<section class="quest-study-skills">
+              <div class="quest-panel-heading"><span>🎴</span><h3 data-quest-l10n="skills">Разделы обучения</h3></div>
+              <div class="quest-skills-grid">
+                <button onclick="startQuiz('vocab')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><strong data-i18n="vocab">Слова</strong><small>単語</small></button>
+                <button onclick="startQuiz('kanji')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><strong data-i18n="kanji">Кандзи</strong><small>漢字</small></button>
+                <button onclick="startQuiz('grammar')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><strong data-i18n="grammar">Грамматика</strong><small>文法</small></button>
+                <button onclick="startQuiz('reading')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/reading.svg" alt="" width="24" height="24"></span><strong data-skill="reading">Чтение</strong><small>読解</small></button>
+                <button onclick="startQuiz('listening')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/listening.svg" alt="" width="24" height="24"></span><strong data-skill="listening">Аудирование</strong><small>聴解</small></button>
+                <button onclick="startMockExam('jlpt')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/exam.svg" alt="" width="24" height="24"></span><strong data-quest-l10n="mock">Экзамен</strong><small>N5 / NAT</small></button>
+              </div>
+            </section>
+</div>
       <section id="questDashboard" class="quest-dashboard" aria-label="N5 Quest dashboard">
         <div class="quest-overview">
           <article class="quest-overview-card quest-mastery">
@@ -106,21 +120,6 @@
             </div><div class="quest-story-art" aria-hidden="true"></div>
           </section>
           <div class="quest-dashboard-middle">
-            <section class="quest-next-lesson">
-              <div class="quest-panel-heading"><span>📚</span><h3 data-quest-l10n="continue">Продолжить обучение</h3></div>
-              <button class="quest-continue-tile" type="button" id="questContinueButton" onclick="go('learn')"><span class="quest-continue-art" aria-hidden="true"></span><span class="quest-continue-copy"><small id="questContinueEyebrow">JLPT N5 · Урок 1</small><strong id="questContinueTitle">Начни своё путешествие</strong><span id="questContinueDescription" data-quest-l10n="continueHint">Продолжить путь к N5</span></span><span class="quest-play" aria-hidden="true">▶</span></button>
-            </section>
-            <section class="quest-study-skills">
-              <div class="quest-panel-heading"><span>🎴</span><h3 data-quest-l10n="skills">Разделы обучения</h3></div>
-              <div class="quest-skills-grid">
-                <button onclick="startQuiz('vocab')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/vocabulary.svg" alt="" width="24" height="24"></span><strong data-i18n="vocab">Слова</strong><small>単語</small></button>
-                <button onclick="startQuiz('kanji')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/kanji.svg" alt="" width="24" height="24"></span><strong data-i18n="kanji">Кандзи</strong><small>漢字</small></button>
-                <button onclick="startQuiz('grammar')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/grammar.svg" alt="" width="24" height="24"></span><strong data-i18n="grammar">Грамматика</strong><small>文法</small></button>
-                <button onclick="startQuiz('reading')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/reading.svg" alt="" width="24" height="24"></span><strong data-skill="reading">Чтение</strong><small>読解</small></button>
-                <button onclick="startQuiz('listening')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/listening.svg" alt="" width="24" height="24"></span><strong data-skill="listening">Аудирование</strong><small>聴解</small></button>
-                <button onclick="startMockExam('jlpt')" type="button"><span class="quest-skill-icon" aria-hidden="true"><img src="assets/icons/exam.svg" alt="" width="24" height="24"></span><strong data-quest-l10n="mock">Экзамен</strong><small>N5 / NAT</small></button>
-              </div>
-            </section>
             <section data-profile-widget="rewards" class="quest-rewards">
               <div class="quest-panel-heading"><span>🏆</span><h3 data-quest-l10n="achievements">Достижения</h3><button type="button" onclick="go('progress')" data-quest-l10n="viewAll">Все →</button></div>
               <div class="quest-reward-items"><span>🌸 <small data-quest-l10n="firstSteps">Первые шаги</small></span><span>📗 <small data-quest-l10n="learner">Ученик</small></span><span>🔥 <small data-quest-l10n="streak">Серия дней</small></span></div>
@@ -128,6 +127,9 @@
           </div>
         </div>
       </section>
+      <div class="home-optional-widgets"><section data-profile-widget="kitsune" class="card n5-kitsune-home" aria-labelledby="n5KitsuneHomeName"><div class="kitsune-avatar-stack" data-avatar="n5KitsuneHomeArt" data-motion="calm"><img id="n5KitsuneHomeArt" src="assets/kitsune/plain.svg" alt="" width="100" height="100"><img class="kitsune-avatar-layer" data-kitsune-layer="outfit" alt="" hidden><img class="kitsune-avatar-layer" data-kitsune-layer="effect" alt="" hidden></div><div><strong id="n5KitsuneHomeName">Кицунэ</strong><small id="n5KitsuneHomeLevel"></small><p id="n5KitsuneHomeMood"></p><button class="secondary" type="button" id="n5KitsuneOpen">Открыть спутника</button></div></section>
+<section data-profile-widget="challenges" class="card n5-challenge-home" aria-labelledby="n5ChallengeHomeTitle"><div><h3 id="n5ChallengeHomeTitle">Ежедневные задания</h3><strong id="n5ChallengeHomeCount">0 / 3</strong></div><button type="button" class="secondary" id="n5ChallengeOpen">Все достижения</button></section>
+<span id="homeWidgetEnd" hidden></span></div>
       <div class="home-status">
         <div class="card home-metric"><span data-i18n="homeXP">Опыт</span><strong><span id="homeXP">0</span> XP</strong><small id="homeLevel"></small></div>
         <div class="card home-metric"><span data-i18n="homeStreak">Серия занятий</span><strong id="homeStreak">0</strong><small data-i18n="streak">дней</small></div>
@@ -378,11 +380,11 @@
         </section>
 
       </div>
-        <section class="profile-settings-card profile-danger-card profile-card-security" aria-labelledby="profileDataTitle">
+        <details class="compact-disclosure profile-security-disclosure" id="profileSecurityDisclosure"><summary data-compact-label="security">Данные и безопасность</summary><section class="profile-settings-card profile-danger-card profile-card-security" aria-labelledby="profileDataTitle">
           <div class="profile-card-header"><span class="n5-icon-chip" aria-hidden="true"><img src="assets/icons/shield.svg" alt="" width="28" height="28"></span><div class="profile-card-heading"><h3 id="profileDataTitle" data-profile-i18n="data">Данные и безопасность</h3><p data-profile-i18n="dataIntro">Управление учебными данными</p></div></div>
           <div class="profile-security-content"><p class="muted" data-profile-i18n="resetHelp">Сброс прогресса удаляет данные обучения. Используй только при необходимости.</p>
           <button class="reset-btn profile-reset" type="button" onclick="resetProgress()" data-i18n="reset">Сбросить прогресс</button></div>
-        </section>
+        </section></details>
     </section>
     <section id="page-kitsune" class="page" aria-labelledby="kitsuneRoomTitle">
       <header class="kitsune-room-header"><button type="button" class="back-btn" id="kitsuneRoomBack">← Назад</button><div><span class="kitsune-room-kicker" lang="ja">狐の部屋 · KITSUNE ROOM</span><h2 id="kitsuneRoomTitle" tabindex="-1">Комната кицунэ</h2><p id="kitsuneRoomIntro"></p></div></header>

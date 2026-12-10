@@ -15,7 +15,7 @@ function apply(){
  for(const n of document.querySelectorAll(".profile-hero,.quest-account-cover"))n.dataset.profileBanner=look.banner;
  const title=q("n5ProfileTitleBadge");if(title){title.hidden=look.title==="none";const c=api.catalog.title.find(x=>x.id===look.title);title.textContent=c?.[lang()]||c?.ru||"";}
  for(const n of document.querySelectorAll("[data-profile-widget]"))n.toggleAttribute("data-studio-hidden",p.hidden.includes(n.dataset.profileWidget));
- const anchor=q("questDashboard");
+ const anchor=q("homeWidgetEnd");
  if(anchor?.parentElement)for(const k of p.order){const n=document.querySelector('[data-profile-widget="'+k+'"]');if(n&&n.parentElement===anchor.parentElement)anchor.parentElement.insertBefore(n,anchor);}
 }
 function mount(){

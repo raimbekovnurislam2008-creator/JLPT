@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v99";
+const CACHE = "n5quest-v100";
 const ASSETS = [
   "./",
   "./index.html",
