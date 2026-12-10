@@ -1,4 +1,4 @@
-const CACHE = "n5quest-v100";
+const CACHE = "n5quest-v101";
 const ASSETS = [
   "./",
   "./index.html",
@@ -150,6 +150,7 @@ const ASSETS = [
   "./assets/kana/NOTICE.txt",
   "./js/android-bridge.js",
   "./js/android-updater.js",
+  "./js/n5-web-update.js",
   "./js/profile.js",
   "./js/quest-next.js",
   "./js/study-pages.js",

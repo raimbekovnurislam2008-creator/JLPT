@@ -1,0 +1,45 @@
+name: N5 Quest Web parity and distribution
+on:
+  push:
+    branches: [feat/web-parity-10053]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the same recorded audio as Android
+        run: |
+          npm install --ignore-scripts
+          npm run audio:full
+          N5_REQUIRE_EXTRA_AUDIO=1 npm test
+          node scripts/security-check.cjs
+          npm audit --omit=dev --audit-level=high
+      - name: Test desktop, mobile and real PWA caching
+        run: |
+          npm install --prefix "$RUNNER_TEMP/n5-browser" --no-save --package-lock=false playwright@1.58.2
+          "$RUNNER_TEMP/n5-browser/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/n5-browser/node_modules" node scripts/kitsune-browser-smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/n5-browser/node_modules" node scripts/n5-web-pwa-smoke.cjs
+      - name: Publish deployable static website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: N5-Quest-Web-10053
+          path: www/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save browser screenshots and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: N5-Quest-Web-QA
+          path: artifacts/kitsune-smoke/
+          if-no-files-found: warn
